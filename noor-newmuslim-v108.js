@@ -25,7 +25,7 @@ function build(){var sec=document.getElementById('newmuslim');if(!sec)return;
   if(s.q)h+='<div class="oc-ev"><div class="oc-evt">﴿ '+s.q.map(esc).join(' ﴾<br>﴿ ')+' ﴾</div><div class="oc-src">المصدر: القرآن الكريم، '+esc(s.qs)+' (AlQuran Cloud)</div></div>';
   if(s.h)h+='<div class="oc-ev"><div class="oc-evt">'+esc(s.h.t)+'</div><div class="oc-src">المصدر: <a href="'+S(s.h.id)+'" target="_blank" rel="noopener">'+esc(s.h.ref)+'</a> <span class="oc-grade">'+esc(s.h.g)+'</span></div></div>';
   h+='</article>'});
- h+='<div class="nm-go"><button class="btn btn-gold" data-go="tools">أوقات الصلاة والمساجد القريبة</button> <button class="btn" data-go="occasions">المناسبات الإسلامية</button> <button class="btn" data-go="community">اسأل الشيخ</button></div></div>';
+ h+='<p class="rm-mut">For English readers: <a href="./en/new-muslim.html" target="_blank" rel="noopener">English new-Muslim guide</a> (machine-assisted, under review) · En français : <a href="./fr/new-muslim.html" target="_blank" rel="noopener">guide du nouveau musulman</a>.</p><div class="nm-go"><button class="btn btn-gold" data-go="tools">أوقات الصلاة والمساجد القريبة</button> <button class="btn" data-go="occasions">المناسبات الإسلامية</button> <button class="btn" data-go="community">اسأل الشيخ</button></div></div>';
  sec.innerHTML=h;
  function upd(){var n=sec.querySelectorAll('[data-nm]:checked').length;sec.querySelector('#nmCount').textContent=n+' من '+TASKS.length}upd();
  sec.addEventListener('change',function(e){var c=e.target.closest('[data-nm]');if(!c)return;done[c.dataset.nm]=c.checked?1:0;try{localStorage.setItem(KEY,JSON.stringify(done))}catch(x){}upd()});
