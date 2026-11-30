@@ -67,3 +67,12 @@ html body #madhhab .md-pos div{display:grid;grid-template-columns:minmax(90px,15
 html body #madhhab .md-pos dt{font-weight:800}
 html body #madhhab .md-pos dd{margin:0;line-height:1.9}
 html body #madhhab h4{margin:12px 0 6px}
+html body #maps .mp-wrap{max-width:980px;margin:0 auto;padding:12px}
+html body #maps .mp-map{height:420px;border-radius:16px;overflow:hidden;border:1px solid rgba(128,128,128,.35);margin:12px 0;z-index:1}
+html body #maps .mp-list{padding-inline-start:22px;line-height:2.2}
+html body #maps .mp-legend{margin:8px 0}
+html body #maps .mp-c{display:inline-block;padding:1px 12px;border-radius:99px;color:#fff;font-size:13px}
+html body #maps .mp-c.c1{background:#1b7a4e}
+html body #maps .mp-c.c2{background:#8a5a00}
+html body #maps .mp-c.c3{background:#2456a6}
+html body #maps .rm-link{background:none;border:none;color:inherit;text-decoration:underline;cursor:pointer;font-size:inherit;padding:0}
