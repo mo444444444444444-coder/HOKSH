@@ -1,0 +1,8 @@
+/* v129 mobile polish: bigger tap targets + safe-area aware floating buttons. Additive. */
+@media (max-width:600px){
+ html body .nsx-dot{width:22px !important;height:22px !important;border-width:2px !important}
+ html body .nsx-dots{gap:8px !important}
+ html body .noor-help-dock,html body .noor-back-top{bottom:calc(14px + env(safe-area-inset-bottom,0px)) !important}
+ html body .content-card button,html body .btn-outline{min-height:40px}
+ html body .nv-face{min-height:120px}
+}
