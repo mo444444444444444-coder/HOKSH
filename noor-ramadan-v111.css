@@ -1,0 +1,21 @@
+html body #ramadan .rm-wrap{max-width:980px;margin:0 auto;padding:12px}
+html body #ramadan .rm-card{margin:14px 0}
+html body #ramadan .rm-mut{line-height:1.9;opacity:.92;font-size:15px}
+html body #ramadan .rm-bar{height:14px;border-radius:99px;background:rgba(128,128,128,.25);overflow:hidden;margin:8px 0}
+html body #ramadan #rmBar{height:100%;width:0;background:linear-gradient(90deg,#1b7a4e,#d4af37);transition:width .3s}
+html body #ramadan .rm-juz{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:6px;margin:10px 0}
+html body #ramadan .rm-j{display:flex;gap:8px;align-items:center;min-height:44px;padding:6px 10px;border:1px solid rgba(128,128,128,.3);border-radius:12px;font-size:14px;line-height:1.6}
+html body #ramadan .rm-j.on{border-color:#1b7a4e;background:rgba(27,122,78,.12)}
+html body #ramadan .rm-j input{width:20px;height:20px;flex:none;min-width:20px}
+html body #ramadan .rm-imrow{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+html body #ramadan .rm-imrow .field{flex:1;min-width:130px}
+html body #ramadan .rm-t{width:100%;border-collapse:collapse;margin:8px 0;font-size:15px}
+html body #ramadan .rm-t th,html body #ramadan .rm-t td{padding:8px 6px;border-bottom:1px solid rgba(128,128,128,.25);text-align:center}
+html body #ramadan .rm-t tr.rm-today td{background:rgba(212,175,55,.18);font-weight:700}
+html body #ramadan .rm-dua{padding:10px 0;border-bottom:1px dashed rgba(128,128,128,.3)}
+html body #ramadan .rm-duatxt{font-size:19px;line-height:2.1;margin:6px 0}
+html body #ramadan .rm-ev{margin:8px 0;padding:10px;border-radius:12px;border:1px solid rgba(128,128,128,.3)}
+html body #ramadan .rm-evtxt{line-height:2;font-size:16px}
+html body #ramadan .rm-plan{padding:8px 0;line-height:1.9}
+html body #ramadan .rm-list{padding-inline-start:20px;line-height:2}
+html body #ramadan .rm-link{background:none;border:none;color:inherit;text-decoration:underline;cursor:pointer;font-size:inherit;padding:0}
