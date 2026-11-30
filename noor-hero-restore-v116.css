@@ -1,0 +1,13 @@
+/* v116 (user request 2026-11-30): on phones the hero photo block was hidden (display:none) and the clear image under the hero text was gone. Restore it additively: text first, then the Kairouan photo as a bright, clearly visible card below the text. Desktop and tablet are unchanged. */
+@media (max-width:760px){
+ html body #home .hero-grid{grid-template-columns:1fr !important}
+ html body #home .hero-copy{order:1 !important;position:relative !important;z-index:2 !important}
+ html body #home .hero-art.hero-photo-scene{order:2 !important;display:block !important;position:relative !important;inset:auto !important;width:100% !important;height:250px !important;min-height:250px !important;margin:16px 0 0 !important;border-radius:22px !important;overflow:hidden !important;z-index:1 !important;border:1px solid rgba(212,175,55,.35) !important}
+ html body #home .hero-art.hero-photo-scene .hero-real-photo{position:absolute !important;inset:0 !important;width:100% !important;height:100% !important;max-width:none !important;object-fit:cover !important;object-position:center 48% !important;filter:none !important;transform:none !important;display:block !important}
+ html body #home .hero-art.hero-photo-scene::before{background:linear-gradient(180deg,transparent 65%,rgba(10,30,22,.35)) !important}
+}
+/* In dark mode the cinematic hero background is overridden by dark gradients, hiding the photo entirely. Restore the side photo panel on tablets/desktops in dark mode only (light mode already shows the cinematic photo background). */
+@media (min-width:761px){
+ html body.dark #home .hero-art.hero-photo-scene{display:block !important;position:relative !important;height:440px !important;min-height:440px !important;border-radius:30px !important;overflow:hidden !important}
+ html body.dark #home .hero-art.hero-photo-scene .hero-real-photo{position:absolute !important;inset:0 !important;width:100% !important;height:100% !important;max-width:none !important;object-fit:cover !important;object-position:center 48% !important;display:block !important;filter:none !important}
+}
