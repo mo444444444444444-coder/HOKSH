@@ -132,7 +132,7 @@ const heritageImageQueries={
 'إمبراطورية صنغاي':'Sankore Mosque Timbuktu Mali Songhai',
 'مملكة كانم-برنو':'Kanem Bornu historical architecture Chad',
 'خلافة سوكوتو':'Sokoto Sultanate architecture Nigeria',
-'الدولة اليعربية والعُمانية':'Nizwa Fort Oman Ya'aruba',
+'الدولة اليعربية والعُمانية':'Nizwa Fort Oman Yaaruba',
 'الدولة القاجارية':'Golestan Palace Tehran Qajar Iran',
 'المملكة العربية السعودية':'Masjid al Haram Mecca Saudi Arabia',
 'دول ومجتمعات إسلامية معاصرة':'Islamic Centre mosque contemporary architecture'
