@@ -22,3 +22,7 @@ body:has(#askPanel:not(.hidden)) #npComfort{display:none!important}
 html body .noor-help-dock:has(#askPanel:not(.hidden)){z-index:3000!important}
 /* page-head banner: restore horizontal padding (v98 zeroed it; glyph overhang was clipped by overflow:hidden) */
 html body #app .page-head{padding-right:20px!important;padding-left:20px!important}
+/* quran page on phones: reserve a left channel for the floating utility stack so it never covers ayat or result actions */
+@media(max-width:600px){
+ html body #app #quran.active{padding-left:58px!important;box-sizing:border-box!important}
+}
