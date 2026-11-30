@@ -1,0 +1,26 @@
+html body #app .np6-wrap,html body .np6-wrap{display:grid;gap:18px;margin-top:22px;direction:rtl}
+html body .np6-card{background:var(--card,#fff);border:1px solid rgba(120,100,60,.25);border-radius:20px;padding:20px;box-shadow:0 8px 28px rgba(0,0,0,.06)}
+html body .np6-card h2{margin:0 0 8px;font-size:1.3rem}
+html body .np6-note{font-size:.88rem;opacity:.8;line-height:1.8}
+html body .np6-row{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0;align-items:center}
+html body .np6-row select,html body .np6-card select{padding:10px 12px;border-radius:12px;border:1px solid rgba(120,100,60,.4);background:inherit;color:inherit;font:inherit;max-width:100%}
+html body .np6-times{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin-top:12px}
+html body .np6-t{padding:12px;border-radius:14px;border:1px solid rgba(120,100,60,.3);text-align:center;display:grid;gap:4px}
+html body .np6-t b{font-size:1.35rem;font-variant-numeric:tabular-nums}
+html body .np6-t.on,html body .np6-t.on *{color:#fff !important}
+html body .np6-t.on{background:#0f5f4a;color:#fff;border-color:#0f5f4a}
+html body .np6-next{margin:10px 0;font-size:1.05rem}
+html body .np6-place,html body .np6-verify{font-size:.82rem;opacity:.85;line-height:1.7}
+html body .np6-dial{position:relative;width:170px;height:170px;border-radius:50%;border:3px solid #0f5f4a;margin:8px auto;display:grid;place-items:center}
+html body .np6-dial i{position:absolute;inset:0;transition:transform .2s}
+html body .np6-dial i::before{content:"";position:absolute;top:8px;left:50%;margin-left:-6px;border:6px solid transparent;border-bottom:60px solid #c8a24a;border-top:0}
+html body .np6-dial span{font-weight:800;font-size:1.4rem}
+html body .np6-dial.live{box-shadow:0 0 0 4px rgba(15,95,74,.25)}
+html body .np6-qibla p{text-align:center;line-height:1.9}
+html body .np6-tasbih{display:grid;gap:12px;justify-items:center}
+html body .np6-count{font-size:3.4rem;font-weight:800;font-variant-numeric:tabular-nums;text-align:center}
+html body .np6-tap{color:#fff !important;width:150px;height:150px;border-radius:50%;border:0;background:radial-gradient(circle at 35% 30%,#1a8a6d,#0f5f4a);color:#fff;font:700 1.3rem inherit;box-shadow:0 10px 24px rgba(15,95,74,.4);cursor:pointer;touch-action:manipulation}
+html body .np6-tap:active{transform:scale(.96)}
+html body .np6-list{list-style:none;padding:0;margin:10px 0;display:grid;gap:8px}
+html body .np6-list li{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px 12px;border:1px solid rgba(120,100,60,.25);border-radius:12px}
+html body .np6-list li b{flex:1 1 160px}
