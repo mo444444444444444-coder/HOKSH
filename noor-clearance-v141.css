@@ -20,3 +20,5 @@ html body.dark .noor-ask-head small{color:#dcebe2!important;-webkit-text-fill-co
 body:has(#askPanel:not(.hidden)) .noor-back-top{display:none!important}
 body:has(#askPanel:not(.hidden)) #npComfort{display:none!important}
 html body .noor-help-dock:has(#askPanel:not(.hidden)){z-index:3000!important}
+/* page-head banner: restore horizontal padding (v98 zeroed it; glyph overhang was clipped by overflow:hidden) */
+html body #app .page-head{padding-right:20px!important;padding-left:20px!important}
