@@ -72,3 +72,8 @@ html body.np-at-footer .noor-help-dock,html body.np-at-footer #npComfort{visibil
 html body #app .page-head{background-image:linear-gradient(90deg,#052a28ec,#0c3023b3),url('./assets/photos/blue-ceiling.jpg')!important;background-size:cover!important;background-position:center!important}
 html body #app #prophets .page-head,html body #app #seerah .page-head{background-image:linear-gradient(90deg,#052a28ed,#0c3023b3),url('./assets/photos/kaaba.jpg')!important}
 html body #app #hadith .page-head,html body #app #library .page-head{background-image:linear-gradient(90deg,#052a28ed,#0c3023c3),url('./assets/photos/quran-manuscript.jpg')!important}
+html body #app #games .games-hero{background:linear-gradient(100deg,#073c36f2,#173e2ed9),url('./assets/photos/court-lions.jpg') center/cover!important}
+html body #app #games .games-hero :is(h1,h1 em,p,b,span,small){color:#fff!important;-webkit-text-fill-color:#fff!important}
+html body #app #games .games-hero .eyebrow,html body #app #games .games-hero h1 em{color:#f2dca0!important;-webkit-text-fill-color:#f2dca0!important}
+html body.np-at-footer .noor-ai-launch,html body.np-at-footer [class*="back-to-top"]{visibility:hidden!important;pointer-events:none!important}
+html body #app .na-ic{font-family:'Cairo',sans-serif!important}

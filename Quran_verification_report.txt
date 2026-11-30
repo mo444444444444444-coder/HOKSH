@@ -1,5 +1,16 @@
-Quran text check, Nour al-Islam v103 (30 Nov 2026)
-Method: every verse marked with the ornate brackets in the site's HTML/JS (13 distinct verses) was compared, after removing diacritics, against the full Quran text from AlQuran Cloud (quran-simple, https://api.alquran.cloud/v1/quran/quran-simple).
-Result: 13 of 13 found inside a real ayah: 24:35, 93:6, 96:1, 15:94, 3:144, 21:107, 68:4, 33:6, 17:1, 20:114, 58:11, 35:28, 16:43.
-Not covered yet: verses stored without brackets in data tables, and all hadith texts. Next step is a full check against HadeethEnc and the six books.
-Live-fetched content (games, prophet tafsir, evidence verses) comes directly from AlQuran Cloud and QuranEnc, so it is exact by construction.
+Quran and source checks, Nour al-Islam v104, 30 Nov 2026
+
+All 13 distinct bracketed Quran quotations match excerpts of the Quran text from https://api.alquran.cloud/v1/quran/quran-simple after normalizing Arabic diacritics, whitespace and orthographic forms.
+All 369 structured lesson verse references point to valid ayahs in the 6,236-ayah dataset.
+This checks text matching and reference existence, not the interpretation attached to each reference.
+
+Browser source checks:
+https://quranenc.com/api/v1/translation/aya/arabic_moyassar/24/35 returned HTTP 200.
+https://hadeethenc.com/api/v1/hadeeths/list/?language=ar&category_id=80&page=1&per_page=12 returned HTTP 200.
+Command-line requests to those two providers were refused; the browser checks passed.
+Bukhari and Muslim data endpoints loaded 7,589 and 7,563 records respectively.
+11 of 12 unique video IDs in the source inventory returned YouTube oEmbed metadata. One returned 403; it is retained with its original link, not claimed verified.
+
+Limits:
+Existing prose, stories and hadith datasets are retained. This is not a complete scholarly audit or authentication of every hadith. API provenance does not establish authenticity. Hadith grades are shown when supplied by the dataset; otherwise the interface says no grade is supplied.
+Live data, tafsir, recitation and video depend on the provider and internet access.
