@@ -95,3 +95,5 @@ html body #audiolib .au-now{border:1px solid rgba(128,128,128,.35);border-radius
 html body #audiolib .au-meta{margin-bottom:8px;line-height:1.9}
 html body #audiolib .au-btns{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
 html body #lessonReader .np-reviewed{display:inline-block;margin:8px 0;padding:6px 14px;border-radius:99px;background:rgba(27,122,78,.16);border:1px solid #1b7a4e;line-height:1.8}
+html body #search .ns-group{margin:14px 0}
+html body #search .ns-gh{border-bottom:2px solid rgba(212,175,55,.5);padding-bottom:4px;font-size:19px}
