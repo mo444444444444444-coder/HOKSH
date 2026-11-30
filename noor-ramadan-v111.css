@@ -44,3 +44,12 @@ html body #lessonReader .np-opt.ok{border-color:#1b7a4e;background:rgba(27,122,7
 html body #lessonReader .np-opt.bad{border-color:#b3261e;background:rgba(179,38,30,.12)}
 html body #lessonReader .np-ok{color:#2e9e66;font-weight:700}
 html body #lessonReader .np-bad{color:#d4574e;font-weight:700}
+html body #paths .pt-wrap{max-width:980px;margin:0 auto;padding:12px}
+html body #paths .pt-card{margin:14px 0}
+html body #paths .pt-mut{opacity:.92;font-size:15px;line-height:1.9}
+html body #paths .pt-badges{margin:12px 0;padding:12px;border-radius:14px;background:rgba(212,175,55,.15);line-height:2.2}
+html body #paths .pt-badge{display:inline-block;padding:3px 12px;border-radius:99px;background:linear-gradient(135deg,#b8860b,#d4af37);color:#fff;font-weight:700}
+html body #paths .pt-list{padding-inline-start:22px;line-height:2.3}
+html body #paths .pt-list li.done{text-decoration:line-through;opacity:.75}
+html body #paths .pt-list input{width:20px;height:20px;vertical-align:middle;margin-inline-end:6px}
+html body #paths .rm-link{background:none;border:none;color:inherit;text-decoration:underline;cursor:pointer;font-size:inherit;padding:0}
