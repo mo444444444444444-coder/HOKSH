@@ -53,3 +53,11 @@ html body #paths .pt-list{padding-inline-start:22px;line-height:2.3}
 html body #paths .pt-list li.done{text-decoration:line-through;opacity:.75}
 html body #paths .pt-list input{width:20px;height:20px;vertical-align:middle;margin-inline-end:6px}
 html body #paths .rm-link{background:none;border:none;color:inherit;text-decoration:underline;cursor:pointer;font-size:inherit;padding:0}
+html body #hifz .hz-wrap{max-width:900px;margin:0 auto;padding:12px}
+html body #hifz .hz-card{margin:14px 0}
+html body #hifz .hz-mut{opacity:.92;font-size:15px;line-height:1.9}
+html body #hifz .hz-opts{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+html body #hifz .hz-new{padding:12px;border-radius:14px;background:rgba(27,122,78,.12);line-height:2}
+html body #hifz .hz-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+html body #hifz .hz-due{padding-inline-start:20px;line-height:2.4}
+html body #hifz .hz-mini{min-height:40px;padding:4px 14px;font-size:14px}
