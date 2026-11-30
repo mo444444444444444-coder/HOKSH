@@ -1,7 +1,8 @@
 // Supabase Edge Function: noor-ai-chat (Deno). Paste into Dashboard > Edge Functions > noor-ai-chat > Code.
 // Secret needed: GEMINI_API_KEY (Dashboard > Edge Functions > Secrets). Free Google AI Studio key works.
 const ORIGINS = ["https://mo444444444444444-coder.github.io"];
-const MODELS = ["gemini-2.0-flash", "gemini-2.0-flash-lite", "gemini-1.5-flash"]; // tried in order when one is overloaded
+// Model names checked on ai.google.dev/gemini-api/docs/models on 2026-11-30. Tried in order; overloaded (429/500/503) or unavailable (404) models are skipped.
+const MODELS = ["gemini-flash-latest", "gemini-2.5-flash", "gemini-3.5-flash-lite", "gemini-2.5-flash-lite", "gemini-3.6-flash"];
 const SYSTEM = `أنت مساعد موقع نور الإسلام. أجب بلغة السائل ولهجته (فصحى أو عامية مصرية أو أي لغة). 
 أسئلة الإسلام: اذكر الدليل من القرآن والسنة مع اسم الكتاب والرقم ودرجة الحديث إن كنت متأكدًا، وميّز المتفق عليه من الخلافي واذكر الأقوال بحياد.
 لا تخترع آية أو حديثًا أو رقمًا. إن لم تكن متأكدًا قل صراحة "لست متأكدًا" وأحِل إلى عالم أو دار الإفتاء. 
@@ -32,7 +33,8 @@ Deno.serve(async (req) => {
         const reply = d?.candidates?.[0]?.content?.parts?.map((p: { text?: string }) => p.text).join("") ?? "";
         if (reply) return new Response(JSON.stringify({ reply, model }), { headers: h });
       }
-      last = `${model} ${r.status}`;
+      let detail = ""; try { detail = (await r.clone().json())?.error?.message ?? ""; } catch { /* */ }
+      last = `${model} ${r.status} ${detail}`.slice(0, 300);
       if (![429, 500, 503].includes(r.status)) break;
       await new Promise(res => setTimeout(res, 800));
     }
