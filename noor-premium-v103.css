@@ -86,3 +86,40 @@ body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 .page-head h1{color:#fff!important;font-family:'Aref Ruqaa','Amiri',serif!important;text-shadow:0 3px 18px rgba(0,0,0,.35)}
 .page-head p{color:rgba(255,255,255,.88)!important}
 .page-head .eyebrow{color:var(--np-gold2)!important}
+
+/* games arena */
+.na-arena{margin:26px 0;padding:clamp(18px,3vw,34px);border-radius:28px;background:linear-gradient(160deg,#0b2f2c,#124d48 60%,#1b6b63);color:#fff;border:1px solid rgba(217,184,108,.5);box-shadow:0 30px 70px -30px rgba(0,0,0,.6)}
+.na-head h2{font-family:'Aref Ruqaa','Amiri',serif;font-size:clamp(28px,4vw,42px);margin:4px 0;color:var(--np-gold2)}
+.na-head p{opacity:.85;margin:0 0 18px}
+.na-hud{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.na-hud div{flex:1;min-width:110px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:10px 14px;text-align:center}
+.na-hud small{display:block;opacity:.7}.na-hud b{font-size:22px;color:var(--np-gold2)}
+.na-menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.na-card{display:flex;flex-direction:column;gap:6px;align-items:flex-start;text-align:right;padding:22px;border-radius:22px;background:rgba(255,255,255,.08);border:1px solid rgba(242,220,160,.4);color:#fff;cursor:pointer;transition:transform .3s,background .3s;font:inherit}
+.na-card:hover{transform:translateY(-6px);background:rgba(255,255,255,.16)}
+.na-ic{font-size:40px}.na-card b{font-size:22px;font-family:'Aref Ruqaa','Amiri',serif}.na-card small{opacity:.8}.na-card i{margin-top:8px;font-style:normal;color:var(--np-gold2);font-weight:700}
+.na-bar{height:8px;background:rgba(255,255,255,.15);border-radius:8px;overflow:hidden}.na-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--np-gold2),var(--np-gold));transition:width .5s}
+.na-meta{display:flex;justify-content:space-between;margin:8px 0;opacity:.9}
+.na-q{font-size:clamp(20px,3vw,28px);margin:14px 0}
+.na-clue{margin:0 0 16px;padding:20px;border-radius:18px;background:rgba(0,0,0,.28);border-right:4px solid var(--np-gold);line-height:2.1;font-size:1.15em}
+.na-quran{font-family:'Amiri','Scheherazade New',serif;font-size:1.6em;text-align:center}
+.na-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.na-opt{padding:16px;border-radius:16px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;font:inherit;font-size:1.05em;cursor:pointer;transition:background .2s,transform .2s}
+.na-opt:hover:not(:disabled){background:rgba(255,255,255,.22);transform:translateY(-2px)}
+.na-opt:disabled{cursor:default;opacity:.75}.na-opt.right{background:#1f9d62;border-color:#8ff0bf;opacity:1}.na-opt.wrong{background:#b2423a;border-color:#ffb3ac;opacity:1}
+.na-picked{margin-top:12px;display:flex;flex-direction:column;gap:6px}.na-picked span{background:rgba(255,255,255,.1);padding:8px 12px;border-radius:12px}
+.na-fb{margin-top:14px;min-height:20px;line-height:1.9}.na-fb.ok{color:#9ff2c5}.na-fb.bad{color:#ffc3be}
+.na-foot{margin-top:10px}.na-end{text-align:center;padding:20px}.na-trophy{font-size:70px}.na-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.na-credit{display:block;margin-top:14px;opacity:.65}.na-load{opacity:.75}
+.na-classic{margin:18px 0;padding:12px 18px;border-radius:18px;background:rgba(255,255,255,.5);border:1px solid rgba(15,74,71,.2)}.na-classic summary{cursor:pointer;font-weight:700}
+.na-arena,.na-arena *{color:#fff}
+.na-arena .eyebrow{color:var(--np-gold2)!important;background:rgba(255,255,255,.1)!important}
+.na-arena .na-head h2,.na-arena .na-hud b,.na-arena .na-card i,.na-arena .na-end b{color:var(--np-gold2)!important}
+.na-arena .na-fb.ok{color:#9ff2c5}.na-arena .na-fb.bad{color:#ffc3be}
+.na-arena .btn-gold{color:#2a1d05!important}.na-arena .btn-outline{color:#fff!important;border-color:rgba(255,255,255,.4)!important;background:transparent!important}
+.na-arena .na-credit{color:rgba(255,255,255,.65)}
+body #games .na-arena,body #games .na-arena *{color:#fff!important}
+body #games .na-arena .eyebrow,body #games .na-arena .na-head h2,body #games .na-arena .na-hud b,body #games .na-arena .na-card i,body #games .na-arena .na-end b{color:#f2dca0!important}
+body #games .na-arena .btn-gold,body #games .na-arena .btn-gold *{color:#2a1d05!important}
+body #games .na-arena .na-fb.ok{color:#9ff2c5!important}body #games .na-arena .na-fb.bad{color:#ffc3be!important}
+body #games .na-arena .na-hud small,body #games .na-arena .na-credit{color:rgba(255,255,255,.7)!important}
