@@ -12,3 +12,11 @@ html body .game-tab{display:inline-flex;align-items:center;gap:5px}
  html body #npComfort{left:14px!important;bottom:196px!important}
  html body .noor-help-dock .noor-ask-panel{left:0!important;right:auto!important}
 }
+/* ask panel: readable header + focus stacking while open */
+html body:not(.dark) .noor-help-dock .noor-ask-head b{color:#fff!important}
+html body.dark .noor-ask-head b{color:#fff!important}
+html body:not(.dark) .noor-help-dock .noor-ask-head small{color:#dcebe2!important}
+html body.dark .noor-ask-head small{color:#dcebe2!important}
+body:has(#askPanel:not(.hidden)) .noor-back-top{display:none!important}
+body:has(#askPanel:not(.hidden)) #npComfort{display:none!important}
+html body .noor-help-dock:has(#askPanel:not(.hidden)){z-index:3000!important}
