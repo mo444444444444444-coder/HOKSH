@@ -31,3 +31,16 @@ html body #daily .rm-j{display:flex;gap:8px;align-items:center;min-height:44px;p
 html body #daily .rm-j.on{border-color:#1b7a4e;background:rgba(27,122,78,.12)}
 html body #daily .rm-j input{width:20px;height:20px;flex:none;min-width:20px}
 html body #daily .nm-go{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+html body #lessonReader .np-review{border:1px solid rgba(128,128,128,.35);border-radius:16px;padding:16px;margin:14px 0}
+html body #lessonReader .np-mut{opacity:.92;font-size:14px;line-height:1.9}
+html body #lessonReader .np-card{border:2px solid rgba(212,175,55,.55);border-radius:16px;padding:20px;margin:10px 0;cursor:pointer;min-height:110px;text-align:center;display:flex;align-items:center;justify-content:center}
+html body #lessonReader .np-card-front{font-size:20px;line-height:1.8;margin:8px 0}
+html body #lessonReader .np-card-back{font-size:17px;line-height:2;text-align:right}
+html body #lessonReader .np-card-btns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px 0}
+html body #lessonReader .np-card-btns .btn{min-height:44px}
+html body #lessonReader .np-quiz{margin-top:14px;border-top:1px dashed rgba(128,128,128,.4);padding-top:10px}
+html body #lessonReader .np-opt{display:block;width:100%;text-align:right;margin:6px 0;padding:10px 12px;border-radius:12px;border:1px solid rgba(128,128,128,.35);background:transparent;color:inherit;font-size:15px;line-height:1.8;cursor:pointer;min-height:44px}
+html body #lessonReader .np-opt.ok{border-color:#1b7a4e;background:rgba(27,122,78,.15)}
+html body #lessonReader .np-opt.bad{border-color:#b3261e;background:rgba(179,38,30,.12)}
+html body #lessonReader .np-ok{color:#2e9e66;font-weight:700}
+html body #lessonReader .np-bad{color:#d4574e;font-weight:700}
