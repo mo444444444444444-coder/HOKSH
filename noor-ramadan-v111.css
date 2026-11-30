@@ -61,3 +61,9 @@ html body #hifz .hz-new{padding:12px;border-radius:14px;background:rgba(27,122,7
 html body #hifz .hz-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
 html body #hifz .hz-due{padding-inline-start:20px;line-height:2.4}
 html body #hifz .hz-mini{min-height:40px;padding:4px 14px;font-size:14px}
+html body #madhhab .md-wrap{max-width:980px;margin:0 auto;padding:12px}
+html body #madhhab .md-card{margin:14px 0}
+html body #madhhab .md-pos div{display:grid;grid-template-columns:minmax(90px,150px) 1fr;gap:10px;padding:8px 0;border-bottom:1px dashed rgba(128,128,128,.3);align-items:start}
+html body #madhhab .md-pos dt{font-weight:800}
+html body #madhhab .md-pos dd{margin:0;line-height:1.9}
+html body #madhhab h4{margin:12px 0 6px}
