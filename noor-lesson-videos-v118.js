@@ -1,0 +1,90 @@
+/* v118 verified lesson videos: keyword-matched oEmbed-verified videos (whole-video, lazy facade)
+   injected into the lesson reader + a "has verified video" chip on library cards. Additive only. */
+(function(){
+'use strict';
+var esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+/* Each rule: [regex on lesson title, video]. All IDs oEmbed-verified HTTP 200 on 2026-11-30. */
+var RULES=[
+ [/الطهارة|الوضوء/,{id:"K3WcrVH82yI",t:"كيفية الوضوء الصحيح خطوة بخطوة",c:"الشيخ محمد حسين يعقوب"}],
+ [/الصلاة|صلاة/,{id:"hlZ9i3MZ7-c",t:"تعلم صفة صلاة النبي ﷺ في ٢٦ دقيقة",c:"د. عثمان الخميس"}],
+ [/الزكاة|زكاة/,{id:"Tv21dZ6gU0Q",t:"من شروط وجوب الزكاة (ملك النصاب)",c:"د. عثمان الخميس"}],
+ [/الصيام|الصوم/,{id:"f_lJoaEysGw",t:"شروط وجوب الصيام",c:"د. عثمان الخميس"}],
+ [/الحج|العمرة/,{id:"V9MhJ-YkfGE",t:"شرح الحج خطوة بخطوة — الدليل الكامل للحج",c:"قناة شرح خالد"}],
+ [/الربا|المعاملات المالية/,{id:"LexQ9ZkKfPk",t:"الفرق بين ربا القروض وربا الديون وربا الفضل وربا النسيئة",c:"د. أحمد رجب"}],
+ [/الإيمان بال|أركان الإيمان/,{id:"wwLgWZGgfzk",t:"أركان الإيمان",c:"د. عثمان الخميس"}],
+ [/الموت|البرزخ/,{id:"R9R4J9WPY8U",t:"حقيقة حياة البرزخ — الوعد الحق",c:"د. عمر عبد الكافي"}],
+ [/علامات الساعة/,{id:"OmupYp8aPko",t:"حسم الجدل في ترتيب علامات الساعة الكبرى",c:"د. راغب السرجاني"}],
+ [/التجويد/,{id:"tIj45cBRx3E",t:"شرح كامل أحكام النون الساكنة والتنوين مع التدريبات",c:"فارس عنتر"}],
+ [/بر الوالدين|حقوق الوالدين/,{id:"GwyFT_HFNvI",t:"خطبة مؤثرة عن برّ الوالدين",c:"الشيخ د. ياسر الدوسري"}],
+ [/الغيبة|النميمة|حفظ اللسان/,{id:"gL4VoZIhPuo",t:"الاستهانة بالغيبة والنميمة",c:"د. كهلان بن نبهان الخروصي"}],
+ [/التوبة/,{id:"1Cq959pLLfA",t:"التوبة النصوح — إذا تاب العبد",c:"د. محمد راتب النابلسي"}],
+ [/الدعاء/,{id:"8DFI4fIDFUg",t:"ما هي شروط استجابة الدعاء؟",c:"الشيخ ابن عثيمين"}],
+ [/طلب العلم/,{id:"p1ubIdnfQUM",t:"طلب العلم فريضة على كل مسلم ومسلمة",c:"أ.د. عبد السلام الشويعر"}],
+ [/نزول الوحي/,{id:"d5vq2Ly9LBw",t:"قصة نزول الوحي على سيدنا محمد ﷺ",c:"نبيل العوضي"}],
+ [/الهجرة/,{id:"4bg6CWAs6Yw",t:"الهجرة إلى المدينة",c:"د. راغب السرجاني — قصة الإسلام"}],
+ [/حجة الوداع/,{id:"fp4hdd-pyps",t:"حجة الوداع وآخر وصايا رسول الله ﷺ",c:"نبيل العوضي"}]
+];
+function matchVideo(title){
+ var i;
+ for(i=0;i<RULES.length;i++){if(RULES[i][0].test(title))return RULES[i][1]}
+ /* prophet-story lessons reuse the oEmbed-verified prophet videos */
+ var P=(window.NOOR_VIDEOS&&window.NOOR_VIDEOS.prophets)||{};
+ var names=["يوسف","إبراهيم","إسماعيل","موسى","هارون","نوح","أيوب","داود","سليمان","يونس","عيسى","آدم","يعقوب","زكريا","يحيى","إلياس"];
+ for(i=0;i<names.length;i++){
+  if(title.indexOf(names[i])!==-1){
+   var v=P[names[i]+" عليه السلام"];
+   if(v)return Array.isArray(v)?v[0]:v;
+  }
+ }
+ return null;
+}
+function facade(v){
+ return '<div class="nv-wrap nlv-reader"><button type="button" class="nv-face" data-nv="'+esc(v.id)+'" aria-label="تشغيل الفيديو"><img src="https://i.ytimg.com/vi/'+esc(v.id)+'/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="nv-play" aria-hidden="true">▶</span></button><div class="nv-meta">'+esc(v.t)+' — '+esc(v.c)+' <small>(يوتيوب، فيديو موثّق)</small></div></div>';
+}
+function injectReader(title){
+ var r=document.getElementById('lessonReader');if(!r||r.classList.contains('hidden'))return;
+ var v=matchVideo(title);if(!v)return;
+ if(r.querySelector('.nlv-reader'))return;
+ var box=document.createElement('div');
+ box.innerHTML='<h3>🎬 فيديو موثّق مرتبط بالمادة</h3>'+facade(v);
+ var anchor=r.querySelector('#lessonEvidence');
+ if(anchor){anchor.parentNode.insertBefore(box,anchor)}else{r.appendChild(box)}
+}
+function chipCards(){
+ var g=document.getElementById('libraryGrid');if(!g)return 0;
+ var n=0;
+ g.querySelectorAll('article.content-card').forEach(function(card){
+  var h=card.querySelector('h3');if(!h)return;
+  if(card.querySelector('.nlv-chip'))return;
+  if(matchVideo(h.textContent.trim())){
+   var d=document.createElement('div');d.className='nlv-chip';d.textContent='🎬 تتضمن فيديو موثّقًا';
+   card.appendChild(d);n++;
+  }
+ });
+ return n;
+}
+function boot(){
+ var reader=document.getElementById('lessonReader');
+ if(reader){
+  var lastTitle='';
+  new MutationObserver(function(){
+   if(reader.classList.contains('hidden')){lastTitle='';return}
+   var h=reader.querySelector('h2');if(!h)return;
+   var t=h.textContent.trim();
+   if(t===lastTitle&&reader.querySelector('.nlv-reader'))return;
+   if(t!==lastTitle)lastTitle=t;
+   injectReader(t);
+  }).observe(reader,{attributes:true,attributeFilter:['class'],childList:true});
+ }
+ var grid=document.getElementById('libraryGrid');
+ if(grid){
+  var raf=null;
+  new MutationObserver(function(){if(raf)return;raf=setTimeout(function(){raf=null;chipCards()},150)}).observe(grid,{childList:true});
+ }
+ chipCards();
+}
+var st=document.createElement('style');
+st.textContent='.nlv-chip{margin-top:6px;font-size:.85rem;font-weight:600;color:#0f7a52}html body.dark .nlv-chip{color:#7fe0b2}.nlv-reader{margin:14px 0}';
+document.head.appendChild(st);
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(boot,700)});else setTimeout(boot,700);
+})();
