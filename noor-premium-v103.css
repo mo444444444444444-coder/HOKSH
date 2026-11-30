@@ -1,0 +1,67 @@
+/* Noor al-Islam premium layer v103 - additive only. Content untouched. */
+:root{--np-ink:#0b1f1d;--np-teal:#0f4a47;--np-gold:#d9b86c;--np-gold2:#f2dca0;--np-cream:#fbf7ee}
+html{scroll-behavior:smooth}
+body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+:focus-visible{outline:3px solid var(--np-gold);outline-offset:3px;border-radius:10px}
+.topbar{backdrop-filter:saturate(1.4) blur(16px);-webkit-backdrop-filter:saturate(1.4) blur(16px);background:rgba(251,247,238,.82)!important;border-bottom:1px solid rgba(217,184,108,.35)}
+
+/* cinematic hero */
+#home .hero-grid{position:relative;overflow:hidden;border-radius:32px;min-height:min(78vh,720px);isolation:isolate;
+ background:linear-gradient(100deg,rgba(6,24,22,.92) 0%,rgba(8,38,35,.78) 45%,rgba(8,38,35,.35) 100%),url("./assets/photos/nasir-almulk.jpg") center/cover no-repeat!important;
+ border:1px solid rgba(217,184,108,.45);box-shadow:0 40px 90px -30px rgba(5,25,23,.65)}
+#home .hero-grid::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 80% at 80% 20%,rgba(242,220,160,.18),transparent 60%)}
+#home .hero-copy{background:none!important;border:0!important;box-shadow:none!important;color:#fff}
+#home .hero-copy h1{color:#fff!important;text-shadow:0 4px 30px rgba(0,0,0,.45)}
+#home .hero-copy h1 em{color:var(--np-gold2)!important;font-style:normal}
+#home .hero-copy p{color:rgba(255,255,255,.88)!important}
+#home .hero-copy .eyebrow{background:rgba(255,255,255,.12)!important;color:var(--np-gold2)!important;border:1px solid rgba(242,220,160,.4)}
+#home .hero-trust span{background:rgba(255,255,255,.1)!important;color:#fff!important;border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(6px)}
+#home .hero-cta .btn-gold{background:linear-gradient(135deg,var(--np-gold2),var(--np-gold))!important;color:#2a1d05!important;box-shadow:0 12px 30px -8px rgba(217,184,108,.7)}
+#home .hero-cta .btn-glass,#home .hero-cta .btn:not(.btn-gold){background:rgba(255,255,255,.12)!important;color:#fff!important;border:1px solid rgba(255,255,255,.35)!important;backdrop-filter:blur(8px)}
+#home .hero-art{display:none!important}
+
+/* photo gallery band */
+.np-gallery{margin:56px 0}
+.np-gallery-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.np-gallery-head h2{font-size:clamp(26px,4vw,40px);margin:6px 0 0}
+.np-grid{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:150px;gap:14px}
+.np-tile{position:relative;border-radius:22px;overflow:hidden;background:#0b1f1d;box-shadow:0 20px 50px -24px rgba(0,0,0,.55);transform:translateZ(0)}
+.np-tile img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1),filter .5s}
+.np-tile:hover img{transform:scale(1.07)}
+.np-tile::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(5,20,18,.85),transparent 55%)}
+.np-tile figcaption{position:absolute;z-index:2;right:18px;left:18px;bottom:14px;color:#fff;display:flex;flex-direction:column;gap:2px}
+.np-tile figcaption b{font-size:18px}
+.np-tile figcaption small{opacity:.75;font-size:12px}
+.np-t1{grid-column:span 7;grid-row:span 3}.np-t2{grid-column:span 5;grid-row:span 3}
+.np-t3{grid-column:span 4;grid-row:span 2}.np-t4{grid-column:span 4;grid-row:span 2}.np-t5{grid-column:span 4;grid-row:span 2}
+.np-credits{margin-top:12px;font-size:12px;opacity:.7;line-height:1.9}
+.np-credits a{color:inherit;text-decoration:underline}
+
+/* quote band */
+.np-quote{position:relative;margin:56px 0;border-radius:30px;overflow:hidden;padding:clamp(40px,7vw,90px) clamp(24px,6vw,80px);text-align:center;color:#fff;
+ background:linear-gradient(rgba(5,22,20,.78),rgba(5,22,20,.86)),url("./assets/photos/blue-ceiling.jpg") center/cover fixed}
+.np-quote p{font-family:'Amiri','Scheherazade New',serif;font-size:clamp(28px,5vw,54px);line-height:1.9;margin:0;color:var(--np-gold2)}
+.np-quote small{display:block;margin-top:14px;opacity:.8;font-size:15px}
+
+/* reveal */
+.np-reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.np-reveal.in{opacity:1;transform:none}
+
+/* cards polish */
+.noor-path-card,.feature,.content-card,.noor-verse-card{transition:transform .35s ease,box-shadow .35s ease}
+.noor-path-card:hover,.feature:hover,.content-card:hover{transform:translateY(-5px);box-shadow:0 28px 50px -26px rgba(8,50,46,.5)}
+
+/* help dock: never cover content on phones */
+@media(max-width:720px){
+ .np-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:130px}
+ .np-t1{grid-column:span 2;grid-row:span 2}.np-t2,.np-t3,.np-t4,.np-t5{grid-column:span 1;grid-row:span 2}.np-t5{grid-column:span 2;grid-row:span 1}
+ .np-quote{background-attachment:scroll}
+ #home .hero-grid{min-height:auto;padding-block:36px;background-position:60% center!important}
+ .noor-help-dock .noor-ask-fab b,.noor-help-dock .noor-ai-launch b{display:none}
+ .noor-help-dock{transform:scale(.88);transform-origin:bottom left}
+}
+@media(prefers-reduced-motion:reduce){.np-reveal{opacity:1;transform:none;transition:none}.np-tile img{transition:none}html{scroll-behavior:auto}}
+#home .hero-grid::before,#home .hero-copy::before,#home .hero-copy::after{display:none!important}
+#home .hero-copy{border-radius:0!important;outline:0!important}
+.np-tile figcaption,.np-tile figcaption b,.np-tile figcaption small{color:#fff!important;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+.np-tile figcaption small{opacity:.85}
