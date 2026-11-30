@@ -6,3 +6,8 @@
  html body .content-card button,html body .btn-outline{min-height:40px}
  html body .nv-face{min-height:120px}
 }
+/* v131: keep floating buttons off reader text */
+@media (max-width:600px){
+ html body #lessonReader{padding-bottom:96px !important}
+ html body .page{scroll-padding-bottom:96px}
+}
