@@ -1,0 +1,5 @@
+Quran text check, Nour al-Islam v103 (30 Nov 2026)
+Method: every verse marked with the ornate brackets in the site's HTML/JS (13 distinct verses) was compared, after removing diacritics, against the full Quran text from AlQuran Cloud (quran-simple, https://api.alquran.cloud/v1/quran/quran-simple).
+Result: 13 of 13 found inside a real ayah: 24:35, 93:6, 96:1, 15:94, 3:144, 21:107, 68:4, 33:6, 17:1, 20:114, 58:11, 35:28, 16:43.
+Not covered yet: verses stored without brackets in data tables, and all hadith texts. Next step is a full check against HadeethEnc and the six books.
+Live-fetched content (games, prophet tafsir, evidence verses) comes directly from AlQuran Cloud and QuranEnc, so it is exact by construction.
