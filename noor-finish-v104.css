@@ -1,0 +1,74 @@
+/* Final editorial pass: keep all source content, make every section visible. */
+html body #app .np-reveal{opacity:1!important;transform:none!important}
+html body #app .np-grid{gap:16px!important}
+html body #app .np-tile{margin:0!important;min-width:0}
+html body #app .np-tile figcaption,html body #app .np-tile figcaption *{color:#fff!important;-webkit-text-fill-color:#fff!important}
+html body #app .np-tile figcaption b{font-size:20px!important}
+html body #app .np-tile figcaption small{opacity:1!important;color:#eee6d2!important}
+html body #app .np-quote p{color:#f8e4af!important;-webkit-text-fill-color:#f8e4af!important}
+html body #app .np-quote small{color:#fff!important;opacity:1!important}
+html body #app .noor-interactive-bar,html body #app .noor-interactive-bar *{color:#fff!important}
+html body #app .noor-interactive-bar button{background:#154d49!important;border-color:#b9d3c9!important;color:#fff!important}
+html body #app #homeSearchGo{background:#0e5954!important;color:#fff!important}
+html body .noor-help-dock .noor-ai-launch b{color:#fff7e4!important}
+html body .noor-help-dock .noor-ask-fab b{color:#174632!important}
+html body footer{padding-bottom:calc(120px + env(safe-area-inset-bottom))!important;overflow:visible!important;height:auto!important;max-height:none!important}
+html body footer,html body footer p,html body footer small,html body footer b,html body footer nav a{color:#f5f0df!important}
+html body footer small{display:block;max-width:900px;margin-inline:auto;line-height:2}
+html body .np-c-fab{color:#f2dca0!important}
+html body #app .noor-path-card{position:relative;overflow:hidden;isolation:isolate;min-height:250px;border:0!important;border-radius:24px!important;padding:28px!important;box-shadow:0 16px 40px -25px #071f1c80!important;text-align:right!important}
+html body #app .noor-path-card::before{content:'';position:absolute;inset:0;z-index:-2;background-size:cover;background-position:center;transition:transform .7s}
+html body #app .noor-path-card::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#051e1cf5 0%,#072523bb 55%,#061c1c55)}
+html body #app .noor-path-card:hover::before{transform:scale(1.05)}
+html body #app .noor-path-card *,html body #app .noor-path-card b{color:#fff!important;-webkit-text-fill-color:#fff!important}
+html body #app .noor-path-card .path-tag,html body #app .noor-path-card i{color:#f5dba0!important;-webkit-text-fill-color:#f5dba0!important}
+html body #app .path-symbol{color:#f5dba0!important;background:#ffffff14!important;border:1px solid #ffffff40!important;border-radius:50%;width:48px;height:48px;display:grid;place-items:center;font-size:28px!important;margin-bottom:20px}
+html body #app .path-quran::before,html body #app .path-library::before{background-image:url('./assets/photos/quran-manuscript.jpg')}
+html body #app .path-prophets::before,html body #app .path-seerah::before{background-image:url('./assets/photos/kaaba.jpg')}
+html body #app .path-history::before{background-image:url('./assets/photos/court-lions.jpg')}
+html body #app .path-hadith::before{background-image:url('./assets/photos/blue-ceiling.jpg')}
+html body #app .noor-command-center{border:0!important;padding:clamp(20px,4vw,48px)!important;border-radius:32px!important;background:#f0f1e9!important;box-shadow:none!important;margin-top:38px!important}
+html body #app .noor-path-grid{gap:20px!important}
+html body #app .noor-knowledge-intro{background:#e8eee5!important;border:0!important;border-radius:28px!important}
+html body #app .feature{border:1px solid #d9ded2!important;border-radius:22px!important;box-shadow:none!important}
+html body #app .feature .feature-icon{font-size:32px!important;color:#18615a!important;background:#e4eee7!important}
+html body #app .np-gallery-head h2{font-family:'Aref Ruqaa','Amiri',serif!important;line-height:1.6!important}
+html body #app .np-t1{min-height:330px}
+@media(max-width:720px){
+ html body #app .np-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-rows:120px!important;gap:12px!important}
+ html body #app .np-tile{border-radius:18px!important}
+ html body #app .np-t1{grid-column:1/-1!important;grid-row:span 2!important;min-height:0!important}
+ html body #app .np-t2,html body #app .np-t3{grid-column:span 1!important;grid-row:span 2!important}
+ html body #app .np-t4,html body #app .np-t5{grid-column:span 1!important;grid-row:span 2!important}
+ html body #app .np-tile figcaption{left:12px!important;right:12px!important;bottom:14px!important}
+ html body #app .np-tile figcaption b{font-size:16px!important;line-height:1.6!important}
+ html body #app .np-tile figcaption small{font-size:10px!important;line-height:1.7!important}
+ html body .noor-help-dock{width:auto!important;max-width:110px!important;display:flex!important;flex-direction:row!important;gap:6px!important;right:12px!important;bottom:calc(12px + env(safe-area-inset-bottom))!important;transform:none!important}
+ html body .noor-help-dock .noor-ask-widget{width:46px!important;display:block!important}
+ html body .noor-help-dock .noor-ai-launch,html body .noor-help-dock .noor-ask-fab{width:46px!important;min-width:46px!important;height:46px!important;min-height:46px!important;padding:7px!important;border-radius:50%!important;justify-content:center!important}
+ html body .noor-help-dock .noor-ai-launch b,html body .noor-help-dock .noor-ask-fab b{display:none!important}
+ html body .noor-help-dock .noor-ai-launch>span,html body .noor-help-dock .noor-ask-fab>span{width:30px!important;height:30px!important;flex-basis:30px!important;background:none!important}
+ html body .noor-help-dock .noor-ask-panel{right:0!important;bottom:60px!important}
+ html body #npComfort{left:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:1300}
+ html body .np-c-fab{width:42px;height:42px}
+ html body #app .noor-path-card{min-height:240px!important;padding:22px!important}
+ html body #app .noor-path-grid{grid-template-columns:1fr!important;gap:14px!important}
+ html body #app #home .hero-grid{border-radius:22px!important}
+ html body footer{padding-inline:20px!important;padding-bottom:calc(120px + env(safe-area-inset-bottom))!important}
+ html,body{max-width:100%;min-height:100%;height:auto!important;overflow-x:clip!important;overflow-y:visible!important}
+}
+html body #noorFooter,html body #noorFooter :is(p,small,b,a,button){color:#f7f0df!important;-webkit-text-fill-color:#f7f0df!important}
+html body #noorFooter .developer-social-link,html body #noorFooter .developer-social-link span{color:#164b4c!important;-webkit-text-fill-color:#164b4c!important}
+html body #app .noor-path-card::before,html body #app .noor-path-card::after{width:auto!important;height:auto!important;border-radius:0!important;inset:0!important;transform:none!important;opacity:1!important}
+html body #app .noor-path-card::after{background:linear-gradient(0deg,#031d1bf5 0%,#052a26bc 60%,#06242080)!important}
+html body #app .hero-copy .hero-cta .btn span{color:inherit!important}
+html body #npComfort .np-c-fab{color:#f2dca0!important;-webkit-text-fill-color:#f2dca0!important}
+html body #app .welcome-strip :is(small,p,span){color:#f7f0df!important;-webkit-text-fill-color:#f7f0df!important}
+html body .np-video-play{display:block;position:relative;width:100%;height:100%;min-height:200px;background:#092e2a;border:0;cursor:pointer;overflow:hidden;padding:0}
+html body .np-video-play img{width:100%;height:100%;object-fit:cover;opacity:.72}
+html body #app .np-video-play span{position:absolute;top:40%;left:50%;transform:translate(-50%,-50%);border-radius:50%;background:#f2dca0;color:#173b31!important;width:64px;height:64px;display:grid;place-items:center;font-size:30px;box-shadow:0 8px 35px #0008}
+html body #app .np-video-play b{position:absolute;bottom:18px;left:0;right:0;color:#fff!important;text-shadow:0 1px 8px #000;font-family:Cairo,sans-serif}
+html body.np-at-footer .noor-help-dock,html body.np-at-footer #npComfort{visibility:hidden!important;pointer-events:none!important}
+html body #app .page-head{background-image:linear-gradient(90deg,#052a28ec,#0c3023b3),url('./assets/photos/blue-ceiling.jpg')!important;background-size:cover!important;background-position:center!important}
+html body #app #prophets .page-head,html body #app #seerah .page-head{background-image:linear-gradient(90deg,#052a28ed,#0c3023b3),url('./assets/photos/kaaba.jpg')!important}
+html body #app #hadith .page-head,html body #app #library .page-head{background-image:linear-gradient(90deg,#052a28ed,#0c3023c3),url('./assets/photos/quran-manuscript.jpg')!important}
