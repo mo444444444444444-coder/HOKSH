@@ -18,3 +18,6 @@ const io='IntersectionObserver'in window?new IntersectionObserver(es=>es.forEach
 document.querySelectorAll('.np-reveal').forEach(e=>io?io.observe(e):e.classList.add('in'));}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',build);else build();
 })();
+/* keep stray sections inside their own pages (they were leaking onto every page) */
+(()=>{let n=0;const fix=()=>{const s=document.getElementById('seerah');if(!s)return;['seerahDeepLibrary','seerahJourneyV94'].forEach(id=>{const e=document.getElementById(id);if(e&&e.parentElement&&e.parentElement.id==='app')s.appendChild(e)});if(++n<12)setTimeout(fix,500)};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fix);else fix()})();
