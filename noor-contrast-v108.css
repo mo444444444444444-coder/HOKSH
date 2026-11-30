@@ -1,0 +1,53 @@
+/* v108 contrast + readability layer (additive). WCAG AA targets. */
+html body small,html body .eyebrow,html body .muted,html body .np-credits,html body .np-credits a,html body footer a,html body .oc-src,html body .noor-command-head p{font-size:max(12px,1em)}
+html body small{font-size:12px!important}
+html body:not(.dark) small,html body:not(.dark) .muted,html body:not(.dark) .noor-command-head p,html body:not(.dark) .np-credits,html body:not(.dark) .np-credits a,html body:not(.dark) .oc-tag,html body:not(.dark) .oc-grade{color:#33414b!important;-webkit-text-fill-color:#33414b!important}
+html body:not(.dark) .eyebrow{color:#8a4524!important;-webkit-text-fill-color:#8a4524!important}
+html body:not(.dark) .btn-gold,html body:not(.dark) .btn.btn-gold{background:#8f4f2f!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
+html body:not(.dark) .noor-home-search>span,html body:not(.dark) .search-action{color:#33414b!important;-webkit-text-fill-color:#33414b!important}
+/* dark mode: cards that kept a light surface get dark surface */
+html body.dark .noor-command-center,html body.dark .noor-path-card,html body.dark .feature,html body.dark .noor-home-search{background:#16211e!important;border-color:#33463f!important}
+html body.dark .noor-command-center *,html body.dark .noor-path-card *,html body.dark .feature *{color:#e8f0ea!important;-webkit-text-fill-color:#e8f0ea!important}
+html body.dark .noor-command-center .eyebrow,html body.dark .feature-link{color:#f0c57a!important;-webkit-text-fill-color:#f0c57a!important}
+html body.dark .noor-knowledge-seal,html body.dark .noor-knowledge-seal *{color:#1d1a10!important;-webkit-text-fill-color:#1d1a10!important}
+html body.dark .noor-inspiration-heading span,html body.dark .footer-mark{color:#f0c57a!important;-webkit-text-fill-color:#f0c57a!important}
+html body.dark small,html body.dark .muted,html body.dark .np-credits,html body.dark .np-credits a{color:#c9d6cf!important;-webkit-text-fill-color:#c9d6cf!important}
+html body.dark .np-tile figcaption b{color:#fff!important;-webkit-text-fill-color:#fff!important;text-shadow:0 1px 3px #000}
+html body.dark .oc-tag,html body.dark .oc-grade{color:#f1ead0!important;-webkit-text-fill-color:#f1ead0!important}
+/* tablet text comfort for Quran */
+@media (min-width:700px) and (max-width:1200px){html body #quran .ayah-text,html body #quran [class*=ayah]{line-height:2.2}}
+html body .noor-home-search>span{opacity:1!important}
+html body .np-grid .np-tile figcaption,html body .np-grid .np-tile figcaption *{color:#fff!important;-webkit-text-fill-color:#fff!important;text-shadow:0 1px 4px rgba(0,0,0,.85)}
+html body .np-grid .np-tile figcaption{background:linear-gradient(transparent,rgba(0,0,0,.78))!important}
+html body .btn-primary,html body .btn.btn-gold,html body .noor-command-center .btn{color:#1d1708!important;-webkit-text-fill-color:#1d1708!important}
+html body:not(.dark) .btn.btn-gold{color:#fff!important;-webkit-text-fill-color:#fff!important}
+html body .oc-tag,html body .oc-grade{opacity:1!important}
+html body #occasions .oc-sub,html body #occasions .oc-note,html body #occasions .oc-src,html body #occasions .oc-dates span{opacity:1!important}
+html body:not(.dark) .noor-knowledge-seal,html body:not(.dark) .noor-knowledge-seal *{color:#f6e2ad!important;-webkit-text-fill-color:#f6e2ad!important}
+html body.dark .noor-command-center .btn,html body.dark .noor-command-center button.btn{color:#f4f0e0!important;-webkit-text-fill-color:#f4f0e0!important}
+html body.dark section.noor-command-center{background:#121c19!important;background-image:none!important;box-shadow:none!important}
+html body.dark .noor-command-center .noor-command-head,html body.dark .noor-command-center .noor-command-head *{background:transparent!important}
+html body.dark main#app section#home section.noor-command-center,html body.dark main section.page section.noor-command-center.np-reveal{background:#121c19!important;background-color:#121c19!important;background-image:none!important}
+/* compact icon-only floating buttons */
+html body .noor-help-dock{position:fixed!important;right:12px!important;left:auto!important;bottom:14px!important;width:auto!important;display:flex!important;flex-direction:column-reverse!important;align-items:flex-end!important;gap:10px!important;z-index:70!important;pointer-events:none}
+html body .noor-help-dock>*{pointer-events:auto}
+html body .noor-help-dock .noor-ask-widget{position:static!important;display:flex;flex-direction:column;align-items:flex-end}
+html body .noor-ask-fab,html body .noor-ai-launch{position:static!important;width:46px!important;height:46px!important;min-width:0!important;padding:0!important;border-radius:50%!important;display:grid!important;place-items:center!important;gap:0!important;box-shadow:0 6px 16px rgba(0,0,0,.28)!important;transition:transform .15s}
+html body .noor-ask-fab:hover,html body .noor-ai-launch:hover{transform:scale(1.08)}
+html body .noor-ask-fab b,html body .noor-ai-launch b,html body .noor-ai-launch small,html body .noor-ask-fab small{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important}
+html body .noor-ask-fab{background:#f4e9c8!important;border:2px solid #8f4f2f!important}
+html body .noor-ask-fab span{font-size:26px!important;font-weight:800!important;color:#5a2f18!important;-webkit-text-fill-color:#5a2f18!important}
+html body .noor-ai-launch{background:#0f5132!important;border:2px solid #f0c57a!important}
+html body .noor-ai-launch span{font-size:22px!important;color:#ffe08a!important;-webkit-text-fill-color:#ffe08a!important}
+html body .noor-ask-panel{position:fixed!important;right:12px!important;bottom:130px!important;max-width:min(380px,calc(100vw - 24px))!important;max-height:70vh;overflow:auto}
+html body .noor-back-top{left:14px!important;right:auto!important;bottom:20px!important}
+html body #npComfort{left:14px!important;bottom:80px!important}
+html body .noor-help-dock .noor-ask-fab,html body .noor-help-dock .noor-ai-launch{box-sizing:border-box!important;width:46px!important;height:46px!important;max-width:46px!important;max-height:46px!important;min-height:0!important;overflow:visible!important}
+html body .noor-help-dock .noor-ask-fab span,html body .noor-help-dock .noor-ai-launch span{background:none!important;box-shadow:none!important;border:0!important;width:auto!important;height:auto!important;display:block!important;line-height:1!important}
+html body .noor-help-dock .noor-ask-fab,html body.dark .noor-help-dock .noor-ask-fab{background:#f4e9c8!important}
+html body.dark .noor-help-dock .noor-ask-fab span{color:#5a2f18!important;-webkit-text-fill-color:#5a2f18!important}
+html body .hero .eyebrow,html body [class*=hero] .eyebrow,html body .hero-badge,html body [class*=hero] [class*=badge]{color:#ffe9b8!important;-webkit-text-fill-color:#ffe9b8!important}
+html body .btn-gold span,html body .btn-primary span,html body .noor-command-center .btn span,html body .hero .btn span{color:inherit!important;-webkit-text-fill-color:currentColor!important}
+html body:not(.dark) .hero .btn-gold,html body:not(.dark) .hero .btn.btn-gold{background:linear-gradient(135deg,#f1d98f,#d9b25a)!important;color:#2a1c05!important;-webkit-text-fill-color:#2a1c05!important}
+html body #npComfort .np-c-fab,html body #npComfort button.np-c-fab{background:#0f5132!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
+html body .noor-ask-fab span{filter:none!important}
