@@ -87,3 +87,10 @@ html body #kids .kd-opt{display:block;width:100%;text-align:right;margin:6px 0;p
 html body #kids .kd-opt.ok{border-color:#1b7a4e;background:rgba(27,122,78,.15)}
 html body #kids .kd-opt.bad{border-color:#b3261e;background:rgba(179,38,30,.12)}
 html body #kids .kd-act{margin-top:10px;padding:10px;border-radius:12px;background:rgba(212,175,55,.14);line-height:1.9}
+html body #audiolib .au-wrap{max-width:900px;margin:0 auto;padding:12px}
+html body #audiolib .au-ctl{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin:12px 0}
+html body #audiolib .au-ctl label{display:flex;flex-direction:column;gap:4px;font-size:14px}
+html body #audiolib .au-ctl .field{min-width:180px;min-height:44px}
+html body #audiolib .au-now{border:1px solid rgba(128,128,128,.35);border-radius:16px;padding:14px;margin:12px 0}
+html body #audiolib .au-meta{margin-bottom:8px;line-height:1.9}
+html body #audiolib .au-btns{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
