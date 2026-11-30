@@ -1,6 +1,7 @@
 Quran and source checks, Nour al-Islam v104, 30 Nov 2026
 
 All 13 distinct bracketed Quran quotations match excerpts of the Quran text from https://api.alquran.cloud/v1/quran/quran-simple after normalizing Arabic diacritics, whitespace and orthographic forms.
+Corrected the ask-guidance quotation reference from Al-Anbiya 7 to An-Nahl 43, matching its wording (min qablika).
 All 369 structured lesson verse references point to valid ayahs in the 6,236-ayah dataset.
 This checks text matching and reference existence, not the interpretation attached to each reference.
 
