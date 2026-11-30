@@ -76,3 +76,14 @@ html body #maps .mp-c.c1{background:#1b7a4e}
 html body #maps .mp-c.c2{background:#8a5a00}
 html body #maps .mp-c.c3{background:#2456a6}
 html body #maps .rm-link{background:none;border:none;color:inherit;text-decoration:underline;cursor:pointer;font-size:inherit;padding:0}
+html body #kids .kd-wrap{max-width:900px;margin:0 auto;padding:12px}
+html body #kids .kd-card{margin:14px 0}
+html body #kids .kd-ref{font-size:13px;opacity:.85}
+html body #kids .kd-steps{padding-inline-start:22px;line-height:2.1;font-size:17px}
+html body #kids .kd-quiz{margin-top:10px}
+html body #kids .kd-q{margin:8px 0}
+html body #kids .kd-q p{font-weight:700;margin:6px 0}
+html body #kids .kd-opt{display:block;width:100%;text-align:right;margin:6px 0;padding:10px 12px;border-radius:12px;border:1px solid rgba(128,128,128,.35);background:transparent;color:inherit;font-size:15px;min-height:44px;cursor:pointer}
+html body #kids .kd-opt.ok{border-color:#1b7a4e;background:rgba(27,122,78,.15)}
+html body #kids .kd-opt.bad{border-color:#b3261e;background:rgba(179,38,30,.12)}
+html body #kids .kd-act{margin-top:10px;padding:10px;border-radius:12px;background:rgba(212,175,55,.14);line-height:1.9}
