@@ -1,12 +1,12 @@
 (()=>{'use strict';
 const $=id=>document.getElementById(id), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const photo=[
-'https://commons.wikimedia.org/wiki/Special:FilePath/Great_Mosque_of_Kairouan.jpg?width=1000',
-'https://commons.wikimedia.org/wiki/Special:FilePath/Dome_of_the_Rock%2C_Jerusalem.jpg?width=1000',
-'https://commons.wikimedia.org/wiki/Special:FilePath/Great_Mosque_of_Damascus.jpg?width=1000',
-'https://commons.wikimedia.org/wiki/Special:FilePath/Alhambra_and_Generalife.jpg?width=1000',
-'https://commons.wikimedia.org/wiki/Special:FilePath/Sultan_Ahmed_Mosque_Istanbul_Turkey.jpg?width=1000',
-'https://commons.wikimedia.org/wiki/Special:FilePath/Taj_Mahal_in_March_2004.jpg?width=1000'
+'./assets/photos/kairouan-great-mosque.jpg',
+'./assets/photos/dome-of-the-rock-jerusalem.jpg',
+'./assets/photos/umayyad-mosque-damascus.jpg',
+'./assets/photos/alhambra-generalife.jpg',
+'./assets/photos/sultan-ahmed-mosque-istanbul-turkey.jpg',
+'./assets/photos/taj-mahal-in-march-2004.jpg'
 ];
 window.NOOR_HERITAGE_PHOTOS=photo;
 const dynasties=[
@@ -70,18 +70,18 @@ const regions=[
 const sites=[
 ['مكة المكرمة — المسجد الحرام','السعودية','أقدس مسجد في الإسلام، والكعبة قبلة المسلمين ومقصد الحج والعمرة.','المسجد الحرام','https://commons.wikimedia.org/wiki/Special:FilePath/Great_Mosque_of_Mecca.jpg?width=1000'],
 ['المدينة المنورة — المسجد النبوي','السعودية','مركز المجتمع الإسلامي الأول، وفيه الروضة الشريفة وحجرة النبي ﷺ.','المسجد النبوي','https://commons.wikimedia.org/wiki/Special:FilePath/Al-Masjid_an-Nabawi.jpg?width=1000'],
-['القدس — قبة الصخرة والمسجد الأقصى','فلسطين','مجمع الحرم القدسي الشريف؛ قبة الصخرة معلم أموي، والمسجد الأقصى ذو مكانة دينية عظيمة.','قبة الصخرة','https://commons.wikimedia.org/wiki/Special:FilePath/Dome_of_the_Rock%2C_Jerusalem.jpg?width=1000'],
+['القدس — قبة الصخرة والمسجد الأقصى','فلسطين','مجمع الحرم القدسي الشريف؛ قبة الصخرة معلم أموي، والمسجد الأقصى ذو مكانة دينية عظيمة.','قبة الصخرة','./assets/photos/dome-of-the-rock-jerusalem.jpg'],
 ['القاهرة التاريخية','مصر','نسيج حضري يضم جوامع ومدارس وأسواقًا وآثارًا من عصور إسلامية متعددة.','القاهرة الإسلامية','https://commons.wikimedia.org/wiki/Special:FilePath/Mosque_of_Muhammad_Ali_Pasha%2C_Cairo.jpg?width=1000'],
-['القيروان','تونس','مدينة علمية مبكرة، وجامع عقبة بن نافع من أبرز معالم العمارة الإسلامية في المغرب.','جامع عقبة','https://commons.wikimedia.org/wiki/Special:FilePath/Great_Mosque_of_Kairouan.jpg?width=1000'],
-['دمشق القديمة','سوريا','الجامع الأموي أحد أهم المعالم الأموية، والمدينة ذات طبقات تاريخية متراكمة.','الجامع الأموي','https://commons.wikimedia.org/wiki/Special:FilePath/Umayyad_Mosque_Damascus.jpg?width=1000'],
+['القيروان','تونس','مدينة علمية مبكرة، وجامع عقبة بن نافع من أبرز معالم العمارة الإسلامية في المغرب.','جامع عقبة','./assets/photos/kairouan-great-mosque.jpg'],
+['دمشق القديمة','سوريا','الجامع الأموي أحد أهم المعالم الأموية، والمدينة ذات طبقات تاريخية متراكمة.','الجامع الأموي','./assets/photos/umayyad-mosque-damascus.jpg'],
 ['قرطبة','إسبانيا','جامع قرطبة شاهد على العمارة الأندلسية وتحولات المدينة عبر العصور.','جامع قرطبة','https://commons.wikimedia.org/wiki/Special:FilePath/Mosque-Cathedral_of_Cordoba.jpg?width=1000'],
-['غرناطة','إسبانيا','قصر الحمراء وحي البيازين من أبرز آثار مملكة غرناطة النصرية.','قصر الحمراء','https://commons.wikimedia.org/wiki/Special:FilePath/Alhambra_and_Generalife.jpg?width=1000'],
+['غرناطة','إسبانيا','قصر الحمراء وحي البيازين من أبرز آثار مملكة غرناطة النصرية.','قصر الحمراء','./assets/photos/alhambra-generalife.jpg'],
 ['فاس','المغرب','مدينة تاريخية ومركز علمي، تضم القرويين وأسواقًا ومدارس تقليدية.','القرويين','https://commons.wikimedia.org/wiki/Special:FilePath/University_of_al-Qarawiyyin.jpg?width=1000'],
-['إسطنبول','تركيا','مدينة إمبراطورية عثمانية، تشتهر بآيا صوفيا والسليمانية والسلطان أحمد وتوبكابي.','الجامع الأزرق','https://commons.wikimedia.org/wiki/Special:FilePath/Sultan_Ahmed_Mosque_Istanbul_Turkey.jpg?width=1000'],
+['إسطنبول','تركيا','مدينة إمبراطورية عثمانية، تشتهر بآيا صوفيا والسليمانية والسلطان أحمد وتوبكابي.','الجامع الأزرق','./assets/photos/sultan-ahmed-mosque-istanbul-turkey.jpg'],
 ['سمرقند','أوزبكستان','مركز تيموري على طرق الحرير، يضم ريغستان وشاه زنده وبيبي خانم.','ميدان ريغستان','https://commons.wikimedia.org/wiki/Special:FilePath/Registan_Samarkand.jpg?width=1000'],
 ['بخارى','أوزبكستان','مدينة علمية وتجارية في آسيا الوسطى، تضم آثارًا سامانية ومدارس ومساجد تاريخية.','بخارى القديمة','https://commons.wikimedia.org/wiki/Special:FilePath/Kalon_Mosque_Bukhara.jpg?width=1000'],
 ['أصفهان','إيران','ميدان نقش جهان ومساجد الصفويين من روائع العمارة والفنون الإسلامية.','ميدان نقش جهان','https://commons.wikimedia.org/wiki/Special:FilePath/Naqsh-e_Jahan_Square.jpg?width=1000'],
-['أغرا','الهند','تاج محل وقلعة أغرا من أبرز آثار الدولة المغولية الهندية.','تاج محل','https://commons.wikimedia.org/wiki/Special:FilePath/Taj_Mahal_in_March_2004.jpg?width=1000'],
+['أغرا','الهند','تاج محل وقلعة أغرا من أبرز آثار الدولة المغولية الهندية.','تاج محل','./assets/photos/taj-mahal-in-march-2004.jpg'],
 ['دلهي','الهند','قطب منار والمسجد الجامع وقلعة دلهي شواهد على سلطنة دلهي والعصر المغولي.','قطب منار','https://commons.wikimedia.org/wiki/Special:FilePath/Qutb_Minar_Delhi.jpg?width=1000'],
 ['تمبكتو','مالي','مركز علمي وتجاري أفريقي، اشتهر بمدارس القرآن ومخطوطاته ومساجده الطينية.','مسجد جينغاريبير','https://commons.wikimedia.org/wiki/Special:FilePath/Djingareyber_Mosque.jpg?width=1000'],
 ['جينيه','مالي','الجامع الكبير نموذج بارز للعمارة الطينية في منطقة الساحل الأفريقي.','جامع جينيه','https://commons.wikimedia.org/wiki/Special:FilePath/Great_Mosque_of_Djenne.jpg?width=1000'],
