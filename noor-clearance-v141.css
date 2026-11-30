@@ -1,0 +1,14 @@
+/* v141: clearance so the fixed help dock never covers page content; svg sizing for new game icons */
+html body main{padding-bottom:190px!important}
+html body .na-ic svg{width:30px;height:30px;display:block}
+html body .na-ic{display:grid;place-items:center}
+
+html body .game-tab svg,html body .games-stats svg{width:16px;height:16px;vertical-align:-3px;margin-inline-end:2px}
+html body .game-tab{display:inline-flex;align-items:center;gap:5px}
+/* move help dock to lower-left on phones: Arabic headings/text are right-aligned and were covered by the dock */
+@media(max-width:600px){
+ html body .noor-help-dock{left:12px!important;right:auto!important;align-items:flex-start!important}
+ html body .noor-back-top{left:22px!important;bottom:132px!important}
+ html body #npComfort{left:14px!important;bottom:196px!important}
+ html body .noor-help-dock .noor-ask-panel{left:0!important;right:auto!important}
+}

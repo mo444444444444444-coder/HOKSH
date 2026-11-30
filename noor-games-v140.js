@@ -7,8 +7,8 @@ function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math
 function pick(a,n){return shuf(a).slice(0,n)}
 var root,state={score:+(localStorage.getItem('noor.oasis.score')||0),done:0,q:null};
 var GAMES=[
- {id:'topic',icon:'📚',title:'في أي باب؟',sub:'اقرأ المعلومة واختر الدرس الذي تنتمي إليه'},
- {id:'ayah',icon:'۩',title:'أكمل الآية',sub:'تكملة صحيحة لآية من القرآن الكريم'}
+ {id:'topic',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H9a3 3 0 0 1 3 3v13.5a2.25 2.25 0 0 0-2.25-2.25H4.5A2.5 2.5 0 0 1 2 14.75Z"/><path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H15a3 3 0 0 0-3 3v13.5a2.25 2.25 0 0 1 2.25-2.25h5.25A2.5 2.5 0 0 0 22 14.75Z"/></svg>',title:'في أي باب؟',sub:'اقرأ المعلومة واختر الدرس الذي تنتمي إليه'},
+ {id:'ayah',icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5 14.4 7l5.1.6-3.8 3.4 1 5-4.7-2.7L7.3 16l1-5L4.5 7.6 9.6 7Z"/><path d="M12 21.5v-2"/></svg>',title:'أكمل الآية',sub:'تكملة صحيحة لآية من القرآن الكريم'}
 ];
 function lessons(){var L=window.NOOR_LESSONS||{};return Object.keys(L).filter(function(t){var x=L[t];return x.points&&x.points.length>=2&&x.points.some(function(p){return p&&p.length>60&&p.length<260})})}
 function qTopic(){
@@ -65,7 +65,7 @@ function mount(){
  var arena=page.querySelector('#nArena');(arena||page.querySelector('.games-hero')).after(sec);
  root=document.getElementById('noRoot');root.addEventListener('click',click);menu();
  // honest games count in the hero chip
- var chip=page.querySelector('.games-stats span:last-child');if(chip&&/ألعاب/.test(chip.textContent)){chip.innerHTML='🎮 ١٠ ألعاب · جولات لا تنتهي'}
+ var chip=page.querySelector('.games-stats span:last-child');if(chip&&/ألعاب/.test(chip.textContent)){chip.innerHTML=chip.innerHTML.replace(/[٠-٩0-9]+ ألعاب/,'١٠ ألعاب')}
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();
 })();
