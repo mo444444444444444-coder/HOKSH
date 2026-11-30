@@ -1,26 +1,87 @@
-html body #app .np6-wrap,html body .np6-wrap{display:grid;gap:18px;margin-top:22px;direction:rtl}
-html body .np6-card{background:var(--card,#fff);border:1px solid rgba(120,100,60,.25);border-radius:20px;padding:20px;box-shadow:0 8px 28px rgba(0,0,0,.06)}
-html body .np6-card h2{margin:0 0 8px;font-size:1.3rem}
-html body .np6-note{font-size:.88rem;opacity:.8;line-height:1.8}
-html body .np6-row{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0;align-items:center}
-html body .np6-row select,html body .np6-card select{padding:10px 12px;border-radius:12px;border:1px solid rgba(120,100,60,.4);background:inherit;color:inherit;font:inherit;max-width:100%}
-html body .np6-times{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin-top:12px}
-html body .np6-t{padding:12px;border-radius:14px;border:1px solid rgba(120,100,60,.3);text-align:center;display:grid;gap:4px}
+html body .np6-wrap{display:grid;gap:16px;margin-top:22px;direction:rtl}
+html body .np6-card{background:var(--card,#fff);border:1px solid rgba(120,100,60,.18);border-radius:24px;padding:20px;box-shadow:0 10px 34px rgba(20,60,45,.08)}
+html body .np6-card h2{margin:0 0 12px;font-size:1.15rem;color:#0f5f4a}
+html body .np6-hero{background:linear-gradient(160deg,#0c5a45 0%,#0f7358 55%,#16866a 100%);color:#fff;border:0;box-shadow:0 18px 44px rgba(15,95,74,.35);position:relative;overflow:hidden}
+html body .np6-hero::after{content:"☾";position:absolute;left:-18px;top:-30px;font-size:11rem;opacity:.07;line-height:1}
+html body .np6-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap;position:relative;z-index:1}
+html body .np6-eyebrow{font-size:.85rem;opacity:.85}
+html body .np6-next{display:grid;gap:2px;margin-top:8px}
+html body .np6-next small{opacity:.8;font-size:.8rem}
+html body .np6-next b{font-size:2rem;line-height:1.2}
+html body .np6-next span{font-size:1.5rem;font-variant-numeric:tabular-nums;letter-spacing:.06em;opacity:.95;text-align:right}
+html body .np6-hijri{font-size:.85rem;opacity:.9;background:rgba(255,255,255,.14);padding:7px 12px;border-radius:999px}
+html body .np6-controls{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 14px;position:relative;z-index:1}
+html body .np6-hero select{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:9px 14px;font:inherit;font-size:.85rem;max-width:100%}
+html body .np6-hero select option{color:#111}
+html body .np6-btn{border:0;border-radius:999px;padding:9px 16px;font:inherit;font-weight:700;background:#c8a24a;color:#1b1405;cursor:pointer;transition:transform .15s,box-shadow .15s}
+html body .np6-btn:active{transform:scale(.96)}
+html body .np6-ghost{background:transparent;color:#0f5f4a;border:1px solid rgba(15,95,74,.35)}
+html body .np6-times{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;position:relative;z-index:1}
+html body .np6-t{padding:12px 6px;border-radius:18px;background:rgba(255,255,255,.12);text-align:center;display:grid;gap:4px;transition:background .3s,transform .3s}
+html body .np6-t span{font-size:.82rem;opacity:.85}
 html body .np6-t b{font-size:1.35rem;font-variant-numeric:tabular-nums}
-html body .np6-t.on,html body .np6-t.on *{color:#fff !important}
-html body .np6-t.on{background:#0f5f4a;color:#fff;border-color:#0f5f4a}
-html body .np6-next{margin:10px 0;font-size:1.05rem}
-html body .np6-place,html body .np6-verify{font-size:.82rem;opacity:.85;line-height:1.7}
-html body .np6-dial{position:relative;width:170px;height:170px;border-radius:50%;border:3px solid #0f5f4a;margin:8px auto;display:grid;place-items:center}
-html body .np6-dial i{position:absolute;inset:0;transition:transform .2s}
-html body .np6-dial i::before{content:"";position:absolute;top:8px;left:50%;margin-left:-6px;border:6px solid transparent;border-bottom:60px solid #c8a24a;border-top:0}
-html body .np6-dial span{font-weight:800;font-size:1.4rem}
-html body .np6-dial.live{box-shadow:0 0 0 4px rgba(15,95,74,.25)}
-html body .np6-qibla p{text-align:center;line-height:1.9}
-html body .np6-tasbih{display:grid;gap:12px;justify-items:center}
-html body .np6-count{font-size:3.4rem;font-weight:800;font-variant-numeric:tabular-nums;text-align:center}
-html body .np6-tap{color:#fff !important;width:150px;height:150px;border-radius:50%;border:0;background:radial-gradient(circle at 35% 30%,#1a8a6d,#0f5f4a);color:#fff;font:700 1.3rem inherit;box-shadow:0 10px 24px rgba(15,95,74,.4);cursor:pointer;touch-action:manipulation}
-html body .np6-tap:active{transform:scale(.96)}
-html body .np6-list{list-style:none;padding:0;margin:10px 0;display:grid;gap:8px}
-html body .np6-list li{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px 12px;border:1px solid rgba(120,100,60,.25);border-radius:12px}
-html body .np6-list li b{flex:1 1 160px}
+html body .np6-t.on{background:#fff;transform:translateY(-3px);box-shadow:0 10px 22px rgba(0,0,0,.2)}
+html body .np6-t.on,html body .np6-t.on *{color:#0f5f4a !important;opacity:1}
+html body .np6-verify{margin-top:10px;font-size:.78rem;background:rgba(255,255,255,.15);padding:8px 12px;border-radius:12px}
+html body .np6-grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+html body .np6-card select{padding:9px 12px;border-radius:12px;border:1px solid rgba(120,100,60,.3);background:inherit;color:inherit;font:inherit;max-width:100%}
+html body .np6-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center}
+html body .np6-empty{padding:26px 10px;text-align:center;opacity:.6;font-size:.9rem}
+html body .np6-qibla{display:grid;justify-items:center;gap:8px;margin-bottom:12px}
+html body .np6-dial{position:relative;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,#fff 55%,#eef5f1 100%);border:2px solid rgba(15,95,74,.25);display:grid;place-items:center;box-shadow:inset 0 0 0 10px rgba(15,95,74,.05)}
+html body .np6-dial em{position:absolute;top:6px;left:50%;transform:translateX(-50%);font-style:normal;font-size:.72rem;opacity:.55}
+html body .np6-dial i{position:absolute;inset:0;transition:transform .25s}
+html body .np6-dial i::before{content:"";position:absolute;top:18px;left:50%;margin-left:-7px;border:7px solid transparent;border-bottom:62px solid #0f5f4a;border-top:0;border-radius:3px}
+html body .np6-dial span{font-size:1.7rem;position:relative;z-index:1}
+html body .np6-dial.live{box-shadow:0 0 0 4px rgba(15,95,74,.2)}
+html body .np6-qibla p{margin:0;text-align:center;display:grid;gap:2px}
+html body .np6-qibla p b{font-size:1.5rem;color:#0f5f4a}
+html body .np6-qibla p small{opacity:.7}
+html body .np6-tasbih{display:grid;justify-items:center;gap:14px;text-align:center}
+html body .np6-tasbih h2{justify-self:start}
+html body .np6-ring{position:relative;width:200px;height:200px;border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;display:grid;place-items:center;color:#0f5f4a}
+html body .np6-ring svg{position:absolute;inset:0;transform:rotate(-90deg)}
+html body .np6-ring .bg{fill:#f3efe2;stroke:rgba(15,95,74,.12);stroke-width:7}
+html body .np6-ring .fg{fill:none;stroke:#0f7358;stroke-width:7;stroke-linecap:round;transition:stroke-dashoffset .25s}
+html body .np6-ring span{position:relative;font-size:3.6rem;font-weight:800;font-variant-numeric:tabular-nums;line-height:1}
+html body .np6-ring small{position:absolute;bottom:38px;font-size:.8rem;opacity:.65}
+html body .np6-ring.pop span{animation:np6pop .22s ease}
+@keyframes np6pop{50%{transform:scale(1.12)}}
+html body .np6-ring:active{transform:scale(.97)}
+html body .np6-total{font-size:.82rem;opacity:.65}
+html body .np6-mhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+html body .np6-mhead h2{margin:0}
+html body .np6-list{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px}
+html body .np6-list li{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:11px 14px;border-radius:16px;background:rgba(15,95,74,.05)}
+html body .np6-list li b{flex:1 1 150px}
+html body .np6-list li span{font-size:.85rem;opacity:.7}
+html body .np6-list a{font-size:.85rem;color:#0f5f4a;font-weight:700}
+html body .np6-credit{text-align:center;font-size:.68rem;opacity:.5}
+html body .np6-install{display:grid;gap:8px}
+html body .np6-ihead{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+html body .np6-ihead h2{margin:0 0 4px}
+html body .np6-ihead p{margin:0;font-size:.88rem;opacity:.75}
+html body .np6-install summary{cursor:pointer;font-size:.88rem;color:#0f5f4a;font-weight:700}
+html body .np6-steps2{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:10px;font-size:.88rem}
+html body .np6-steps2 ol{margin:6px 0 0;padding-inline-start:20px;line-height:1.9}
+html body .np6-note{font-size:.88rem;opacity:.8}
+html body .np6-lib{margin-top:26px;direction:rtl}
+html body .np6-libgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-top:12px}
+html body .np6-libcard{text-align:right;display:grid;gap:6px;padding:14px;border-radius:16px;border:1px solid rgba(120,100,60,.3);background:var(--card,#fff);color:inherit;font:inherit;cursor:pointer;transition:transform .15s,box-shadow .15s}
+html body .np6-libcard:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.1)}
+html body .np6-libcard b{font-size:1.02rem;color:#0f5f4a}
+html body .np6-libcard span{font-size:.85rem;line-height:1.7;opacity:.85}
+html body .np6-libcard small{opacity:.65}
+html body #np7Toast{position:fixed;inset:auto 12px 90px 12px;z-index:99999;background:#0f5f4a;color:#fff;padding:14px 16px;border-radius:16px;display:none;gap:12px;align-items:center;justify-content:space-between;box-shadow:0 12px 30px rgba(0,0,0,.35);direction:rtl}
+html body #np7Toast.on{display:flex}
+html body #np7Toast button{background:#fff;color:#0f5f4a;border:0;border-radius:10px;padding:8px 12px;font:inherit;font-weight:700}
+html body .np6-steps{line-height:2;padding-inline-start:22px}
+html body #np7Install h3{margin:14px 0 4px;font-size:1.05rem}
+
+html body .np6-hero .np6-next *,html body .np6-hero .np6-eyebrow,html body .np6-hero .np6-hijri,html body .np6-hero .np6-t span,html body .np6-hero .np6-t b{color:#fff !important}
+html body .np6-hero .np6-t.on span,html body .np6-hero .np6-t.on b{color:#0f5f4a !important}
+html body .np6-hero select{background:rgba(255,255,255,.16) !important;color:#fff !important;-webkit-text-fill-color:#fff}
+html body .np6-hero .np6-btn{color:#1b1405 !important;background:#c8a24a !important}
+html body .np6-hero .np6-next b{font-size:2.1rem}
+html body .np6-hero .np6-controls select,html body #app .np6-hero .np6-controls select,html body .page .np6-hero select{background:rgba(0,0,0,.28) !important;background-color:rgba(0,0,0,.28) !important;color:#fff !important;-webkit-text-fill-color:#fff !important;border:1px solid rgba(255,255,255,.35) !important;box-shadow:none !important}
+html body .np6-hero select option{background:#0c5a45;color:#fff}
