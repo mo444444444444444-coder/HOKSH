@@ -31,3 +31,7 @@ html body #app .page-head{padding-right:20px!important;padding-left:20px!importa
 @media(max-width:600px){
  html body #app .page.active:not(#home):not(#quran){padding-left:58px!important;box-sizing:border-box!important}
 }
+/* v147: with the reserved channel, two-column people grids become too narrow on phones; use one column */
+@media(max-width:600px){
+ html body #app .page.active:not(#home) .people-grid{grid-template-columns:1fr!important}
+}
