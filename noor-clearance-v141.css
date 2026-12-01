@@ -26,3 +26,8 @@ html body #app .page-head{padding-right:20px!important;padding-left:20px!importa
 @media(max-width:600px){
  html body #app #quran.active{padding-left:58px!important;box-sizing:border-box!important}
 }
+
+/* v147: generalize the reserved left channel for the floating utility stack to every full-width page on phones (home keeps its full-bleed hero) */
+@media(max-width:600px){
+ html body #app .page.active:not(#home):not(#quran){padding-left:58px!important;box-sizing:border-box!important}
+}
