@@ -1,0 +1,18 @@
+html body .pm-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 0}
+html body .pm-bar button{border:1px solid rgba(29,90,73,.25);background:#fffefa;color:#1d5a49;border-radius:12px;padding:8px 10px;min-height:40px;font:inherit;font-size:.85rem}
+html body .pm-scroll{overflow-x:auto;border-radius:12px;border:1px solid rgba(29,90,73,.15)}
+html body .pm-table{width:100%;border-collapse:collapse;font-size:.85rem;text-align:center;min-width:300px}
+html body .pm-table th,html body .pm-table td{padding:7px 4px;border-bottom:1px solid rgba(29,90,73,.1)}
+html body .pm-table thead th{background:#1d5a49;color:#fff;position:sticky;top:0}
+html body .pm-table tr.cur td,html body .pm-table tr.cur th{background:#e6f2ec;font-weight:700;color:#14473a}
+html body .pm-note,html body .pm-cal{display:block;margin-top:10px;line-height:1.9;opacity:.85}
+html body.dark .pm-bar button{background:#12302a;color:#e9f1ec}
+html body.dark .pm-table tr.cur td,html body.dark .pm-table tr.cur th{background:#1d4a3d;color:#fff}
+/* history dynasty cards: number sat on top of the title; give it its own line */
+html body .dynasty-card{display:flex!important;flex-direction:column!important;align-items:flex-start!important;text-align:right}
+html body .dynasty-card .dynasty-number{position:static!important;display:block;margin-bottom:4px}
+html body #pmCard,html body #np6Month,html body .pm-scroll{min-width:0;max-width:100%;box-sizing:border-box}
+html body .pm-table{min-width:0;font-size:.78rem}
+html body .pm-table th,html body .pm-table td{padding:7px 2px}
+html body .pm-bar button{padding:8px 8px;font-size:.78rem}
+html body .pm-table{font-size:.74rem}html body .pm-table th,html body .pm-table td{padding:7px 1px;white-space:nowrap}
