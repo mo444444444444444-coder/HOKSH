@@ -91,3 +91,9 @@ html body .np6-datebar input{background:rgba(0,0,0,.28) !important;color:#fff !i
 html body .page .np6-hero .np6-datebar{flex-wrap:nowrap;gap:6px}
 html body .page .np6-hero .np6-datebar button{background:rgba(255,255,255,.18) !important;color:#fff !important;-webkit-text-fill-color:#fff !important;border:1px solid rgba(255,255,255,.35) !important;padding:7px 10px !important;white-space:nowrap}
 html body .page .np6-hero .np6-datebar input{flex:1 1 auto;min-width:0;background:rgba(0,0,0,.28) !important;background-color:rgba(0,0,0,.28) !important;color:#fff !important;-webkit-text-fill-color:#fff !important;border:1px solid rgba(255,255,255,.35) !important}
+
+/* v154: date bar no longer crowds the date field on phones */
+@media (max-width:520px){
+html body .page .np6-hero .np6-datebar{flex-wrap:wrap;justify-content:center}
+html body .page .np6-hero .np6-datebar input{order:-1;flex:1 1 100%;min-width:180px;max-width:100%;text-align:center;padding:9px 14px !important;font-size:.95rem}
+}
