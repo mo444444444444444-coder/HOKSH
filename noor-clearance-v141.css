@@ -35,3 +35,6 @@ html body #app .page-head{padding-right:20px!important;padding-left:20px!importa
 @media(max-width:600px){
  html body #app .page.active:not(#home) .people-grid{grid-template-columns:1fr!important}
 }
+
+/* v155: gateway subtitle was nearly invisible */
+html body #noorWelcome .portal-inscription small{color:#fff !important;-webkit-text-fill-color:#fff !important;opacity:1 !important;text-shadow:none !important;font-size:11px !important;letter-spacing:0;font-weight:500;filter:none !important;mix-blend-mode:normal !important}
