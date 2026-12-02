@@ -16,7 +16,7 @@ async function enrich(host){
   host.dataset.npDone=host.innerHTML.length+'';
   let box=host.querySelector('.np-enrich');if(box)box.remove();
   box=document.createElement('section');box.className='np-enrich';
-  box.innerHTML='<h3>✦ تعمّق أكثر</h3><div class="np-tafsir"><h4>التفسير الميسر للآيات</h4><p class="np-load">جارٍ التحميل…</p></div><div class="np-hadith"><h4>من الأحاديث النبوية عن الأنبياء</h4><p class="np-load">جارٍ التحميل…</p></div>';
+  box.innerHTML='<h3>☾ تعمّق أكثر</h3><div class="np-tafsir"><h4>التفسير الميسر للآيات</h4><p class="np-load">جارٍ التحميل…</p></div><div class="np-hadith"><h4>من الأحاديث النبوية عن الأنبياء</h4><p class="np-load">جارٍ التحميل…</p></div>';
   host.appendChild(box);
   host.dataset.npDone=host.innerHTML.length+'';
   const refs=(L[key].evidenceRefs||[]).map(parseRef).filter(Boolean).slice(0,10);
@@ -44,10 +44,10 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const HE='https://hadeethenc.com/api/v1/';const cache={};const J=u=>cache[u]||(cache[u]=fetch(u).then(r=>{if(!r.ok)throw Error();return r.json()}));
 const done={};
 async function load(id){const page=document.getElementById(id);if(!page||done[id]||!page.classList.contains('active'))return;done[id]=1;const [cat,label]=MAP[id];
- const box=document.createElement('section');box.className='np-enrich np-page-hadith';box.innerHTML='<h3>✦ أحاديث نبوية '+label+'</h3><p class="np-load">جارٍ التحميل…</p>';page.appendChild(box);
+ const box=document.createElement('section');box.className='np-enrich np-page-hadith';box.innerHTML='<h3>☾ أحاديث نبوية '+label+'</h3><p class="np-load">جارٍ التحميل…</p>';page.appendChild(box);
  try{const l=await J(HE+'hadeeths/list/?language=ar&category_id='+cat+'&page=1&per_page=10');const items=(l.data||[]).slice(0,6);
-  box.innerHTML='<h3>✦ أحاديث نبوية '+label+'</h3>'+items.map(x=>'<details class="np-had" data-id="'+esc(x.id)+'"><summary>'+esc(x.title)+'</summary><div class="np-had-body"><span class="np-load">جارٍ التحميل…</span></div></details>').join('')+'<small class="np-source">المصدر: موسوعة الأحاديث النبوية (HadeethEnc.com) · جمعية خدمة المحتوى الإسلامي باللغات</small>';
+  box.innerHTML='<h3>☾ أحاديث نبوية '+label+'</h3>'+items.map(x=>'<details class="np-had" data-id="'+esc(x.id)+'"><summary>'+esc(x.title)+'</summary><div class="np-had-body"><span class="np-load">جارٍ التحميل…</span></div></details>').join('')+'<small class="np-source">المصدر: موسوعة الأحاديث النبوية (HadeethEnc.com) · جمعية خدمة المحتوى الإسلامي باللغات</small>';
   box.querySelectorAll('details').forEach(d=>d.addEventListener('toggle',async()=>{if(!d.open||d.dataset.ok)return;d.dataset.ok=1;const b=d.querySelector('.np-had-body');try{const o=await J(HE+'hadeeths/one/?language=ar&id='+d.dataset.id);b.innerHTML='<p>'+esc(o.hadeeth)+'</p>'+(o.attribution?'<small>الراوي: '+esc(o.attribution)+'</small> ':'')+(o.grade?'<small>· الدرجة: '+esc(o.grade)+'</small>':'')+(o.explanation?'<details class="np-expl"><summary>الشرح</summary><p>'+esc(o.explanation)+'</p></details>':'')}catch(e){b.textContent='تعذر التحميل الآن.'}}));
- }catch(e){box.innerHTML='<h3>✦ أحاديث نبوية '+label+'</h3><p class="np-load">تتوفر الأحاديث عند الاتصال بالإنترنت.</p>'}}
+ }catch(e){box.innerHTML='<h3>☾ أحاديث نبوية '+label+'</h3><p class="np-load">تتوفر الأحاديث عند الاتصال بالإنترنت.</p>'}}
 function init(){Object.keys(MAP).forEach(id=>{const p=document.getElementById(id);if(!p)return;new MutationObserver(()=>load(id)).observe(p,{attributes:true,attributeFilter:['class']});load(id)})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();})();

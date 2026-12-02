@@ -1,7 +1,7 @@
 
 /* v87 — ornate knowledge panels + high-contrast AI assistant */
 .noor-inspiration{position:relative;margin:26px 0 34px;padding:clamp(20px,3.2vw,36px);border:1px solid #d9c7a8;border-radius:24px;background:radial-gradient(circle at 8% 12%,#fff9e9 0,transparent 32%),linear-gradient(130deg,#f7f1e5,#e9eee5 58%,#f6eadc);overflow:hidden;box-shadow:0 16px 40px rgba(49,64,49,.07)}
-.noor-inspiration:before,.noor-inspiration:after{content:"۞";position:absolute;color:#b8894d12;font:190px "Amiri",serif;pointer-events:none}
+.noor-inspiration:before,.noor-inspiration:after{content:"☾";position:absolute;color:#b8894d12;font:190px "Amiri",serif;pointer-events:none}
 .noor-inspiration:before{left:-32px;top:-72px}.noor-inspiration:after{right:-32px;bottom:-100px}
 .noor-inspiration-heading{position:relative;display:flex;align-items:center;gap:16px;margin-bottom:20px;z-index:1}
 .noor-inspiration-heading>span{display:grid;place-items:center;flex:0 0 54px;height:54px;border-radius:17px;background:#314b3b;color:#f2d9ae;font:32px "Amiri",serif;box-shadow:0 8px 18px #26392e20}
@@ -20,7 +20,7 @@
 .noor-verse-featured p{color:#fff5e3;font-size:clamp(25px,2.5vw,34px)}
 .noor-verse-featured:after{border-color:#e8d1a355}
 .ask-guidance-band{position:relative;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:18px;margin:24px 0 30px;padding:22px clamp(18px,3vw,30px);border-radius:20px;border:1px solid #cbb48f;background:linear-gradient(115deg,#263d31,#3b5946 65%,#6b6044);color:#fff;overflow:hidden;box-shadow:0 15px 34px #26392e20}
-.ask-guidance-band:after{content:"۞";position:absolute;left:15%;top:-74px;color:#fff1;font:190px "Amiri",serif;pointer-events:none}
+.ask-guidance-band:after{content:"☾";position:absolute;left:15%;top:-74px;color:#fff1;font:190px "Amiri",serif;pointer-events:none}
 .ask-guidance-emblem{position:relative;z-index:1;display:grid;place-items:center;width:62px;height:62px;border:1px solid #d7b77f;border-radius:50%;color:#f0d5a6;font:38px "Amiri",serif}
 .ask-guidance-band>div:nth-child(2){position:relative;z-index:1}
 .ask-guidance-band h2{margin:4px 0 6px;color:#fff1dc;font:700 clamp(21px,2.6vw,29px) "Amiri",serif}

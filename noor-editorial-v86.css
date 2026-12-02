@@ -68,7 +68,7 @@ main#app{width:min(1480px,100%)!important;margin:auto!important;padding:clamp(14
 .home-bottom h2{color:var(--green-deep)!important;font:700 30px "Amiri",serif!important}.home-bottom p{color:#58665d!important}
 .home-ornament{font:700 clamp(26px,4vw,48px) "Amiri",serif!important;color:#9d704b!important;text-align:center;opacity:.9}
 .page-head{position:relative;overflow:hidden;margin-bottom:22px!important;padding:clamp(24px,4vw,42px)!important;border-radius:20px!important;background:linear-gradient(112deg,#354d3d,#26392e)!important;color:#fff!important;box-shadow:0 16px 36px #26392e20!important}
-.page-head:after{content:"۞";position:absolute;left:4%;top:-48px;font:230px "Amiri",serif;color:#ffffff0c;pointer-events:none}
+.page-head:after{content:"☾";position:absolute;left:4%;top:-48px;font:230px "Amiri",serif;color:#ffffff0c;pointer-events:none}
 .page-head h1,.page-head h2{position:relative;color:#fff!important;font:700 clamp(31px,4vw,45px) "Amiri",serif!important}
 .page-head p{position:relative;color:#f0f1e9!important;line-height:2.1!important;max-width:850px}
 .page-head .eyebrow{color:#f0cda7!important}

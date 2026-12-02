@@ -69,7 +69,7 @@ body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 /* prophets: consistent calm cards, no mismatched landmark photos (images stay in DOM) */
 #prophetsGrid .prophet-card-art{height:96px!important;min-height:96px;border-radius:18px 18px 0 0;background:linear-gradient(135deg,#0f4a47,#1b6b63 55%,#d9b86c 160%)!important;position:relative;overflow:hidden}
 #prophetsGrid .prophet-card-art img,#prophetsGrid .prophet-card-art .heritage-photo-credit{display:none!important}
-#prophetsGrid .prophet-card-art::before{content:"☾ ۞ ☾";position:absolute;inset:0;display:grid;place-items:center;color:rgba(242,220,160,.9);font-size:28px;letter-spacing:12px}
+#prophetsGrid .prophet-card-art::before{content:"☾ ☾ ☾";position:absolute;inset:0;display:grid;place-items:center;color:rgba(242,220,160,.9);font-size:28px;letter-spacing:12px}
 #prophetsGrid .prophet-photo-card h3,#prophetsGrid .prophet-photo-card h2{font-family:'Aref Ruqaa','Amiri',serif!important;font-size:1.5em}
 .np-enrich{margin-top:28px;padding:22px;border-radius:22px;background:linear-gradient(180deg,rgba(217,184,108,.14),rgba(15,74,71,.05));border:1px solid rgba(217,184,108,.5)}
 .np-enrich h3{margin:0 0 12px;font-family:'Aref Ruqaa','Amiri',serif;font-size:1.6em}

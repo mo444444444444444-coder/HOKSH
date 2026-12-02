@@ -15,7 +15,7 @@ body{font-family:"Cairo",sans-serif;background:var(--bg);color:var(--ink);backgr
 #home{padding-top:28px}
 .hero-grid{min-height:440px;display:grid;grid-template-columns:1fr 1fr;gap:0;overflow:hidden;border-radius:30px;background:var(--green);box-shadow:0 24px 60px #173e3026;position:relative}
 .hero-copy{padding:clamp(30px,5vw,70px);display:flex;flex-direction:column;justify-content:center;color:#fff;position:relative;z-index:2;background:linear-gradient(125deg,#103b2e 0%,#174b39 70%,#245b43 100%)}
-.hero-copy:after{content:"۞";position:absolute;left:7%;bottom:-90px;font:240px "Amiri";color:#ffffff08;pointer-events:none}
+.hero-copy:after{content:"☾";position:absolute;left:7%;bottom:-90px;font:240px "Amiri";color:#ffffff08;pointer-events:none}
 .hero-copy .eyebrow{color:#e5c98e}.hero-copy h1{font:700 clamp(38px,5vw,66px)/1.25 "Amiri",serif;color:#fff;margin:16px 0}.hero-copy h1 em{color:#e6c985;font-style:normal}.hero-copy>p{max-width:600px;color:#e1e9e1;font-size:15px;line-height:2.1}
 .hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin:25px 0}.hero-cta .btn{border-radius:13px;padding:13px 19px;font-weight:800}.btn-gold{background:#dfbd78!important;color:#193d2e!important;border:1px solid #f1d99f!important}.btn-glass{background:#ffffff16!important;color:#fff!important;border:1px solid #ffffff42!important}.hero-copy .btn-outline{color:#fff!important;border-color:#ffffff55!important}
 .hero-trust{display:flex;flex-wrap:wrap;gap:8px}.hero-trust span{background:#ffffff12!important;border:1px solid #ffffff25!important;color:#e7e9de!important;border-radius:30px;padding:7px 11px;font-size:10px}

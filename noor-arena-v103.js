@@ -10,7 +10,7 @@ let st=store.get();st.points=st.points||0;st.best=st.best||0;st.played=st.played
 const level=()=>['مبتدئ','متعلّم','مجتهد','متقن','عالِم'][Math.min(4,Math.floor(st.points/300))];
 const GAMES=[
  {id:'who',icon:'؟',title:'من أنا؟',sub:'تعرّف على النبي أو الصحابي من وصفه'},
- {id:'surah',icon:'۞',title:'أي سورة؟',sub:'آية من القرآن، اختر سورتها'},
+ {id:'surah',icon:'☾',title:'أي سورة؟',sub:'آية من القرآن، اختر سورتها'},
  {id:'seerah',icon:'١٢٣',title:'رتّب السيرة',sub:'رتّب مراحل السيرة النبوية زمنيًا'}];
 let root,state;
 function mask(text,name){const bare=name.replace(/\s*(عليه السلام|رضي الله عنه|رضي الله عنها|ﷺ)\s*/g,'').trim();return String(text).split(bare).join('«…»')}
