@@ -38,3 +38,8 @@ html body #app .page-head{padding-right:20px!important;padding-left:20px!importa
 
 /* v155: gateway subtitle was nearly invisible */
 html body #noorWelcome .portal-inscription small{color:#fff !important;-webkit-text-fill-color:#fff !important;opacity:1 !important;text-shadow:none !important;font-size:11px !important;letter-spacing:0;font-weight:500;filter:none !important;mix-blend-mode:normal !important}
+
+/* v159: arena (games) text on dark cards must be readable */
+body #games .na-arena .na-card small,body #games .na-arena .na-card span,body #games .na-arena .na-hud small,body #games .na-arena .na-meta,body #games .na-arena .na-meta *,body #games .na-arena .na-foot,body #games .na-arena .na-q small{color:rgba(255,255,255,.88)!important;opacity:1!important}
+body #games .na-arena .eyebrow{background:transparent!important;color:#f2dca0!important;box-shadow:none!important}
+body #games .na-arena .na-head p{color:rgba(255,255,255,.92)!important}
