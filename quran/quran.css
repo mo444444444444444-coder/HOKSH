@@ -72,9 +72,9 @@ html[data-theme="night"] .mushaf-bar .info{color:#e9d9b8}
 .surah-head .sn{font-size:26px;font-weight:800;color:var(--green);font-family:'Amiri Quran',serif}
 html[data-theme="night"] .surah-head .sn{color:#e9d9b8}
 .surah-head .sm{font-size:12.5px;color:var(--muted);margin-top:2px}
-.basmala{text-align:center;font-size:30px;margin:10px 0 6px;color:var(--ink);position:relative;z-index:1}
+.basmala{text-align:center;font-family:QCFBSML,serif;font-size:52px;margin:10px 0 6px;color:var(--ink);position:relative;z-index:1}
 .qpage{font-size:var(--qsize,30px);line-height:2.15;text-align:justify;color:var(--ink);position:relative;z-index:1}
-.qpage .aya{cursor:pointer;border-radius:8px;padding:1px 2px;transition:background .15s}
+.qpage .aya{font-family:var(--qfont,serif);cursor:pointer;border-radius:8px;padding:1px 2px;transition:background .15s}
 .qpage .aya:hover{background:rgba(200,156,85,.12)}
 .qpage .aya.playing{background:rgba(200,156,85,.28)}
 .qpage .aya.memorized{background:rgba(29,90,73,.12)}

@@ -57,14 +57,14 @@ function render(p){
   if(a.k.split(':')[1]==='1'){
    var m=META[sn-1];
    html+='<div class="surah-head"><div class="sn">'+m.name+'</div><div class="sm">'+m.type+' · '+m.ayahs+' آية · صفحة '+m.page+'</div></div>';
-   if(sn!==9)html+='<div class="basmala" style="font-family:QCFBSML">﷽</div>';
+   if(sn!==9)html+='<div class="basmala">!</div>';
   }
   lastSurah=sn;
   var mem=hifz.done.indexOf(sn)>-1||hifzPages.indexOf(page)>-1;
   html+='<span class="aya'+(mem?' memorized':'')+'" data-k="'+a.k+'" data-g="'+a.g+'">'+a.c+'</span> ';
  });
  $('#pageBody').innerHTML=html;
- $('#pageBody').style.fontFamily='QCF'+page+', serif';
+ $('#pageBody').style.setProperty('--qfont','QCF'+page);
  var m=META[lastSurah-1]||{};
  $('#surahInfo').innerHTML=(m.name||'')+' <small>الجزء '+(ayas[0]?ayas[0].j:'')+' · صفحة '+page+'</small>';
  $('#juzL').textContent='الجزء '+(ayas[0]?ayas[0].j:'');
