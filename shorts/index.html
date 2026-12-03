@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>شورتس | نور الإسلام</title>
-<meta name="description" content="شورتس نور الإسلام: فيديوهات دينية قصيرة عمودية كاملة الشاشة — نصائح على الماشي ومعلومة على الماشي، تُقلَّب مثل الريلز، بجودة عالية وتشغيل فوري.">
+<meta name="description" content="شورتس نور الإسلام: فيديوهات دينية قصيرة عمودية كاملة الشاشة من السلسلة الدينية، تُقلَّب مثل الريلز، بجودة عالية وتشغيل فوري.">
 <link rel="canonical" href="https://mo444444444444444-coder.github.io/HOKSH/shorts/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -27,7 +27,7 @@ body{background:#050f0c;color:#fff;font-family:"Cairo",sans-serif;overflow:hidde
 .short video{width:100%;height:100%;object-fit:contain;background:#000}
 .overlay{position:absolute;inset-inline:0;bottom:0;padding:20px 18px calc(20px + env(safe-area-inset-bottom));background:linear-gradient(#0000,#000d 80%);pointer-events:none}
 .badge{display:inline-block;background:var(--gold);color:#172f2a;font-size:10px;font-weight:700;border-radius:99px;padding:4px 11px;margin-bottom:8px}
-.badge.nasiha{background:#7fb98e}
+.badge.religious{background:#7fb98e}
 .overlay h2{font-size:16px;line-height:1.7;font-weight:700;text-shadow:0 2px 8px #000}
 .counter{position:fixed;bottom:calc(14px + env(safe-area-inset-bottom));left:14px;z-index:30;font-size:10px;color:#ffffffaa;background:#00000066;border-radius:99px;padding:5px 11px;backdrop-filter:blur(6px)}
 .hint{position:absolute;bottom:110px;inset-inline:0;text-align:center;color:#fff;font-size:12px;background:#00000055;border-radius:99px;width:max-content;margin:auto;padding:7px 16px;animation:hintfade 5s forwards}
@@ -54,17 +54,20 @@ body{background:#050f0c;color:#fff;font-family:"Cairo",sans-serif;overflow:hidde
 <script>
 (function(){
   var FEED_BASE='https://mo444444444444444-coder.github.io/video-library/feed/';
+  // الشورتس ديني فقط: نصيحة/معلومة على الماشي مكانهم مكتبة الفيديو والفيسبوك (توجيه محمد ٣ ديسمبر ٢٠٢٦)
   var SOURCES=[
-    {url:'https://mo444444444444444-coder.github.io/video-library/maalouma/',name:'معلومة على الماشي',cls:'maalouma'},
-    {url:'https://mo444444444444444-coder.github.io/video-library/nasiha/',name:'نصيحة على الماشي',cls:'nasiha'}
+    {url:'https://mo444444444444444-coder.github.io/video-library/religious/',name:'السلسلة الدينية',cls:'religious'}
   ];
   var feed=document.getElementById('feed'),counter=document.getElementById('counter'),muteBtn=document.getElementById('muteBtn');
   var muted=true,items=[],observer=null,current=-1;
   var totalPages=1,loadedPages=0,total=0;
 
   function parse(html,meta){
-    var out=[],re=/<article class="ch-card"><h2><span class="ch-num">(\d+)<\/span>([\s\S]*?)<\/h2>\s*<video[^>]*poster="([^"]+)"[^>]*src="([^"]+)"[^>]*><\/video>/g,m;
-    while((m=re.exec(html))){out.push({num:+m[1],title:m[2].trim(),poster:m[3],src:m[4],sec:meta.name,cls:meta.cls});}
+    var out=[],re=/<h2><span class="num">\u0627\u0644\u062d\u0644\u0642\u0629 (\d+)<\/span> ([^<]*)<\/h2>/g,m;
+    while((m=re.exec(html))){
+      var n=m[1],base=meta.url+'videos/ep'+(n.length<2?'0'+n:n)+'-vertical';
+      out.push({num:+n,title:m[2].trim(),poster:base+'.jpg',src:base+'.mp4',sec:meta.name,cls:meta.cls});
+    }
     return out;
   }
   function addItem(it,i){
