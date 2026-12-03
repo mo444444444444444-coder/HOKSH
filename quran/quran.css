@@ -122,8 +122,8 @@ html[data-theme="night"] .tafsir .tbody .taya{color:#e9d9b8}
  .qtop .brand{font-size:17px}
  .mushaf-bar{top:57px;padding:8px 10px}
  .qprogress{top:106px}
- .page-frame{margin:12px 8px 170px;padding:16px 12px 24px;min-height:calc(100vh - 320px)}
- .qpage{font-size:var(--qsize,25px);line-height:2.05}
+ .page-frame{margin:12px 8px 170px;padding:18px 18px 26px;min-height:calc(100vh - 320px)}
+ .qpage{font-size:var(--qsize,24px);line-height:2.05}
  .basmala{font-size:25px}
  .player{font-size:13px;gap:6px;padding:8px}
  .player .now{width:100%;order:5}
