@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="paper">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>قراءة المصحف | نور الإسلام</title>
+<meta name="description" content="قارئ مصحف نور الإسلام بالرسم العثماني وخط المصحف المدني: 604 صفحات، تلاوة بأشهر القراء، تفسير لكل آية، علامات مرجعية وتتبع للحفظ، يعمل دون اتصال.">
+<link rel="stylesheet" href="../quran.css?v=224">
+<link rel="icon" href="../../icon.svg">
+</head>
+<body>
+<header class="qtop">
+ <a class="brand" href="../../" style="text-decoration:none"><img src="../../brand-logo.jpg" alt="نور الإسلام"><span>نُورُ الإِسْلَامِ</span></a>
+ <nav><a href="../../">الرئيسية</a><a href="../">المصحف</a><a href="./" class="on">القراءة</a></nav>
+ <div class="qthemes" role="group" aria-label="الوضع البصري">
+  <button data-t="night">ليلي</button><button data-t="paper" class="on">ورقي</button><button data-t="emerald">زمردي</button>
+ </div>
+</header>
+<div class="mushaf-bar">
+ <span class="info" id="surahInfo">…</span>
+ <div class="navb">
+  <button id="prevP" title="الصفحة السابقة">‹ السابق</button>
+  <input id="pageIn" type="number" min="1" max="604" aria-label="رقم الصفحة">
+  <button id="goP">اذهب</button>
+  <button id="nextP" title="الصفحة التالية">التالي ›</button>
+  <button id="bmBtn" title="علامة مرجعية">☆</button>
+  <button id="memBtn" title="تحديد الصفحة كمحفوظة">محفوظة</button>
+ </div>
+</div>
+<div class="qprogress"><i id="prog"></i></div>
+<main class="page-frame" id="frame">
+ <div id="pageBody" class="qpage"></div>
+ <div class="pfoot">
+  <span id="juzL"></span>
+  <span class="pgnum" id="pgNum"></span>
+  <span class="acts"><button id="bmList">العلامات</button></span>
+ </div>
+</main>
+<div class="player" id="player">
+ <button class="pbtn main" id="playBtn" title="تشغيل/إيقاف">▶</button>
+ <button class="pbtn" id="prevA" title="الآية السابقة">⏮</button>
+ <button class="pbtn" id="nextA" title="الآية التالية">⏭</button>
+ <span class="now" id="nowPlay">اختر آية بالضغط عليها للاستماع</span>
+ <select id="reciter" aria-label="القارئ"></select>
+ <button class="pbtn" id="setBtn" title="إعدادات التلاوة">⚙</button>
+</div>
+<div class="psettings hidden" id="pset">
+ <h4>إعدادات التلاوة</h4>
+ <div class="row"><span>تكرار الآية</span><span id="repChips"></span></div>
+ <div class="row"><span>تمرير تلقائي</span><span id="spdChips"></span></div>
+ <div class="row"><span>حجم الخط</span><input type="range" id="fsz" min="20" max="46" step="1"></div>
+</div>
+<aside class="tafsir hidden" id="tafsir" aria-label="لوحة التفسير">
+ <div class="thead">
+  <b>التفسير</b>
+  <select id="tafSel"></select>
+  <span class="tnav"><button id="tPrev">‹</button><button id="tNext">›</button></span>
+  <button class="tclose" id="tClose">✕</button>
+ </div>
+ <div class="tbody" id="tBody"></div>
+</aside>
+<script src="../reader.js?v=224"></script>
+</body>
+</html>

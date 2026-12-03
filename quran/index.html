@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="paper">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>المصحف الشريف | نور الإسلام</title>
+<meta name="description" content="مصحف نور الإسلام: فهرس السور الـ114 والأجزاء الـ30، بحث بالاسم والرقم والصفحة، علامات الحفظ، وقارئ مصحف بالرسم العثماني مع التلاوة والتفسير.">
+<link rel="stylesheet" href="quran.css?v=224">
+<link rel="icon" href="../icon.svg">
+</head>
+<body>
+<header class="qtop">
+ <a class="brand" href="../" style="text-decoration:none"><img src="../brand-logo.jpg" alt="نور الإسلام"><span>نُورُ الإِسْلَامِ</span></a>
+ <nav><a href="../">الرئيسية</a><a href="./" class="on">المصحف</a><a href="read/">القراءة</a></nav>
+ <div class="qthemes" role="group" aria-label="الوضع البصري">
+  <button data-t="night">ليلي</button><button data-t="paper" class="on">ورقي</button><button data-t="emerald">زمردي</button>
+ </div>
+</header>
+<main class="wrap">
+ <div class="qsearch"><input id="q" type="search" placeholder="ابحث باسم السورة أو رقمها أو رقم الصفحة (1-604)…" aria-label="بحث في المصحف"></div>
+ <div class="qfilters" id="filters">
+  <button data-f="all" class="on">الكل</button><button data-f="meccan">مكية</button><button data-f="medinan">مدنية</button><button data-f="reading">قيد الحفظ</button><button data-f="done">محفوظة</button>
+ </div>
+ <div class="qquick" id="quick"></div>
+ <div class="qtabs"><button class="on" data-tab="surahs">السور (114)</button><button data-tab="juz">الأجزاء (30)</button></div>
+ <div class="sgrid" id="sgrid"></div>
+ <div class="jgrid hidden" id="jgrid"></div>
+</main>
+<script src="index.js?v=224"></script>
+</body>
+</html>
