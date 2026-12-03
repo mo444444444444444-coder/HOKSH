@@ -101,5 +101,5 @@ document.querySelectorAll('.qtabs button').forEach(function(b){
   $('#jgrid').classList.toggle('hidden',state.tab!=='juz');
  });
 });
-applyTheme(theme);load();
+var tq=new URLSearchParams(location.search).get('theme');applyTheme(tq||theme);load();
 })();

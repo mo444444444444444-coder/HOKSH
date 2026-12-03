@@ -247,7 +247,7 @@ $('#tClose').addEventListener('click',function(){$('#tafsir').classList.add('hid
 $('#tPrev').addEventListener('click',function(){tafKey=nextKey(tafKey,-1);showTafsir()});
 $('#tNext').addEventListener('click',function(){tafKey=nextKey(tafKey,1);showTafsir()});
 /* ---------- بدء ---------- */
-applyTheme(theme);
+var tq=new URLSearchParams(location.search).get('theme');applyTheme(tq||theme);
 Promise.all([
  fetch('../data/meta.json').then(function(r){return r.json()}),
  fetch('../data/pages.json').then(function(r){return r.json()})

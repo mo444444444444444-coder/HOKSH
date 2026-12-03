@@ -10,6 +10,7 @@ html[data-theme="night"]{ --cream:#101b16; --paper:#16281f; --ink:#edf4ee; --mut
 html[data-theme="paper"]{ --cream:#f3ead8; --paper:#fffaf0; --ink:#3d2f1d; --muted:#7a6a52; --line:#e3d6bd; --green:#173d30; --green2:#1d5a49; --green3:#f3ead8; }
 html[data-theme="emerald"]{ --cream:#eef4ef; --paper:#fbfdfb; --ink:#123527; --muted:#4c6b5c; --line:#d3e2d8; --green:#174b37; --green2:#1d5a49; --green3:#123527; }
 *{box-sizing:border-box}
+html,body{overflow-x:hidden}
 body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--ui-font);direction:rtl;min-height:100vh}
 a{color:inherit}
 .qtop{display:flex;align-items:center;gap:22px;padding:14px 18px;background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20;flex-wrap:wrap}
@@ -59,7 +60,7 @@ html[data-theme="night"] .jcard{color:#e9d9b8}
 .mushaf-bar .info{font-weight:800;color:var(--green);font-size:16px}
 html[data-theme="night"] .mushaf-bar .info{color:#e9d9b8}
 .mushaf-bar .info small{color:var(--muted);font-weight:600;margin-inline-start:8px;font-size:13px}
-.mushaf-bar .navb{display:flex;gap:6px;align-items:center;margin-inline-start:auto}
+.mushaf-bar .navb{display:flex;gap:6px;align-items:center;margin-inline-start:auto;flex-wrap:wrap}
 .mushaf-bar button{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:10px;padding:7px 13px;cursor:pointer;font-family:inherit;font-size:14px;font-weight:700}
 .mushaf-bar button:hover{border-color:var(--gold)}
 .mushaf-bar input{width:74px;padding:7px;border-radius:10px;border:1px solid var(--line);background:var(--cream);color:var(--ink);text-align:center;font-family:inherit}
@@ -113,6 +114,9 @@ html[data-theme="night"] .tafsir .tbody .taya{color:#e9d9b8}
 .tafsir .tnav button{border:1px solid var(--line);background:var(--cream);color:var(--ink);border-radius:8px;padding:5px 12px;cursor:pointer;font-family:inherit}
 /* استجابة الموبايل */
 @media (max-width:720px){
+ .mushaf-bar button{padding:6px 9px;font-size:12.5px}
+ .mushaf-bar input{width:60px;padding:6px}
+ .mushaf-bar .info{font-size:14px}
  .wrap{padding:12px}
  .qtop{padding:10px 12px}
  .qtop .brand{font-size:17px}
