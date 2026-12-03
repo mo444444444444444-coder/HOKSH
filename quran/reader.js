@@ -82,13 +82,12 @@ function render(p){
 function fitLines(){
  var b=$('#pageBody');b.style.paddingTop='0px';b.style.lineHeight='2.05';
  var avail=b.clientHeight;if(avail<200)return;
+ var range=document.createRange();
+ function contentH(){range.selectNodeContents(b);return range.getBoundingClientRect().height}
  var lh=2.05;
- for(var i=0;i<30;i++){
-  if(b.scrollHeight>=avail-8)break;
-  lh+=0.07;b.style.lineHeight=String(lh);
- }
- if(b.scrollHeight>avail){lh-=0.07;b.style.lineHeight=String(lh)}
- var free=avail-b.scrollHeight;
+ for(var i=0;i<30&&contentH()<avail-8;i++){lh+=0.07;b.style.lineHeight=lh.toFixed(2)}
+ if(contentH()>avail){lh-=0.07;b.style.lineHeight=lh.toFixed(2)}
+ var free=avail-contentH();
  if(free>24)b.style.paddingTop=Math.min(free/2,140)+'px';
 }
 /* ---------- تنقل ---------- */
