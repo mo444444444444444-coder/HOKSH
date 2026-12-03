@@ -12,10 +12,10 @@ html[data-theme="emerald"]{ --cream:#eef4ef; --paper:#fbfdfb; --ink:#123527; --m
 *{box-sizing:border-box}
 body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--ui-font);direction:rtl;min-height:100vh}
 a{color:inherit}
-.qtop{display:flex;align-items:center;gap:12px;padding:14px 18px;background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20;flex-wrap:wrap}
-.qtop .brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:20px;color:var(--green)}
+.qtop{display:flex;align-items:center;gap:22px;padding:14px 18px;background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20;flex-wrap:wrap}
+.qtop .brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:20px;color:var(--green);margin-inline-end:26px;flex-shrink:0;text-decoration:none}
 .qtop .brand img{width:30px;height:30px;border-radius:8px}
-.qtop nav{display:flex;gap:14px;font-size:15px}
+.qtop nav{display:flex;gap:18px;font-size:15px;padding-inline-start:22px;border-inline-start:1.5px solid var(--line)}
 .qtop nav a{text-decoration:none;color:var(--muted);font-weight:600}
 .qtop nav a.on{color:var(--gold);border-bottom:2px solid var(--gold)}
 .qthemes{margin-inline-start:auto;display:flex;gap:6px}
@@ -65,7 +65,7 @@ html[data-theme="night"] .mushaf-bar .info{color:#e9d9b8}
 .mushaf-bar input{width:74px;padding:7px;border-radius:10px;border:1px solid var(--line);background:var(--cream);color:var(--ink);text-align:center;font-family:inherit}
 .qprogress{height:4px;background:var(--line);position:sticky;top:118px;z-index:14}
 .qprogress i{display:block;height:100%;background:var(--gold);width:0;transition:width .2s}
-.page-frame{max-width:760px;margin:22px auto 150px;background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:26px 26px 34px;box-shadow:0 2px 18px rgba(23,61,48,.08);position:relative}
+.page-frame{max-width:760px;margin:22px auto 150px;background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:26px 26px 34px;box-shadow:0 2px 18px rgba(23,61,48,.08);position:relative;display:flex;flex-direction:column;min-height:calc(100vh - 250px)}
 .page-frame::before{content:"";position:absolute;inset:8px;border:2px solid var(--gold);border-radius:4px;pointer-events:none;opacity:.5}
 .page-frame::after{content:"";position:absolute;inset:12px;border:1px solid var(--gold);border-radius:3px;pointer-events:none;opacity:.35}
 .surah-head{border:2px solid var(--gold);border-radius:10px;margin:6px 0 14px;padding:10px;text-align:center;background:var(--cream);position:relative;z-index:1}
@@ -73,7 +73,7 @@ html[data-theme="night"] .mushaf-bar .info{color:#e9d9b8}
 html[data-theme="night"] .surah-head .sn{color:#e9d9b8}
 .surah-head .sm{font-size:12.5px;color:var(--muted);margin-top:2px}
 .basmala{text-align:center;font-family:QCFBSML,serif;font-size:52px;margin:10px 0 6px;color:var(--ink);position:relative;z-index:1}
-.qpage{font-size:var(--qsize,30px);line-height:2.15;text-align:justify;color:var(--ink);position:relative;z-index:1}
+.qpage{font-size:var(--qsize,30px);line-height:2.15;text-align:justify;color:var(--ink);position:relative;z-index:1;flex:1;overflow:visible}
 .qpage .aya{font-family:var(--qfont,serif);cursor:pointer;border-radius:8px;padding:1px 2px;transition:background .15s}
 .qpage .aya:hover{background:rgba(200,156,85,.12)}
 .qpage .aya.playing{background:rgba(200,156,85,.28)}
@@ -118,7 +118,7 @@ html[data-theme="night"] .tafsir .tbody .taya{color:#e9d9b8}
  .qtop .brand{font-size:17px}
  .mushaf-bar{top:57px;padding:8px 10px}
  .qprogress{top:106px}
- .page-frame{margin:12px 8px 170px;padding:16px 12px 24px}
+ .page-frame{margin:12px 8px 170px;padding:16px 12px 24px;min-height:calc(100vh - 320px)}
  .qpage{font-size:var(--qsize,25px);line-height:2.05}
  .basmala{font-size:25px}
  .player{font-size:13px;gap:6px;padding:8px}

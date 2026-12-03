@@ -69,6 +69,7 @@ function render(p){
  $('#surahInfo').innerHTML=(m.name||'')+' <small>الجزء '+(ayas[0]?ayas[0].j:'')+' · صفحة '+page+'</small>';
  $('#juzL').textContent='الجزء '+(ayas[0]?ayas[0].j:'');
  $('#pgNum').textContent=arNum(page);
+ fitLines();
  $('#pageIn').value=page;
  $('#prog').style.width=(page/604*100)+'%';
  $('#bmBtn').textContent=bookmarks.indexOf(page)>-1?'★':'☆';
@@ -76,6 +77,19 @@ function render(p){
  document.title=(m.name||'قراءة المصحف')+' · ص '+page+' | نور الإسلام';
  if(history.replaceState)history.replaceState(null,'','?p='+page);
  window.scrollTo(0,0);
+}
+/* توزيع الأسطر رأسيًا لتملأ الصفحة دون قصّ أي عنصر */
+function fitLines(){
+ var b=$('#pageBody');b.style.paddingTop='0px';b.style.lineHeight='2.05';
+ var avail=b.clientHeight;if(avail<200)return;
+ var lh=2.05;
+ for(var i=0;i<30;i++){
+  if(b.scrollHeight>=avail-8)break;
+  lh+=0.07;b.style.lineHeight=String(lh);
+ }
+ if(b.scrollHeight>avail){lh-=0.07;b.style.lineHeight=String(lh)}
+ var free=avail-b.scrollHeight;
+ if(free>24)b.style.paddingTop=Math.min(free/2,140)+'px';
 }
 /* ---------- تنقل ---------- */
 function go(p){render(p)}
