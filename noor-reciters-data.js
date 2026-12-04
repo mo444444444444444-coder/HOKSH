@@ -4,3 +4,9 @@ var R=[{"n":"أحمد الحواشي","m":"حفص عن عاصم - مرتل","s":
 root.NOOR_RECITERS=R;
 if(typeof module!=='undefined')module.exports=R;
 })(typeof window!=='undefined'?window:globalThis);
+
+/* second source: Quran.com API v4 recitations (per-ayah audio, streamed from verses.quran.com). Source: https://api.quran.com/api/v4/resources/recitations */
+(function(root){
+var Q=[{"id":4,"n":"أبو بكر الشاطرى","st":""},{"id":10,"n":"سعود الشريم","st":""},{"id":1,"n":"عبد الباسط عبد الصمد","st":"Mujawwad"},{"id":2,"n":"عبد الباسط عبد الصمد","st":"Murattal"},{"id":3,"n":"عبدالرحمن السديس","st":""},{"id":11,"n":"محمد الطبلاوي","st":""},{"id":8,"n":"محمد صديق المنشاوي","st":"Mujawwad"},{"id":9,"n":"محمد صديق المنشاوي","st":"Murattal"},{"id":6,"n":"محمود خليل الحصري","st":""},{"id":12,"n":"محمود خليل الحصري","st":"Muallim"},{"id":7,"n":"مشاري راشد العفاسي","st":""},{"id":5,"n":"هاني الرفاعي","st":""}];
+root.NOOR_QC_RECITERS=Q;
+})(typeof window!=='undefined'?window:globalThis);
