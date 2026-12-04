@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="paper">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>القراء | نور الإسلام</title>
+<meta name="description" content="كل القراء الذين سجّلوا المصحف كاملًا، استمع لأي سورة من أي مصحف مباشرة من مصدره دون تحميل.">
+<link rel="icon" href="../icon.svg">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:"Tajawal","Segoe UI",Tahoma,sans-serif;background:#f7f4ee;color:#1c2a24;line-height:1.7}
+.rtop{display:flex;align-items:center;gap:14px;justify-content:space-between;padding:14px 18px;background:#173d30;color:#fff;flex-wrap:wrap}
+.rtop a{color:#fff;text-decoration:none;font-weight:700}
+.rtop .brand{display:flex;align-items:center;gap:8px;font-size:17px}
+.rtop nav{display:flex;gap:14px;font-size:15px}
+.wrap{max-width:900px;margin:0 auto;padding:18px 16px 60px}
+h1{font-size:24px;margin:10px 0 4px}
+.sub{color:#5b6b62;font-size:15px;margin:0 0 16px}
+.ctl{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0}
+input[type=search]{flex:1;min-width:220px;padding:12px 14px;border:1px solid #cfd8d1;border-radius:12px;font-size:16px;background:#fff}
+.count{font-size:14px;color:#4a5a51}
+.rlist{display:grid;gap:10px;margin-top:6px}
+.rcard{background:#fff;border:1px solid #e3ded4;border-radius:14px;padding:12px 14px}
+.rcard h2{margin:0;font-size:17px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.rew{font-size:13px;color:#6b5a3a;background:#f6efe1;border-radius:8px;padding:2px 8px;font-weight:600}
+.rbtn{margin-top:8px;display:inline-block;padding:10px 16px;border-radius:10px;background:#173d30;color:#fff;border:0;font-size:15px;font-weight:700;cursor:pointer;min-height:44px}
+.rbtn[aria-expanded=true]{background:#c89c55;color:#1c2a24}
+.panel{margin-top:12px;border-top:1px dashed #e0d9cb;padding-top:12px}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;max-height:320px;overflow:auto;padding:2px}
+.sbtn{padding:8px 6px;border:1px solid #dcd5c7;background:#fbf9f4;border-radius:10px;font-size:13px;cursor:pointer;min-height:40px}
+.sbtn:hover{background:#f1e9d8}
+.player{margin-top:12px;background:#fff;border:1px solid #e3ded4;border-radius:14px;padding:12px}
+.player b{display:block;margin-bottom:8px;font-size:15px}
+audio{width:100%}
+.note{background:#fff;border:1px solid #e3ded4;border-radius:14px;padding:14px;font-size:14px;color:#4a5a51;margin-top:20px}
+.note a{color:#173d30;font-weight:700}
+.empty{color:#6b6b6b;padding:12px}
+</style>
+</head>
+<body>
+<header class="rtop">
+ <a class="brand" href="../">☾ نُورُ الإِسْلَامِ</a>
+ <nav><a href="../">الرئيسية</a><a href="../quran/">المصحف</a><a href="./" style="text-decoration:underline">القراء</a></nav>
+</header>
+<main class="wrap">
+ <h1>القراء</h1>
+ <p class="sub">كل من سجّل المصحف كاملًا من القراء المتاحين للبث المجاني. اختر القارئ ثم السورة، والصوت يُبثّ مباشرة من مصدره.</p>
+ <div class="ctl">
+  <input id="q" type="search" placeholder="ابحث باسم القارئ أو الرواية…" aria-label="بحث في القراء">
+  <span class="count" id="count"></span>
+ </div>
+ <div class="player" id="player" hidden>
+  <b id="pTitle"></b>
+  <audio id="pAudio" controls preload="none"></audio>
+ </div>
+ <div class="rlist" id="rlist"></div>
+ <div class="empty" id="empty" hidden>لا يوجد قارئ بهذا الاسم.</div>
+ <div class="note">
+  <b>المصدر والشروط:</b> الصوت يُبثّ من شبكة MP3Quran (<a href="https://mp3quran.net/ar/api" target="_blank" rel="noopener">واجهة API الرسمية</a>) ومستضاف على خوادمهم، ولا ننسخ أي ملف صوتي إلى مستودع الموقع. الاستماع مجاني، ويتبع استخدام كل تلاوة شروط الموقع المصدر. أسماء القراء والروايات كما وردت في بيانات المصدر.
+ </div>
+</main>
+<script src="../noor-hifz-data.js" defer></script>
+<script src="../noor-reciters-data.js" defer></script>
+<script src="../noor-reciters-v112.js" defer></script>
+</body>
+</html>
