@@ -83,6 +83,11 @@
       try { dp.prompt(); await dp.userChoice; } catch (e) {}
       dp = null; d.remove();
     });
+    const imp = (el, o) => { if (!el) return; Object.keys(o).forEach(k => el.style.setProperty(k, o[k], 'important')); };
+    imp(d.querySelector('.nic-tx b'), { 'color': '#fff8e8', '-webkit-text-fill-color': '#fff8e8', 'font-size': '15px', 'line-height': '1.5', 'display': 'block' });
+    imp(d.querySelector('.nic-tx small'), { 'color': '#d7e8df', '-webkit-text-fill-color': '#d7e8df', 'font-size': '12px', 'line-height': '1.8', 'display': 'block', 'margin-top': '4px' });
+    imp(d.querySelector('.nic-go'), { 'color': '#123a2c', '-webkit-text-fill-color': '#123a2c', 'background': 'linear-gradient(180deg,#f7e3ae,#d9b263)', 'border': '0' });
+    imp(d.querySelector('.nic-x'), { 'color': '#ffffff', '-webkit-text-fill-color': '#ffffff', 'background': '#ffffff26' });
     d.querySelector('.nic-x').addEventListener('click', () => d.remove());
   }
 
