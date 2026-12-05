@@ -1,8 +1,8 @@
 /* v487: install-as-app — بانر الرئيسية (مرة واحدة) + كارت صفحة الأدوات، ولا يعود بعد التثبيت أو الإغلاق. */
 (()=>{'use strict';let dp=null;const $=(s,r=document)=>r.querySelector(s);
 const K_INSTALLED='noorAppInstalled', K_BANNER='noorInstallBannerSeen';
-const installed=()=>{try{return localStorage.getItem(K_INSTALLED)==='1'||matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return false}};
-const seen=()=>{try{return localStorage.getItem(K_BANNER)==='1'}catch(e){return false}};
+const installed=()=>{try{return matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches||matchMedia('(display-mode: minimal-ui)').matches||navigator.standalone===true}catch(e){return false}};
+const seen=()=>{try{const v=localStorage.getItem(K_BANNER);if(!v)return false;const t=Number(v);if(!t||isNaN(t))return false;return (Date.now()-t)<86400000}catch(e){return false}};
 if(installed())return;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;const b=$('#np7Btn');if(b)b.hidden=false;const g=$('#noorInstallGo');if(g)g.hidden=false});
 addEventListener('appinstalled',()=>{try{localStorage.setItem(K_INSTALLED,'1')}catch(e){};const c=$('#np7Install');if(c)c.remove();const h=$('#noorInstallHome');if(h)h.remove()});
@@ -25,7 +25,7 @@ function homeBanner(){
   if(sm){sm.style.setProperty('color','#f5e6c2','important');sm.style.setProperty('-webkit-text-fill-color','#f5e6c2','important')}
   if(go){go.style.setProperty('color','#0f3a2b','important');go.style.setProperty('-webkit-text-fill-color','#0f3a2b','important');go.style.setProperty('background','#f0d79a','important');go.style.setProperty('border','1px solid #fffaf0','important')}
   if(xb){xb.style.setProperty('color','#ffffff','important');xb.style.setProperty('background','#ffffff33','important')}
-  try{localStorage.setItem(K_BANNER,'1')}catch(e){}
+  try{localStorage.setItem(K_BANNER,String(Date.now()))}catch(e){}
   d.querySelector('.nih-x').onclick=()=>d.remove();
   d.querySelector('.nih-go').onclick=()=>{
     if(dp){dp.prompt();dp.userChoice&&dp.userChoice.then(()=>{dp=null;d.remove()});return}

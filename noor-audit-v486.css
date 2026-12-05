@@ -164,3 +164,23 @@ body #noorWelcome .portal-arch-outer{transform:none!important}
  body #noorWelcome .welcome-portal-stage{height:min(30vh,250px)!important;max-height:250px!important}
  body #noorWelcome .welcome-card h1{font-size:clamp(38px,11.5vw,54px)!important}
 }
+
+/* 36) شرائح الأقسام: سطر واحد رفيع + زر «كل الأقسام» + راحة قراءة الدرس */
+body .noor-cats-row{display:flex;align-items:center;gap:8px;margin:0 0 10px;position:sticky;top:0;z-index:60;background:#fbf7ee;padding:6px 0}
+body .noor-cats-row .library-categories{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;gap:8px!important;flex:1 1 auto!important;min-width:0!important;height:38px!important;max-height:38px!important;overflow-x:auto!important;overflow-y:hidden!important;-webkit-overflow-scrolling:touch!important;scroll-snap-type:x proximity!important;scrollbar-width:none!important;-ms-overflow-style:none!important;padding:0 2px!important;margin:0!important}
+body .noor-cats-row .library-categories::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
+body .noor-cats-row .library-category-chip{flex:0 0 auto!important;white-space:nowrap!important;height:34px!important;min-height:34px!important;padding:0 14px!important;font-size:12px!important;display:inline-flex!important;align-items:center!important;scroll-snap-align:center!important;border-radius:30px!important;line-height:1!important}
+body .noor-cats-all{flex:0 0 auto;height:34px;padding:0 12px;border-radius:30px;border:1px solid #164b39;background:#164b39;color:#fff5df;font:700 12px "Cairo",sans-serif;white-space:nowrap;display:inline-flex;align-items:center}
+body .noor-cats-sheet{position:fixed;inset:0;z-index:9000;display:none}
+body .noor-cats-sheet.open{display:block}
+body .noor-cats-sheet .ncs-backdrop{position:absolute;inset:0;background:#0b241cb3}
+body .noor-cats-sheet .ncs-panel{position:absolute;left:0;right:0;bottom:0;background:#fffdf7;border-radius:18px 18px 0 0;padding:14px 14px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -12px 40px #0003;max-height:70vh;overflow:auto}
+body .noor-cats-sheet .ncs-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;font:700 15px "Cairo",sans-serif;color:#123a2c}
+body .noor-cats-sheet .ncs-x{width:34px;height:34px;border-radius:50%;border:1px solid #e2ddcf;background:#fff;font-size:15px;color:#123a2c}
+body .noor-cats-sheet .ncs-list{display:flex;flex-wrap:wrap;gap:8px}
+body .noor-cats-sheet .ncs-item{min-height:42px;padding:0 15px;border-radius:30px;border:1px solid #d9d3c4;background:#fff;color:#173c2e;font:700 13px "Cairo",sans-serif}
+body .noor-cats-sheet .ncs-item.active{background:#164b39;color:#fff5df;border-color:#164b39}
+body #lessonReader{padding:18px 16px 26px!important}
+body #lessonReader p,body #lessonReader li{font-size:17.5px!important;line-height:1.95!important;color:#1b3a2f!important;max-width:34em}
+body #lessonReader h2,body #lessonReader h3{line-height:1.6!important}
+@media(max-width:400px){body #lessonReader p,body #lessonReader li{font-size:17px!important}}
