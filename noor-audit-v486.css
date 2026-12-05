@@ -67,3 +67,6 @@ img.noor-img-fail{object-fit:cover;border:1px solid #c8a24a55;border-radius:14px
 /* 13) لوحة إعدادات التلاوة الغامقة: ذهبي فاتح */
 .psettings h4,.psettings .ps-title{color:#E8CE94!important;-webkit-text-fill-color:#E8CE94!important}
 .psettings>span,.psettings>div>span,.psettings label,.psettings>p,.psettings small{color:#D9C9A8!important;-webkit-text-fill-color:#D9C9A8!important}
+/* 15) أزرار اختيار القارئ: نص غامق على الكريمي، أبيض على الذهبي */
+.psettings button.chip{color:#173B2D!important;-webkit-text-fill-color:#173B2D!important}
+.psettings button.chip.on{background:#7E5C1C!important;border-color:#7E5C1C!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
