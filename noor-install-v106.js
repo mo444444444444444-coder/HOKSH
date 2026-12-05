@@ -31,7 +31,7 @@
     const b = document.createElement('div');
     b.id = 'noorWvBar';
     b.innerHTML =
-      '<div class="wv-tx"><b>افتح نور الإسلام في المتصفح</b><small>من النقط التلاتة ⋮ فوق اختر «فتح في المتصفح»</small></div>' +
+      '<div class="wv-tx"><b>افتح نور الإسلام في المتصفح</b><small>اضغط ⋮ فوق ثم «فتح في المتصفح»</small></div>' +
       '<button class="wv-copy" type="button">انسخ اللينك</button>';
     document.body.appendChild(b);
     const imp3 = (el, o) => { if (!el) return; Object.keys(o).forEach(k => el.style.setProperty(k, o[k], 'important')); };
