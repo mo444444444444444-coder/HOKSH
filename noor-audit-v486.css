@@ -24,3 +24,7 @@ img.noor-img-fail{object-fit:cover;border:1px solid #c8a24a55;border-radius:14px
 /* 6) أيقونات الهيدر أوضح */
 .topbar .icon-btn,.topbar .menu-btn,.top-actions button{color:#123c2e!important}
 .topbar .icon-btn svg,.top-actions button svg{stroke:#123c2e!important}
+/* 7) أيقونات الهيدر الفعلية على الموبايل */
+.account-top-btn,.account-top-btn span,.account-top-btn i,.account-top-btn svg{color:#7E5C1C!important}
+#globalSearchBtn{color:#123c2e!important;font-size:19px!important}
+.menu-btn{color:#123c2e!important}
