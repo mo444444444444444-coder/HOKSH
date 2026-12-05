@@ -100,3 +100,8 @@ body #noorEmailAuth{margin:0 0 16px}
 /* 19) زر الدخول/الإنشاء في تبويب الإيميل: ذهبي الموقع */
 body #noorEmailAuth .nea-submit{background:#7E5C1C!important;border:1px solid #6B4E17!important;color:#FFF8E7!important;-webkit-text-fill-color:#FFF8E7!important}
 body #noorEmailAuth .nea-submit:disabled{opacity:.75!important}
+/* 20) نصوص التبويبات والأزرار في تبويب الإيميل: تباين واضح */
+body #noorEmailAuth .nea-tab{color:#4A3F2A!important;-webkit-text-fill-color:#4A3F2A!important}
+body #noorEmailAuth .nea-tab.on{background:#123C2E!important;color:#F7EFD9!important;-webkit-text-fill-color:#F7EFD9!important}
+body #noorEmailAuth .nea-sw{color:#3D3324!important;-webkit-text-fill-color:#3D3324!important}
+body #noorEmailAuth .nea-sw.on{background:#7E5C1C!important;border-color:#7E5C1C!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
