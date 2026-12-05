@@ -1,6 +1,6 @@
 /* v450 — يحقن رابط «شورتس» في التنقل العلوي بعد ما يتحدد مساره في window.NOOR_SHORTS_PATH */
 (function(){
-  var path = window.NOOR_SHORTS_PATH;
+  var path = window.NOOR_SHORTS_PATH || (/(^|\/)quran\//.test(location.pathname) ? '../../shorts/' : './shorts/');
   if (!path) return;
   function inject(){
     var nav = document.querySelector('header.qtop nav') || document.querySelector('header nav');

@@ -92,3 +92,19 @@ html.noor-r440 #nextA{order:5}
 html.noor-r440 #setBtn{display:flex;order:6;width:42px;height:42px;font-size:15px}
 html.noor-r440 #noorToolsFab{bottom:calc(80px + env(safe-area-inset-bottom,0px)) !important}
 html.noor-r440 #noorTopBtn{bottom:calc(80px + env(safe-area-inset-bottom,0px)) !important}
+
+/* v443 — شريط سفلي من صفين واضحين + زر «فوق» في الهيدر بدل ما يغطي التشغيل */
+html.noor-r440 body{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))}
+html.noor-r440 .player{flex-wrap:wrap;row-gap:7px;padding-top:9px}
+html.noor-r440 .player .now{order:1;flex:1 1 100%;text-align:center;font-size:11.5px;color:#dfe9e2}
+html.noor-r440 .player .r440-chip{order:2;flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:5px;
+  height:40px;padding:0 10px;border-radius:12px;border:1px solid rgba(201,164,86,.4);
+  background:rgba(255,255,255,.05);color:#f3e6c8;font-family:inherit;font-size:11.5px;cursor:pointer}
+html.noor-r440 .player .r440-chip b{font-weight:700;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html.noor-r440 .player .r440-chip span{margin-inline-start:auto;opacity:.7}
+html.noor-r440 .player #prevA{order:3}
+html.noor-r440 .player .pbtn.main{order:4}
+html.noor-r440 .player #nextA{order:5}
+html.noor-r440 #noorToolsFab{bottom:calc(112px + env(safe-area-inset-bottom,0px)) !important;width:44px !important;height:44px !important}
+html.noor-r440 #noorTopBtn{position:static !important;width:38px !important;height:38px !important;
+  inset:auto !important;transform:none !important;box-shadow:none !important;margin:0 !important}

@@ -29,6 +29,13 @@
     var gear = el('button', 'r440-btn', '☰'); gear.setAttribute('aria-label', 'الإعدادات');
     bar.appendChild(bmStar); bar.appendChild(gear);
     head.appendChild(bar);
+    /* زر «فوق» يتحول لعنصر في الهيدر بدل ما يغطي شريط التشغيل */
+    function adoptTopBtn(){
+      var tb = document.getElementById('noorTopBtn');
+      if (tb && tb.parentNode !== bar) { bar.insertBefore(tb, gear); }
+    }
+    adoptTopBtn();
+    var tries = 0, iv = setInterval(function(){ adoptTopBtn(); if (++tries > 20 || (document.getElementById('noorTopBtn') && document.getElementById('noorTopBtn').parentNode === bar)) clearInterval(iv); }, 500);
     bmStar.addEventListener('click', function(){ var b = $('#bmBtn'); if (b) b.click(); toast('علامة مرجعية على الصفحة'); });
     gear.addEventListener('click', openSheet);
 
@@ -58,6 +65,19 @@
     var pset = $('#pset');
     if (pset) { sheet.querySelector('.r440-set').appendChild(pset); pset.classList.remove('hidden'); pset.style.display = 'block'; }
 
+    /* اسم القارئ في الشريط السفلي + فتح لوحة الإعدادات منه */
+    var player = document.querySelector('.player');
+    if (player && !player.querySelector('.r440-chip')) {
+      var recChip = document.createElement('button');
+      recChip.type = 'button'; recChip.className = 'r440-chip';
+      recChip.innerHTML = '<b>القارئ</b><span>▾</span>';
+      player.insertBefore(recChip, player.firstChild);
+      recChip.addEventListener('click', openSheet);
+      var rs = document.getElementById('reciter');
+      function syncRec(){ if (!rs) return; var t = rs.options[rs.selectedIndex]; if (t) recChip.querySelector('b').textContent = t.textContent; }
+      syncRec();
+      if (rs) rs.addEventListener('change', syncRec);
+    }
     function openSheet(){ sheet.classList.add('open'); }
 
     var aya = el('div'); aya.id = 'r440Aya';
