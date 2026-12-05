@@ -141,3 +141,9 @@ body .acts .btn{display:inline-flex!important;align-items:center!important;justi
 body #community{padding-bottom:110px!important}
 body #community .login-auth-state{padding-inline:0!important}
 body #community .login-auth-status{max-width:calc(100% - 116px)!important;margin-inline:auto!important}
+
+/* 32) رابط صفحة المطوّر: الاسم في الفوتر والقائمة الجانبية */
+body a.dev-link{color:inherit!important;text-decoration:none!important;border-bottom:1px dotted #C9A24A}
+body a.dev-link b{color:#043927!important;font-weight:900}
+body #drawer a.dev-link b{color:#043927!important}
+body a.dev-link:hover{color:#0B5A40!important}
