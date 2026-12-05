@@ -147,3 +147,20 @@ body a.dev-link{color:inherit!important;text-decoration:none!important;border-bo
 body a.dev-link b{color:#043927!important;font-weight:900}
 body #drawer a.dev-link b{color:#043927!important}
 body a.dev-link:hover{color:#0B5A40!important}
+
+/* 34) شاشة الترحيب ثابتة: بلا سكرول ولا ارتداد ولا حركة */
+body #noorWelcome{overflow:hidden!important;overscroll-behavior:none!important;touch-action:none!important}
+body #noorWelcome .portal-arch-outer,body #noorWelcome .portal-star{animation:none!important}
+body #noorWelcome .portal-arch-outer{transform:none!important}
+@media(max-width:760px){
+ body #noorWelcome{padding:14px 16px 46px!important}
+ body #noorWelcome .welcome-layout{max-height:100%!important;overflow:hidden!important;gap:4px!important}
+ body #noorWelcome .welcome-portal-stage{height:min(33vh,290px)!important;min-height:0!important;max-height:290px!important}
+ body #noorWelcome .welcome-card{padding:6px 0 8px!important}
+ body #noorWelcome .welcome-card h1{margin:8px 0 4px!important}
+ body #noorWelcome .welcome-actions{margin-top:14px!important}
+}
+@media(max-height:700px){
+ body #noorWelcome .welcome-portal-stage{height:min(30vh,250px)!important;max-height:250px!important}
+ body #noorWelcome .welcome-card h1{font-size:clamp(38px,11.5vw,54px)!important}
+}
