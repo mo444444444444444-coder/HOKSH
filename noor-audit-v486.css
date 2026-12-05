@@ -52,3 +52,5 @@ img.noor-img-fail{object-fit:cover;border:1px solid #c8a24a55;border-radius:14px
 #muteBtn{color:#eaf2ea!important}
 #muteBtn svg{display:block;margin:auto}
 #muteBtn,#muteBtn *{-webkit-text-fill-color:currentColor!important}
+#muteBtn{color:#0f3a2b!important;background:#eef3ee!important;border:1px solid #b9c9bb!important}
+#muteBtn svg{width:22px!important;height:22px!important}
