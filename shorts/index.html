@@ -53,7 +53,6 @@ body{background:#050f0c;color:#fff;font-family:"Cairo",sans-serif;overflow:hidde
 <div class="counter" id="counter" hidden></div>
 <script>
 (function(){
-  var FEED_BASE='https://mo444444444444444-coder.github.io/video-library/feed/';
   // الشورتس ديني فقط: نصيحة/معلومة على الماشي مكانهم مكتبة الفيديو والفيسبوك (توجيه محمد ٣ ديسمبر ٢٠٢٦)
   var SOURCES=[
     {url:'https://mo444444444444444-coder.github.io/video-library/religious/',name:'السلسلة الدينية',cls:'religious'}
@@ -91,14 +90,6 @@ body{background:#050f0c;color:#fff;font-family:"Cairo",sans-serif;overflow:hidde
     observe();
     update(0,true);
   }
-  function loadNextPage(){
-    if(loadedPages>=totalPages)return;
-    var p=loadedPages+1;
-    fetch(FEED_BASE+'feed-'+p+'.json').then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(data){
-      loadedPages=p;
-      data.items.forEach(function(it){items.push({num:it.n,title:it.t,poster:it.p,src:it.v,sec:it.s,cls:it.c});addItem(items[items.length-1],items.length-1);});
-    }).catch(function(){totalPages=loadedPages;});
-  }
   function loadVideo(v,meta){
     if(!v.dataset.src)return;
     if(meta)v.setAttribute('preload','metadata');
@@ -116,7 +107,7 @@ body{background:#050f0c;color:#fff;font-family:"Cairo",sans-serif;overflow:hidde
     }
     if(items[i+1]){var nv=nodes[i+1].querySelector('video');if(nv&&nv.dataset.src)loadVideo(nv,true);}
     counter.textContent=total?((i+1)+' / '+total):((i+1)+' / '+items.length);
-    if(i>=items.length-4)loadNextPage();
+
   }
   function observe(){
     observer=new IntersectionObserver(function(es){
@@ -134,20 +125,30 @@ body{background:#050f0c;color:#fff;font-family:"Cairo",sans-serif;overflow:hidde
     if(e.key==='ArrowDown'||e.key==='PageDown'){if(current+1<items.length)feed.children[current+1].scrollIntoView({behavior:'smooth'});e.preventDefault();}
     if(e.key==='ArrowUp'||e.key==='PageUp'){if(current>0)feed.children[current-1].scrollIntoView({behavior:'smooth'});e.preventDefault();}
   });
-  fetch(FEED_BASE+'feed-1.json').then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(data){
-    if(!data.items||!data.items.length)throw 0;
-    totalPages=data.pages||1;loadedPages=1;total=data.total||data.items.length;
-    items=data.items.map(function(it){return{num:it.n,title:it.t,poster:it.p,src:it.v,sec:it.s,cls:it.c};});
-    build();
-  }).catch(function(){
-    return Promise.all(SOURCES.map(function(s){
-      return fetch(s.url).then(function(r){if(!r.ok)throw 0;return r.text();}).then(function(t){return parse(t,s);});
-    })).then(function(lists){
-      items=[].concat.apply([],lists);
-      if(!items.length)throw 0;
-      items.sort(function(a,b){return b.num-a.num;});
-      build();
+  // المصدر الوحيد: صفحة السلسلة الدينية نفسها. أي حلقة تُنشر هناك تظهر هنا تلقائيًا بدون لمس الكود.
+  var CACHE_KEY='noor-shorts-religious-v1';
+  function parseLive(html,meta){
+    var doc=new DOMParser().parseFromString(html,'text/html'),out=[];
+    Array.prototype.forEach.call(doc.querySelectorAll('.ep'),function(ep){
+      var h=ep.querySelector('h2'),num=ep.querySelector('.num'),v=ep.querySelector('figure.v video')||ep.querySelector('video[src*="vertical"]');
+      if(!h||!num||!v)return;
+      var n=parseInt((num.textContent.match(/\d+/)||[0])[0],10);
+      var title=h.textContent.replace(num.textContent,'').trim();
+      var src=new URL(v.getAttribute('src'),meta.url).href;
+      var po=v.getAttribute('poster');
+      out.push({num:n,title:title,poster:po?new URL(po,meta.url).href:src.replace(/\.mp4$/,'.jpg'),src:src,sec:meta.name,cls:meta.cls});
     });
+    out.sort(function(a,b){return b.num-a.num;});
+    return out;
+  }
+  function fromCache(){try{return JSON.parse(localStorage.getItem(CACHE_KEY)||'[]');}catch(e){return[];}}
+  var s0=SOURCES[0];
+  fetch(s0.url,{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.text();}).then(function(t){
+    var list=parseLive(t,s0);if(!list.length)throw 0;
+    try{localStorage.setItem(CACHE_KEY,JSON.stringify(list));}catch(e){}
+    return list;
+  }).catch(function(){var c=fromCache();if(!c.length)throw 0;return c;}).then(function(list){
+    items=list;total=list.length;build();
   }).catch(function(){
     document.getElementById('state').innerHTML='<div><b>تعذّر تحميل الفيديوهات الآن</b>تحقّق من الاتصال ثم أعد المحاولة، أو تصفّح مكتبة الفيديو كاملة:<br><a href="https://mo444444444444444-coder.github.io/video-library/">فتح مكتبة الفيديو</a></div>';
   });
