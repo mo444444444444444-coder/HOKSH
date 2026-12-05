@@ -285,5 +285,8 @@
     if (e.key === 'Escape' && sheet && sheet.classList.contains('open')) close();
   });
 
+  if (window.requestIdleCallback) requestIdleCallback(function () { loadText(); }, { timeout: 4000 });
+  else setTimeout(loadText, 2500);
+
   window.NOOR_AYAH_SHEET = { open: open, close: close, saved: function () { return saved.slice(); }, audio: audio, state: state };
 })();

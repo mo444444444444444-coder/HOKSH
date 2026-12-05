@@ -44,7 +44,7 @@
   }
 
   function checksFor(path) {
-    return function (w, d, out) {
+    return async function (w, d, out) {
       base(w, d, out);
       if (path.indexOf('/quran/read') > -1) {
         var ayas = d.querySelectorAll('.aya,.mw');
@@ -57,6 +57,7 @@
         if (target) {
           out.pass.push('ayah targets exist');
           target.click();
+          await new Promise(function (r) { setTimeout(r, 1200); });
           var sheet = d.getElementById('noorAyaSheet');
           if (sheet && sheet.classList.contains('open')) {
             var acts = sheet.querySelectorAll('[data-act]').length;
@@ -87,10 +88,12 @@
       if (/\/adhan\/$/.test(path)) {
         if (d.getElementById('pushBtn')) out.pass.push('push button present');
         else out.fail.push('push button missing');
-        var times = d.querySelectorAll('.trow,.prayer,.ptime,[data-prayer]').length;
-        if (times >= 5) out.pass.push('prayer times: ' + times);
-        else out.fail.push('prayer times: ' + times);
-        if (d.getElementById('adhanType') || d.getElementById('adhanSel') || d.querySelector('select')) out.pass.push('adhan type control');
+        var picks = d.querySelectorAll('.pgrid label').length;
+        if (picks >= 5) out.pass.push('prayer toggles: ' + picks);
+        else out.fail.push('prayer toggles: ' + picks);
+        var hasTime = /\d{1,2}:\d{2}/.test(d.body.innerText);
+        if (hasTime) out.pass.push('prayer times text'); else out.fail.push('no prayer time text');
+        if (d.getElementById('sound')) out.pass.push('adhan type control');
         else out.fail.push('adhan type control missing');
       }
       if (path === '/HOKSH/') {
@@ -100,9 +103,9 @@
         if (hero) out.pass.push('hero present'); else out.fail.push('hero missing');
       }
       if (/\/library\/$/.test(path)) {
-        var cats = d.querySelectorAll('.library-categories,.lib-cat,.category');
-        if (cats.length) out.pass.push('library categories: ' + cats.length);
-        else out.fail.push('library categories missing');
+        var cards = d.querySelectorAll('.grid .card').length;
+        if (cards >= 8) out.pass.push('library cards: ' + cards);
+        else out.fail.push('library cards: ' + cards);
       }
     };
   }
@@ -125,9 +128,9 @@
         clearInterval(iv);
         setTimeout(function () {
           var out = { page: url, pass: [], fail: [], ms: Date.now() - t0 };
-          try { checksFor(new URL(url).pathname)(w, w.document, out); }
-          catch (e) { out.fail.push('exception: ' + e.message); }
-          finish(out);
+          Promise.resolve().then(function(){return checksFor(new URL(url).pathname)(w, w.document, out);})
+            .catch(function (e) { out.fail.push('exception: ' + e.message); })
+            .then(function(){ finish(out); });
         }, 2500);
       }, 200);
     });
