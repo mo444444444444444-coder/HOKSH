@@ -1,0 +1,26 @@
+:root{--gold-text:#7E5C1C}
+/* 1) صور مكسورة: بديل أنيق بدل نص alt الأزرق */
+img.noor-img-fail{object-fit:cover;border:1px solid #c8a24a55;border-radius:14px;background:#0f3a2b}
+/* 2) شورتس: الكابشن لا يقع تحت الأزرار العائمة */
+@media(max-width:820px){
+  .short .overlay{padding-bottom:112px!important}
+  .short .overlay h2{margin:0!important;line-height:1.7!important}
+  .short .hint{bottom:150px!important}
+}
+/* 3) المساعد: التنبيه العلمي فوق الأزرار العائمة */
+@media(max-width:820px){
+  #ai-assistant .ai-chat-shell{padding-bottom:120px!important}
+  #ai-assistant .ai-chat-shell .source-note{padding-bottom:0!important}
+}
+/* 4) تباين المصحف: الذهبي كنص يوصل 4.5:1 */
+.qtop nav a.on,.scard .num,.pfoot .pgnum,.pfoot button.on,.player .now b,.psettings h4,.tafsir .thead b,.bismillah,.ayah-num,.surah-num,.drawer-group>small{color:#7E5C1C!important}
+.qfilters button.on,.psettings button.chip.on{background:#7E5C1C!important;border-color:#7E5C1C!important;color:#fff!important}
+.qtop nav a.on{border-bottom-color:#7E5C1C!important}
+/* 5) أهداف اللمس 44px */
+@media(max-width:820px){
+  .qpage button,.qpage select,.qpage .btn,.pfoot button,.pfoot .pgnum,.qfilters button,.qthemes button,.psettings button,.scard .num{min-width:44px!important;min-height:44px!important}
+  #library button,#library select{min-height:44px!important}
+}
+/* 6) أيقونات الهيدر أوضح */
+.topbar .icon-btn,.topbar .menu-btn,.top-actions button{color:#123c2e!important}
+.topbar .icon-btn svg,.top-actions button svg{stroke:#123c2e!important}
