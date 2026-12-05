@@ -129,3 +129,14 @@ body #community .login-visual-copy .eyebrow{color:#F5DBA0!important;-webkit-text
 body #community .ask-guidance-band h2{color:#FFF1DC!important;-webkit-text-fill-color:#FFF1DC!important}
 body #community .ask-guidance-band p{color:#F2EEE3!important;-webkit-text-fill-color:#F2EEE3!important}
 body #community .ask-guidance-band small{color:#F0D5A6!important;-webkit-text-fill-color:#F0D5A6!important}
+
+/* 29) روابط تنقل صفحة القرآن: مساحة لمس 44px على الأقل */
+body .qtop nav{flex-wrap:wrap!important}
+body .qtop nav a{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:44px!important;padding:0 10px!important;border-radius:10px!important}
+
+/* 30) أزرار كروت المكتبة (طولي/عرضي/تحميل): مساحة لمس 44px */
+body .acts .btn{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:44px!important;padding:0 14px!important}
+
+/* 31) صفحة الدخول: مسافة تحت المحتوى + سطر الحالة مايجيش تحت الأزرار العائمة */
+body #community{padding-bottom:110px!important}
+body #community .login-auth-state{padding-inline:58px!important}
