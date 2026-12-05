@@ -29,7 +29,7 @@ Deno.serve(async (req) => {
     for (let t = 0; t < 2; t++) {
       const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
         method: "POST", headers: { "Content-Type": "application/json", "x-goog-api-key": key },
-        body: JSON.stringify({ systemInstruction: { parts: [{ text: SYSTEM }] }, contents: msgs, generationConfig: { temperature: 0.3, maxOutputTokens: 1500 } }) });
+        body: JSON.stringify({ systemInstruction: { parts: [{ text: SYSTEM }] }, contents: msgs, generationConfig: { temperature: 0.3, maxOutputTokens: 4096 } }) });
       if (r.ok) {
         const d = await r.json();
         const reply = d?.candidates?.[0]?.content?.parts?.map((p: { text?: string }) => p.text).join("") ?? "";
