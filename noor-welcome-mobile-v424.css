@@ -1,0 +1,23 @@
+/* v424: شاشة الترحيب/الدخول ثابتة على قد الشاشة على الموبايل مع safe-area */
+@media (max-width:760px){
+  .noor-welcome{
+    position:fixed;inset:0;height:100dvh;max-height:100dvh;min-height:100dvh;
+    overflow:hidden;place-items:center;
+    padding:calc(10px + env(safe-area-inset-top,0px)) 14px calc(10px + env(safe-area-inset-bottom,0px));
+  }
+  .noor-welcome .welcome-layout{max-height:100%;overflow:hidden;gap:2px;align-content:center}
+  .noor-welcome .welcome-moon-stage,
+  .noor-welcome .welcome-lamp-stage{min-height:150px;max-height:26dvh}
+  .noor-welcome .welcome-portal-photo-wrap,.noor-welcome .portal-photo-wrap{max-height:26dvh}
+  .noor-welcome .welcome-card{padding:16px 16px 18px;border-radius:20px}
+  .noor-welcome .welcome-card h1{font-size:36px;margin:4px 0 6px}
+  .noor-welcome .welcome-emblem{display:none}
+  .noor-welcome .welcome-kicker{font-size:12px}
+  .noor-welcome .welcome-card p{font-size:12.5px;line-height:1.7;margin-bottom:12px;
+    display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .noor-welcome .welcome-actions{gap:8px}
+  .noor-welcome .welcome-start,.noor-welcome .welcome-login{min-height:50px;font-size:15px}
+  .noor-welcome .welcome-note{font-size:11px;margin-top:8px}
+  .noor-welcome .welcome-bottom{position:static;margin-top:6px;font-size:11px;padding-bottom:0}
+  .noor-welcome .portal-caption,.noor-welcome .portal-inscription{display:none}
+}
