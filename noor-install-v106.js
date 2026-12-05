@@ -59,6 +59,10 @@
         '<div class="it-arrow" aria-hidden="true">⌄</div>' +
       '</div>';
     document.body.appendChild(d);
+    const imp2 = (el, o) => { if (!el) return; Object.keys(o).forEach(k => el.style.setProperty(k, o[k], 'important')); };
+    imp2(d.querySelector('.it-t'), { 'color': '#fff8e8', '-webkit-text-fill-color': '#fff8e8', 'font-size': '17px', 'line-height': '1.55', 'display': 'block' });
+    imp2(d.querySelector('.it-s'), { 'color': '#d7e8df', '-webkit-text-fill-color': '#d7e8df', 'font-size': '12.5px', 'line-height': '1.8', 'display': 'block', 'margin-top': '7px' });
+    d.querySelectorAll('.it-steps li').forEach(li => imp2(li, { 'color': '#eaf3ee', '-webkit-text-fill-color': '#eaf3ee', 'font-size': '13.5px', 'line-height': '1.8' }));
     d.querySelector('.it-ok').addEventListener('click', () => d.remove());
     try { localStorage.setItem(K_IOS, '1'); } catch (e) {}
   }
