@@ -1,0 +1,82 @@
+/* v440 — قارئ المصحف على الموبايل: شريط علوي رفيع، صفحة تملأ الشاشة، مشغل واحد تحت، ولوحة إعدادات */
+html.noor-r440{--r440-bar:56px}
+html.noor-r440 body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+html.noor-r440 header.qtop{position:fixed;top:0;right:0;left:0;z-index:60;height:var(--r440-bar);
+  display:flex;align-items:center;gap:8px;padding:0 10px;margin:0;background:rgba(12,32,25,.96);
+  border-bottom:1px solid rgba(201,164,86,.28);backdrop-filter:blur(10px)}
+html.noor-r440 header.qtop .brand{display:none}
+html.noor-r440 header.qtop nav{display:none}
+html.noor-r440 header.qtop .qthemes{display:none}
+html.noor-r440 .mushaf-bar{display:none}
+html.noor-r440 #surahInfo{font-size:13.5px;line-height:1.35;display:block}
+html.noor-r440 #surahInfo small{display:block;font-size:10.5px;opacity:.72;font-weight:400}
+html.noor-r440 .qprogress{position:fixed;top:var(--r440-bar);right:0;left:0;z-index:61;height:2px}
+html.noor-r440 .page-frame{margin:0;padding:calc(var(--r440-bar) + 12px) 6px 8px;border:0;background:none;box-shadow:none}
+html.noor-r440 .qpage{min-height:calc(100dvh - var(--r440-bar) - 130px)}
+html.noor-r440 .pfoot{padding:6px 4px 2px}
+html.noor-r440 .player{position:fixed;right:0;left:0;bottom:0;z-index:70;margin:0;
+  padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));gap:8px;display:flex;align-items:center;
+  background:rgba(10,28,22,.97);border-top:1px solid rgba(201,164,86,.3);backdrop-filter:blur(10px)}
+html.noor-r440 .player .now{flex:1 1 auto;font-size:11.5px;line-height:1.45;overflow:hidden}
+html.noor-r440 .player select{display:none}
+html.noor-r440 .player #setBtn{display:none}
+html.noor-r440 .psettings{position:fixed;right:0;left:0;bottom:0;z-index:80;max-height:82dvh;overflow:auto;
+  border-radius:18px 18px 0 0;padding:16px 14px calc(20px + env(safe-area-inset-bottom,0px))}
+/* الشريط العلوي المبني بالجافاسكربت */
+.r440-top{display:flex;align-items:center;gap:6px;width:100%}
+.r440-top .r440-back,.r440-top .r440-btn{display:flex;align-items:center;justify-content:center;
+  width:38px;height:38px;border-radius:11px;border:1px solid rgba(201,164,86,.35);background:rgba(255,255,255,.05);
+  color:#f3e6c8;font-size:16px;cursor:pointer;flex:0 0 auto;text-decoration:none}
+.r440-top .r440-title{flex:1 1 auto;min-width:0;text-align:center;font-size:13.5px;font-weight:700;color:#f6ecd2;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.r440-top .r440-title small{display:block;font-size:11px;font-weight:400;opacity:.75}
+/* لوحة الإعدادات */
+#r440Sheet{position:fixed;inset:0;z-index:95;display:none}
+#r440Sheet.open{display:block}
+#r440Sheet .r440-veil{position:absolute;inset:0;background:rgba(0,0,0,.55)}
+#r440Sheet .r440-panel{position:absolute;right:0;left:0;bottom:0;max-height:88dvh;overflow:auto;
+  background:#0f2a20;color:#f2e7cc;border-radius:20px 20px 0 0;border-top:1px solid rgba(201,164,86,.45);
+  padding:14px 14px calc(22px + env(safe-area-inset-bottom,0px));direction:rtl;
+  font-family:"Cairo","Noto Naskh Arabic",sans-serif;transform:translateY(0);animation:r440up .28s ease}
+@keyframes r440up{from{transform:translateY(14px);opacity:.4}to{transform:translateY(0);opacity:1}}
+#r440Sheet .r440-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+#r440Sheet .r440-head b{font-size:15px}
+#r440Sheet .r440-x{width:34px;height:34px;border-radius:10px;border:1px solid rgba(201,164,86,.4);
+  background:none;color:#f3e6c8;font-size:16px;cursor:pointer}
+#r440Sheet .r440-sec{border-top:1px solid rgba(201,164,86,.18);padding:10px 0 4px}
+#r440Sheet .r440-sec:first-of-type{border-top:0}
+#r440Sheet .r440-lbl{font-size:12px;color:#a9c2b5;margin-bottom:6px}
+#r440Sheet .r440-sec .qthemes{display:flex;gap:6px;flex-wrap:wrap}
+#r440Sheet .r440-sec nav{display:flex;gap:6px;flex-wrap:wrap}
+#r440Sheet .r440-sec nav a{flex:1 1 30%;text-align:center;padding:9px 6px;border-radius:10px;
+  border:1px solid rgba(201,164,86,.3);color:#f3e6c8;text-decoration:none;font-size:12.5px}
+#r440Sheet .r440-sec .navb{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+#r440Sheet .r440-sec .navb button,#r440Sheet .r440-sec .navb input{min-height:40px}
+#r440Sheet .r440-sec .navb input{width:74px;text-align:center}
+#r440Sheet .r440-sec select{width:100%;min-height:42px;border-radius:10px;padding:0 8px;
+  background:#0b211a;color:#f2e7cc;border:1px solid rgba(201,164,86,.35);font-family:inherit}
+#r440Sheet .r440-sec .psettings{position:static;max-height:none;border-radius:0;padding:0;background:none;box-shadow:none}
+/* لوحة الآية (ضغطة طويلة) */
+#r440Aya{position:fixed;inset:0;z-index:96;display:none}
+#r440Aya.open{display:block}
+#r440Aya .r440-veil{position:absolute;inset:0;background:rgba(0,0,0,.5)}
+#r440Aya .r440-panel{position:absolute;right:0;left:0;bottom:0;background:#0f2a20;color:#f2e7cc;
+  border-radius:20px 20px 0 0;border-top:1px solid rgba(201,164,86,.45);
+  padding:12px 12px calc(18px + env(safe-area-inset-bottom,0px));direction:rtl;
+  font-family:"Cairo","Noto Naskh Arabic",sans-serif}
+#r440Aya .r440-aya-txt{font-size:14px;line-height:1.9;max-height:22dvh;overflow:auto;padding:6px 2px 10px;
+  border-bottom:1px solid rgba(201,164,86,.2);margin-bottom:10px;font-family:"Noto Naskh Arabic",serif}
+#r440Aya .r440-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#r440Aya .r440-grid button{min-height:56px;border-radius:13px;border:1px solid rgba(201,164,86,.35);
+  background:rgba(255,255,255,.05);color:#f3e6c8;font-family:inherit;font-size:12.5px;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+#r440Aya .r440-grid button span{font-size:17px}
+#r440Toast{position:fixed;bottom:calc(84px + env(safe-area-inset-bottom,0px));right:50%;transform:translateX(50%);
+  z-index:120;background:#173d30;color:#f6ecd2;border:1px solid rgba(201,164,86,.5);border-radius:12px;
+  padding:9px 14px;font-size:12.5px;font-family:"Cairo",sans-serif;opacity:0;transition:opacity .25s ease;pointer-events:none}
+#r440Toast.show{opacity:1}
+html.noor-r440 .aya.on-play{background:rgba(201,164,86,.22);border-radius:6px;box-shadow:0 0 0 2px rgba(201,164,86,.35)}
+html.noor-r440.fullscreen header.qtop,html.noor-r440.fullscreen .mushaf-bar,
+html.noor-r440.fullscreen .player,html.noor-r440.fullscreen .qprogress{display:none}
+html.noor-r440.fullscreen .page-frame{padding-top:10px}
+html.noor-r440.fullscreen body{padding-bottom:0}
