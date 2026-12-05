@@ -58,6 +58,7 @@ body{background:#050f0c;color:#fff;font-family:"Cairo",sans-serif;overflow:hidde
   var SOURCES=[
     {url:'https://mo444444444444444-coder.github.io/video-library/religious/',name:'السلسلة الدينية',cls:'religious'}
   ];
+  var PINNED=[{num:1,title:'قصة الهدهد وسليمان',poster:'',src:'https://github.com/mo444444444444444-coder/video-media/releases/download/shorts/shorts-q001.mp4',sec:'شورتس',cls:'religious',badge:'جديد'},{num:2,title:'سيدنا يونس في بطن الحوت',poster:'',src:'https://github.com/mo444444444444444-coder/video-media/releases/download/shorts/shorts-q002.mp4',sec:'شورتس',cls:'religious',badge:'جديد'},{num:3,title:'الرجل الذي سقى الكلب',poster:'',src:'https://github.com/mo444444444444444-coder/video-media/releases/download/shorts/shorts-s001.mp4',sec:'شورتس',cls:'religious',badge:'جديد'},{num:4,title:'ابتسامتك صدقة',poster:'',src:'https://github.com/mo444444444444444-coder/video-media/releases/download/shorts/shorts-s003.mp4',sec:'شورتس',cls:'religious',badge:'جديد'},{num:5,title:'إن مع العسر يسرا',poster:'',src:'https://github.com/mo444444444444444-coder/video-media/releases/download/shorts/shorts-h003.mp4',sec:'شورتس',cls:'religious',badge:'جديد'}];
   var feed=document.getElementById('feed'),counter=document.getElementById('counter'),muteBtn=document.getElementById('muteBtn');
   var muted=true,items=[],observer=null,current=-1;
   var totalPages=1,loadedPages=0,total=0;
@@ -75,10 +76,10 @@ body{background:#050f0c;color:#fff;font-family:"Cairo",sans-serif;overflow:hidde
     d.className='short';d.dataset.i=i;
     var v=document.createElement('video');
     v.setAttribute('playsinline','');v.setAttribute('preload','none');v.muted=muted;
-    v.setAttribute('poster',it.poster);v.dataset.src=it.src;v.loop=true;v.controls=false;
+    if(it.poster)v.setAttribute('poster',it.poster);v.dataset.src=it.src;v.loop=true;v.controls=false;
     d.appendChild(v);
     var o=document.createElement('div');o.className='overlay';
-    o.innerHTML='<span class="badge '+it.cls+'">'+it.sec+' · حلقة '+it.num+'</span><h2>'+it.title+'</h2>';
+    o.innerHTML='<span class="badge '+it.cls+'">'+(it.badge?it.sec+' · '+it.badge:it.sec+' · حلقة '+it.num)+'</span><h2>'+it.title+'</h2>';
     d.appendChild(o);
     if(i===0){var h=document.createElement('div');h.className='hint';h.textContent='اسحب لأعلى أو لأسفل للتنقل';d.appendChild(h);}
     feed.appendChild(d);
@@ -151,7 +152,7 @@ body{background:#050f0c;color:#fff;font-family:"Cairo",sans-serif;overflow:hidde
     try{localStorage.setItem(CACHE_KEY,JSON.stringify(list));}catch(e){}
     return list;
   }).catch(function(){var c=fromCache();if(!c.length)throw 0;return c;}).then(function(list){
-    items=list;total=list.length;build();
+    items=PINNED.concat(list.filter(function(x){return !x.badge;}));total=items.length;build();
   }).catch(function(){
     document.getElementById('state').innerHTML='<div><b>تعذّر تحميل الفيديوهات الآن</b>تحقّق من الاتصال ثم أعد المحاولة، أو تصفّح مكتبة الفيديو كاملة:<br><a href="https://mo444444444444444-coder.github.io/video-library/">فتح مكتبة الفيديو</a></div>';
   });
