@@ -86,7 +86,23 @@
     });
   }
 
+  // حدود الأداء: أي نشر يتعداها يفشل في البوابة
+  var MAX_LOAD_MS = 6000, MAX_REQUESTS = 420;
+
+  function perf(w, out) {
+    try {
+      var nav = (w.performance.getEntriesByType('navigation') || [])[0] || {};
+      var loadMs = Math.round(nav.loadEventEnd || nav.duration || 0);
+      if (loadMs > 0 && loadMs <= MAX_LOAD_MS) out.pass.push('load ' + loadMs + 'ms');
+      else out.fail.push('load slow: ' + loadMs + 'ms > ' + MAX_LOAD_MS);
+      var n = w.performance.getEntriesByType('resource').length;
+      if (n <= MAX_REQUESTS) out.pass.push('requests ' + n);
+      else out.fail.push('too many requests: ' + n + ' > ' + MAX_REQUESTS);
+    } catch (e) { out.fail.push('perf exception: ' + e.message); }
+  }
+
   function base(w, d, out) {
+    perf(w, out);
     var sw = d.documentElement.scrollWidth, vw = w.innerWidth;
     if (sw <= vw + 2) out.pass.push('no horizontal scroll');
     else out.fail.push('horizontal scroll ' + sw + ' > ' + vw);
