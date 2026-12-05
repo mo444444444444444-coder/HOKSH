@@ -6,7 +6,19 @@
     if (!home) return true;
     return home.classList.contains('active') || home.classList.contains('page-active');
   }
-  function sync(){ document.body.classList.toggle('noor-is-home', isHome()); }
+  function sync(){
+    document.body.classList.toggle('noor-is-home', isHome());
+    forcePad();
+  }
+  function forcePad(){
+    if (!window.matchMedia('(max-width:820px)').matches) return;
+    document.querySelectorAll('.page').forEach(function(p){
+      p.style.setProperty('padding-left','0','important');
+      p.style.setProperty('padding-right','0','important');
+    });
+    var app=document.getElementById('app');
+    if (app) { app.style.setProperty('padding-left','12px','important'); app.style.setProperty('padding-right','12px','important'); }
+  }
   function headActions(){
     if (!window.matchMedia('(max-width:820px)').matches) return;
     var head = document.querySelector('#ai-assistant .page-head');
