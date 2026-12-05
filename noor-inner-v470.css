@@ -134,3 +134,10 @@
   }
   .noor-load-more:active{background:#1d5a49 !important}
 }
+
+/* ===== v482: تنبيهات PWA (أوفلاين + تحديث) ===== */
+.noor-net-banner{position:fixed;left:0;right:0;bottom:0;z-index:4000;background:#8a5a12;color:#fff7e6;font:600 13px/1.5 Cairo,sans-serif;text-align:center;padding:9px 14px}
+.noor-update-banner{position:fixed;left:12px;right:12px;bottom:74px;z-index:4001;display:flex;align-items:center;gap:8px;background:#0d2a22;color:#f5ecd2;border:1px solid #1d5a49;border-radius:14px;padding:10px 12px;font:600 13px/1.4 Cairo,sans-serif;box-shadow:0 10px 26px rgba(0,0,0,.28)}
+.noor-update-banner>span{flex:1;min-width:0}
+.noor-update-banner>button{flex:0 0 auto;min-height:36px;padding:0 14px;border-radius:10px;border:0;background:#d9b86c;color:#241a06;font:700 13px Cairo,sans-serif;cursor:pointer}
+.noor-update-banner>button.noor-update-x{background:transparent;color:#cfe0d6;font-size:18px;padding:0 6px;min-height:36px}

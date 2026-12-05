@@ -12,6 +12,7 @@
     fixAccountBtn();
   topNav();
   paginateLibrary();
+  pwaNotices();
     topNav();
     paginateLibrary();
   }
@@ -24,6 +25,37 @@
   }
 
 
+
+  function pwaNotices(){
+    var net=document.getElementById('noorNetBanner');
+    function paintNet(){
+      if(navigator.onLine){ var b=document.getElementById('noorNetBanner'); if(b) b.parentNode.removeChild(b); return; }
+      if(document.getElementById('noorNetBanner')) return;
+      var d=document.createElement('div');
+      d.id='noorNetBanner'; d.className='noor-net-banner';
+      d.textContent='لا يوجد اتصال بالإنترنت — الصفحات المحفوظة تعمل';
+      document.body.appendChild(d);
+    }
+    window.addEventListener('online',paintNet);
+    window.addEventListener('offline',paintNet);
+    paintNet();
+    if(!('serviceWorker' in navigator)) return;
+    var hadController=!!navigator.serviceWorker.controller;
+    navigator.serviceWorker.addEventListener('controllerchange',function(){
+      if(!hadController) return;
+      if(document.getElementById('noorUpdateBanner')) return;
+      var d=document.createElement('div');
+      d.id='noorUpdateBanner'; d.className='noor-update-banner';
+      var t=document.createElement('span'); t.textContent='فيه تحديث جديد للموقع';
+      var b=document.createElement('button'); b.type='button'; b.textContent='تحديث';
+      b.addEventListener('click',function(){ location.reload(); });
+      var x=document.createElement('button'); x.type='button'; x.className='noor-update-x'; x.textContent='×';
+      x.setAttribute('aria-label','إغلاق');
+      x.addEventListener('click',function(){ if(d.parentNode) d.parentNode.removeChild(d); });
+      d.appendChild(t); d.appendChild(b); d.appendChild(x);
+      document.body.appendChild(d);
+    });
+  }
   function paginateLibrary(){
     var grid=document.querySelector('#library .content-grid');
     if(!grid || grid.getAttribute('data-noor-paged')) return;
