@@ -41,7 +41,7 @@
 
 <link rel="stylesheet" href="noor-install-v430.css?v=432">
 <link rel="stylesheet" href="./noor-inner-v470.css?v=484">
-<link rel="stylesheet" href="https://mo444444444444444-coder.github.io/HOKSH/noor-audit-v486.css?v=517">
+<link rel="stylesheet" href="https://mo444444444444444-coder.github.io/HOKSH/noor-audit-v486.css?v=518">
 <style id="noorBootCSS">
 html.noor-booting{background:#0b241c}
 html.noor-booting #noorWelcome{display:none!important}
@@ -277,6 +277,17 @@ function build(){
 }
 function init(){build();var n=0,iv=setInterval(function(){build();if(++n>40||document.querySelector('.noor-cats-row'))clearInterval(iv);},1500);}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();</script>
+<script>(function(){
+var lastY=window.scrollY||0,tick=false,cls="noor-fab-down";
+function apply(){
+ tick=false;var y=window.scrollY||0,d=y-lastY;
+ if(Math.abs(d)<10)return;
+ lastY=y;
+ var down=d>0&&y>200;
+ if(document.body.classList.contains(cls)!==down)document.body.classList.toggle(cls,down);
+}
+window.addEventListener("scroll",function(){if(!tick){tick=true;requestAnimationFrame(apply)}},{passive:true});
 })();</script>
 </body></html>
     

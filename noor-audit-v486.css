@@ -166,11 +166,11 @@ body #noorWelcome .portal-arch-outer{transform:none!important}
 }
 
 /* 36) شرائح الأقسام: سطر واحد رفيع + زر «كل الأقسام» + راحة قراءة الدرس */
-body .noor-cats-row{display:flex;align-items:center;gap:8px;margin:0 0 10px;position:sticky;top:64px;z-index:60;background:#fbf7ee;padding:2px 0}
-body .noor-cats-row .library-categories{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;gap:8px!important;flex:1 1 auto!important;min-width:0!important;height:38px!important;max-height:38px!important;overflow-x:auto!important;overflow-y:hidden!important;-webkit-overflow-scrolling:touch!important;scroll-snap-type:x proximity!important;scrollbar-width:none!important;-ms-overflow-style:none!important;padding:0 2px!important;margin:0!important}
+body .noor-cats-row{display:flex;align-items:center;gap:8px;margin:0 0 10px;position:sticky;top:64px;z-index:60;background:#fbf7ee;padding:2px 10px}
+body .noor-cats-row .library-categories{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;gap:8px!important;flex:1 1 auto!important;min-width:0!important;height:38px!important;max-height:38px!important;overflow-x:auto!important;overflow-y:hidden!important;-webkit-overflow-scrolling:touch!important;scroll-snap-type:x proximity!important;scrollbar-width:none!important;-ms-overflow-style:none!important;padding:0 12px!important;margin:0!important;scroll-padding-inline:12px!important}
 body .noor-cats-row .library-categories::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
 body .noor-cats-row .library-category-chip{flex:0 0 auto!important;white-space:nowrap!important;height:34px!important;min-height:34px!important;padding:0 14px!important;font-size:12px!important;display:inline-flex!important;align-items:center!important;scroll-snap-align:center!important;border-radius:30px!important;line-height:1!important}
-body .noor-cats-all{flex:0 0 auto;height:34px!important;min-height:34px!important;padding:0 12px!important;border-radius:30px!important;border:1px solid #164b39!important;background:#164b39!important;color:#fff5df!important;-webkit-text-fill-color:#fff5df!important;font:700 12px "Cairo",sans-serif!important;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center}
+body .noor-cats-all{flex:0 0 auto;height:34px!important;min-height:34px!important;padding:0 12px 0 11px!important;border-radius:30px!important;border:1px dashed #164b39!important;background:#fbf7ee!important;color:#164b39!important;-webkit-text-fill-color:#164b39!important;font:700 11.5px "Cairo",sans-serif!important;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:6px}body .noor-cats-all:before{content:"\25A6";font-size:13px;line-height:1;color:#8a6a2c;-webkit-text-fill-color:#8a6a2c}body .noor-cats-all:active{background:#eef3ec!important}
 body .noor-cats-sheet{position:fixed;inset:0;z-index:9000;display:none}
 body .noor-cats-sheet.open{display:block}
 body .noor-cats-sheet .ncs-backdrop{position:absolute;inset:0;background:#0b241cb3}
@@ -184,3 +184,9 @@ body #lessonReader{padding:18px 16px 26px!important}
 body #lessonReader p,body #lessonReader li{font-size:17.5px!important;line-height:1.95!important;color:#1b3a2f!important;max-width:34em}
 body #lessonReader h2,body #lessonReader h3{line-height:1.6!important}
 @media(max-width:400px){body #lessonReader p,body #lessonReader li{font-size:17px!important}}
+
+/* 37) الزراير العايمة: تختفي وقت النزول وترجع وقت الطلوع (v518) */
+body .noor-help-dock,body .noor-back-top,body #npComfort{transition:opacity .22s ease,transform .22s ease}
+body.noor-fab-down .noor-help-dock,body.noor-fab-down .noor-back-top,body.noor-fab-down #npComfort{opacity:0!important;transform:translateY(16px)!important;pointer-events:none!important;visibility:hidden!important}
+body.noor-fab-down #lessonReader{padding-bottom:24px!important}
+body #lessonReader{padding-bottom:96px!important}

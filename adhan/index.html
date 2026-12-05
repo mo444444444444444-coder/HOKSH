@@ -44,6 +44,30 @@ button.b.alt{background:transparent;color:var(--gold2);border:1px solid var(--go
 .note{font-size:12.5px;color:var(--mut);line-height:1.7;margin:8px 0 0}
 .stat{font-size:12.5px;text-align:center;color:var(--mut);margin:6px 0 14px;min-height:18px}
 .stat.off{color:var(--gold2)}
+
+/* ==== شاشة الأذان الكاملة + مفاتيح الصلوات (v107) ==== */
+.pgrid{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}
+.pgrid label{display:flex;align-items:center;gap:8px;margin:0;padding:10px 14px;border-radius:30px;border:1px solid var(--line);background:#0a3326;color:var(--ink);font-size:15px;font-weight:700;cursor:pointer}
+.pgrid label.on{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1b1503;border-color:transparent}
+.pgrid input{width:18px;height:18px;accent-color:var(--gold);margin:0}
+.afull{position:fixed;inset:0;z-index:99999;display:none;place-items:center;padding:24px;background:radial-gradient(120% 80% at 50% 0%,#17805f 0,#0b3d2e 55%,#051c15 100%)}
+.afull.on{display:grid;animation:afIn .28s ease-out both}
+@keyframes afIn{from{opacity:0;transform:scale(.98)}to{opacity:1;transform:none}}
+.afull-in{text-align:center;max-width:420px;width:100%}
+.afull-ring{width:132px;height:132px;margin:0 auto 18px;border-radius:50%;display:grid;place-items:center;border:2px solid rgba(212,168,75,.5);background:rgba(212,168,75,.1);box-shadow:0 0 0 0 rgba(212,168,75,.45);animation:afPulse 2.4s ease-out infinite}
+.afull-ring span{font-size:52px;color:var(--gold2);line-height:1}
+@keyframes afPulse{0%{box-shadow:0 0 0 0 rgba(212,168,75,.45)}70%{box-shadow:0 0 0 26px rgba(212,168,75,0)}100%{box-shadow:0 0 0 0 rgba(212,168,75,0)}}
+.afull-lbl{font-size:15px;color:var(--mut);letter-spacing:.5px}
+.afull-name{font-family:Amiri,serif;font-size:52px;font-weight:700;color:var(--gold2);line-height:1.15;margin:6px 0 2px}
+.afull-city{font-size:15px;color:var(--ink);opacity:.85}
+.afull-time{font-size:22px;font-weight:800;color:#fff;margin-top:8px;font-variant-numeric:tabular-nums}
+.afull-btns{display:flex;justify-content:center;gap:26px;margin-top:34px}
+.afull-btn{width:62px;height:62px;border-radius:50%;border:0;display:grid;place-items:center;font-size:24px;cursor:pointer;background:rgba(255,255,255,.14);color:#fff;box-shadow:0 6px 20px rgba(0,0,0,.28)}
+.afull-btn b{position:absolute;margin-top:86px;font:700 12px Cairo,sans-serif;color:var(--mut)}
+.afull-btn.stop{background:linear-gradient(180deg,#f0d58a,#d4a84b);color:#1b1503}
+.afull-btn:active{transform:scale(.94)}
+.afull-hint{margin-top:44px;font-size:12.5px;color:var(--mut);line-height:1.7}
+@media (prefers-reduced-motion:reduce){.afull-ring{animation:none}.afull.on{animation:none}}
 </style>
 </head>
 <body>
@@ -79,8 +103,29 @@ button.b.alt{background:transparent;color:var(--gold2);border:1px solid var(--go
   <select id="lead"><option value="0">وقت الأذان</option><option value="5">5 دقائق</option><option value="10" selected>10 دقائق</option><option value="15">15 دقيقة</option><option value="30">30 دقيقة</option></select>
   <p class="note">يصلك التنبيه والصفحة مفتوحة أو في الخلفية على جهازك. المتصفح لا يسمح بتنبيه والصفحة مغلقة تمامًا.</p>
  </section>
+ <section class="panel">
+  <h2>شاشة الأذان والصلاة اللي عايز تتنبه لها</h2>
+  <div class="pgrid" id="pgrid" aria-label="اختر الصلوات"></div>
+  <div class="sw" style="margin-top:14px"><span>ملخص المواقيت اليومي</span><input type="checkbox" id="digest"></div>
+  <p class="note">لما وقت الصلاة يجي، تظهر شاشة أذان كاملة بأزرار كبيرة، والموبايل بيعاملها كتشغيل صوتي فمفاتيح الصوت بتكتمها. التنبيه بيشتغل والصفحة مفتوحة أو في الخلفية.</p>
+  <button class="b alt" id="tryAdhan" type="button">جرّب دلوقتي</button>
+ </section>
  <p class="note" style="text-align:center">المواقيت من خدمة Aladhan وفق الهيئة المصرية العامة للمساحة افتراضيًا. تُحفظ على جهازك فتعمل الصفحة بدون إنترنت.</p>
 </main>
+<div class="afull" id="afull" role="dialog" aria-modal="true" aria-label="الأذان">
+ <div class="afull-in">
+  <div class="afull-ring"><span>☾</span></div>
+  <div class="afull-lbl">حان الآن موعد أذان</div>
+  <div class="afull-name" id="afullName">الفجر</div>
+  <div class="afull-city" id="afullCity">القاهرة</div>
+  <div class="afull-time" id="afullTime">--:--</div>
+  <div class="afull-btns">
+   <button class="afull-btn" id="afullMute" type="button" aria-label="كتم">🔇<b>كتم</b></button>
+   <button class="afull-btn stop" id="afullStop" type="button" aria-label="إيقاف">✕<b>إيقاف</b></button>
+  </div>
+  <div class="afull-hint">مفاتيح الصوت في الموبايل بتكتم الأذان · إيقاف يرجّعك للموقع</div>
+ </div>
+</div>
 <script>
 (function(){
 var NAMES=[["Fajr","الفجر"],["Sunrise","الشروق"],["Dhuhr","الظهر"],["Asr","العصر"],["Maghrib","المغرب"],["Isha","العشاء"]];
@@ -93,6 +138,23 @@ $("city").innerHTML='<option value="">اختر…</option>'+CITIES.map(function(
 $("method").innerHTML=METHODS.map(function(m){return '<option value="'+m[0]+'">'+m[1]+'</option>'}).join("");
 $("method").value=S.method;$("school").value=S.school;$("lead").value=S.lead;$("notif").checked=S.notif&&("Notification" in window)&&Notification.permission==="granted";
 var D=null,tz=null,timer=null,fired={};
+if(!S.prayers)S.prayers={Fajr:true,Dhuhr:true,Asr:true,Maghrib:true,Isha:true};
+if(typeof S.digest!=="boolean")S.digest=true;
+var PKEYS=["Fajr","Dhuhr","Asr","Maghrib","Isha"],PLBL={Fajr:"الفجر",Dhuhr:"الظهر",Asr:"العصر",Maghrib:"المغرب",Isha:"العشاء"};
+function buildPicks(){
+ var box=$("pgrid");if(!box)return;
+ box.innerHTML=PKEYS.map(function(k){return '<label class="'+(S.prayers[k]!==false?"on":"")+'" data-k="'+k+'"><input type="checkbox" '+(S.prayers[k]!==false?"checked":"")+'>'+PLBL[k]+'</label>'}).join("");
+ [].forEach.call(box.querySelectorAll("label"),function(lb){
+  lb.addEventListener("click",function(ev){
+   ev.preventDefault();
+   var k=lb.getAttribute("data-k");var on=!(S.prayers[k]!==false);
+   S.prayers[k]=on;save();
+   lb.classList.toggle("on",on);var inp=lb.querySelector("input");if(inp)inp.checked=on;
+  });
+ });
+}
+buildPicks();
+var dg=$("digest");if(dg){dg.checked=S.digest!==false;dg.onchange=function(){S.digest=!!this.checked;save()}}
 function two(n){return (n<10?"0":"")+n}
 function ddmmyyyy(d){return two(d.getDate())+"-"+two(d.getMonth()+1)+"-"+d.getFullYear()}
 function key(ds){return "adhan.t."+ds+"."+S.lat.toFixed(2)+"."+S.lon.toFixed(2)+"."+S.method+"."+S.school}
@@ -123,6 +185,102 @@ function load(){
   render()}).catch(function(){
   var n=nowIn(tz||"UTC");stat("لا يوجد اتصال ولا مواقيت محفوظة لهذا المكان. اتصل بالإنترنت مرة واحدة.",true)});
 }
+/* ===== شاشة الأذان الكاملة (v107) ===== */
+var afAudio=null,afCtx=null,afTone=null,afOpen=false,afSilent=null;
+function afEl(i){return document.getElementById(i)}
+function afCtxMake(){try{return new (window.AudioContext||window.webkitAudioContext)()}catch(e){return null}}
+function afBell(freq,when,dur,vol){
+ if(!afCtx)return;var o=afCtx.createOscillator(),g=afCtx.createGain();
+ o.type="sine";o.frequency.value=freq;o.connect(g);g.connect(afCtx.destination);
+ var t=afCtx.currentTime+when;
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+0.06);
+ g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+ o.start(t);o.stop(t+dur+0.05);
+}
+function afPlayTone(){
+ afCtx=afCtx||afCtxMake();if(!afCtx)return;
+ try{if(afCtx.state==="suspended")afCtx.resume()}catch(e){}
+ afBell(660,0,1.6,0.16);afBell(880,0.42,1.9,0.13);afBell(1100,0.9,2.4,0.1);
+}
+function afStartMedia(){
+ try{
+  if(!afSilent){afSilent=new Audio();afSilent.loop=true;
+   var b="data:audio/wav;base64,UklGRigAAABXQVZFZm10IBAAAAABAAEAgD4AAAB9AAACABAAZGF0YQQAAAAAAAAA";
+   afSilent.src=b;afSilent.volume=0.001;
+  }
+  var pr=afSilent.play();if(pr&&pr.catch)pr.catch(function(){});
+ }catch(e){}
+ try{
+  if("mediaSession" in navigator){
+   navigator.mediaSession.metadata=new MediaMetadata({title:"أذان "+ (afEl("afullName")?afEl("afullName").textContent:""),artist:"نور الإسلام",album:S.name});
+   navigator.mediaSession.playbackState="playing";
+   navigator.mediaSession.setActionHandler("pause",function(){afHide(true)});
+   navigator.mediaSession.setActionHandler("stop",function(){afHide(true)});
+  }
+ }catch(e){}
+}
+function afStopMedia(){
+ try{if(afSilent){afSilent.pause()}}catch(e){}
+ try{if("mediaSession" in navigator){navigator.mediaSession.playbackState="none";
+  navigator.mediaSession.setActionHandler("pause",null);navigator.mediaSession.setActionHandler("stop",null)}}catch(e){}
+}
+function afShow(name,label,city,time){
+ var w=afEl("afull");if(!w)return;
+ afEl("afullName").textContent=name;
+ afEl("afullCity").textContent=city||S.name;
+ afEl("afullTime").textContent=time||"";
+ if(label)w.querySelector(".afull-lbl").textContent=label;
+ w.classList.add("on");w.setAttribute("aria-hidden","false");
+ document.body.style.overflow="hidden";
+ afOpen=true;afPlayTone();afStartMedia();
+ if(window.navigator&&navigator.vibrate){try{navigator.vibrate([180,120,180])}catch(e){}}
+}
+function afHide(quiet){
+ var w=afEl("afull");if(!w)return;
+ w.classList.remove("on");w.setAttribute("aria-hidden","true");
+ document.body.style.overflow="";afOpen=false;
+ afStopMedia();
+ if(!quiet&&window.navigator&&navigator.vibrate){try{navigator.vibrate(0)}catch(e){}}
+}
+var afWatch=null;
+function afWatchStart(){
+ if(afWatch)return;
+ afWatch=setInterval(function(){if(afOpen)afPlayTone()},9000);
+}
+function afWatchStop(){if(afWatch){clearInterval(afWatch);afWatch=null}}
+var afMuteBtn=afEl("afullMute"),afStopBtn=afEl("afullStop");
+if(afMuteBtn)afMuteBtn.addEventListener("click",function(){afStopMedia();afWatchStop();afMuteBtn.textContent="🔇";var b=afMuteBtn.querySelector("b");if(b)b.textContent="مكتوم"});
+if(afStopBtn)afStopBtn.addEventListener("click",function(){afWatchStop();afHide()});
+var afTry=afEl("tryAdhan");
+if(afTry)afTry.addEventListener("click",function(){afWatchStart();afShow("العشاء","معاينة شاشة الأذان",S.name,"7:00 م")});
+function adhanCheck(prayers,n){
+ if(!prayers)return;
+ for(var i=0;i<prayers.length;i++){
+  var p=prayers[i],id="af"+n.y+"-"+n.mo+"-"+n.d+p.k;
+  if(n.s>=p.s&&n.s<p.s+90&&!fired[id]){
+   fired[id]=1;
+   if(S.prayers[p.k]===false)continue;
+   afWatchStart();
+   afShow(p.n,"حان الآن موعد أذان",S.name,fmt12(p.raw||t2(p.s)));
+  }
+ }
+}
+function t2(s){var h=Math.floor(s/3600),m=Math.floor(s%3600/60);return (h<10?"0":"")+h+":"+(m<10?"0":"")+m}
+function digestCheck(n,day){
+ if(S.digest===false)return;
+ if(!S.notif||!("Notification" in window)||Notification.permission!=="granted")return;
+ if(!D)return;
+ var at=secs(D.a.t.Fajr)+3600,id="dg"+n.y+"-"+n.mo+"-"+n.d;
+ if(n.s>=at&&n.s<at+90&&!fired[id]){
+  fired[id]=1;
+  var body=NAMES.map(function(x){return x[1]+" "+fmt12(D.a.t[x[0]])}).join(" · ");
+  try{
+   if(navigator.serviceWorker&&navigator.serviceWorker.getRegistration){
+    navigator.serviceWorker.getRegistration().then(function(r){if(r)r.showNotification("مواقيت اليوم في "+S.name,{body:body,icon:"../icon.svg",tag:id});else new Notification("مواقيت اليوم في "+S.name,{body:body,icon:"../icon.svg",tag:id})});
+   }else new Notification("مواقيت اليوم في "+S.name,{body:body});
+  }catch(e){}
+ }
+}
 function render(){
  if(!D)return;var n=nowIn(tz),t=D.a.t,i,list=[];
  for(i=0;i<NAMES.length;i++)list.push({k:NAMES[i][0],n:NAMES[i][1],s:secs(t[NAMES[i][0]]),raw:t[NAMES[i][0]]});
@@ -139,6 +297,8 @@ function render(){
  $("cd").textContent=two(h)+":"+two(m)+":"+two(s);
  $("list").innerHTML=list.map(function(x){var c=(x.k===showCur?" cur":"")+(x.k===nxt.k?" nxt":"")+(x.k==="Sunrise"?" sun":"");return '<div class="row'+c+'"><span class="n">'+x.n+'</span><span class="t">'+fmt12(x.raw)+'</span></div>'}).join("");
  notify(prayers,n);
+ adhanCheck(prayers,n);
+ digestCheck(n,n.y+"-"+n.mo+"-"+n.d);
 }
 function notify(prayers,n){
  if(!S.notif||!("Notification" in window)||Notification.permission!=="granted")return;
