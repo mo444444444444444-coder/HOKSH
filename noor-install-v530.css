@@ -1,14 +1,14 @@
 /* 40) تجربة التثبيت (v530): كارت فخم + أوفرلاي آيفون + بانر واتساب */
-body #noorInstallCard{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px 12px;align-items:center;margin:0 0 16px;padding:14px 15px;border-radius:18px;background:linear-gradient(135deg,#0e3f2e,#176a50);color:#f6fbf7;border:1px solid #d4a84b52;box-shadow:0 12px 30px #0e3f2e26;text-align:right;direction:rtl}
-body #noorInstallCard .nic-ic{grid-column:1;grid-row:1;width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:#f0d79a;color:#0e3f2e;font-size:22px;font-weight:800}
+body #noorInstallCard{display:grid;grid-template-columns:36px minmax(0,1fr) auto 26px;gap:0 10px;align-items:center;margin:0 0 12px;padding:10px 12px;border-radius:15px;background:linear-gradient(135deg,#0e3f2e,#176a50);color:#f6fbf7;border:1px solid #d4a84b52;box-shadow:0 8px 20px #0e3f2e26;text-align:right;direction:rtl}
+body #noorInstallCard .nic-ic{grid-column:1;grid-row:1;width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:#f0d79a;color:#0e3f2e;font-size:17px;font-weight:800}
 body #noorInstallCard .nic-tx{grid-column:2;grid-row:1;min-width:0;display:block}
-body #noorInstallCard .nic-tx b{display:block;font-size:15px;color:#fff8e8;-webkit-text-fill-color:#fff8e8;line-height:1.35}
-body #noorInstallCard .nic-tx small{display:block;margin-top:3px;font-size:11.5px;color:#cfe3d8;-webkit-text-fill-color:#cfe3d8;line-height:1.6}
-body #noorInstallCard .nic-go{grid-column:1/-1;grid-row:2;width:100%;border:0;border-radius:12px;padding:11px 16px;background:linear-gradient(180deg,#f7e3ae,#d9b263);color:#123a2c;-webkit-text-fill-color:#123a2c;font:800 13px "Cairo",sans-serif;cursor:pointer;box-shadow:0 6px 16px #0002}
+body #noorInstallCard .nic-tx b{display:block;font-size:13.5px;color:#fff8e8;-webkit-text-fill-color:#fff8e8;line-height:1.4}
+body #noorInstallCard .nic-tx small{display:block;margin-top:1px;font-size:10.5px;color:#cfe3d8;-webkit-text-fill-color:#cfe3d8;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body #noorInstallCard .nic-go{grid-column:3;grid-row:1;width:auto;border:0;border-radius:10px;padding:8px 11px;background:linear-gradient(180deg,#f7e3ae,#d9b263);color:#123a2c;-webkit-text-fill-color:#123a2c;font:800 11.5px "Cairo",sans-serif;cursor:pointer;box-shadow:0 4px 10px #0002;white-space:nowrap}
 body #noorInstallCard .nic-go:active{transform:translateY(1px)}
-body #noorInstallCard .nic-x{grid-column:3;grid-row:1;width:28px;height:28px;border-radius:50%;border:0;background:#ffffff1f;color:#fff;-webkit-text-fill-color:#fff;font-size:15px;line-height:1;cursor:pointer}
-body #noorInstallCard .nic-hint{grid-column:1/-1;grid-row:3;font-size:11.5px;color:#e8d6a6;-webkit-text-fill-color:#e8d6a6;line-height:1.7}
-@media(max-width:400px){body #noorInstallCard{gap:9px 10px;padding:13px}}
+body #noorInstallCard .nic-x{grid-column:4;grid-row:1;width:26px;height:26px;border-radius:50%;border:0;background:#ffffff1f;color:#fff;-webkit-text-fill-color:#fff;font-size:14px;line-height:1;cursor:pointer}
+body #noorInstallCard .nic-hint{grid-column:1/-1;grid-row:2;font-size:11px;color:#e8d6a6;-webkit-text-fill-color:#e8d6a6;line-height:1.7;margin-top:6px}
+@media(max-width:400px){body #noorInstallCard{gap:0 8px;padding:9px 10px}}
 
 body #noorWvBar{position:fixed;left:0;right:0;bottom:0;z-index:2147482000;display:flex;align-items:center;gap:12px;padding:14px 16px calc(14px + env(safe-area-inset-bottom));background:#12302a;border-top:1px solid #d4a84b66;box-shadow:0 -10px 30px #0005;direction:rtl}
 body #noorWvBar .wv-tx{flex:1 1 auto;min-width:0}

@@ -40,6 +40,8 @@
     imp3(b.querySelector('.wv-tx b'), { display: 'block', 'font-size': '14.5px', color: '#fff8e8', '-webkit-text-fill-color': '#fff8e8', 'line-height': '1.5' });
     imp3(b.querySelector('.wv-tx small'), { display: 'block', 'font-size': '12.5px', color: '#e2f0e8', '-webkit-text-fill-color': '#e2f0e8', 'line-height': '1.6', 'margin-top': '2px' });
     imp3(b.querySelector('.wv-copy'), { flex: '0 0 auto', border: '1px solid #d4a84b', background: '#d4a84b', color: '#12302a', '-webkit-text-fill-color': '#12302a', 'font-weight': '800', 'font-size': '12.5px', padding: '10px 12px', 'border-radius': '11px' });
+    const padBar = () => { try { const hh = Math.round(b.getBoundingClientRect().height) + 12; document.body.style.setProperty('padding-bottom', hh + 'px', 'important'); const ap = document.getElementById('app'); if (ap) ap.style.setProperty('padding-bottom', hh + 'px', 'important'); } catch (e) {} };
+    padBar(); addEventListener('resize', padBar); setTimeout(padBar, 400); setTimeout(padBar, 1500);
     b.querySelector('.wv-copy').addEventListener('click', () => {
       const done = () => { const c = b.querySelector('.wv-copy'); c.textContent = 'تم النسخ ✓'; setTimeout(() => c.textContent = 'انسخ اللينك', 2200); };
       const fb = () => { try { const i = document.createElement('input'); i.value = LINK; document.body.appendChild(i); i.select(); document.execCommand('copy'); document.body.removeChild(i); done(); } catch (e) {} };
@@ -81,7 +83,7 @@
     d.id = 'noorInstallCard';
     d.innerHTML =
       '<div class="nic-ic" aria-hidden="true">⤓</div>' +
-      '<div class="nic-tx"><b>ثبّت نور الإسلام على هاتفك</b><small>يفتح أسرع، بدون شريط متصفح، ويعمل بدون إنترنت</small></div>' +
+      '<div class="nic-tx"><b>ثبّت نور الإسلام على هاتفك</b><small>أسرع وبدون شريط متصفح</small></div>' +
       '<button class="nic-go" type="button">تثبيت التطبيق</button>' +
       '<button class="nic-x" type="button" aria-label="إغلاق">×</button>' +
       '<div class="nic-hint" hidden>من قائمة المتصفح: ⋮ ثم «تثبيت التطبيق»</div>';
@@ -94,10 +96,13 @@
       dp = null; d.remove();
     });
     const imp = (el, o) => { if (!el) return; Object.keys(o).forEach(k => el.style.setProperty(k, o[k], 'important')); };
-    imp(d.querySelector('.nic-tx b'), { 'color': '#fff8e8', '-webkit-text-fill-color': '#fff8e8', 'font-size': '15px', 'line-height': '1.5', 'display': 'block' });
-    imp(d.querySelector('.nic-tx small'), { 'color': '#d7e8df', '-webkit-text-fill-color': '#d7e8df', 'font-size': '12px', 'line-height': '1.8', 'display': 'block', 'margin-top': '4px' });
-    imp(d.querySelector('.nic-go'), { 'color': '#123a2c', '-webkit-text-fill-color': '#123a2c', 'background': 'linear-gradient(180deg,#f7e3ae,#d9b263)', 'border': '0' });
-    imp(d.querySelector('.nic-x'), { 'color': '#ffffff', '-webkit-text-fill-color': '#ffffff', 'background': '#ffffff26' });
+    imp(d, { display: 'grid', 'grid-template-columns': '36px minmax(0,1fr) auto 26px', 'column-gap': '10px', 'row-gap': '0', 'align-items': 'center', margin: '0 0 12px', padding: '10px 12px', 'border-radius': '15px' });
+    imp(d.querySelector('.nic-ic'), { 'grid-column': '1', 'grid-row': '1', width: '36px', height: '36px', 'border-radius': '11px', 'font-size': '17px' });
+    imp(d.querySelector('.nic-tx'), { 'grid-column': '2', 'grid-row': '1', 'min-width': '0' });
+    imp(d.querySelector('.nic-tx b'), { 'color': '#fff8e8', '-webkit-text-fill-color': '#fff8e8', 'font-size': '13.5px', 'line-height': '1.4', 'display': 'block' });
+    imp(d.querySelector('.nic-tx small'), { 'color': '#d7e8df', '-webkit-text-fill-color': '#d7e8df', 'font-size': '10.5px', 'line-height': '1.5', 'display': 'block', 'margin-top': '1px', 'white-space': 'nowrap', overflow: 'hidden', 'text-overflow': 'ellipsis' });
+    imp(d.querySelector('.nic-go'), { 'grid-column': '3', 'grid-row': '1', width: 'auto', color: '#123a2c', '-webkit-text-fill-color': '#123a2c', background: 'linear-gradient(180deg,#f7e3ae,#d9b263)', border: '0', padding: '8px 11px', 'font-size': '11.5px', 'border-radius': '10px', 'white-space': 'nowrap' });
+    imp(d.querySelector('.nic-x'), { 'grid-column': '4', 'grid-row': '1', width: '26px', height: '26px', 'font-size': '14px', 'color': '#ffffff', '-webkit-text-fill-color': '#ffffff', 'background': '#ffffff26' });
     d.querySelector('.nic-x').addEventListener('click', () => d.remove());
   }
 
