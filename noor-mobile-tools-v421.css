@@ -45,3 +45,31 @@ html[data-theme="dark"] #noorToolsSheet .nt-grid button{background:#1c2e27;borde
 #noorTopBtn.show{display:flex}
 html[data-theme="dark"] #noorTopBtn,html[data-theme="night"] #noorTopBtn{background:rgba(21,36,31,.96);color:#efe8d7;border-color:#2c4136}
 @media (min-width:821px){#noorTopBtn{display:none !important}}
+
+/* v426: الشريط السفلي — تنقل أساسي واضح، بلا تكرار مع العلوي */
+@media (max-width:820px){
+  .noor-dock{
+    background:#0b231b !important;border-top:1px solid rgba(192,154,83,.45) !important;
+    display:flex !important;justify-content:space-around !important;align-items:stretch !important;
+    height:62px !important;padding:0 !important;box-shadow:0 -6px 18px rgba(0,0,0,.28) !important;
+  }
+  .noor-dock > a,.noor-dock > button{
+    flex:1 1 0;display:flex !important;flex-direction:column !important;align-items:center !important;
+    justify-content:center !important;gap:3px;min-height:48px !important;min-width:0;
+    background:none !important;border:0 !important;padding:6px 2px !important;
+    color:#e9dfc6 !important;font-family:inherit;font-size:12.5px !important;font-weight:600 !important;
+    line-height:1.1;text-decoration:none !important;opacity:1 !important;
+  }
+  .noor-dock > a > span:first-child,.noor-dock > button > span:first-child{
+    font-size:19px !important;line-height:1;color:#e9dfc6 !important;
+  }
+  .noor-dock > a > span:last-child,.noor-dock > button > span:last-child{color:#e9dfc6 !important}
+  .noor-dock > a.on,.noor-dock > a.on > span{color:#f4d78a !important}
+  .noor-dock > a.on > span:first-child{text-shadow:0 0 12px rgba(244,215,138,.55)}
+  .noor-dock > a.on::after,.noor-dock > button.on::after{
+    content:"";position:absolute;bottom:4px;width:18px;height:2.5px;border-radius:2px;background:#f4d78a;
+  }
+  .noor-dock > a,.noor-dock > button{position:relative}
+  /* إخفاء تكرار التنقل العلوي على الموبايل — العلوي للبحث والقائمة بس */
+  header.site nav,.qtop nav,.site-nav,.top-nav{display:none !important}
+}

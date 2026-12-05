@@ -13,13 +13,21 @@ function init(){
   var dock=doc.createElement('nav');
   dock.className='noor-dock'; dock.setAttribute('aria-label','تنقل سريع');
   var items=[
-    '<button type="button" data-noor-search aria-label="بحث"><span aria-hidden="true">\u2315</span><span>بحث</span></button>',
+    '<a href="'+R+'" aria-label="الرئيسية"><span aria-hidden="true">\u2302</span><span>الرئيسية</span></a>',
     '<a href="'+R+'quran/" aria-label="المصحف"><span aria-hidden="true">\u25c9</span><span>المصحف</span></a>',
-    menu? '<button type="button" data-dock="menu" aria-label="الأقسام"><span aria-hidden="true">\u2630</span><span>الأقسام</span></button>' : '<a href="'+R+'bab/" aria-label="الأبواب"><span aria-hidden="true">\u2630</span><span>الأبواب</span></a>',
-    '<button type="button" data-dock="top" aria-label="أعلى الصفحة"><span aria-hidden="true">\u2191</span><span>أعلى</span></button>'
+    menu? '<button type="button" data-dock="menu" aria-label="الأقسام"><span aria-hidden="true">\u2630</span><span>الأقسام</span></button>' : '<a href="'+R+'bab/" aria-label="الأقسام"><span aria-hidden="true">\u2630</span><span>الأقسام</span></a>',
+    '<a href="'+R+'library/" aria-label="المكتبة"><span aria-hidden="true">\u25a4</span><span>المكتبة</span></a>'
   ];
   dock.innerHTML=items.join('');
   doc.body.appendChild(dock);
+  try{
+    var here=location.pathname.replace(/index\.html$/,'');
+    [].forEach.call(dock.querySelectorAll('a'),function(a){
+      var ap=a.pathname.replace(/index\.html$/,'');
+      if(ap!=='/'&&here.indexOf(ap)===0)a.classList.add('on');
+    });
+  }catch(e){}
+
   dock.addEventListener('click',function(e){
     var b=e.target.closest('[data-dock]'); if(!b) return;
     var a=b.getAttribute('data-dock');
