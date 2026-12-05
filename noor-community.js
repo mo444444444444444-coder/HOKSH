@@ -24,6 +24,7 @@ function init(){
  if(!ready()){say('authStatus','الاتصال بالخدمة غير متاح حاليًا.');say('questionStatus','تعذر الاتصال بالخدمة؛ حاول لاحقًا.');return}
  client=window.supabase.createClient(cfg.url,cfg.anonKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
  staffClient=window.supabase.createClient(cfg.url,cfg.anonKey,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}});
+ window.noorAuth={get client(){return client},get user(){return currentUser}};
  client.auth.getSession().then(({data})=>sync(data.session?.user||null));
  client.auth.onAuthStateChange((_event,session)=>{const user=session?.user||null;queueMicrotask(()=>sync(user))});
  loadPublished();

@@ -83,3 +83,17 @@ body #noorInstall .ni-close{position:static!important;order:4!important;margin-i
 body #noorInstall{display:none!important}
 body #noorInstallHome{margin-bottom:82px!important}
 body #noorUpdateBanner{bottom:calc(10px + env(safe-area-inset-bottom,0px))!important;z-index:8000!important}
+/* 18) تبويب «إيميل وباسورد» في لوحة الدخول */
+body #noorEmailAuth{margin:0 0 16px}
+.nea-tabs{display:flex;gap:8px;background:#F1E7D2;border:1px solid #DCCDAE;border-radius:14px;padding:5px;margin:0 0 14px}
+.nea-tab{flex:1 1 0;min-height:44px;border:0;border-radius:11px;background:transparent;color:#4A3F2A;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.nea-tab.on{background:#123C2E;color:#F7EFD9}
+.nea-switch{display:flex;gap:8px;margin:0 0 14px}
+.nea-sw{flex:1 1 0;min-height:44px;border:1px solid #CFC0A2;border-radius:11px;background:#FBF4E6;color:#3D3324;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.nea-sw.on{background:#7E5C1C;border-color:#7E5C1C;color:#fff}
+#noorEmailAuth label{display:block;font-size:13.5px;font-weight:700;color:#3D3324;margin:0 0 6px}
+.nea-field{width:100%!important;min-height:48px!important;font-size:16px!important;margin:0 0 12px!important;box-sizing:border-box!important;border-radius:12px!important}
+.nea-submit{width:100%!important;min-height:48px!important;font-size:15px!important;font-weight:800!important;margin:4px 0 0!important}
+.nea-msg{font-size:13px!important;line-height:1.6!important;margin:10px 0 0!important;color:#8A2A2A!important;min-height:18px}
+.nea-msg.ok{color:#1E6B4A!important}
+.nea .hidden{display:none!important}
