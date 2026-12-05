@@ -1,1 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="320 0 768 768"><image href="./brand-logo.jpg" x="0" y="0" width="1408" height="768" preserveAspectRatio="xMidYMid meet"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="42%" r="72%">
+      <stop offset="0%" stop-color="#1b4a33"/><stop offset="60%" stop-color="#0b2118"/><stop offset="100%" stop-color="#07160f"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" rx="115" fill="url(#bg)"/>
+  <circle cx="256" cy="256" r="194" fill="none" stroke="#c9a456" stroke-width="5"/>
+  <path d="M300 96a160 160 0 1 0 0 320 176 176 0 0 1 0-320z" fill="#e9d9a8"/>
+  <path d="M349 158l12 34 36 1-29 21 11 34-30-20-30 20 11-34-29-21 36-1z" fill="#e9d9a8"/>
+  <rect x="190" y="416" width="132" height="7" rx="3.5" fill="#c9a456"/>
+</svg>

@@ -1,5 +1,5 @@
 #noorSplash{position:fixed;inset:0;z-index:10000;display:flex;flex-direction:column;align-items:center;justify-content:center;
-  gap:14px;background:radial-gradient(ellipse at 50% 38%,#1b4a33 0%,#0b2118 55%,#07160f 100%);
+  gap:16px;background:radial-gradient(ellipse at 50% 38%,#1b4a33 0%,#0b2118 55%,#07160f 100%);
   color:#f2e7cc;font-family:"Cairo","Noto Naskh Arabic",sans-serif;overflow:hidden;
   padding:calc(20px + env(safe-area-inset-top,0px)) 20px calc(20px + env(safe-area-inset-bottom,0px));
   transition:opacity .45s ease;opacity:1}
@@ -12,21 +12,27 @@
 #noorSplash .sp-halo{position:absolute;inset:-26px;border-radius:50%;
   background:radial-gradient(circle,rgba(233,205,138,.42),rgba(233,205,138,0) 68%);opacity:0}
 #noorSplash.go .sp-halo{animation:spHalo 1.1s ease-out .15s forwards}
-#noorSplash .sp-name{position:relative;font-size:34px;font-weight:800;letter-spacing:0;color:#f6ecd2;
-  white-space:nowrap;clip-path:inset(0 0 0 100%);opacity:0;text-shadow:0 2px 18px rgba(0,0,0,.35)}
-#noorSplash.go .sp-name{animation:spReveal .85s steps(14) .45s forwards, spFade .01s linear .45s forwards}
-#noorSplash .sp-caret{position:absolute;left:-2px;top:8%;height:84%;width:2px;background:#e9cd8a;opacity:0}
-#noorSplash.go .sp-caret{animation:spCaret .55s steps(1) .45s 3 forwards, spCaretOff .01s linear 2.05s forwards}
-#noorSplash .sp-author{margin-top:2px;font-size:14px;color:#c9d8cd;opacity:0;transform:translateY(6px);letter-spacing:.2px}
-#noorSplash.go .sp-author{animation:spRise .5s ease 1.35s forwards}
+/* الاسم بخط اليد + حركة قلم */
+#noorSplash .sp-name{position:relative;display:inline-block;direction:rtl;
+  font-family:"Aref Ruqaa","Amiri","Noto Naskh Arabic",serif;font-size:44px;font-weight:700;line-height:1.5;
+  color:#f7eed6;white-space:nowrap;padding:0 6px;
+  clip-path:inset(0 0 0 100%);opacity:0;text-shadow:0 2px 18px rgba(0,0,0,.35)}
+#noorSplash.go .sp-name{animation:spFade .01s linear .30s forwards, spReveal 1.5s cubic-bezier(.55,.06,.45,.94) .30s forwards}
+#noorSplash .sp-pen{position:absolute;top:6%;height:88%;width:2px;background:linear-gradient(180deg,rgba(233,205,138,0),rgba(233,205,138,.95));
+  opacity:0;border-radius:2px;box-shadow:0 0 10px rgba(233,205,138,.75)}
+#noorSplash .sp-pen::after{content:"";position:absolute;bottom:-3px;left:50%;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;
+  background:#f3e2b0;box-shadow:0 0 12px rgba(243,226,176,.9)}
+#noorSplash.go .sp-pen{animation:spPen 1.5s cubic-bezier(.55,.06,.45,.94) .30s forwards}
+#noorSplash .sp-author{margin-top:4px;font-family:"Aref Ruqaa","Amiri",serif;font-size:16px;color:#d7c79c;
+  opacity:0;transform:translateY(6px);letter-spacing:.2px}
+#noorSplash.go .sp-author{animation:spRise .55s ease 1.75s forwards}
 @keyframes spPop{to{transform:scale(1);opacity:1}}
 @keyframes spHalo{0%{opacity:0;transform:scale(.85)}45%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.12)}}
 @keyframes spReveal{to{clip-path:inset(0 0 0 0)}}
 @keyframes spFade{to{opacity:1}}
-@keyframes spCaret{0%,49%{opacity:1}50%,100%{opacity:0}}
-@keyframes spCaretOff{to{opacity:0}}
+@keyframes spPen{0%{opacity:1;right:2px}92%{opacity:1}100%{opacity:0;right:100%}}
 @keyframes spRise{to{opacity:1;transform:translateY(0)}}
 @media (prefers-reduced-motion:reduce){
   #noorSplash .sp-icon,#noorSplash .sp-name,#noorSplash .sp-author{opacity:1!important;transform:none!important;clip-path:none!important;animation:none!important}
-  #noorSplash .sp-halo,#noorSplash .sp-caret{display:none!important}
+  #noorSplash .sp-halo,#noorSplash .sp-pen{display:none!important}
 }

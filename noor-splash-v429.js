@@ -8,10 +8,10 @@
   el.innerHTML = '<div class="sp-pattern"></div>'+
     '<div class="sp-icon"><span class="sp-halo"></span>'+
     '<img src="./assets/icon-192.png" alt="نور الإسلام" onerror="this.style.display=\'none\'"></div>'+
-    '<div class="sp-name">نور الإسلام<span class="sp-caret"></span></div>'+
+    '<div class="sp-name">نور الإسلام<span class="sp-pen"></span></div>'+
     '<div class="sp-author">محمد شعبان محارب</div>';
   function mount(){ document.body.appendChild(el); requestAnimationFrame(function(){ el.classList.add('go'); });
-    var total = reduce ? 500 : 2200;
+    var total = reduce ? 600 : 2500;
     setTimeout(function(){ el.classList.add('hide'); try{sessionStorage.setItem('noor_splash_done','1')}catch(e){}
       setTimeout(function(){ if (el.parentNode) el.parentNode.removeChild(el); }, 500);
     }, total);
