@@ -53,12 +53,12 @@ html.noor-welcome-lock,html.noor-welcome-lock body{overflow:hidden!important;ove
 #noorSplash .ns-logo img{width:96px;height:96px;border-radius:22px;display:block}
 #noorSplash .ns-title-wrap{position:relative;display:inline-flex;align-items:center;justify-content:center;direction:rtl;padding:2px 4px}
 #noorSplash .ns-title{font-family:"Aref Ruqaa","Amiri",serif;font-size:clamp(40px,12.5vw,62px);line-height:1.3;color:#f7e8c6;display:inline-block;white-space:nowrap;clip-path:inset(0 0 0 100%);animation:nsType 1.65s steps(11,end) .8s forwards}
-#noorSplash .ns-caret{position:absolute;top:12%;height:76%;width:2px;right:4px;background:linear-gradient(180deg,#e9cd8a00,#e9cd8a,#e9cd8a00);box-shadow:0 0 10px #e9cd8a8c;animation:nsCaret 1.65s steps(11,end) .8s forwards,nsBlink .85s steps(1) 2.6s 6 forwards}
-#noorSplash .ns-author{font-family:"Cairo",sans-serif;font-size:15px;font-weight:600;letter-spacing:.2px;color:#dccaa2;opacity:0;transform:translateY(9px);animation:nsRise .65s ease 2.65s forwards}
+#noorSplash .ns-caret{position:absolute;top:12%;height:76%;width:2px;right:4px;background:linear-gradient(180deg,#e9cd8a00,#e9cd8a,#e9cd8a00);box-shadow:0 0 10px #e9cd8a8c;opacity:0;animation:nsCaretMove 1.65s steps(11,end) .8s forwards,nsCaretShow 1.75s linear .8s forwards}
+#noorSplash .ns-author{font-family:"Aref Ruqaa","Amiri",serif;font-size:clamp(19px,5.6vw,23px);font-weight:700;letter-spacing:2.5px;color:#e3c98f;text-shadow:0 0 22px #e3c98f3d;opacity:0;transform:translateY(9px);animation:nsRise .7s ease 2.65s forwards}
 @keyframes nsLogo{to{opacity:1;transform:none}}
 @keyframes nsType{to{clip-path:inset(0 0 0 0)}}
-@keyframes nsCaret{to{right:100%}}
-@keyframes nsBlink{0%,49%{opacity:1}50%,100%{opacity:0}}
+@keyframes nsCaretMove{to{right:100%}}
+@keyframes nsCaretShow{0%{opacity:0}2%{opacity:1}94%{opacity:1}100%{opacity:0}}
 @keyframes nsRise{to{opacity:1;transform:none}}
 @media (max-width:420px){#noorSplash .ns-stack{gap:24px}}
 @media (prefers-reduced-motion:reduce){#noorSplash .ns-title{clip-path:none!important;animation:none!important}#noorSplash .ns-caret{display:none}#noorSplash .ns-logo,#noorSplash .ns-author{opacity:1;transform:none;animation:none}}
