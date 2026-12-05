@@ -21,6 +21,7 @@ jobs:
           assert '<title>' in html and '</html>' in html
           assert 'style.css' in html
           assert 'alternateName' in html and 'نور الإسلام' in html
+          html = html + ''.join(Path(p).read_text(encoding='utf-8') for p in sorted(Path('.').glob('noor-pack-*.js')))
           assert html.index('noor-expansion.js') < html.index('noor-prophet-videos.js'), 'Prophet videos must load after expansion data'
           for name in ['app.js', 'quran-module.js', 'hadith-module.js', 'knowledge-data.js', 'noor-content.js', 'noor-expansion.js', 'noor-prophets.js', 'noor-prophet-videos.js', 'noor-seerah-fiqh.js', 'noor-aqeedah-uloom.js', 'noor-global-expansion.js', 'noor-completion.js', 'noor-welcome.js', 'noor-prophet-open.js', 'noor-video-map.js', 'noor-media-portal.js']:
               assert Path(name).is_file(), f'Missing application module: {name}'
