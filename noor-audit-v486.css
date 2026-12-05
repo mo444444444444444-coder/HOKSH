@@ -70,3 +70,12 @@ img.noor-img-fail{object-fit:cover;border:1px solid #c8a24a55;border-radius:14px
 /* 15) أزرار اختيار القارئ: نص غامق على الكريمي، أبيض على الذهبي */
 .psettings button.chip{color:#173B2D!important;-webkit-text-fill-color:#173B2D!important}
 .psettings button.chip.on{background:#7E5C1C!important;border-color:#7E5C1C!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
+/* 16) شريط التثبيت: كارت داخل الصفحة (مش ثابت فوق المحتوى) و× جوّه الكارت */
+body #noorInstall{position:relative!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;transform:none!important;opacity:1!important;display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:8px 10px!important;margin:14px 12px 26px!important;padding:12px!important;z-index:auto!important;box-shadow:0 6px 18px rgba(0,0,0,.16)!important}
+body #noorInstall:not(.show){display:none!important}
+body #noorInstall .ni-icon{width:36px!important;height:36px!important;border-radius:10px!important}
+body #noorInstall .ni-body{flex:1 1 0!important;min-width:0!important}
+body #noorInstall .ni-title{font-size:13px!important;line-height:1.4!important;margin:0 0 2px!important}
+body #noorInstall .ni-sub{font-size:11px!important;line-height:1.45!important;margin:0!important}
+body #noorInstall .ni-cta{flex:0 0 auto!important;order:3!important;min-height:36px!important;padding:7px 16px!important;font-size:12.5px!important;white-space:nowrap!important}
+body #noorInstall .ni-close{position:static!important;order:4!important;margin-inline-start:auto!important;width:32px!important;height:32px!important;font-size:15px!important;line-height:1!important;border-radius:50%!important;background:rgba(255,255,255,.10)!important;color:#cfe0d6!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;padding:0!important}
