@@ -4,6 +4,7 @@ const form=$('aiChatForm');if(!form)return;
 const messages=$('aiMessages'),prompt=$('aiPrompt'),status=$('aiStatus'),send=$('aiSend'),newChat=$('aiNewChat');
 let history=[],busy=false,lastSent=0;
 function bubble(text,kind='assistant'){const el=document.createElement('div');el.className='ai-bubble ai-bubble-'+kind+(kind==='assistant'?' ai-md':'');if(kind==='assistant'){el.dataset.raw=text;el.innerHTML=md(text)}else{el.textContent=text}messages.appendChild(el);messages.scrollTop=messages.scrollHeight;return el}
+window.NOOR_AI_MD=md;
 function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
 function inline(t){return t.replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>').replace(/(^|\s)\*([^*\n]+)\*/g,'$1<em>$2</em>')}
 function md(src){
