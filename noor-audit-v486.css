@@ -111,3 +111,6 @@ body #community .login-page-wrap,body .login-form-side,body #visitorAuth,body #v
 body #noorUpdateBanner{bottom:calc(96px + env(safe-area-inset-bottom,0px))!important;z-index:8000!important;border-radius:14px!important;margin:0 10px!important;box-shadow:0 10px 28px rgba(0,0,0,.28)!important}
 /* 23) بلوك كلمة المرور الاختيارية: مخفي بعد الدخول */
 body #visitorAccount #setPasswordForm{display:none!important}
+/* 24) شريط الآية: جوّه لوحة الدخول نفسها عشان يبان كامل ومقطوعش تحت الهيدر */
+body #community .login-form-side>.login-visual-foot{margin:0 0 18px!important;padding:12px 14px!important;border:1px solid #DCCDAE!important;border-top:1px solid #DCCDAE!important;border-radius:14px!important;background:#F7EFD9!important;color:#5B4318!important;-webkit-text-fill-color:#5B4318!important;font-size:19px!important;text-align:center!important;line-height:1.6!important}
+body #community .login-form-side>.login-visual-foot small{color:#7E5C1C!important;-webkit-text-fill-color:#7E5C1C!important;font-size:12.5px!important;display:block!important;margin-top:2px!important}

@@ -37,3 +37,15 @@
   try{ new MutationObserver(watch).observe(document.documentElement,{childList:true,subtree:true}); }catch(e){}
   var n=0,iv=setInterval(function(){ watch(); if(++n>120)clearInterval(iv); },1000);
 })();
+
+/* 16) ننقل شريط الآية من البلوك البصري للوحة الدخول (يبان كامل) */
+(function(){
+  function move(){
+    var foot=document.querySelector('#community .login-visual>.login-visual-foot');
+    var side=document.querySelector('#community .login-form-side');
+    if(foot&&side&&!side.contains(foot)){ side.insertBefore(foot,side.firstChild); }
+  }
+  move();
+  try{ new MutationObserver(move).observe(document.documentElement,{childList:true,subtree:true}); }catch(e){}
+  var n=0,iv=setInterval(function(){ move(); if(++n>20)clearInterval(iv); },500);
+})();
