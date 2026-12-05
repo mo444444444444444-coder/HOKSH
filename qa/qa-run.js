@@ -1,0 +1,157 @@
+/* فحص حي لموقع نور الإسلام — يُحمَّل داخل الصفحة عبر execute-js
+   الاستخدام: await NOOR_QA.runAll(frame, 'https://mo444444444444444-coder.github.io')
+   بيرجّع لكل صفحة: {page, pass[], fail[], ms} */
+(function () {
+  var PAGES = [
+    '/HOKSH/',
+    '/HOKSH/quran/',
+    '/HOKSH/quran/read/?p=554',
+    '/HOKSH/adhan/',
+    '/HOKSH/library/',
+    '/HOKSH/shorts/',
+    '/HOKSH/developer/'
+  ];
+
+  function overlapScan(doc) {
+    var els = [].slice.call(doc.querySelectorAll('img,figure,.card,section,article,.tile,.scard,.mline'));
+    var hits = [];
+    for (var i = 0; i < els.length; i++) {
+      for (var j = i + 1; j < els.length; j++) {
+        var a = els[i], b = els[j];
+        if (a.contains(b) || b.contains(a)) continue;
+        var ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect();
+        var ox = Math.min(ra.right, rb.right) - Math.max(ra.left, rb.left);
+        var oy = Math.min(ra.bottom, rb.bottom) - Math.max(ra.top, rb.top);
+        if (ox > 20 && oy > 20) {
+          var area = ox * oy;
+          var small = Math.min(ra.width * ra.height, rb.width * rb.height);
+          if (small > 0 && area / small > 0.35) {
+            hits.push((a.className || a.tagName) + ' × ' + (b.className || b.tagName));
+          }
+        }
+      }
+    }
+    return hits.slice(0, 5);
+  }
+
+  function base(w, d, out) {
+    var sw = d.documentElement.scrollWidth, vw = w.innerWidth;
+    if (sw <= vw + 2) out.pass.push('no horizontal scroll');
+    else out.fail.push('horizontal scroll ' + sw + ' > ' + vw);
+    var ov = overlapScan(d);
+    if (!ov.length) out.pass.push('no overlaps');
+    else out.fail.push('overlaps: ' + ov.join(' | '));
+  }
+
+  function checksFor(path) {
+    return function (w, d, out) {
+      base(w, d, out);
+      if (path.indexOf('/quran/read') > -1) {
+        var ayas = d.querySelectorAll('.aya,.mw');
+        if (ayas.length > 20) out.pass.push('ayahs rendered: ' + ayas.length);
+        else out.fail.push('ayahs missing: ' + ayas.length);
+        var txt = ayas[0] ? ayas[0].textContent : '';
+        if (/[\uFB50-\uFDFF\u0600-\u06FF]/.test(txt)) out.pass.push('uthmani text present');
+        else out.fail.push('no uthmani text');
+        var clickable = d.querySelectorAll('.aya,.mw').length > 0;
+        if (clickable) out.pass.push('ayah targets exist');
+        else out.fail.push('no ayah targets');
+      }
+      if (/\/quran\/$/.test(path)) {
+        var n = d.querySelectorAll('#sgrid .scard').length;
+        if (n === 114) out.pass.push('114 surahs'); else out.fail.push('surah cards: ' + n);
+        var inp = d.getElementById('q');
+        if (inp) {
+          inp.value = 'الكهف';
+          inp.dispatchEvent(new w.Event('input', { bubbles: true }));
+          var shown = [].slice.call(d.querySelectorAll('#sgrid .scard')).filter(function (e) {
+            return !e.classList.contains('hidden');
+          }).length;
+          if (shown > 0 && shown < 5) out.pass.push('search filters (' + shown + ')');
+          else out.fail.push('search filter broken: ' + shown);
+          inp.value = '';
+          inp.dispatchEvent(new w.Event('input', { bubbles: true }));
+        } else out.fail.push('search input missing');
+      }
+      if (/\/adhan\/$/.test(path)) {
+        if (d.getElementById('pushBtn')) out.pass.push('push button present');
+        else out.fail.push('push button missing');
+        var times = d.querySelectorAll('.trow,.prayer,.ptime,[data-prayer]').length;
+        if (times >= 5) out.pass.push('prayer times: ' + times);
+        else out.fail.push('prayer times: ' + times);
+        if (d.getElementById('adhanType') || d.getElementById('adhanSel') || d.querySelector('select')) out.pass.push('adhan type control');
+        else out.fail.push('adhan type control missing');
+      }
+      if (path === '/HOKSH/') {
+        if (d.getElementById('noorPrayerCard')) out.pass.push('prayer card');
+        else out.fail.push('prayer card missing');
+        var hero = d.querySelector('#home .hero, .noor-hero, #home section');
+        if (hero) out.pass.push('hero present'); else out.fail.push('hero missing');
+      }
+      if (/\/library\/$/.test(path)) {
+        var cats = d.querySelectorAll('.library-categories,.lib-cat,.category');
+        if (cats.length) out.pass.push('library categories: ' + cats.length);
+        else out.fail.push('library categories missing');
+      }
+    };
+  }
+
+  function runOne(frame, url) {
+    return new Promise(function (resolve) {
+      var t0 = Date.now();
+      var done = false;
+      function finish(r) { if (!done) { done = true; resolve(r); } }
+      frame.src = url + (url.indexOf('?') > -1 ? '&' : '?') + 'qa=' + Date.now();
+      var waited = 0;
+      var iv = setInterval(function () {
+        waited += 200;
+        var w;
+        try { w = frame.contentWindow; } catch (e) { return; }
+        if (!w || !w.document || w.document.readyState !== 'complete') {
+          if (waited > 25000) { clearInterval(iv); finish({ page: url, pass: [], fail: ['timeout'], ms: Date.now() - t0 }); }
+          return;
+        }
+        clearInterval(iv);
+        setTimeout(function () {
+          var out = { page: url, pass: [], fail: [], ms: Date.now() - t0 };
+          try { checksFor(new URL(url).pathname)(w, w.document, out); }
+          catch (e) { out.fail.push('exception: ' + e.message); }
+          finish(out);
+        }, 2500);
+      }, 200);
+    });
+  }
+
+  window.NOOR_QA = {
+    pages: PAGES,
+    runOne: runOne,
+    runAll: function (frame, origin) {
+      var res = [], i = 0;
+      return new Promise(function (done) {
+        (function next() {
+          if (i >= PAGES.length) return done(res);
+          var p = PAGES[i++];
+          runOne(frame, origin + p).then(function (r) { res.push(r); next(); });
+        })();
+      });
+    }
+  };
+})();
+
+/* runner: يشغّل الفحص على إطار 360 ويعيد النتيجة */
+(async function () {
+  if (!document.getElementById('if360')) {
+    var c = document.createElement('div');
+    c.id = 'cover';
+    c.style.cssText = 'position:fixed;inset:0;left:360px;background:#0b2118;z-index:999999';
+    document.body.appendChild(c);
+    var f = document.createElement('iframe');
+    f.id = 'if360';
+    f.style.cssText = 'position:fixed;top:0;left:0;width:360px;height:100vh;border:0;z-index:999998;background:#fff';
+    document.body.appendChild(f);
+  }
+  var res = await window.NOOR_QA.runAll(document.getElementById('if360'), 'https://mo444444444444444-coder.github.io');
+  return res.map(function (r) {
+    return { p: r.page.replace('https://mo444444444444444-coder.github.io', ''), pass: r.pass.length, fail: r.fail, ms: r.ms };
+  });
+})();
