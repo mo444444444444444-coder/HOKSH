@@ -409,7 +409,10 @@ if(!localStorage.getItem("adhan.s")&&navigator.geolocation){$("geo").click()}
 load();
 (function(){try{
  var q=new URLSearchParams(location.search);
- if(q.get("adhan")){var pk=q.get("p")||"";var nm=PLBL[pk]||"الأذان";afWatchStart();setTimeout(function(){afShow(nm,"حان الآن موعد أذان",S.name,"")},700)}
+ if(q.get("adhan")){var pk=q.get("p")||"";var nm=PLBL[pk]||"الأذان";afWatchStart();
+  setTimeout(function(){afShow(nm,"حان الآن موعد أذان",S.name,"")},700);
+  var fillT=setInterval(function(){try{if(D&&D.a&&D.a.t&&D.a.t[pk]){var el=document.getElementById("afullTime");if(el)el.textContent=fmt12(D.a.t[pk]);clearInterval(fillT)}}catch(e){}},700);
+  setTimeout(function(){clearInterval(fillT)},20000);}
 }catch(e){}})();
 })();
 </script>
