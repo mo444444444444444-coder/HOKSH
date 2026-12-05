@@ -126,6 +126,28 @@
           out.pass.push('ayah targets exist');
           target.click();
           await new Promise(function (r) { setTimeout(r, 1200); });
+          // قائمة القراء (12 قارئ) لازم تكون متاحة من صفحة القراءة
+          try {
+            var chip = d.querySelector('.r440-chip');
+            if (!chip) {
+              var bs = d.querySelectorAll('.r440-top button,.r440-btn');
+              for (var bi = 0; bi < bs.length; bi++) { if ((bs[bi].textContent || '').indexOf('☰') > -1) { chip = bs[bi]; break; } }
+            }
+            if (chip) {
+              chip.click();
+              await new Promise(function (r) { setTimeout(r, 700); });
+              var rec = d.getElementById('reciter');
+              if (rec && rec.options.length >= 10) out.pass.push('reciters list: ' + rec.options.length);
+              else out.fail.push('reciters list missing: ' + (rec ? rec.options.length : 0));
+              var taf = d.getElementById('tafSel');
+              if (taf && taf.options.length >= 5) out.pass.push('tafsir list: ' + taf.options.length);
+              else out.fail.push('tafsir list missing');
+              var x = d.querySelector('.r440-panel .r440-x,.r440-panel [class*=close]');
+              if (x) x.click();
+              await new Promise(function (r) { setTimeout(r, 300); });
+            } else out.fail.push('no reader settings trigger');
+          } catch (e) { out.fail.push('reciters exception: ' + e.message); }
+
           var sheet = d.getElementById('noorAyaSheet');
           if (sheet && sheet.classList.contains('open')) {
             var acts = sheet.querySelectorAll('[data-act]').length;
