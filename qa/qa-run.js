@@ -248,6 +248,18 @@
         }
         clearInterval(iv);
         clearSplashAndWelcome(w).then(function () {
+          // معاينة: لو محقون باتش (CSS/JS) نطبّقه قبل الفحص
+          try {
+            if (window.__NOOR_PATCH) {
+              var pd = w.document;
+              if (window.__NOOR_PATCH.css) {
+                var st = pd.createElement('style'); st.textContent = window.__NOOR_PATCH.css; pd.head.appendChild(st);
+              }
+              if (window.__NOOR_PATCH.js) {
+                var sc = pd.createElement('script'); sc.textContent = window.__NOOR_PATCH.js; pd.head.appendChild(sc);
+              }
+            }
+          } catch (e) {}
           var out = { page: url, pass: [], fail: [], ms: Date.now() - t0 };
           Promise.resolve().then(function(){return checksFor(new URL(url).pathname)(w, w.document, out);})
             .catch(function (e) { out.fail.push('exception: ' + e.message); })

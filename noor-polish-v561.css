@@ -1,0 +1,8 @@
+/* noor-polish-v561 — تنفّس أفضل للكروت على الموبايل (إضافي، مش بيحذف أي قاعدة) */
+@media (max-width: 560px){
+  .noor-path-card{padding:16px 18px}
+  .content-card{padding-top:14px;padding-bottom:14px}
+  .content-card h3{line-height:1.55}
+  .prophet-card button,.noor-interactive-actions button{min-height:40px}
+  .evidence{line-height:1.75}
+}
