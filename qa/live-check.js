@@ -53,9 +53,20 @@
         var txt = ayas[0] ? ayas[0].textContent : '';
         if (/[\uFB50-\uFDFF\u0600-\u06FF]/.test(txt)) out.pass.push('uthmani text present');
         else out.fail.push('no uthmani text');
-        var clickable = d.querySelectorAll('.aya,.mw').length > 0;
-        if (clickable) out.pass.push('ayah targets exist');
-        else out.fail.push('no ayah targets');
+        var target = d.querySelector('.aya,.mw');
+        if (target) {
+          out.pass.push('ayah targets exist');
+          target.click();
+          var sheet = d.getElementById('noorAyaSheet');
+          if (sheet && sheet.classList.contains('open')) {
+            var acts = sheet.querySelectorAll('[data-act]').length;
+            if (acts >= 6) out.pass.push('ayah sheet opens (' + acts + ' actions)');
+            else out.fail.push('ayah sheet actions: ' + acts);
+            if (sheet.querySelector('.nas-text').textContent.trim().length > 10) out.pass.push('ayah text in sheet');
+            else out.fail.push('ayah text empty in sheet');
+            var x = sheet.querySelector('.nas-x'); if (x) x.click();
+          } else out.fail.push('ayah sheet did not open');
+        } else out.fail.push('no ayah targets');
       }
       if (/\/quran\/$/.test(path)) {
         var n = d.querySelectorAll('#sgrid .scard').length;
