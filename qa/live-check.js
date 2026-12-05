@@ -114,6 +114,20 @@
   function checksFor(path) {
     return async function (w, d, out) {
       base(w, d, out);
+      if (path === '/HOKSH/' || path === '/HOKSH') {
+        var ic = d.getElementById('noorInstallCard');
+        if (ic && ic.getBoundingClientRect().height > 20) out.pass.push('install card ' + Math.round(ic.getBoundingClientRect().height) + 'px');
+        else out.fail.push('install card missing');
+        var mf = d.querySelector('link[rel=manifest]');
+        if (mf) out.pass.push('manifest linked'); else out.fail.push('manifest missing');
+      }
+      if (path.indexOf('/shorts') > -1) {
+        var vd = d.querySelectorAll('video');
+        if (vd.length > 0) out.pass.push('videos ' + vd.length);
+        else out.fail.push('no videos');
+        var v0 = vd[0];
+        if (v0 && (v0.currentSrc || v0.src)) out.pass.push('video src set'); else out.fail.push('video src missing');
+      }
       if (path.indexOf('/quran/read') > -1) {
         var ayas = d.querySelectorAll('.aya,.mw');
         if (ayas.length > 20) out.pass.push('ayahs rendered: ' + ayas.length);
