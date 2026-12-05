@@ -25,16 +25,16 @@
     if(document.getElementById('noorTopNav')) return;
     if(!window.matchMedia('(max-width:820px)').matches) return;
     var dn=document.querySelector('.desktop-nav'); if(!dn) return;
-    var want=['القرآن','المكتبة','شورتس','مواقيت الأذان','المساعد الذكي'];
+    var want=[['القرآن','القرآن'],['المكتبة','المكتبة'],['شورتس','شورتس'],['مواقيت الأذان','الأذان'],['المساعد الذكي','المساعد']];
     var strip=document.createElement('nav');
     strip.id='noorTopNav'; strip.className='noor-top-nav'; strip.setAttribute('aria-label','تنقل سريع');
     var all=Array.prototype.slice.call(dn.querySelectorAll('a,button'));
-    want.forEach(function(t){
+    want.forEach(function(pair){
       var src=null;
-      for(var i=0;i<all.length;i++){ if(all[i].textContent.trim()===t){ src=all[i]; break; } }
+      for(var i=0;i<all.length;i++){ if(all[i].textContent.trim()===pair[0]){ src=all[i]; break; } }
       if(!src) return;
       var el=src.cloneNode(false);
-      el.className=''; el.textContent=t;
+      el.className=''; el.textContent=pair[1];
       el.removeAttribute('aria-expanded'); el.removeAttribute('aria-haspopup');
       strip.appendChild(el);
     });
