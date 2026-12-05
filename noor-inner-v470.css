@@ -117,3 +117,9 @@
     letter-spacing:0 !important;
   }
 }
+
+/* v479: ارتفاع الشريط 40px بالظبط */
+@media (max-width:820px){
+  #noorTopNav{padding:2px 10px !important;align-items:center !important}
+  #noorTopNav>a,#noorTopNav>button{height:34px !important;min-height:34px !important;max-height:34px !important}
+}
