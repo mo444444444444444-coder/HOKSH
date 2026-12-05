@@ -32,3 +32,16 @@
 html[data-theme="dark"] #noorToolsSheet .nt-panel{background:#15241f;border-color:#26382f}
 html[data-theme="dark"] #noorToolsSheet .nt-title{color:#efe8d7}
 html[data-theme="dark"] #noorToolsSheet .nt-grid button{background:#1c2e27;border-color:#2c4136;color:#efe8d7}
+
+/* v423: زرار «أعلى الصفحة» مستقل، يظهر بعد النزول في الصفحة بس */
+#noorTopBtn{
+  display:none;position:fixed;right:12px;bottom:calc(74px + env(safe-area-inset-bottom,0px));
+  width:44px;height:44px;border-radius:50%;background:rgba(255,253,246,.96);color:#14322a;
+  border:1px solid rgba(192,154,83,.55);box-shadow:0 4px 14px rgba(0,0,0,.18);
+  z-index:2450;align-items:center;justify-content:center;padding:0;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+#noorTopBtn svg{width:20px;height:20px;display:block}
+#noorTopBtn.show{display:flex}
+html[data-theme="dark"] #noorTopBtn,html[data-theme="night"] #noorTopBtn{background:rgba(21,36,31,.96);color:#efe8d7;border-color:#2c4136}
+@media (min-width:821px){#noorTopBtn{display:none !important}}

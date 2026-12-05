@@ -26,7 +26,6 @@
     '<button type="button" data-act="fs-up">أ+</button>' +
     '<button type="button" data-act="fs-down">أ−</button>' +
     '<button type="button" data-act="theme">الوضع الليلي</button>' +
-    '<button type="button" data-act="top">أعلى الصفحة</button>' +
     '<button type="button" data-act="help">مساعدة</button>' +
     '</div></div>');
   sheet.id = 'noorToolsSheet';
@@ -77,7 +76,6 @@
     if (act === 'fs-up') stepFont('+');
     else if (act === 'fs-down') stepFont('-');
     else if (act === 'theme') toggleTheme();
-    else if (act === 'top') window.scrollTo({ top: 0, behavior: 'smooth' });
     else if (act === 'help') {
       if (!clickIn('.noor-help-dock button') && !clickIn('#helpBtn') && !clickIn('[data-help]')) {
         window.location.href = '#help';
@@ -94,9 +92,32 @@
     if (e.key === 'Escape' && !sheet.hidden) close();
   });
 
+
+  var topBtn = el('button', null,
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+    '<path d="M12 19V6"/><path d="M6 12l6-6 6 6"/></svg>');
+  topBtn.id = 'noorTopBtn';
+  topBtn.type = 'button';
+  topBtn.setAttribute('aria-label', 'أعلى الصفحة');
+  topBtn.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+
+  var ticking = false;
+  function syncTop() {
+    var show = (window.pageYOffset || document.documentElement.scrollTop || 0) > 400;
+    topBtn.classList.toggle('show', show);
+    ticking = false;
+  }
+  window.addEventListener('scroll', function () {
+    if (ticking) return;
+    ticking = true;
+    (window.requestAnimationFrame || function (f) { setTimeout(f, 60); })(syncTop);
+  }, { passive: true });
+
   function mount() {
     if (!document.getElementById('noorToolsFab')) document.body.appendChild(fab);
     if (!document.getElementById('noorToolsSheet')) document.body.appendChild(sheet);
+    if (!document.getElementById('noorTopBtn')) document.body.appendChild(topBtn);
+    syncTop();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount);
   else mount();
