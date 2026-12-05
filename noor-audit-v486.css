@@ -201,3 +201,9 @@ body .npc-r{display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex
 body .npc-cd{font:800 20px "Cairo",sans-serif;font-variant-numeric:tabular-nums;direction:ltr;color:#fff;letter-spacing:.5px}
 body .npc-go{font:700 11.5px "Cairo",sans-serif;color:#f0d58a;text-decoration:none;border-bottom:1px dashed #f0d58a66;padding-bottom:1px}
 @media(max-width:400px){body .npc-name{font-size:21px}body .npc-cd{font-size:18px}}
+
+/* 39) كل بلوكات أقسام المكتبة: سطر واحد رفيع بيتزحلق أفقي (مفيش wrap) + منع أي إزاحة أفقية */
+html,body{overflow-x:clip!important;max-width:100%!important}
+body .library-categories{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;gap:8px!important;height:38px!important;max-height:38px!important;min-height:38px!important;overflow-x:auto!important;overflow-y:hidden!important;-webkit-overflow-scrolling:touch!important;scroll-snap-type:x mandatory!important;scroll-padding-inline:12px!important;scrollbar-width:none!important;padding:0 12px!important;margin:0!important;-webkit-mask-image:linear-gradient(to left,transparent 0,#000 24px,#000 calc(100% - 24px),transparent 100%);mask-image:linear-gradient(to left,transparent 0,#000 24px,#000 calc(100% - 24px),transparent 100%)}
+body .library-categories::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
+body .library-categories .library-category-chip{flex:0 0 auto!important;white-space:nowrap!important;height:34px!important;min-height:34px!important;max-height:34px!important;padding:0 14px!important;font-size:12px!important;display:inline-flex!important;align-items:center!important;border-radius:30px!important;line-height:1!important;scroll-snap-align:start!important}
