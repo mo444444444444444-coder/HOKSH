@@ -54,3 +54,16 @@ img.noor-img-fail{object-fit:cover;border:1px solid #c8a24a55;border-radius:14px
 #muteBtn,#muteBtn *{-webkit-text-fill-color:currentColor!important}
 #muteBtn{color:#0f3a2b!important;background:#eef3ee!important;border:1px solid #b9c9bb!important}
 #muteBtn svg{width:22px!important;height:22px!important}
+
+/* 10) فهرس القرآن: ذهبي أغمق لنصوص على الكريمي */
+.scard .num{color:#7E5C1C!important;-webkit-text-fill-color:#7E5C1C!important;font-weight:800!important}
+.qtop nav a.on{color:#7E5C1C!important;-webkit-text-fill-color:#7E5C1C!important}
+.qtop nav a.on::after,.qtop nav a.on::before{background:#7E5C1C!important}
+.qtop .qthemes button.on{background:#8A6520!important;border-color:#8A6520!important;color:#FFF7E4!important;-webkit-text-fill-color:#FFF7E4!important}
+/* 11) أيقونة «حسابي»: أخضر غامق زي البحث */
+.account-top-btn,.account-top-btn *{color:#123C2E!important;-webkit-text-fill-color:#123C2E!important}
+/* 12) القارئ: نص الجزء أغمق */
+#juzL,#juzL *{color:#6B5C44!important;-webkit-text-fill-color:#6B5C44!important}
+/* 13) لوحة إعدادات التلاوة الغامقة: ذهبي فاتح */
+.psettings h4,.psettings .ps-title{color:#E8CE94!important;-webkit-text-fill-color:#E8CE94!important}
+.psettings>span,.psettings>div>span,.psettings label,.psettings>p,.psettings small{color:#D9C9A8!important;-webkit-text-fill-color:#D9C9A8!important}
