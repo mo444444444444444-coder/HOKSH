@@ -97,3 +97,6 @@ body #noorEmailAuth{margin:0 0 16px}
 .nea-msg{font-size:13px!important;line-height:1.6!important;margin:10px 0 0!important;color:#8A2A2A!important;min-height:18px}
 .nea-msg.ok{color:#1E6B4A!important}
 .nea .hidden{display:none!important}
+/* 19) زر الدخول/الإنشاء في تبويب الإيميل: ذهبي الموقع */
+body #noorEmailAuth .nea-submit{background:#7E5C1C!important;border:1px solid #6B4E17!important;color:#FFF8E7!important;-webkit-text-fill-color:#FFF8E7!important}
+body #noorEmailAuth .nea-submit:disabled{opacity:.75!important}
