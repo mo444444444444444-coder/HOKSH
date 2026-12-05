@@ -47,3 +47,7 @@ img.noor-img-fail{object-fit:cover;border:1px solid #c8a24a55;border-radius:14px
 #app .noor-install-home .nih-tx small{color:#efdcb4!important}
 #app .noor-install-home .nih-go{color:#173b2d!important;background:#e4c77f!important}
 #app .noor-install-home .nih-x{color:#fff!important;background:#ffffff2e!important}
+/* 9) مساعد: مفيش مساحة فاضية كبيرة تحت الترحيب */
+@media(max-width:820px){#aiMessages{height:auto!important;min-height:110px!important;max-height:52vh!important;overflow-y:auto!important}}
+#muteBtn{color:#eaf2ea!important}
+#muteBtn svg{display:block;margin:auto}

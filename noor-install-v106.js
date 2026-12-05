@@ -20,6 +20,11 @@ function homeBanner(){
     '<button class="nih-x" type="button" aria-label="إغلاق بانر التثبيت">×</button>'+
     '<div class="nih-steps" hidden><b>أندرويد (كروم):</b> ⋮ أعلى اليمين ← «تثبيت التطبيق». <b>آيفون (سفاري):</b> زر المشاركة ⬆︎ ← «إضافة إلى الشاشة الرئيسية».</div>';
   host.insertBefore(d,host.firstChild);
+  const bt=d.querySelector('b'), sm=d.querySelector('small'), go=d.querySelector('.nih-go'), xb=d.querySelector('.nih-x');
+  if(bt)bt.style.setProperty('color','#fdf6e3','important');
+  if(sm)sm.style.setProperty('color','#f5e6c2','important');
+  if(go){go.style.setProperty('color','#0f3a2b','important');go.style.setProperty('background','#f0d79a','important');go.style.setProperty('border','1px solid #fffaf0','important')}
+  if(xb){xb.style.setProperty('color','#ffffff','important');xb.style.setProperty('background','#ffffff33','important')}
   try{localStorage.setItem(K_BANNER,'1')}catch(e){}
   d.querySelector('.nih-x').onclick=()=>d.remove();
   d.querySelector('.nih-go').onclick=()=>{
