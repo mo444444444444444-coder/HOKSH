@@ -11,3 +11,29 @@
   .scard .hifz{top:50%;transform:translateY(-50%);left:10px;font-size:16px}
   .qquick a{flex:1 1 46%;min-width:0}
 }
+
+/* v423: فهرس أسرع وأوضح على الموبايل (يلغي قواعد v422) */
+@media (max-width:640px){
+  .qquick{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto;gap:8px!important;margin-bottom:12px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .qquick::-webkit-scrollbar{display:none}
+  .qquick a{flex:0 0 auto!important;min-width:104px!important;width:auto!important;padding:8px 10px!important;font-size:13.5px!important;border-radius:12px;line-height:1.4}
+  .qquick a small{display:block!important;margin:2px 0 0!important;font-size:10px!important;opacity:.85}
+  .qfilters{flex-wrap:nowrap!important;overflow-x:auto;gap:6px;margin-bottom:10px;scrollbar-width:none}
+  .qfilters::-webkit-scrollbar{display:none}
+  .qfilters button{flex:0 0 auto;padding:6px 12px;font-size:12.5px}
+  .sgrid{gap:6px!important}
+  .scard{min-height:50px;padding:7px 10px 7px 38px;content-visibility:auto;contain-intrinsic-size:auto 50px}
+  .scard .name{font-size:15.5px!important}
+  .scard .num{min-width:28px;height:28px;font-size:12px}
+  .scard .meta{font-size:10.5px;gap:5px}
+  .scard .hifz{font-size:15px}
+  .qtop{flex-wrap:wrap;row-gap:6px;gap:8px;padding:8px 10px}
+  .qtop .brand{flex:1 1 auto;margin-inline-end:0;font-size:16px;gap:7px}
+  .qtop .brand svg{width:26px;height:26px}
+  .qthemes{margin-inline-start:auto;gap:4px;flex:0 0 auto}
+  .qthemes button{padding:5px 9px;font-size:11px;border-radius:14px}
+  .qtop nav{order:3;flex:1 1 100%;min-width:0;border:0;padding:0;gap:16px;font-size:13px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+  .qtop nav::-webkit-scrollbar{display:none}
+  .qtop nav a{flex:0 0 auto}
+  .qcount{font-size:11.5px}
+}
