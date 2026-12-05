@@ -1,14 +1,39 @@
-/* v486: install-as-app card (PWA) — يظهر بعد «ابدأ التصفح» فقط، ولا يظهر بعد التثبيت. */
+/* v487: install-as-app — بانر الرئيسية (مرة واحدة) + كارت صفحة الأدوات، ولا يعود بعد التثبيت أو الإغلاق. */
 (()=>{'use strict';let dp=null;const $=(s,r=document)=>r.querySelector(s);
-const KEY='noorAppInstalled';
-const installed=()=>{try{return localStorage.getItem(KEY)==='1'||matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return false}};
+const K_INSTALLED='noorAppInstalled', K_BANNER='noorInstallBannerSeen';
+const installed=()=>{try{return localStorage.getItem(K_INSTALLED)==='1'||matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return false}};
+const seen=()=>{try{return localStorage.getItem(K_BANNER)==='1'}catch(e){return false}};
 if(installed())return;
-addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;const b=$('#np7Btn');if(b)b.hidden=false});
-addEventListener('appinstalled',()=>{try{localStorage.setItem(KEY,'1')}catch(e){};const c=$('#np7Install');if(c)c.remove()});
-function ui(){if(installed())return;const host=$('#np6');if(!host||$('#np7Install',host))return;const s=document.createElement('section');s.className='np6-card np6-install';s.id='np7Install';
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;const b=$('#np7Btn');if(b)b.hidden=false;const g=$('#noorInstallGo');if(g)g.hidden=false});
+addEventListener('appinstalled',()=>{try{localStorage.setItem(K_INSTALLED,'1')}catch(e){};const c=$('#np7Install');if(c)c.remove();const h=$('#noorInstallHome');if(h)h.remove()});
+
+function homeBanner(){
+  if(installed()||seen())return;
+  if($('#noorInstallHome'))return;
+  const host=document.querySelector('#app .page.active')||document.getElementById('home');
+  if(!host)return;
+  const d=document.createElement('div');
+  d.id='noorInstallHome';d.className='noor-install-home';
+  d.innerHTML='<span class="nih-ic" aria-hidden="true">⤓</span>'+
+    '<div class="nih-tx"><b>ثبّت نور الإسلام على هاتفك</b><small>تطبيق مجاني بلا متجر، يفتح أسرع ويعمل بدون إنترنت.</small></div>'+
+    '<button class="nih-go" id="noorInstallGo" type="button">تثبيت</button>'+
+    '<button class="nih-x" type="button" aria-label="إغلاق بانر التثبيت">×</button>'+
+    '<div class="nih-steps" hidden><b>أندرويد (كروم):</b> ⋮ أعلى اليمين ← «تثبيت التطبيق». <b>آيفون (سفاري):</b> زر المشاركة ⬆︎ ← «إضافة إلى الشاشة الرئيسية».</div>';
+  host.insertBefore(d,host.firstChild);
+  try{localStorage.setItem(K_BANNER,'1')}catch(e){}
+  d.querySelector('.nih-x').onclick=()=>d.remove();
+  d.querySelector('.nih-go').onclick=()=>{
+    if(dp){dp.prompt();dp.userChoice&&dp.userChoice.then(()=>{dp=null;d.remove()});return}
+    const s=d.querySelector('.nih-steps');if(s)s.hidden=!s.hidden;
+  };
+}
+
+function toolsCard(){if(installed())return;const host=$('#np6');if(!host||$('#np7Install',host))return;const s=document.createElement('section');s.className='np6-card np6-install';s.id='np7Install';
  s.innerHTML=`<div class="np6-ihead"><div><h2>ثبّت نور الإسلام على هاتفك</h2><p>تطبيق مجاني بلا متجر، يعمل بسرعة وبدون إنترنت.</p></div><button class="np6-btn" id="np7Btn" type="button" hidden>تثبيت</button></div>
  <details><summary>طريقة التثبيت</summary><div class="np6-steps2"><div><b>أندرويد (كروم)</b><ol><li>اضغط ⋮ أعلى اليمين</li><li>اختر «تثبيت التطبيق»</li></ol></div><div><b>آيفون (سفاري)</b><ol><li>اضغط زر المشاركة ⬆︎</li><li>اختر «إضافة إلى الشاشة الرئيسية»</li></ol></div></div></details>`;
  host.appendChild(s);const b=$('#np7Btn');if(dp)b.hidden=false;b.onclick=async()=>{if(!dp)return;dp.prompt();await dp.userChoice;dp=null;b.hidden=true}}
+
+const ui=()=>{homeBanner();toolsCard()};
 const started=()=>!document.getElementById('noorWelcome');
 const start=()=>{
   if(started()){ui();new MutationObserver(ui).observe(document.body,{childList:true,subtree:true});return;}

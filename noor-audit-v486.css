@@ -30,3 +30,12 @@ img.noor-img-fail{object-fit:cover;border:1px solid #c8a24a55;border-radius:14px
 .menu-btn{color:#123c2e!important}
 .sm{color:#6B5C44!important}
 #globalSearchBtn,#globalSearchBtn *{color:#123c2e!important}
+/* 8) بانر التثبيت في الرئيسية */
+.noor-install-home{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:12px 0;padding:12px 14px;border:1px solid #d9c79a;border-radius:16px;background:linear-gradient(135deg,#0f3a2b,#14523c);color:#f4e8cd;box-shadow:0 8px 22px #0f3a2b26}
+.noor-install-home .nih-ic{flex:0 0 38px;height:38px;display:grid;place-items:center;border-radius:12px;background:#e4c77f;color:#173b2d;font-size:20px}
+.noor-install-home .nih-tx{flex:1;min-width:120px}
+.noor-install-home .nih-tx b{display:block;font:800 13px/1.6 Cairo,sans-serif}
+.noor-install-home .nih-tx small{display:block;color:#e6d3a8;font:600 11px/1.6 Cairo,sans-serif}
+.noor-install-home .nih-go{flex:0 0 auto;min-height:44px;padding:0 14px;border:1px solid #f1d99b;border-radius:12px;background:#e4c77f;color:#173b2d;font:800 12px Cairo,sans-serif}
+.noor-install-home .nih-x{flex:0 0 34px;height:34px;border:0;border-radius:10px;background:#ffffff1a;color:#fff;font-size:16px;line-height:1}
+.noor-install-home .nih-steps{flex:1 0 100%;margin-top:8px;font:600 11px/1.8 Cairo,sans-serif;color:#f0e2c2}
