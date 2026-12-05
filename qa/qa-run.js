@@ -127,11 +127,21 @@
         }
         clearInterval(iv);
         setTimeout(function () {
+          try {
+            var doc = w.document;
+            var sp = doc.getElementById('noorSplash');
+            if (sp && sp.getBoundingClientRect().height > 0) sp.dispatchEvent(new w.MouseEvent('click', { bubbles: true }));
+            var wc = doc.getElementById('noorWelcome');
+            if (wc && w.getComputedStyle(wc).display !== 'none') {
+              var btns = wc.querySelectorAll('button,a');
+              for (var i = 0; i < btns.length; i++) { if (/ابدأ/.test(btns[i].textContent)) { btns[i].click(); break; } }
+            }
+          } catch (e) {}
           var out = { page: url, pass: [], fail: [], ms: Date.now() - t0 };
           Promise.resolve().then(function(){return checksFor(new URL(url).pathname)(w, w.document, out);})
             .catch(function (e) { out.fail.push('exception: ' + e.message); })
             .then(function(){ finish(out); });
-        }, 2500);
+        }, 3200);
       }, 200);
     });
   }
