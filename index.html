@@ -41,7 +41,7 @@
 
 <link rel="stylesheet" href="noor-install-v430.css?v=432">
 <link rel="stylesheet" href="./noor-inner-v470.css?v=484">
-<link rel="stylesheet" href="https://mo444444444444444-coder.github.io/HOKSH/noor-audit-v486.css?v=520">
+<link rel="stylesheet" href="https://mo444444444444444-coder.github.io/HOKSH/noor-audit-v486.css?v=521">
 <style id="noorBootCSS">
 html.noor-booting{background:#0b241c}
 html.noor-booting #noorWelcome{display:none!important}
@@ -88,6 +88,10 @@ html.noor-welcome-lock,html.noor-welcome-lock body{overflow:hidden!important;ove
    <img class="hero-real-photo" src="./assets/photos/kairouan-great-mosque.jpg" alt="الجامع الكبير في القيروان" fetchpriority="high">
   </div>
  </div>
+ <section class="noor-prayer-card" id="noorPrayerCard" aria-label="الصلاة القادمة" hidden>
+  <div class="npc-l"><span class="npc-lbl">الصلاة القادمة</span><b class="npc-name" id="npcName">—</b><small class="npc-city" id="npcCity"></small></div>
+  <div class="npc-r"><div class="npc-cd" id="npcCd">--:--:--</div><a class="npc-go" href="./adhan/">مواقيت الأذان ←</a></div>
+ </section>
  <section class="noor-command-center" aria-label="مركز اكتشاف نور الإسلام">
   <div class="noor-command-head"><div><span class="eyebrow">ابدأ رحلتك من هنا</span><h2>ماذا تحب أن تكتشف اليوم؟</h2><p>اختر بابًا، اقرأ، استمع، اختبر معلوماتك، أو اسأل المساعد الذكي.</p></div><div class="noor-live-mark"><i></i> موسوعتك مفتوحة دائمًا</div></div>
   <div class="noor-home-search"><span>⌕</span><input id="homeSearchInput" type="search" placeholder="ابحث عن آية، حديث، نبي، غزوة، حكم شرعي أو موضوع..." aria-label="ابحث في الموسوعة"><button id="homeSearchGo" type="button">ابحث الآن ←</button></div>
@@ -288,6 +292,38 @@ function apply(){
  if(document.body.classList.contains(cls)!==down)document.body.classList.toggle(cls,down);
 }
 window.addEventListener("scroll",function(){if(!tick){tick=true;requestAnimationFrame(apply)}},{passive:true});
+})();</script>
+<script>(function(){
+var card=document.getElementById("noorPrayerCard");if(!card)return;
+var NAMES=[["Fajr","الفجر"],["Dhuhr","الظهر"],["Asr","العصر"],["Maghrib","المغرب"],["Isha","العشاء"]];
+function cfg(){try{var v=JSON.parse(localStorage.getItem("adhan.s")||"null");if(v&&v.lat)return v}catch(e){}return {lat:30.0444,lon:31.2357,name:"القاهرة",method:5,school:0}}
+function two(n){return (n<10?"0":"")+n}
+function dstr(d){return two(d.getDate())+"-"+two(d.getMonth()+1)+"-"+d.getFullYear()}
+function secs(t){var m=/(\d+):(\d+)/.exec(t);return +m[1]*3600+ +m[2]*60}
+var S=cfg(),cacheKey="noor.np."+dstr(new Date())+"."+S.lat.toFixed(2)+"."+S.lon.toFixed(2)+"."+(S.method||5);
+function nowSecs(){var d=new Date();return d.getHours()*3600+d.getMinutes()*60+d.getSeconds()}
+function render(t){
+ var n=nowSecs(),next=null,cur=null,i;
+ for(i=0;i<NAMES.length;i++){var st=secs(t[NAMES[i][0]]);if(st>n){next={n:NAMES[i][1],s:st};break}cur={n:NAMES[i][1],s:st}}
+ if(!next){next={n:"الفجر",s:secs(t.Fajr)+86400}}
+ var diff=next.s-n;
+ document.getElementById("npcName").textContent=next.n;
+ document.getElementById("npcCity").textContent=S.name||"";
+ document.getElementById("npcCd").textContent=two(Math.floor(diff/3600))+":"+two(Math.floor(diff%3600/60))+":"+two(diff%60);
+ card.hidden=false;
+}
+function tick(){var c=null;try{c=JSON.parse(localStorage.getItem(cacheKey)||"null")}catch(e){}if(c&&c.t)render(c.t)}
+function load(){
+ var c=null;try{c=JSON.parse(localStorage.getItem(cacheKey)||"null")}catch(e){}
+ if(c&&c.t){render(c.t);return}
+ var u="https://api.aladhan.com/v1/timings/"+dstr(new Date())+"?latitude="+S.lat+"&longitude="+S.lon+"&method="+(S.method||5)+"&school="+(S.school||0);
+ fetch(u).then(function(r){return r.json()}).then(function(j){
+  var o={t:j.data.timings};try{localStorage.setItem(cacheKey,JSON.stringify(o))}catch(e){}
+  render(o.t);
+ }).catch(function(){});
+}
+function start(){load();setInterval(tick,1000);document.addEventListener("visibilitychange",function(){if(!document.hidden)tick()})}
+if(document.readyState==="complete")setTimeout(start,1200);else window.addEventListener("load",function(){setTimeout(start,1200)});
 })();</script>
 </body></html>
     
