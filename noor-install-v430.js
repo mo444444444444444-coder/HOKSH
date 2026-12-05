@@ -84,10 +84,18 @@
         var tries = 0;
         var wait = setInterval(function(){
           tries++;
-          if (!overlayOpen() || tries > 40) { clearInterval(wait); setTimeout(show, 900); }
+          if (!overlayOpen() || tries > 40) { clearInterval(wait); queue(); }
         }, 150);
       });
     }
+  }
+  function queue(){
+    var done = false;
+    function fire(){ if (done) return; done = true; window.removeEventListener('scroll', onScroll); clearTimeout(t1); clearTimeout(t2); show(); }
+    function onScroll(){ if (window.scrollY > 160) fire(); }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    var t1 = setTimeout(function(){ if (window.scrollY > 160) fire(); }, 1200);
+    var t2 = setTimeout(fire, 9000);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', arm); else arm();
 })();
