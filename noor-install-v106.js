@@ -84,7 +84,6 @@
       dp = null; d.remove();
     });
     d.querySelector('.nic-x').addEventListener('click', () => d.remove());
-    if (!dp) setTimeout(() => { if (!dp) hint.hidden = false; }, 2500);
   }
 
   addEventListener('beforeinstallprompt', (e) => {
