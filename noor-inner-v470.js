@@ -11,7 +11,9 @@
     forcePad();
     fixAccountBtn();
   topNav();
+  paginateLibrary();
     topNav();
+    paginateLibrary();
   }
 
   function fixAccountBtn(){
@@ -21,6 +23,25 @@
     if(!b.getAttribute('title')) b.setAttribute('title','حسابي / تسجيل الدخول');
   }
 
+
+  function paginateLibrary(){
+    var grid=document.querySelector('#library .content-grid');
+    if(!grid || grid.getAttribute('data-noor-paged')) return;
+    var kids=Array.prototype.filter.call(grid.children,function(c){return c.nodeType===1;});
+    if(kids.length<=20) return;
+    grid.setAttribute('data-noor-paged','1');
+    var shown=20;
+    var btn=document.createElement('button');
+    btn.type='button'; btn.className='noor-load-more';
+    function paint(){
+      kids.forEach(function(k,i){ k.style.display = i<shown ? '' : 'none'; });
+      if(shown>=kids.length){ if(btn.parentNode) btn.parentNode.removeChild(btn); return; }
+      btn.textContent='عرض المزيد من الكتب ('+shown+' من '+kids.length+')';
+    }
+    btn.addEventListener('click',function(){ shown=Math.min(shown+20,kids.length); paint(); });
+    paint();
+    if(grid.parentNode) grid.parentNode.insertBefore(btn, grid.nextSibling);
+  }
   function topNav(){
     if(document.getElementById('noorTopNav')) return;
     if(!window.matchMedia('(max-width:820px)').matches) return;
