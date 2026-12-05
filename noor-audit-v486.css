@@ -39,3 +39,7 @@ img.noor-img-fail{object-fit:cover;border:1px solid #c8a24a55;border-radius:14px
 .noor-install-home .nih-go{flex:0 0 auto;min-height:44px;padding:0 14px;border:1px solid #f1d99b;border-radius:12px;background:#e4c77f;color:#173b2d;font:800 12px Cairo,sans-serif}
 .noor-install-home .nih-x{flex:0 0 34px;height:34px;border:0;border-radius:10px;background:#ffffff1a;color:#fff;font-size:16px;line-height:1}
 .noor-install-home .nih-steps{flex:1 0 100%;margin-top:8px;font:600 11px/1.8 Cairo,sans-serif;color:#f0e2c2}
+.noor-install-home .nih-tx b{color:#fdf6e3!important}
+.noor-install-home .nih-tx small{color:#efdcb4!important}
+.noor-install-home .nih-x{color:#fff!important;background:#ffffff2e!important}
+.noor-install-home .nih-go{color:#173b2d!important}
