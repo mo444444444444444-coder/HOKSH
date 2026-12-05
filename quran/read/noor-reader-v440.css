@@ -80,3 +80,15 @@ html.noor-r440.fullscreen header.qtop,html.noor-r440.fullscreen .mushaf-bar,
 html.noor-r440.fullscreen .player,html.noor-r440.fullscreen .qprogress{display:none}
 html.noor-r440.fullscreen .page-frame{padding-top:10px}
 html.noor-r440.fullscreen body{padding-bottom:0}
+
+/* v441 — تنظيف شريط المشغل وتفادي تعارض زر الأدوات العائم */
+html.noor-r440 .player{flex-wrap:nowrap;gap:6px}
+html.noor-r440 .player .now{order:1;flex:1 1 auto;font-size:11px;line-height:1.35;color:#dfe9e2;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html.noor-r440 .player .pbtn{order:2;width:42px;height:42px;min-height:42px;border-radius:12px;font-size:15px}
+html.noor-r440 .player .pbtn.main{order:3;width:50px;height:50px;font-size:18px}
+html.noor-r440 #prevA{order:4}
+html.noor-r440 #nextA{order:5}
+html.noor-r440 #setBtn{display:flex;order:6;width:42px;height:42px;font-size:15px}
+html.noor-r440 #noorToolsFab{bottom:calc(80px + env(safe-area-inset-bottom,0px)) !important}
+html.noor-r440 #noorTopBtn{bottom:calc(80px + env(safe-area-inset-bottom,0px)) !important}
