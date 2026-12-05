@@ -9,6 +9,14 @@
   function sync(){
     document.body.classList.toggle('noor-is-home', isHome());
     forcePad();
+    fixAccountBtn();
+  }
+
+  function fixAccountBtn(){
+    var b=document.querySelector('header .account-top-btn');
+    if(!b) return;
+    if(!b.getAttribute('aria-label')) b.setAttribute('aria-label','حسابي / تسجيل الدخول');
+    if(!b.getAttribute('title')) b.setAttribute('title','حسابي / تسجيل الدخول');
   }
   function forcePad(){
     if (!window.matchMedia('(max-width:820px)').matches) return;
@@ -34,7 +42,8 @@
     if (sym) sym.style.display = 'none';
   }
   function boot(){
-    sync(); headActions();
+    sync();
+  fixAccountBtn(); headActions();
     var pages = document.querySelectorAll('.page');
     if (window.MutationObserver && pages.length) {
       var mo = new MutationObserver(function(){ sync(); headActions(); });
