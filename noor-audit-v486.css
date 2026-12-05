@@ -139,4 +139,5 @@ body .acts .btn{display:inline-flex!important;align-items:center!important;justi
 
 /* 31) صفحة الدخول: مسافة تحت المحتوى + سطر الحالة مايجيش تحت الأزرار العائمة */
 body #community{padding-bottom:110px!important}
-body #community .login-auth-state{padding-inline:58px!important}
+body #community .login-auth-state{padding-inline:0!important}
+body #community .login-auth-status{max-width:calc(100% - 116px)!important;margin-inline:auto!important}
