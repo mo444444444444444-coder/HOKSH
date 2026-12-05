@@ -41,7 +41,7 @@
 
 <link rel="stylesheet" href="noor-install-v430.css?v=432">
 <link rel="stylesheet" href="./noor-inner-v470.css?v=484">
-<link rel="stylesheet" href="https://mo444444444444444-coder.github.io/HOKSH/noor-audit-v486.css?v=513">
+<link rel="stylesheet" href="https://mo444444444444444-coder.github.io/HOKSH/noor-audit-v486.css?v=516">
 <style id="noorBootCSS">
 html.noor-booting{background:#0b241c}
 html.noor-booting #noorWelcome{display:none!important}
@@ -244,6 +244,40 @@ body #home .noor-has-shine:hover > .noor-shine,body #home .noor-has-shine:active
 @media (prefers-reduced-motion:reduce){body #home .noor-shine{display:none!important}}
 </style>
 <script>(function(){var sel="#home .noor-path-card,#home .np-tile,#home .noor-verse-card,#home .chips button,#home .chips a";function add(){var n=document.querySelectorAll(sel);for(var i=0;i<n.length;i++){var el=n[i];if(el.getAttribute("data-shine"))continue;el.setAttribute("data-shine","1");el.classList.add("noor-has-shine");var sp=document.createElement("span");sp.className="noor-shine";sp.setAttribute("aria-hidden","true");el.appendChild(sp)}}add();document.addEventListener("DOMContentLoaded",add);setTimeout(add,1200);setTimeout(add,3500)})();</script>
+<script>(function(){
+function build(){
+ var bar=document.querySelector('.library-categories');
+ if(!bar||bar.dataset.noorCats)return;
+ bar.dataset.noorCats='1';
+ var wrap=document.createElement('div');wrap.className='noor-cats-row';
+ bar.parentNode.insertBefore(wrap,bar);wrap.appendChild(bar);
+ var btn=document.createElement('button');btn.type='button';btn.className='noor-cats-all';btn.textContent='كل الأقسام';
+ wrap.appendChild(btn);
+ var sheet=document.createElement('div');sheet.className='noor-cats-sheet';sheet.id='noorCatsSheet';
+ sheet.innerHTML='<div class="ncs-backdrop"></div><div class="ncs-panel" role="dialog" aria-label="كل الأقسام"><div class="ncs-head"><b>كل الأقسام</b><button type="button" class="ncs-x" aria-label="إغلاق">\u2715</button></div><div class="ncs-list"></div></div>';
+ document.body.appendChild(sheet);
+ function fill(){
+  var list=sheet.querySelector('.ncs-list');list.innerHTML='';
+  [].forEach.call(bar.children,function(ch){
+   var b=document.createElement('button');b.type='button';
+   b.className='ncs-item'+(ch.classList.contains('active')?' active':'');
+   b.textContent=(ch.textContent||'').trim();
+   b.addEventListener('click',function(){ch.click();sheet.classList.remove('open');setTimeout(sync,60);});
+   list.appendChild(b);
+  });
+ }
+ function sync(){
+  var items=sheet.querySelectorAll('.ncs-item');
+  [].forEach.call(bar.children,function(ch,i){if(items[i])items[i].classList.toggle('active',ch.classList.contains('active'));});
+ }
+ btn.addEventListener('click',function(){fill();sheet.classList.add('open');});
+ sheet.querySelector('.ncs-backdrop').addEventListener('click',function(){sheet.classList.remove('open');});
+ sheet.querySelector('.ncs-x').addEventListener('click',function(){sheet.classList.remove('open');});
+ bar.addEventListener('click',function(){setTimeout(sync,60);});
+}
+function init(){build();var n=0,iv=setInterval(function(){build();if(++n>40||document.querySelector('.noor-cats-row'))clearInterval(iv);},1500);}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();</script>
 </body></html>
     
 

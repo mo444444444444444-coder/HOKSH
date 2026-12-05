@@ -166,7 +166,7 @@ body #noorWelcome .portal-arch-outer{transform:none!important}
 }
 
 /* 36) شرائح الأقسام: سطر واحد رفيع + زر «كل الأقسام» + راحة قراءة الدرس */
-body .noor-cats-row{display:flex;align-items:center;gap:8px;margin:0 0 10px;position:sticky;top:0;z-index:60;background:#fbf7ee;padding:6px 0}
+body .noor-cats-row{display:flex;align-items:center;gap:8px;margin:0 0 10px;position:sticky;top:64px;z-index:60;background:#fbf7ee;padding:6px 0}
 body .noor-cats-row .library-categories{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;gap:8px!important;flex:1 1 auto!important;min-width:0!important;height:38px!important;max-height:38px!important;overflow-x:auto!important;overflow-y:hidden!important;-webkit-overflow-scrolling:touch!important;scroll-snap-type:x proximity!important;scrollbar-width:none!important;-ms-overflow-style:none!important;padding:0 2px!important;margin:0!important}
 body .noor-cats-row .library-categories::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
 body .noor-cats-row .library-category-chip{flex:0 0 auto!important;white-space:nowrap!important;height:34px!important;min-height:34px!important;padding:0 14px!important;font-size:12px!important;display:inline-flex!important;align-items:center!important;scroll-snap-align:center!important;border-radius:30px!important;line-height:1!important}
