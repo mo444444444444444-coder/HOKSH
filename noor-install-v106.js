@@ -34,6 +34,12 @@
       '<div class="wv-tx"><b>افتح نور الإسلام في المتصفح</b><small>من النقط التلاتة ⋮ فوق اختر «فتح في المتصفح»</small></div>' +
       '<button class="wv-copy" type="button">انسخ اللينك</button>';
     document.body.appendChild(b);
+    const imp3 = (el, o) => { if (!el) return; Object.keys(o).forEach(k => el.style.setProperty(k, o[k], 'important')); };
+    imp3(b, { position: 'fixed', left: '0', right: '0', bottom: '0', 'z-index': '2147482000', display: 'flex', 'align-items': 'center', gap: '12px', padding: '12px 14px calc(12px + env(safe-area-inset-bottom))', background: '#12302a', 'border-top': '1px solid rgba(212,168,75,.4)', 'box-shadow': '0 -10px 30px rgba(0,0,0,.33)', direction: 'rtl' });
+    imp3(b.querySelector('.wv-tx'), { flex: '1 1 auto', 'min-width': '0' });
+    imp3(b.querySelector('.wv-tx b'), { display: 'block', 'font-size': '14.5px', color: '#fff8e8', '-webkit-text-fill-color': '#fff8e8', 'line-height': '1.5' });
+    imp3(b.querySelector('.wv-tx small'), { display: 'block', 'font-size': '12.5px', color: '#e2f0e8', '-webkit-text-fill-color': '#e2f0e8', 'line-height': '1.6', 'margin-top': '2px' });
+    imp3(b.querySelector('.wv-copy'), { flex: '0 0 auto', border: '1px solid #d4a84b', background: '#d4a84b', color: '#12302a', '-webkit-text-fill-color': '#12302a', 'font-weight': '800', 'font-size': '12.5px', padding: '10px 12px', 'border-radius': '11px' });
     b.querySelector('.wv-copy').addEventListener('click', () => {
       const done = () => { const c = b.querySelector('.wv-copy'); c.textContent = 'تم النسخ ✓'; setTimeout(() => c.textContent = 'انسخ اللينك', 2200); };
       const fb = () => { try { const i = document.createElement('input'); i.value = LINK; document.body.appendChild(i); i.select(); document.execCommand('copy'); document.body.removeChild(i); done(); } catch (e) {} };
