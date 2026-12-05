@@ -66,3 +66,9 @@
   header .brand b,header .brand span{white-space:nowrap !important;overflow:hidden !important;text-overflow:ellipsis !important}
   header{overflow:visible !important}
 }
+
+/* ===== v475: تباين النصوص على الخلفيات الداكنة ===== */
+#app .hg-chip.active,#app .counter-button,#app .counter-button.active{color:#fff !important}
+#app .audio-dock small{color:#cfe0d6 !important}
+#app .audio-dock b{color:#ffffff !important}
+#app .hg-chip{min-height:40px}
