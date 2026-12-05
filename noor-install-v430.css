@@ -1,3 +1,4 @@
+body.noor-install-open{padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))}
 #noorInstall{position:fixed;left:10px;right:10px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:9000;
   background:linear-gradient(150deg,#0f2a20,#0b211a);color:#f2e7cc;border:1px solid rgba(201,164,86,.5);
   border-radius:18px;box-shadow:0 16px 40px rgba(0,0,0,.4);padding:13px 14px;

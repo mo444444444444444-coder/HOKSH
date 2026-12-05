@@ -1,8 +1,10 @@
 (function(){
   if (window.__noorInstall) return; window.__noorInstall = 1;
-  var KEY_DONE = 'noor_installed', KEY_SKIP = 'noor_install_skipped';
+  var KEY_DONE = 'noor_installed', KEY_SKIP = 'noor_install_skipped', KEY_SHOWN = 'noor_install_shown';
   function ls(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
   function setls(k,v){ try { localStorage.setItem(k,v); } catch(e){} }
+  function ss(k){ try { return sessionStorage.getItem(k); } catch(e){ return null; } }
+  function setss(k,v){ try { sessionStorage.setItem(k,v); } catch(e){} }
   function standalone(){
     try {
       return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
@@ -18,7 +20,7 @@
     setls(KEY_DONE,'1'); hide(true);
   });
 
-  var bar = null;
+  var bar = null, autoTimer = null;
   function build(){
     if (bar) return bar;
     bar = document.createElement('div');
@@ -51,11 +53,25 @@
     });
     return bar;
   }
+  function overlayOpen(){
+    var w = document.getElementById('noorWelcome');
+    if (!w) return false;
+    var cs = getComputedStyle(w);
+    if (cs.display === 'none' || cs.visibility === 'hidden') return false;
+    return w.getBoundingClientRect().height > 40;
+  }
   function show(){
-    if (standalone() || ls(KEY_DONE) || ls(KEY_SKIP)) return;
+    if (standalone() || ls(KEY_DONE) || ls(KEY_SKIP) || ss(KEY_SHOWN)) return;
+    if (overlayOpen()) return;
+    setss(KEY_SHOWN,'1');
+    document.body.classList.add('noor-install-open');
     build().classList.add('show');
+    clearTimeout(autoTimer);
+    autoTimer = setTimeout(function(){ hide(false); }, 14000);
   }
   function hide(permanent){
+    document.body.classList.remove('noor-install-open');
+    clearTimeout(autoTimer);
     if (!bar) return;
     bar.classList.remove('show');
     if (permanent) setTimeout(function(){ if (bar && bar.parentNode) bar.parentNode.removeChild(bar); bar = null; }, 400);
@@ -64,7 +80,13 @@
     var start = document.getElementById('welcomeStart');
     if (start && !start.__noorInstallArmed) {
       start.__noorInstallArmed = 1;
-      start.addEventListener('click', function(){ setTimeout(show, 450); });
+      start.addEventListener('click', function(){
+        var tries = 0;
+        var wait = setInterval(function(){
+          tries++;
+          if (!overlayOpen() || tries > 40) { clearInterval(wait); setTimeout(show, 900); }
+        }, 150);
+      });
     }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', arm); else arm();
