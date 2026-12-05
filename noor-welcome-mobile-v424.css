@@ -1,32 +1,42 @@
-/* v425: شاشة الترحيب/الدخول ثابتة على قد الشاشة على الموبايل مع safe-area */
+/* v428: شاشة الدخلة — ثابتة على قد الشاشة، كارت بعرض كامل، من غير سكرول */
 @media (max-width:760px){
   .noor-welcome{
-    height:100dvh!important;max-height:100dvh!important;min-height:100dvh!important;
-    overflow:hidden!important;display:flex!important;align-items:center;justify-content:center;
-    padding:calc(8px + env(safe-area-inset-top,0px)) 12px calc(8px + env(safe-area-inset-bottom,0px))!important;
+    position:fixed!important;inset:0!important;
+    height:100dvh!important;max-height:100dvh!important;min-height:0!important;
+    overflow:hidden!important;display:block!important;box-sizing:border-box!important;
+    padding:calc(10px + env(safe-area-inset-top,0px)) 12px calc(10px + env(safe-area-inset-bottom,0px))!important;
   }
   .noor-welcome .welcome-layout{
-    display:flex!important;flex-direction:column;height:100%;max-height:100%;
-    justify-content:center;gap:6px;overflow:hidden;width:100%;
+    display:flex!important;flex-direction:column!important;
+    width:100%!important;max-width:100%!important;height:100%!important;max-height:100%!important;
+    margin:0!important;gap:8px!important;justify-content:center!important;
+    align-items:stretch!important;overflow:hidden!important;direction:rtl!important;
   }
   .noor-welcome .welcome-portal-stage,
   .noor-welcome .welcome-moon-stage,
   .noor-welcome .welcome-lamp-stage{
-    flex:0 0 auto;height:18dvh!important;min-height:96px!important;max-height:18dvh!important;order:0;
+    flex:0 0 auto!important;width:100%!important;order:0!important;
+    height:19dvh!important;min-height:100px!important;max-height:19dvh!important;
   }
   .noor-welcome .welcome-card{
-    flex:0 1 auto;order:1;padding:15px 15px 16px!important;border-radius:20px;max-height:none;overflow:hidden;
+    flex:0 0 auto!important;order:1!important;width:100%!important;max-width:100%!important;
+    box-sizing:border-box!important;padding:15px 16px 16px!important;border-radius:20px!important;
+    text-align:center!important;
   }
-  .noor-welcome .welcome-emblem{display:none}
-  .noor-welcome .welcome-kicker{font-size:11.5px}
-  .noor-welcome .welcome-card h1{font-size:30px!important;margin:0 0 4px}
+  .noor-welcome .welcome-emblem{display:none!important}
+  .noor-welcome .welcome-kicker{font-size:11.5px!important;display:inline-block!important;margin-bottom:6px!important}
+  .noor-welcome .welcome-card h1{font-size:31px!important;line-height:1.15!important;margin:0 0 6px!important;white-space:nowrap!important}
   .noor-welcome .welcome-card p{
-    font-size:12.5px!important;line-height:1.65;margin-bottom:10px;
-    display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;
+    font-size:12.5px!important;line-height:1.6!important;margin:0 0 12px!important;
+    display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;overflow:hidden!important;
   }
-  .noor-welcome .welcome-actions{gap:8px}
-  .noor-welcome .welcome-start,.noor-welcome .welcome-login{min-height:48px!important;font-size:15px!important}
-  .noor-welcome .welcome-note{font-size:10.5px;margin-top:6px}
-  .noor-welcome .welcome-bottom{position:static!important;flex:0 0 auto;margin-top:4px;font-size:11px;padding:0}
-  .noor-welcome .portal-caption,.noor-welcome .portal-inscription{display:none}
+  .noor-welcome .welcome-actions{display:flex!important;flex-direction:column!important;gap:8px!important;margin:0!important}
+  .noor-welcome .welcome-start,
+  .noor-welcome .welcome-login{width:100%!important;min-height:48px!important;font-size:15px!important;box-sizing:border-box!important}
+  .noor-welcome .welcome-note{display:block!important;font-size:10.5px!important;margin-top:8px!important;line-height:1.4!important}
+  .noor-welcome .welcome-bottom{
+    position:static!important;flex:0 0 auto!important;margin-top:6px!important;
+    font-size:11px!important;padding:0!important;text-align:center!important;
+  }
+  .noor-welcome .portal-caption,.noor-welcome .portal-inscription{display:none!important}
 }
