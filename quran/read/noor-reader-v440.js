@@ -80,6 +80,18 @@
       syncRec();
       if (rs) rs.addEventListener('change', syncRec);
     }
+    /* تلميح «اختر آية…» يظهر أول مرة بس */
+    var nowEl = document.querySelector('.player .now');
+    if (nowEl) {
+      var seen = false;
+      try { seen = localStorage.getItem('noor_quran_hint_seen') === '1'; } catch(e){}
+      if (seen) { nowEl.classList.add('is-hint','hide'); nowEl.textContent = ''; }
+      document.addEventListener('click', function(e){
+        if (e.target.closest && e.target.closest('#pageBody .aya')) {
+          try { localStorage.setItem('noor_quran_hint_seen','1'); } catch(err){}
+        }
+      }, true);
+    }
     function openSheet(){ sheet.classList.add('open'); }
 
     var aya = el('div'); aya.id = 'r440Aya';

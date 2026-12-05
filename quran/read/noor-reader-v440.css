@@ -108,3 +108,16 @@ html.noor-r440 .player #nextA{order:5}
 html.noor-r440 #noorToolsFab{bottom:calc(112px + env(safe-area-inset-bottom,0px)) !important;width:44px !important;height:44px !important}
 html.noor-r440 #noorTopBtn{position:static !important;width:38px !important;height:38px !important;
   inset:auto !important;transform:none !important;box-shadow:none !important;margin:0 !important}
+
+/* v445 — إزالة إطار الفوكس البرتقالي في الاستخدام العادي + تلميح مرة واحدة */
+html.noor-r440 .player .pbtn:focus,
+html.noor-r440 .player .pbtn:active,
+html.noor-r440 .player .r440-chip:focus,
+html.noor-r440 .r440-btn:focus,
+html.noor-r440 .r440-back:focus{outline:none !important;box-shadow:none !important}
+html.noor-r440 .player .pbtn:focus-visible,
+html.noor-r440 .r440-btn:focus-visible,
+html.noor-r440 .r440-back:focus-visible,
+html.noor-r440 .player .r440-chip:focus-visible{outline:2px solid rgba(201,164,86,.85) !important;outline-offset:2px;border-radius:12px}
+html.noor-r440 .player .now.is-hint{opacity:.75}
+html.noor-r440 .player .now.is-hint.hide{display:none}
