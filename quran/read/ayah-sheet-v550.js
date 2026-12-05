@@ -184,7 +184,10 @@
       state.playing = true;
       sheet.querySelector('[data-act="play"]').innerHTML = '<span>⏸</span>إيقاف';
       highlight(state.key);
-    }).catch(function () { toast('مش قادر يشغّل الصوت'); });
+    }).catch(function (err) {
+      if (err && err.name === 'NotAllowedError') { toast('اضغط استماع مرة تانية'); return; }
+      toast('مش قادر يشغّل الصوت');
+    });
   }
   function stopAudio() {
     audio.pause();
@@ -282,5 +285,5 @@
     if (e.key === 'Escape' && sheet && sheet.classList.contains('open')) close();
   });
 
-  window.NOOR_AYAH_SHEET = { open: open, close: close, saved: function () { return saved.slice(); } };
+  window.NOOR_AYAH_SHEET = { open: open, close: close, saved: function () { return saved.slice(); }, audio: audio, state: state };
 })();
