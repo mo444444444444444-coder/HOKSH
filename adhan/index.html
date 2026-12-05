@@ -105,11 +105,11 @@ button.b[disabled]{opacity:.55;cursor:not-allowed;filter:grayscale(.25)}
 <main>
  <div class="env-banner" id="envBanner" hidden>
   <div class="env-ico">↗</div>
-  <div class="env-txt"><b>أنت بتفتح الصفحة من جوه تطبيق</b>
+  <div class="env-txt"><b>افتح الصفحة في المتصفح</b>
    <ol class="env-steps">
-    <li>اضغط زر المشاركة أو النقط الثلاثة اللي فوق</li>
-    <li>اختر «فتح في Safari» (أو «فتح في المتصفح»)</li>
-    <li>من Safari كمّل التثبيت عشان الإشعارات تشتغل</li>
+    <li>اضغط النقط التلاتة ⋮ فوق</li>
+    <li>اختر «فتح في المتصفح»</li>
+    <li>من المتصفح فعّل «إشعارات الأذان» تحت</li>
    </ol>
   </div>
   <button class="env-copy" id="copyLink" type="button">انسخ اللينك</button>
@@ -272,7 +272,7 @@ function permState(){try{return (typeof Notification!=="undefined")?Notification
 function gatePush(){
  var pb=$("pushBtn"),why=$("pushWhy");if(!pb)return;
  var perm=permState(),blocked="";
- if(ENV.webview)blocked="افتح الصفحة في Safari الأول (الخطوات فوق)، وبعد كده فعّل الإشعارات من هناك.";
+ if(ENV.webview)blocked="افتح الصفحة في المتصفح الأول (الخطوات فوق)، وبعد كده فعّل الإشعارات من هناك.";
  else if(ENV.isIOS&&!ENV.standalone)blocked="على iPhone الإشعارات بتشتغل بعد إضافة الموقع للشاشة الرئيسية — الخطوات فوق.";
  else if(!("serviceWorker" in navigator)||!("PushManager" in window))blocked="المتصفح ده مش بيدعم إشعارات الويب. جرّب Safari أو Chrome.";
  if(blocked){pb.disabled=true;pb.textContent="فعّل إشعارات الأذان";if(why){why.hidden=false;why.textContent=blocked}pushStat("الإشعارات مش متاحة هنا.","",true);return}
@@ -314,7 +314,7 @@ function syncSub(){
 }
 function enablePush(){
  var btn=document.getElementById("pushBtn");
- if(ENV.webview){pushStat("افتح الصفحة في Safari الأول.","",true);return}
+ if(ENV.webview){pushStat("افتح الصفحة في المتصفح الأول.","",true);return}
  if(ENV.isIOS&&!ENV.standalone){pushStat("أضف الموقع للشاشة الرئيسية الأول — الخطوات فوق.","",true);return}
  if(permState()==="denied"){gatePush();return}
  if(!("serviceWorker" in navigator)||!("PushManager" in window)){pushStat("المتصفح ده مش بيدعم إشعارات الويب. على iPhone استخدم Safari بعد إضافة الموقع للشاشة الرئيسية.",true);return}

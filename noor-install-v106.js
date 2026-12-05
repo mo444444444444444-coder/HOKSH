@@ -31,7 +31,7 @@
     const b = document.createElement('div');
     b.id = 'noorWvBar';
     b.innerHTML =
-      '<div class="wv-tx"><b>افتح نور الإسلام في سفاري</b><small>عشان تثبّته على شاشتك وتشتغل الإشعارات</small></div>' +
+      '<div class="wv-tx"><b>افتح نور الإسلام في المتصفح</b><small>من النقط التلاتة ⋮ فوق اختر «فتح في المتصفح»</small></div>' +
       '<button class="wv-copy" type="button">انسخ اللينك</button>';
     document.body.appendChild(b);
     b.querySelector('.wv-copy').addEventListener('click', () => {
