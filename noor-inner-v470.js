@@ -10,11 +10,9 @@
     document.body.classList.toggle('noor-is-home', isHome());
     forcePad();
     fixAccountBtn();
-  topNav();
-  paginateLibrary();
-  pwaNotices();
     topNav();
     paginateLibrary();
+    pwaNotices();
   }
 
   function fixAccountBtn(){
@@ -56,12 +54,16 @@
       document.body.appendChild(d);
     });
   }
-  function paginateLibrary(){
-    var grid=document.querySelector('#library .content-grid');
-    if(!grid || grid.getAttribute('data-noor-paged')) return;
-    var kids=Array.prototype.filter.call(grid.children,function(c){return c.nodeType===1;});
-    if(kids.length<=20) return;
-    grid.setAttribute('data-noor-paged','1');
+  function applyPaging(grid){
+    var old=document.querySelector('.noor-load-more');
+    if(old && old.parentNode) old.parentNode.removeChild(old);
+    var kids=Array.prototype.filter.call(grid.children,function(c){
+      return c.nodeType===1 && !(c.className||'').toString().match(/empty-state/);
+    });
+    if(kids.length<=20){
+      kids.forEach(function(k){ k.style.display=''; });
+      return;
+    }
     var shown=20;
     var btn=document.createElement('button');
     btn.type='button'; btn.className='noor-load-more';
@@ -73,6 +75,18 @@
     btn.addEventListener('click',function(){ shown=Math.min(shown+20,kids.length); paint(); });
     paint();
     if(grid.parentNode) grid.parentNode.insertBefore(btn, grid.nextSibling);
+  }
+  function paginateLibrary(){
+    var grid=document.querySelector('#library .content-grid');
+    if(!grid) return;
+    if(!grid.getAttribute('data-noor-paged')){
+      grid.setAttribute('data-noor-paged','1');
+      try{
+        var mo=new MutationObserver(function(){ applyPaging(grid); });
+        mo.observe(grid,{childList:true});
+      }catch(e){}
+    }
+    applyPaging(grid);
   }
   function topNav(){
     if(document.getElementById('noorTopNav')) return;
