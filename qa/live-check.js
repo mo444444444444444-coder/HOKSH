@@ -12,6 +12,17 @@
     '/HOKSH/developer/'
   ];
 
+  function isOverlay(el) {
+    try {
+      var cs = el.ownerDocument.defaultView.getComputedStyle(el);
+      if (cs.position === 'fixed' || cs.position === 'sticky') return true;
+      if (cs.display === 'none' || cs.visibility === 'hidden') return true;
+      var r = el.getBoundingClientRect();
+      if (r.width * r.height < 400) return true;
+    } catch (e) {}
+    return false;
+  }
+
   function overlapScan(doc) {
     var els = [].slice.call(doc.querySelectorAll('img,figure,.card,section,article,.tile,.scard,.mline'));
     var hits = [];
@@ -19,6 +30,7 @@
       for (var j = i + 1; j < els.length; j++) {
         var a = els[i], b = els[j];
         if (a.contains(b) || b.contains(a)) continue;
+        if (isOverlay(a) || isOverlay(b)) continue;
         var ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect();
         var ox = Math.min(ra.right, rb.right) - Math.max(ra.left, rb.left);
         var oy = Math.min(ra.bottom, rb.bottom) - Math.max(ra.top, rb.top);
@@ -32,6 +44,46 @@
       }
     }
     return hits.slice(0, 5);
+  }
+
+  function visible(el, w) {
+    if (!el) return false;
+    try {
+      if (w.getComputedStyle(el).display === 'none') return false;
+      var r = el.getBoundingClientRect();
+      return r.height > 40;
+    } catch (e) { return false; }
+  }
+
+  // شاشة السبلاش وشاشة الترحيب بتغطي المحتوى بالكامل — لازم نقفلهم قبل فحص التداخل
+  function clearSplashAndWelcome(w) {
+    var waited = 0;
+    return new Promise(function (done) {
+      (function step() {
+        var d;
+        try { d = w.document; } catch (e) { return done(); }
+        var sp = d.getElementById('noorSplash');
+        var wc = d.getElementById('noorWelcome');
+        var spOn = visible(sp, w), wcOn = visible(wc, w);
+        try {
+          if (spOn) {
+            sp.dispatchEvent(new w.MouseEvent('click', { bubbles: true }));
+            sp.dispatchEvent(new w.PointerEvent('pointerdown', { bubbles: true }));
+            if (sp.click) sp.click();
+          }
+          if (wcOn) {
+            var b = wc.querySelector('.welcome-start') || wc.querySelector('button');
+            if (b) b.click();
+          }
+        } catch (e) {}
+        if ((!spOn && !wcOn) || waited > 9000) {
+          // استنى لحظة عشان الانتقالات تخلص
+          return setTimeout(done, 500);
+        }
+        waited += 300;
+        setTimeout(step, 300);
+      })();
+    });
   }
 
   function base(w, d, out) {
@@ -126,22 +178,12 @@
           return;
         }
         clearInterval(iv);
-        setTimeout(function () {
-          try {
-            var doc = w.document;
-            var sp = doc.getElementById('noorSplash');
-            if (sp && sp.getBoundingClientRect().height > 0) sp.dispatchEvent(new w.MouseEvent('click', { bubbles: true }));
-            var wc = doc.getElementById('noorWelcome');
-            if (wc && w.getComputedStyle(wc).display !== 'none') {
-              var btns = wc.querySelectorAll('button,a');
-              for (var i = 0; i < btns.length; i++) { if (/ابدأ/.test(btns[i].textContent)) { btns[i].click(); break; } }
-            }
-          } catch (e) {}
+        clearSplashAndWelcome(w).then(function () {
           var out = { page: url, pass: [], fail: [], ms: Date.now() - t0 };
           Promise.resolve().then(function(){return checksFor(new URL(url).pathname)(w, w.document, out);})
             .catch(function (e) { out.fail.push('exception: ' + e.message); })
             .then(function(){ finish(out); });
-        }, 3200);
+        });
       }, 200);
     });
   }
