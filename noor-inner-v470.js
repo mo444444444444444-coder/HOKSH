@@ -1,0 +1,39 @@
+(function(){
+  'use strict';
+  if (window.__noorInner470) return; window.__noorInner470 = 1;
+  function isHome(){
+    var home = document.getElementById('home');
+    if (!home) return true;
+    return home.classList.contains('active') || home.classList.contains('page-active');
+  }
+  function sync(){ document.body.classList.toggle('noor-is-home', isHome()); }
+  function headActions(){
+    if (!window.matchMedia('(max-width:820px)').matches) return;
+    var head = document.querySelector('#ai-assistant .page-head');
+    if (!head || head.querySelector('.ai-head-actions')) return;
+    var box = document.createElement('div');
+    box.className = 'ai-head-actions';
+    var btn = document.getElementById('aiNewChat');
+    var st = document.getElementById('aiStatus');
+    if (st) box.appendChild(st);
+    if (btn) box.appendChild(btn);
+    head.appendChild(box);
+    var sym = head.querySelector('.head-symbol');
+    if (sym) sym.style.display = 'none';
+  }
+  function boot(){
+    sync(); headActions();
+    var pages = document.querySelectorAll('.page');
+    if (window.MutationObserver && pages.length) {
+      var mo = new MutationObserver(function(){ sync(); headActions(); });
+      pages.forEach(function(p){ mo.observe(p, { attributes: true, attributeFilter: ['class'] }); });
+    }
+    window.addEventListener('hashchange', function(){ setTimeout(function(){ sync(); headActions(); }, 120); });
+    document.addEventListener('click', function(e){
+      if (e.target.closest && e.target.closest('[data-go], .desktop-nav button, .drawer-group button')) {
+        setTimeout(function(){ sync(); headActions(); }, 160);
+      }
+    }, true);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+})();
