@@ -70,6 +70,13 @@ html[data-theme="dark"] #noorTopBtn,html[data-theme="night"] #noorTopBtn{backgro
     content:"";position:absolute;bottom:4px;width:18px;height:2.5px;border-radius:2px;background:#f4d78a;
   }
   .noor-dock > a,.noor-dock > button{position:relative}
-  /* إخفاء تكرار التنقل العلوي على الموبايل — العلوي للبحث والقائمة بس */
-  header.site nav,.qtop nav,.site-nav,.top-nav{display:none !important}
+}
+
+/* v427: الشريط السفلي اتشال من الموقع كله — التنقل العلوي هو الوحيد */
+.noor-dock{display:none !important}
+@media (max-width:820px){
+  #noorToolsFab{bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+  #noorTopBtn{bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+  body:has(#noorWelcome:not([hidden])) #noorToolsFab,
+  body:has(#noorWelcome:not([hidden])) #noorTopBtn{display:none !important}
 }
