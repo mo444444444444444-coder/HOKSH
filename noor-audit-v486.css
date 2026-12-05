@@ -116,3 +116,11 @@ body #community .login-form-side>.login-visual-foot{margin:0 0 18px!important;pa
 body #community .login-form-side>.login-visual-foot small{color:#7E5C1C!important;-webkit-text-fill-color:#7E5C1C!important;font-size:12.5px!important;display:block!important;margin-top:2px!important}
 /* 25) قبل ما ينتقل الشريط للوحة: نخفيه من البلوك البصري عشان مايبانش مقطوع */
 body #community .login-visual>.login-visual-foot{display:none!important}
+
+/* 26) زر «العودة إلى تصفح الموسوعة»: إزالة الإطار الأسود الافتراضي، والفوكس يبان بالكيبورد فقط وبشكل نظيف */
+body #community .login-back-row .login-back-link{border:0!important;background:none!important;border-radius:10px!important;outline:none!important;box-shadow:none!important}
+body #community .login-back-row .login-back-link:focus{outline:none!important}
+body #community .login-back-row .login-back-link:focus-visible{outline:2px solid #A17B3E!important;outline-offset:3px!important;border-radius:10px!important}
+
+/* 27) «رحلة علمٍ ونور» في هيرو الدخول: كان بيتلوّن ببني غامق (fill) على أخضر فكان باهت — بقى ذهبي واضح */
+body #community .login-visual-copy .eyebrow{color:#F5DBA0!important;-webkit-text-fill-color:#F5DBA0!important;text-shadow:0 1px 2px rgba(0,0,0,.3)!important}
