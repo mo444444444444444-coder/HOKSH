@@ -236,6 +236,14 @@ html.noor-welcome-lock,html.noor-welcome-lock body{overflow:hidden!important;ove
 <script src="noor-install-v430.js?v=432" defer></script>
 <script src="./noor-inner-v470.js?v=485" defer></script>
 <script src="https://mo444444444444444-coder.github.io/HOKSH/noor-audit-v486.js?v=505" defer></script>
+<style id="noorShineCSS">
+@keyframes noorShine{0%{transform:translateX(-160%) skewX(-14deg);opacity:0}12%{opacity:1}70%{opacity:.9}100%{transform:translateX(160%) skewX(-14deg);opacity:0}}
+body #home .noor-has-shine{position:relative;overflow:hidden}
+body #home .noor-shine{position:absolute;top:-25%;bottom:-25%;left:0;width:58%;pointer-events:none;z-index:4;border-radius:inherit;background:linear-gradient(115deg,rgba(233,205,138,0) 0%,rgba(233,205,138,.26) 44%,rgba(255,246,220,.46) 52%,rgba(233,205,138,0) 100%);transform:translateX(-160%) skewX(-14deg);opacity:0;will-change:transform,opacity}
+body #home .noor-has-shine:hover > .noor-shine,body #home .noor-has-shine:active > .noor-shine{animation:noorShine .55s ease-out}
+@media (prefers-reduced-motion:reduce){body #home .noor-shine{display:none!important}}
+</style>
+<script>(function(){var sel="#home .noor-path-card,#home .np-tile,#home .noor-verse-card,#home .chips button,#home .chips a";function add(){var n=document.querySelectorAll(sel);for(var i=0;i<n.length;i++){var el=n[i];if(el.getAttribute("data-shine"))continue;el.setAttribute("data-shine","1");el.classList.add("noor-has-shine");var sp=document.createElement("span");sp.className="noor-shine";sp.setAttribute("aria-hidden","true");el.appendChild(sp)}}add();document.addEventListener("DOMContentLoaded",add);setTimeout(add,1200);setTimeout(add,3500)})();</script>
 </body></html>
     
 
