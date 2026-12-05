@@ -23,3 +23,17 @@
   }catch(e){}
   var n=0,iv=setInterval(function(){ kill(); if(++n>60) clearInterval(iv); },500);
 })();
+
+/* 15) توست التحديث يختفي لوحده بعد 7 ثواني */
+(function(){
+  function watch(){
+    var u=document.getElementById('noorUpdateBanner');
+    if(u&&!u.dataset.noorAuto){
+      u.dataset.noorAuto='1';
+      setTimeout(function(){ if(u.parentNode)u.parentNode.removeChild(u); },7000);
+    }
+  }
+  watch();
+  try{ new MutationObserver(watch).observe(document.documentElement,{childList:true,subtree:true}); }catch(e){}
+  var n=0,iv=setInterval(function(){ watch(); if(++n>120)clearInterval(iv); },1000);
+})();

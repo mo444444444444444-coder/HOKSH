@@ -105,3 +105,9 @@ body #noorEmailAuth .nea-tab{color:#4A3F2A!important;-webkit-text-fill-color:#4A
 body #noorEmailAuth .nea-tab.on{background:#123C2E!important;color:#F7EFD9!important;-webkit-text-fill-color:#F7EFD9!important}
 body #noorEmailAuth .nea-sw{color:#3D3324!important;-webkit-text-fill-color:#3D3324!important}
 body #noorEmailAuth .nea-sw.on{background:#7E5C1C!important;border-color:#7E5C1C!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
+/* 21) صفحة الدخول: الهيدر مايغطيش المحتوى عند الانتقال للوحة */
+body #community .login-page-wrap,body .login-form-side,body #visitorAuth,body #visitorAccount{scroll-margin-top:92px!important}
+/* 22) توست التحديث: يبعد عن الأزرار */
+body #noorUpdateBanner{bottom:calc(96px + env(safe-area-inset-bottom,0px))!important;z-index:8000!important;border-radius:14px!important;margin:0 10px!important;box-shadow:0 10px 28px rgba(0,0,0,.28)!important}
+/* 23) بلوك كلمة المرور الاختيارية: مخفي بعد الدخول */
+body #visitorAccount #setPasswordForm{display:none!important}
