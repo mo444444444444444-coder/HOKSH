@@ -70,6 +70,7 @@ function render(p){
  $('#juzL').textContent='الجزء '+(ayas[0]?ayas[0].j:'');
  $('#pgNum').textContent=arNum(page);
  fitLines();
+ if(window.NOOR_MUSHAF_RENDER){try{window.NOOR_MUSHAF_RENDER(page)}catch(e){}}
  $('#pageIn').value=page;
  $('#prog').style.width=(page/604*100)+'%';
  $('#bmBtn').textContent=bookmarks.indexOf(page)>-1?'★':'☆';
@@ -258,4 +259,5 @@ Promise.all([
  if(!p&&q.get('s')){var s=META[+q.get('s')-1];p=s?s.page:1}
  render(p||1);
 });
+window.NOOR_READER={go:go,page:function(){return page},meta:function(){return META}};
 })();

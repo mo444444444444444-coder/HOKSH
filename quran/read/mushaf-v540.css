@@ -1,0 +1,15 @@
+/* v540: صفحة مصحف حقيقية — 15 سطرًا ثابتًا، بلا أي تراكب */
+#pageBody.mp-body{display:block!important;padding:0!important;line-height:1!important;min-height:0!important}
+#pageBody.mp-body .aya{display:none!important}
+.mpage{display:flex;flex-direction:column;height:100%;min-height:calc(100vh - 290px);direction:rtl;font-family:var(--qfont,serif);gap:0}
+.mline{flex:1 1 0;min-height:0;display:flex;align-items:center;justify-content:space-between;overflow:hidden;font-family:inherit;font-size:var(--mfs,20px);line-height:1;white-space:nowrap;padding:0 2px}
+.mline-in{display:flex;align-items:center;justify-content:space-between;width:100%;gap:0}
+.mline .mw{display:inline-block;cursor:pointer;border-radius:4px;transition:background .12s}
+.mline .mw:hover{background:rgba(200,156,85,.14)}
+.mline-empty{visibility:hidden}
+.mline-head{font-family:'Amiri Quran','Tajawal',serif;justify-content:center;font-size:calc(var(--mfs,20px) * .62);color:var(--green);letter-spacing:0}
+.mline-head span{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--gold);border-radius:999px;padding:4px 18px;background:linear-gradient(180deg,rgba(200,156,85,.10),rgba(200,156,85,.03));white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis;line-height:1.4}
+.mline-basmala{font-family:QCFBSML,serif;justify-content:center;font-size:calc(var(--mfs,20px) * .9);color:var(--ink)}
+.mline .aynum{display:inline-flex;align-items:center;justify-content:center;min-width:calc(var(--mfs,20px) * .82);height:calc(var(--mfs,20px) * .82);border:1px solid var(--gold);border-radius:50%;font-family:'Tajawal','Cairo',sans-serif;font-size:calc(var(--mfs,20px) * .42);color:var(--gold2);margin:0 2px;line-height:1;flex:0 0 auto}
+html[data-theme="night"] .mline-head span{border-color:var(--gold);color:#e9d9b8}
+.mpage-loading{display:flex;align-items:center;justify-content:center;min-height:40vh;color:var(--muted);font-family:'Tajawal',sans-serif;font-size:14px}
