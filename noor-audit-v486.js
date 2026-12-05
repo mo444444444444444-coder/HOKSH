@@ -11,14 +11,16 @@
   },true);
 })();
 
-/* 14) شريط التثبيت السفلي الثابت: inline مش بيغطي المحتوى + علامة × جوّه الكارت */
+/* 14) شريط التثبيت السفلي الثابت: يتحول لكارت داخل الصفحة (مش بيغطي المحتوى) و× جوّه الكارت */
 (function(){
-  var css='#noorInstall{position:static!important;left:auto!important;right:auto!important;bottom:auto!important;transform:none!important;opacity:1!important;margin:14px 12px 26px!important;padding:34px 12px 12px!important;flex-wrap:wrap!important;gap:10px!important;z-index:auto!important;box-shadow:0 6px 18px rgba(0,0,0,.16)!important}'
+  var css='#noorInstall{position:relative!important;left:auto!important;right:auto!important;bottom:auto!important;top:auto!important;transform:none!important;opacity:1!important;display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:8px 10px!important;margin:14px 12px 26px!important;padding:12px!important;z-index:auto!important;box-shadow:0 6px 18px rgba(0,0,0,.16)!important}'
    +'#noorInstall:not(.show){display:none!important}'
-   +'#noorInstall .ni-close{position:absolute!important;top:6px!important;left:6px!important;right:auto!important;width:28px!important;height:28px!important;font-size:14px!important;line-height:1!important;border-radius:50%!important;background:rgba(255,255,255,.10)!important;color:#cfe0d6!important;display:flex!important;align-items:center!important;justify-content:center!important;padding:0!important}'
-   +'#noorInstall .ni-title{font-size:13.5px!important;line-height:1.5!important}'
-   +'#noorInstall .ni-sub{font-size:11.5px!important;line-height:1.6!important}'
-   +'#noorInstall .ni-cta{padding:9px 14px!important;font-size:12.5px!important;min-height:38px!important;white-space:nowrap!important}';
+   +'#noorInstall .ni-icon{width:36px!important;height:36px!important;border-radius:10px!important}'
+   +'#noorInstall .ni-body{flex:1 1 0!important;min-width:0!important}'
+   +'#noorInstall .ni-title{font-size:13px!important;line-height:1.4!important;margin:0 0 2px!important}'
+   +'#noorInstall .ni-sub{font-size:11px!important;line-height:1.45!important;margin:0!important}'
+   +'#noorInstall .ni-cta{flex:0 0 auto!important;order:3!important;min-height:36px!important;padding:7px 16px!important;font-size:12.5px!important;white-space:nowrap!important}'
+   +'#noorInstall .ni-close{position:static!important;order:4!important;margin-inline-start:auto!important;width:32px!important;height:32px!important;font-size:15px!important;line-height:1!important;border-radius:50%!important;background:rgba(255,255,255,.10)!important;color:#cfe0d6!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;padding:0!important}';
   var st=document.createElement('style');st.id='noorInstallFix';st.textContent=css;(document.head||document.documentElement).appendChild(st);
   var n=0,iv=setInterval(function(){
     n++;
