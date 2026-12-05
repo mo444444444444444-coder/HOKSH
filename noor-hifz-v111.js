@@ -22,7 +22,7 @@ function due(st,t){
 function build(){
  var sec=document.getElementById('hifz');if(!sec)return;
  var st=load(),t=todayStr();
- var h='<div class="hz-wrap"><h2 class="oc-h">📿 خطة حفظ القرآن</h2><p class="oc-sub">خطة حفظ شخصية بمراجعة متباعدة: تحفظ مقطعًا جديدًا ثم تراجعه بعد يوم وثلاثة وسبعة وأربعة عشر وثلاثين يومًا. خطتك ومراجعاتك تُحفظ على جهازك فقط. الاستماع والتلاوة من قسم القرآن الكريم.</p>';
+ var h='<div class="hz-wrap"><h1 class="oc-h">📿 خطة حفظ القرآن</h1><p class="oc-sub">خطة حفظ شخصية بمراجعة متباعدة: تحفظ مقطعًا جديدًا ثم تراجعه بعد يوم وثلاثة وسبعة وأربعة عشر وثلاثين يومًا. خطتك ومراجعاتك تُحفظ على جهازك فقط. الاستماع والتلاوة من قسم القرآن الكريم.</p>';
  if(!st){
   h+='<article class="oc-card hz-card"><h3>ابدأ خطتك</h3><p class="hz-mut">اختر نطاق الحفظ:</p><div class="hz-opts"><button class="btn btn-gold" data-hz-start="amma" type="button">جزء عمّ — ٣٧ سورة قصيرة، سورة كل مرة</button><button class="btn" data-hz-start="quran" type="button">المصحف كاملًا — نحو سبع آيات كل مرة</button></div><p class="hz-mut">يمكنك إعادة البدء في أي وقت، وسيبقى ما حفظته مسجلًا.</p></article>';
  }else{

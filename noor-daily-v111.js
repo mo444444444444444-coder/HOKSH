@@ -52,7 +52,7 @@ function build(){
  var ls=lessons.length?lessons[doy%lessons.length]:null;
  var occ=window.NOOR_OCCASIONS?window.NOOR_OCCASIONS.filter(function(o){var w=o.when;if(w.weekly)return w.weekly.indexOf(t.getDay())>-1;if(w.monthly)return w.monthly.indexOf(hh.d)>-1;return hh.m===w.m&&[].concat(w.d).indexOf(hh.d)>-1}):[];
  var k=dayKey(t),done=load(k,{});
- var h='<div class="dy-wrap"><h2 class="oc-h">🗓️ مسارك اليوم</h2><p class="oc-sub">'+t.toLocaleDateString(AR,{weekday:'long',day:'numeric',month:'long',year:'numeric'})+' الموافق '+hh.d+' '+HM[hh.m-1]+' '+hh.y+' هـ تقريبًا.</p>';
+ var h='<div class="dy-wrap"><h1 class="oc-h">🗓️ مسارك اليوم</h1><p class="oc-sub">'+t.toLocaleDateString(AR,{weekday:'long',day:'numeric',month:'long',year:'numeric'})+' الموافق '+hh.d+' '+HM[hh.m-1]+' '+hh.y+' هـ تقريبًا.</p>';
  if(occ.length)h+='<div class="dy-occ">مناسبة اليوم: '+occ.map(function(o){return '<button class="rm-link" data-go="occasions" type="button">'+esc(o.title)+'</button>'}).join('، ')+'</div>';
  h+='<div class="dy-grid"><article class="oc-card"><h3>﴿ آية اليوم ﴾</h3><p class="dy-ayah">'+esc(ay.t)+'</p><p class="rm-mut">'+esc(ay.ref)+' — المصدر: القرآن الكريم (AlQuran Cloud)</p></article>';
  h+='<article class="oc-card"><h3>حديث اليوم</h3><p class="dy-hd">'+esc(hd.t)+'</p><p class="rm-mut">بالمعنى. المصدر: <a href="'+S(hd.id)+'" target="_blank" rel="noopener">'+esc(hd.ref)+'</a> <span class="oc-grade">'+esc(hd.g)+'</span></p></article>';

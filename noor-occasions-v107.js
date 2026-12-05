@@ -33,7 +33,7 @@ function build(){
  items.sort(function(a,b){return a.first.g-b.first.g});
  var main=items.filter(function(x){return !x.o.when.weekly&&!x.o.when.monthly});
  var nx=main[0],hh=hij(t);
- var html='<div class="oc-wrap"><h2 class="oc-h">المناسبات الإسلامية</h2><p class="oc-sub">اليوم '+gfmt(t)+' الموافق '+hfmt(hh)+'. التواريخ محسوبة بالتقويم الهجري (أم القرى) ويجوز أن تختلف يومًا بحسب رؤية الهلال في بلدك.</p>';
+ var html='<div class="oc-wrap"><h1 class="oc-h">المناسبات الإسلامية</h1><p class="oc-sub">اليوم '+gfmt(t)+' الموافق '+hfmt(hh)+'. التواريخ محسوبة بالتقويم الهجري (أم القرى) ويجوز أن تختلف يومًا بحسب رؤية الهلال في بلدك.</p>';
  if(nx)html+='<div class="oc-hero"><div class="oc-hl">المناسبة القادمة</div><div class="oc-ht">'+esc(nx.o.title)+'</div><div class="oc-cd" data-oc-target="'+nx.first.g.getTime()+'">'+when(days(nx.first.g,t))+'</div><div class="oc-hd">'+gfmt(nx.first.g)+' · '+hfmt(nx.first.h)+'</div></div>';
  html+='<div class="oc-list">';
  items.forEach(function(x){
