@@ -83,8 +83,8 @@
     d.id = 'noorInstallCard';
     d.innerHTML =
       '<div class="nic-ic" aria-hidden="true">⤓</div>' +
-      '<div class="nic-tx"><b>ثبّت نور الإسلام على هاتفك</b><small>أسرع وبدون شريط متصفح</small></div>' +
-      '<button class="nic-go" type="button">تثبيت التطبيق</button>' +
+      '<div class="nic-tx"><b>ثبّت نور الإسلام</b><small>أسرع وبدون شريط متصفح</small></div>' +
+      '<button class="nic-go" type="button">تثبيت</button>' +
       '<button class="nic-x" type="button" aria-label="إغلاق">×</button>' +
       '<div class="nic-hint" hidden>من قائمة المتصفح: ⋮ ثم «تثبيت التطبيق»</div>';
     host.insertBefore(d, host.firstChild);
