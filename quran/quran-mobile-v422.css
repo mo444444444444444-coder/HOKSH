@@ -1,0 +1,13 @@
+/* v422: قائمة السور صف واحد مرتب على الموبايل */
+@media (max-width:640px){
+  .sgrid{grid-template-columns:1fr !important;gap:8px !important}
+  .scard{display:flex;align-items:center;gap:8px;padding:9px 12px 9px 40px;min-height:56px}
+  .scard .row{flex:0 0 auto;gap:8px}
+  .scard .num{min-width:32px;height:32px;font-size:13px}
+  .scard .name{font-size:16.5px !important;white-space:nowrap}
+  .scard .meta{margin:0 0 0 auto;flex:0 1 auto;flex-wrap:nowrap;gap:6px;font-size:11px;overflow:hidden}
+  .scard .meta span{background:none;padding:0;white-space:nowrap}
+  .scard .meta span + span::before{content:"·";margin-inline-end:6px;color:var(--muted)}
+  .scard .hifz{top:50%;transform:translateY(-50%);left:10px;font-size:16px}
+  .qquick a{flex:1 1 46%;min-width:0}
+}
