@@ -68,11 +68,60 @@ button.b.alt{background:transparent;color:var(--gold2);border:1px solid var(--go
 .afull-btn:active{transform:scale(.94)}
 .afull-hint{margin-top:44px;font-size:12.5px;color:var(--mut);line-height:1.7}
 @media (prefers-reduced-motion:reduce){.afull-ring{animation:none}.afull.on{animation:none}}
+
+/* ==== بيئة التشغيل: webview / iPhone / التثبيت + مشغّل الأذان (v109) ==== */
+.env-banner{display:flex;gap:12px;align-items:flex-start;margin:0 0 14px;padding:14px;border-radius:16px;background:#1b2a4a;border:1px solid #d4a84b66;color:#f4f7ff;box-shadow:0 8px 24px #0003}
+.env-banner[hidden]{display:none!important}
+.env-ico{flex:0 0 auto;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#d4a84b;color:#1b1503;font-size:17px;font-weight:800}
+.env-txt{flex:1 1 auto;min-width:0}
+.env-txt b{display:block;font-size:14.5px;margin-bottom:6px;color:#ffe9b8}
+.env-steps{margin:0;padding-inline-start:18px;font-size:13px;line-height:1.9;color:#dbe4f7}
+.env-copy{flex:0 0 auto;align-self:center;border:1px solid #d4a84b;background:transparent;color:#ffe9b8;font:700 12.5px Cairo,sans-serif;padding:9px 12px;border-radius:11px;cursor:pointer}
+.env-copy:active{background:#d4a84b22}
+.ios-install{margin:0 0 14px;padding:14px 16px;border-radius:16px;background:#0a3326;border:1px solid var(--line);color:var(--ink)}
+.ios-install[hidden]{display:none!important}
+.ios-install b{display:block;font-size:15px;color:var(--gold2);margin-bottom:8px}
+.ios-install ol{margin:0;padding-inline-start:20px;font-size:13.5px;line-height:2}
+.ios-install .ico{display:inline-block;border:1px solid var(--gold);border-radius:6px;padding:0 5px;color:var(--gold2);font-size:12px}
+.push-why{font-size:12.5px;line-height:1.9;color:var(--gold2);margin:8px 0 0}
+button.b[disabled]{opacity:.55;cursor:not-allowed;filter:grayscale(.25)}
+.play-bar{display:flex;align-items:center;gap:10px;margin-top:10px;padding:10px 12px;border-radius:14px;background:#0a3326;border:1px solid var(--line)}
+.play-bar[hidden]{display:none!important}
+.play-bar b{font:700 13px Cairo,sans-serif;color:var(--gold2);flex:1 1 auto}
+.play-bar button{border:1px solid var(--gold);background:transparent;color:var(--gold2);font:700 12.5px Cairo,sans-serif;padding:8px 12px;border-radius:10px;cursor:pointer}
+.eq{display:inline-flex;align-items:flex-end;gap:3px;height:20px}
+.eq i{width:3px;background:var(--gold2);border-radius:2px;animation:eqb .9s ease-in-out infinite}
+.eq i:nth-child(1){height:8px;animation-delay:0s}
+.eq i:nth-child(2){height:16px;animation-delay:.15s}
+.eq i:nth-child(3){height:11px;animation-delay:.3s}
+.eq i:nth-child(4){height:18px;animation-delay:.45s}
+@keyframes eqb{0%,100%{transform:scaleY(.45)}50%{transform:scaleY(1)}}
+@media (prefers-reduced-motion:reduce){.eq i{animation:none}}
+@media (max-width:400px){.env-banner{flex-wrap:wrap}.env-copy{width:100%}}
 </style>
 </head>
 <body>
 <div class="top"><a href="../">← نور الإسلام</a><b>مواقيت الأذان</b></div>
 <main>
+ <div class="env-banner" id="envBanner" hidden>
+  <div class="env-ico">↗</div>
+  <div class="env-txt"><b>أنت بتفتح الصفحة من جوه تطبيق</b>
+   <ol class="env-steps">
+    <li>اضغط زر المشاركة أو النقط الثلاثة اللي فوق</li>
+    <li>اختر «فتح في Safari» (أو «فتح في المتصفح»)</li>
+    <li>من Safari كمّل التثبيت عشان الإشعارات تشتغل</li>
+   </ol>
+  </div>
+  <button class="env-copy" id="copyLink" type="button">انسخ اللينك</button>
+ </div>
+ <div class="ios-install" id="iosInstall" hidden>
+  <b>خطوتين وتشتغل إشعارات الأذان</b>
+  <ol>
+   <li>من Safari اضغط زر المشاركة <span class="ico">⤴</span> في الشريط تحت</li>
+   <li>اختر «إضافة إلى الشاشة الرئيسية» ثم «إضافة»</li>
+   <li>افتح «نور الإسلام» من الشاشة الرئيسية وفعّل الإشعارات من هنا</li>
+  </ol>
+ </div>
  <section class="hero">
   <div class="place" id="place">جارٍ تحديد موقعك…</div>
   <div class="dates" id="dates"></div>
@@ -107,13 +156,14 @@ button.b.alt{background:transparent;color:var(--gold2);border:1px solid var(--go
     <option value="short">أذان قصير (45 ثانية)</option>
     <option value="tone">نغمة هادئة فقط</option>
    </select>
-  <p class="note">يصلك التنبيه والصفحة مفتوحة أو في الخلفية على جهازك. المتصفح لا يسمح بتنبيه والصفحة مغلقة تمامًا.</p>
+  <p class="note">ده تنبيه سريع والصفحة مفتوحة. لو عايز الإشعار يوصل والتطبيق مقفول، فعّل «إشعارات الأذان» تحت.</p>
  </section>
  <section class="panel">
   <h2>إشعارات الأذان على الموبايل</h2>
-  <p class="note" style="margin-top:0">فعّل الإشعارات عشان يوصلك تنبيه وقت الأذان والتطبيق مقفول. على iPhone لازم تضيف الموقع للشاشة الرئيسية الأول (iOS 16.4+).</p>
+  <p class="note" style="margin-top:0">فعّل الإشعارات عشان يوصلك تنبيه وقت الأذان والتطبيق مقفول.</p>
   <button class="b" id="pushBtn" type="button">فعّل إشعارات الأذان</button>
   <p class="note" id="pushStat">الإشعارات غير مفعّلة.</p>
+  <p class="push-why" id="pushWhy" hidden></p>
  </section>
  <section class="panel">
   <h2>شاشة الأذان والصلاة اللي عايز تتنبه لها</h2>
@@ -121,6 +171,7 @@ button.b.alt{background:transparent;color:var(--gold2);border:1px solid var(--go
   <div class="sw" style="margin-top:14px"><span>ملخص المواقيت اليومي</span><input type="checkbox" id="digest"></div>
   <p class="note">لما وقت الصلاة يجي، تظهر شاشة أذان كاملة بأزرار كبيرة، والموبايل بيعاملها كتشغيل صوتي فمفاتيح الصوت بتكتمها. التنبيه بيشتغل والصفحة مفتوحة أو في الخلفية.</p>
   <button class="b alt" id="tryAdhan" type="button">جرّب دلوقتي</button>
+  <div class="play-bar" id="playBar" hidden><span class="eq"><i></i><i></i><i></i><i></i></span><b id="playTxt">الأذان بيشتغل الآن</b><button id="playStop" type="button">■ إيقاف</button></div>
  </section>
  <p class="note" style="text-align:center">تسجيل الأذان: أحمد العمادي — ملكية عامة (Public Domain Mark 1.0) من archive.org/details/adhan.notifications، مضغوط 112 كيلوبت/ثانية.</p>
  <p class="note" style="text-align:center">المواقيت من خدمة Aladhan وفق الهيئة المصرية العامة للمساحة افتراضيًا. تُحفظ على جهازك فتعمل الصفحة بدون إنترنت.</p>
@@ -203,11 +254,53 @@ function load(){
   var n=nowIn(tz||"UTC");stat("لا يوجد اتصال ولا مواقيت محفوظة لهذا المكان. اتصل بالإنترنت مرة واحدة.",true)});
 }
 
+
+/* ===== بيئة التشغيل: webview / iPhone / التثبيت (v109) ===== */
+var ENV=(function(){
+ var ua=navigator.userAgent||"";
+ var sim="";try{sim=new URLSearchParams(location.search).get("env")||""}catch(e){}
+ var isIOS=/iPad|iPhone|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+ var webview=/WhatsApp|FBAN|FBAV|FB_IAB|Instagram|Line\/|TikTok|musical_ly|Snapchat|MicroMessenger|Twitter|GSA\//i.test(ua);
+ var standalone=false;
+ try{standalone=(window.navigator.standalone===true)||matchMedia("(display-mode: standalone)").matches||matchMedia("(display-mode: fullscreen)").matches||matchMedia("(display-mode: minimal-ui)").matches}catch(e){}
+ if(sim==="wa"){webview=true;isIOS=true;standalone=false}
+ else if(sim==="ios"){isIOS=true;webview=false;standalone=false}
+ else if(sim==="installed"){isIOS=true;webview=false;standalone=true}
+ return {isIOS:isIOS,webview:webview,standalone:standalone,sim:sim};
+})();
+function permState(){try{return (typeof Notification!=="undefined")?Notification.permission:"none"}catch(e){return "none"}}
+function gatePush(){
+ var pb=$("pushBtn"),why=$("pushWhy");if(!pb)return;
+ var perm=permState(),blocked="";
+ if(ENV.webview)blocked="افتح الصفحة في Safari الأول (الخطوات فوق)، وبعد كده فعّل الإشعارات من هناك.";
+ else if(ENV.isIOS&&!ENV.standalone)blocked="على iPhone الإشعارات بتشتغل بعد إضافة الموقع للشاشة الرئيسية — الخطوات فوق.";
+ else if(!("serviceWorker" in navigator)||!("PushManager" in window))blocked="المتصفح ده مش بيدعم إشعارات الويب. جرّب Safari أو Chrome.";
+ if(blocked){pb.disabled=true;pb.textContent="فعّل إشعارات الأذان";if(why){why.hidden=false;why.textContent=blocked}pushStat("الإشعارات مش متاحة هنا.","",true);return}
+ pb.disabled=false;
+ if(perm==="denied"){if(why){why.hidden=false;why.textContent="الإشعارات مقفولة من إعدادات الجهاز: الإعدادات ← الإشعارات ← نور الإسلام ← اسمح بالإشعارات."}pushStat("الإشعارات مقفولة من إعدادات الجهاز.","",true);return}
+ if(why)why.hidden=true;
+ if(perm==="granted"){pb.textContent="الإشعارات مفعّلة ✓";pushStat("مفعّلة على الجهاز ده.","")}
+ else{pb.textContent="فعّل إشعارات الأذان";pushStat("الإشعارات غير مفعّلة.","")}
+}
+function envApply(){
+ var b=$("envBanner"),c=$("iosInstall");
+ if(b)b.hidden=!ENV.webview;
+ if(c)c.hidden=!(ENV.isIOS&&!ENV.standalone&&!ENV.webview);
+ var cp=$("copyLink");
+ if(cp)cp.addEventListener("click",function(){
+  var link="https://mo444444444444444-coder.github.io/HOKSH/adhan/";
+  function fallback(){try{var i=document.createElement("input");i.value=link;document.body.appendChild(i);i.select();document.execCommand("copy");document.body.removeChild(i);done()}catch(e){cp.textContent="انسخ اللينك من فوق"}}
+  function done(){cp.textContent="تم النسخ ✓";setTimeout(function(){cp.textContent="انسخ اللينك"},2200)}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(link).then(done).catch(fallback)}else{fallback()}
+ });
+ gatePush();
+}
+
 /* ===== إشعارات Web Push (v108) ===== */
 var NOOR_VAPID="BIXPNUU9y0XFUKpJ7hK1w7PqvnP27GWIdbFpKbYQnD9cWbOh4IMa09JYvvwxPuBvLySftS733Pxs8yLcLdr3lQM";
 function b64ToU8(b64){var pad="=".repeat((4-b64.length%4)%4);var s=(b64+pad).replace(/-/g,"+").replace(/_/g,"/");var raw=atob(s);var out=new Uint8Array(raw.length);for(var i=0;i<raw.length;i++)out[i]=raw.charCodeAt(i);return out}
 function sbCfg(){return window.NOOR_SUPABASE_CONFIG||{url:"https://nifscfbdwolwttleiopr.supabase.co",anonKey:""}}
-function pushStat(t,off){var el=document.getElementById("pushStat");if(!el)return;el.textContent=t;el.style.color=off?"#f0d58a":"var(--mut)"}
+function pushStat(t,off,warn){var el=document.getElementById("pushStat");if(!el)return;el.textContent=t;el.style.color=(off||warn)?"#f0d58a":"var(--mut)"}
 function myTz(){try{return Intl.DateTimeFormat().resolvedOptions().timeZone||"Africa/Cairo"}catch(e){return "Africa/Cairo"}}
 function pickedPrayers(){var a=[];PKEYS.forEach(function(k){if(S.prayers[k]!==false)a.push(k)});return a.length?a:["Fajr","Dhuhr","Asr","Maghrib","Isha"]}
 function syncSub(){
@@ -221,6 +314,9 @@ function syncSub(){
 }
 function enablePush(){
  var btn=document.getElementById("pushBtn");
+ if(ENV.webview){pushStat("افتح الصفحة في Safari الأول.","",true);return}
+ if(ENV.isIOS&&!ENV.standalone){pushStat("أضف الموقع للشاشة الرئيسية الأول — الخطوات فوق.","",true);return}
+ if(permState()==="denied"){gatePush();return}
  if(!("serviceWorker" in navigator)||!("PushManager" in window)){pushStat("المتصفح ده مش بيدعم إشعارات الويب. على iPhone استخدم Safari بعد إضافة الموقع للشاشة الرئيسية.",true);return}
  pushStat("جارٍ التفعيل…");
  navigator.serviceWorker.register("./sw.js").catch(function(){});
@@ -236,7 +332,7 @@ function enablePush(){
    var body={p:{endpoint:j.endpoint,p256dh:j.keys.p256dh,auth:j.keys.auth,lat:S.lat,lon:S.lon,city:S.name,method:S.method,school:S.school,prayers:pickedPrayers(),lead:S.lead||0,tz:myTz()}};
    return fetch(c.url+"/rest/v1/rpc/adhan_subscribe",{method:"POST",headers:{apikey:c.anonKey,Authorization:"Bearer "+c.anonKey,"Content-Type":"application/json"},body:JSON.stringify(body)});
   }).then(function(r){
-   if(r&&r.ok){S.pushOn=true;save();pushStat("تم تفعيل إشعارات الأذان على الجهاز ده.","");if(btn)btn.textContent="الإشعارات مفعّلة ✓"}
+   if(r&&r.ok){S.pushOn=true;save();pushStat("تم تفعيل إشعارات الأذان على الجهاز ده.","");if(btn)btn.textContent="الإشعارات مفعّلة ✓";gatePush()}
    else pushStat("حصلت مشكلة في التسجيل. جرّب تاني.",true);
   });
  }).catch(function(e){pushStat("مش قادر أفعّل الإشعارات: "+(e&&e.message?e.message:"خطأ"),true)});
@@ -321,7 +417,27 @@ var afMuteBtn=afEl("afullMute"),afStopBtn=afEl("afullStop");
 if(afMuteBtn)afMuteBtn.addEventListener("click",function(){afStopMedia();afStopAdhan();afWatchStop();afMuteBtn.textContent="🔇";var b=afMuteBtn.querySelector("b");if(b)b.textContent="مكتوم"});
 if(afStopBtn)afStopBtn.addEventListener("click",function(){afWatchStop();afStopAdhan();afHide()});
 var afTry=afEl("tryAdhan");
-if(afTry)afTry.addEventListener("click",function(){afWatchStart();afShow("العشاء","معاينة شاشة الأذان",S.name,"7:00 م")});
+function playBar(show,txt){
+ var bar=afEl("playBar"),t=afEl("playTxt");
+ if(bar)bar.hidden=!show;
+ if(t&&txt)t.textContent=txt;
+ if(afTry)afTry.textContent=show?"الأذان شغال…":"جرّب دلوقتي";
+}
+function stopPreview(){try{if(afAdhan){afAdhan.pause()}}catch(e){}playBar(false)}
+if(afTry)afTry.addEventListener("click",function(){
+ if(afAdhan&&!afAdhan.paused){stopPreview();return}
+ afCtx=afCtx||afCtxMake();try{if(afCtx&&afCtx.state==="suspended")afCtx.resume()}catch(e){}
+ var src=(S.sound==="short")?"adhan-short.mp3":"adhan-full.mp3";
+ if(!afAdhan){afAdhan=new Audio();afAdhan.addEventListener("playing",function(){playBar(true,"الأذان بيشتغل الآن")});afAdhan.addEventListener("ended",function(){playBar(false)});afAdhan.addEventListener("error",function(){playBar(false);afPlayTone()})}
+ if(afAdhan.getAttribute("data-src")!==src){afAdhan.src=src;afAdhan.setAttribute("data-src",src);afAdhan.load()}
+ try{afAdhan.currentTime=0}catch(e){}
+ var pr=null;try{pr=afAdhan.play()}catch(e){}
+ playBar(true,"جارٍ تشغيل الأذان…");
+ if(pr&&pr.catch)pr.catch(function(){playBar(false);afPlayTone();afShow("العشاء","معاينة شاشة الأذان",S.name,"7:00 م")});
+});
+var ps=afEl("playStop");if(ps)ps.addEventListener("click",function(){stopPreview()});
+(function(){try{fetch("adhan-full.mp3",{method:"HEAD"}).then(function(r){if(!r.ok){S.sound="tone";save();var w=afEl("pushWhy");if(w){w.hidden=false;w.textContent="ملف الأذان مش متاح دلوقتي — هيشتغل تنبيه نغمة لحد ما يترفع."}}}).catch(function(){})}catch(e){}})();
+
 function adhanCheck(prayers,n){
  if(!prayers)return;
  for(var i=0;i<prayers.length;i++){
@@ -407,6 +523,7 @@ $("notif").onchange=function(){
 if("serviceWorker" in navigator){try{navigator.serviceWorker.register("./sw.js")}catch(e){}}
 if(!localStorage.getItem("adhan.s")&&navigator.geolocation){$("geo").click()}
 load();
+envApply();
 (function(){try{
  var q=new URLSearchParams(location.search);
  if(q.get("adhan")){var pk=q.get("p")||"";var nm=PLBL[pk]||"الأذان";afWatchStart();
