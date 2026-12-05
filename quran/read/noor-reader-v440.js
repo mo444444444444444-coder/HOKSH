@@ -35,7 +35,9 @@
       if (tb && tb.parentNode !== bar) { bar.insertBefore(tb, gear); }
     }
     adoptTopBtn();
-    var tries = 0, iv = setInterval(function(){ adoptTopBtn(); if (++tries > 20 || (document.getElementById('noorTopBtn') && document.getElementById('noorTopBtn').parentNode === bar)) clearInterval(iv); }, 500);
+    try {
+      new MutationObserver(adoptTopBtn).observe(document.body, { childList: true, subtree: true });
+    } catch(e) { setInterval(adoptTopBtn, 1500); }
     bmStar.addEventListener('click', function(){ var b = $('#bmBtn'); if (b) b.click(); toast('علامة مرجعية على الصفحة'); });
     gear.addEventListener('click', openSheet);
 
@@ -199,13 +201,6 @@
       if (btn) btn.click();
     }, { passive: true });
 
-    var lastY = 0;
-    window.addEventListener('scroll', function(){
-      var y = window.scrollY || 0;
-      if (y > lastY + 8 && y > 60) head.style.transform = 'translateY(-100%)';
-      else if (y < lastY - 8) head.style.transform = 'translateY(0)';
-      lastY = y;
-    }, { passive: true });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
