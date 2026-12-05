@@ -148,6 +148,23 @@
             } else out.fail.push('no reader settings trigger');
           } catch (e) { out.fail.push('reciters exception: ' + e.message); }
 
+          // شريحة القارئ لازم تكون ظاهرة على السطح (مش جوه إعدادات)
+          try {
+            var rb = d.getElementById('recBar'), rc = d.getElementById('recChip');
+            if (rb && rc && rb.getBoundingClientRect().height > 20) {
+              out.pass.push('reciter bar visible');
+              if (w.getComputedStyle(rb).position === 'sticky' || w.getComputedStyle(rb).position === 'fixed') out.pass.push('reciter bar sticky');
+              else out.fail.push('reciter bar not sticky');
+              rc.click();
+              await new Promise(function (r) { setTimeout(r, 600); });
+              var n = d.querySelectorAll('#recList [data-r]').length, t = d.querySelectorAll('#tafList [data-t]').length;
+              if (n >= 12) out.pass.push('reciter options ' + n); else out.fail.push('reciter options: ' + n);
+              if (t >= 5) out.pass.push('tafsir options ' + t); else out.fail.push('tafsir options: ' + t);
+              var px = d.getElementById('recX'); if (px) px.click();
+              await new Promise(function (r) { setTimeout(r, 250); });
+            } else out.fail.push('reciter bar missing');
+          } catch (e) { out.fail.push('reciter bar exception: ' + e.message); }
+
           var sheet = d.getElementById('noorAyaSheet');
           if (sheet && sheet.classList.contains('open')) {
             var acts = sheet.querySelectorAll('[data-act]').length;
