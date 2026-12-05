@@ -24,8 +24,8 @@ function load(cb){
 function build(){
   if(el) return;
   el=doc.createElement('div'); el.className='nq'; el.hidden=true; el.setAttribute('role','dialog'); el.setAttribute('aria-modal','true'); el.setAttribute('aria-label','البحث في نور الإسلام');
-  el.innerHTML='<div class="nq-panel"><div class="nq-bar"><span class="ic" aria-hidden="true">\u2315</span>'+
-    '<input id="nqInput" type="search" autocomplete="off" spellcheck="false" placeholder="ابحث في مواضيع الموسوعة…" aria-label="كلمة البحث">'+
+  el.innerHTML='<div class="nq-panel"><div class="nq-bar"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.6-3.6"></path></svg></span>'+
+    '<input id="nqInput" type="text" autocomplete="off" spellcheck="false" placeholder="ابحث في مواضيع الموسوعة…" aria-label="كلمة البحث">'+
     '<button class="nq-x" type="button" aria-label="إغلاق">\u2715</button></div>'+
     '<div class="nq-hint">ابحث في 1325 موضوعًا: العقيدة، الفقه، السيرة، الحديث، التفسير، الأذكار، التاريخ.</div>'+
     '<ul class="nq-list" id="nqList" role="listbox"></ul>'+
