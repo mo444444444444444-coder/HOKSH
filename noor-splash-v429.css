@@ -13,7 +13,7 @@
   background:radial-gradient(circle,rgba(233,205,138,.42),rgba(233,205,138,0) 68%);opacity:0}
 #noorSplash.go .sp-halo{animation:spHalo 1.1s ease-out .15s forwards}
 #noorSplash .sp-name{position:relative;font-size:34px;font-weight:800;letter-spacing:0;color:#f6ecd2;
-  white-space:nowrap;clip-path:inset(0 100% 0 0);opacity:0;text-shadow:0 2px 18px rgba(0,0,0,.35)}
+  white-space:nowrap;clip-path:inset(0 0 0 100%);opacity:0;text-shadow:0 2px 18px rgba(0,0,0,.35)}
 #noorSplash.go .sp-name{animation:spReveal .85s steps(14) .45s forwards, spFade .01s linear .45s forwards}
 #noorSplash .sp-caret{position:absolute;left:-2px;top:8%;height:84%;width:2px;background:#e9cd8a;opacity:0}
 #noorSplash.go .sp-caret{animation:spCaret .55s steps(1) .45s 3 forwards, spCaretOff .01s linear 2.05s forwards}
