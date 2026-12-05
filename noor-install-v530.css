@@ -1,0 +1,32 @@
+/* 40) تجربة التثبيت (v530): كارت فخم + أوفرلاي آيفون + بانر واتساب */
+body #noorInstallCard{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 16px;padding:14px 15px;border-radius:18px;background:linear-gradient(135deg,#0e3f2e,#176a50);color:#f6fbf7;border:1px solid #d4a84b52;box-shadow:0 12px 30px #0e3f2e26;text-align:right;direction:rtl}
+body #noorInstallCard .nic-ic{flex:0 0 auto;width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:#f0d79a;color:#0e3f2e;font-size:22px;font-weight:800}
+body #noorInstallCard .nic-tx{flex:1 1 160px;min-width:0;display:flex;flex-direction:column;gap:3px}
+body #noorInstallCard .nic-tx b{font-size:15px;color:#fff8e8;-webkit-text-fill-color:#fff8e8;line-height:1.35}
+body #noorInstallCard .nic-tx small{font-size:11.5px;color:#cfe3d8;-webkit-text-fill-color:#cfe3d8;line-height:1.6}
+body #noorInstallCard .nic-go{flex:0 0 auto;border:0;border-radius:12px;padding:11px 16px;background:linear-gradient(180deg,#f7e3ae,#d9b263);color:#123a2c;-webkit-text-fill-color:#123a2c;font:800 13px "Cairo",sans-serif;cursor:pointer;box-shadow:0 6px 16px #0002}
+body #noorInstallCard .nic-go:active{transform:translateY(1px)}
+body #noorInstallCard .nic-x{flex:0 0 auto;width:28px;height:28px;border-radius:50%;border:0;background:#ffffff1f;color:#fff;-webkit-text-fill-color:#fff;font-size:15px;line-height:1;cursor:pointer}
+body #noorInstallCard .nic-hint{flex:1 1 100%;font-size:11.5px;color:#e8d6a6;-webkit-text-fill-color:#e8d6a6;line-height:1.7}
+@media(max-width:400px){body #noorInstallCard{gap:10px;padding:13px}body #noorInstallCard .nic-go{width:100%;order:3}}
+
+body #noorWvBar{position:fixed;left:0;right:0;bottom:0;z-index:2147482000;display:flex;align-items:center;gap:12px;padding:14px 16px calc(14px + env(safe-area-inset-bottom));background:#12302a;border-top:1px solid #d4a84b66;box-shadow:0 -10px 30px #0005;direction:rtl}
+body #noorWvBar .wv-tx{flex:1 1 auto;min-width:0}
+body #noorWvBar .wv-tx b{display:block;font-size:15px;color:#fff8e8;-webkit-text-fill-color:#fff8e8}
+body #noorWvBar .wv-tx small{display:block;font-size:11.5px;color:#cfe3d8;-webkit-text-fill-color:#cfe3d8;margin-top:2px}
+body #noorWvBar .wv-copy{flex:0 0 auto;border:1px solid #d4a84b;background:#d4a84b;color:#12302a;-webkit-text-fill-color:#12302a;font:800 12.5px "Cairo",sans-serif;padding:10px 14px;border-radius:11px;cursor:pointer}
+
+body #noorIosTip{position:fixed;inset:0;z-index:2147482500;display:grid;place-items:center;padding:22px;background:#071d17e0;backdrop-filter:blur(3px);direction:rtl;animation:noorTipIn .25s ease-out both}
+@keyframes noorTipIn{from{opacity:0}to{opacity:1}}
+body #noorIosTip .it-card{width:100%;max-width:340px;text-align:center;padding:24px 20px 28px;border-radius:22px;background:linear-gradient(160deg,#0f4a37,#0a2b21);border:1px solid #d4a84b66;box-shadow:0 24px 60px #0006;color:#f6fbf7;position:relative}
+body #noorIosTip .it-ic{width:62px;height:62px;margin:0 auto 12px;border-radius:17px;display:grid;place-items:center;background:#f0d79a;color:#0e3f2e;font-size:32px;font-weight:800}
+body #noorIosTip .it-t{display:block;font:700 17px "Cairo",sans-serif;color:#fff8e8;-webkit-text-fill-color:#fff8e8;line-height:1.5}
+body #noorIosTip .it-s{display:block;font-size:12.5px;color:#cfe3d8;-webkit-text-fill-color:#cfe3d8;margin-top:6px;line-height:1.7}
+body #noorIosTip .it-steps{list-style:none;margin:18px 0 0;padding:0;text-align:right;display:grid;gap:12px}
+body #noorIosTip .it-steps li{display:flex;align-items:center;gap:10px;font-size:13.5px;color:#eaf3ee;-webkit-text-fill-color:#eaf3ee;line-height:1.7}
+body #noorIosTip .it-steps li span{flex:0 0 auto;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#d4a84b;color:#12302a;-webkit-text-fill-color:#12302a;font:800 13px "Cairo",sans-serif}
+body #noorIosTip .it-steps li i{font-style:normal;display:inline-grid;place-items:center;width:26px;height:26px;border:1px solid #d4a84b;border-radius:7px;color:#f0d79a;-webkit-text-fill-color:#f0d79a;margin-inline-start:6px}
+body #noorIosTip .it-ok{width:100%;margin-top:20px;border:0;border-radius:13px;padding:13px;background:linear-gradient(180deg,#f7e3ae,#d9b263);color:#12302a;-webkit-text-fill-color:#12302a;font:800 14px "Cairo",sans-serif;cursor:pointer}
+body #noorIosTip .it-arrow{position:absolute;left:50%;bottom:-30px;transform:translateX(-50%);font-size:40px;color:#f0d79a;animation:noorArrow 1.4s ease-in-out infinite}
+@keyframes noorArrow{0%,100%{transform:translateX(-50%) translateY(0);opacity:.65}50%{transform:translateX(-50%) translateY(9px);opacity:1}}
+@media (prefers-reduced-motion:reduce){body #noorIosTip .it-arrow{animation:none}body #noorIosTip{animation:none}}
