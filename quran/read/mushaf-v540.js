@@ -12,7 +12,7 @@ function render(p){
  if(cache[p]){paint(cache[p]);return}
  if(!f.dataset.mushaf){f.dataset.mushaf='1'}
  if(!f.querySelector('.mpage'))f.innerHTML='<div class="mpage-loading">جارٍ فتح الصفحة…</div>';
- fetch('../data/lines/'+pad(p)+'.json',{cache:'force-cache'}).then(function(r){return r.json()}).then(function(d){
+ fetch('../data/lines/'+pad(p)+'.json?v=2',{cache:'force-cache'}).then(function(r){return r.json()}).then(function(d){
   cache[p]=d;
   if(window.NOOR_READER&&window.NOOR_READER.page&&window.NOOR_READER.page()!==p)return;
   paint(d);
