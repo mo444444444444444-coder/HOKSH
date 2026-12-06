@@ -41,3 +41,13 @@
 /* v628: أسماء السور في القائمة بخط واجهة واضح — خط المصحف في مقاس صغير كان يسبب تداخل الحروف والتشكيل */
 .scard .name{font-family:'Noto Naskh Arabic','Amiri','Segoe UI',serif!important;font-size:17px!important;line-height:2.05!important;letter-spacing:0!important;white-space:nowrap!important;overflow:visible!important;padding-top:2px}
 @media(min-width:431px){.scard .name{font-size:18px!important}}
+
+/* v633: عند العرض الضيق (360) كان عمود الشبكة بياخد عرض المحتوى (396px) فيطلع برّه الشاشة
+   وتتقص النجمة والميتا. الحل: عمود بعرض 0fr-أدنى + صف الاسم فوق وسطر الميتا تحت */
+@media(max-width:430px){
+  .sgrid{grid-template-columns:minmax(0,1fr)!important}
+  .scard{min-width:0!important;flex-wrap:wrap!important;row-gap:2px!important}
+  .scard .row{flex:1 1 auto!important;min-width:0!important}
+  .scard .name{min-width:0!important;overflow:hidden!important;text-overflow:ellipsis!important}
+  .scard .meta{flex:1 1 100%!important;min-width:0!important;margin:0 0 0 auto!important;flex-wrap:wrap!important;justify-content:flex-end!important}
+}
