@@ -1,0 +1,66 @@
+/* noor-darkfix-v651 — الوضع الليلي: تباين أزرار الهيدر والعناوين، وشرح صورة الهيرو */
+/* 1) أزرار الهيدر: النص كان أخضر غامق على أزرق غامق (تباين 1.1) */
+body.dark .account-top-btn,
+body.dark .account-top-btn *,
+body.dark .icon-btn,
+body.dark .icon-btn *,
+body.dark .search-action,
+body.dark .search-action *,
+body.dark .menu-btn,
+body.dark .menu-btn *{
+  color:#eef6f2!important;
+  -webkit-text-fill-color:#eef6f2!important;
+}
+body.dark .account-top-btn,
+body.dark .icon-btn,
+body.dark .search-action,
+body.dark .menu-btn{
+  background:#22384a!important;
+  border-color:#5f7f93!important;
+}
+body.dark .account-top-btn:hover,
+body.dark .icon-btn:hover,
+body.dark .menu-btn:hover{
+  background:#2b475c!important;
+  border-color:#9dbfcf!important;
+}
+/* 2) عناوين الأقسام والـeyebrow داخل البطاقات الغامقة */
+body.dark .section-heading,
+body.dark .section-heading small,
+body.dark .section-heading span{color:#cfe3da!important}
+body.dark .eyebrow{color:#e7d3ab!important}
+/* 3) أيقونات المزايا: كانت فاتحة على خلفية فاتحة */
+body.dark .feature-icon,
+body.dark .feature-icon *{
+  background:#1b2c3a!important;
+  color:#f1d58e!important;
+  -webkit-text-fill-color:#f1d58e!important;
+  border-color:#3c5146!important;
+}
+/* 4) شرح صورة الهيرو: النص القديم كان مرسومًا كـpseudo-element وبيطلع حروفه مقطوعة
+      وطالعة برّه حدود الكارت. اتشال واستبدل بعنصر حقيقي (noor-hero-caption-v651.js) */
+.hero-art.hero-photo-scene:after{content:none!important;display:none!important}
+.noor-hero-cap{
+  position:absolute;
+  right:12px;
+  bottom:12px;
+  z-index:3;
+  max-width:calc(100% - 24px);
+  padding:5px 13px;
+  border-radius:999px;
+  background:rgba(10,22,32,.58);
+  border:1px solid rgba(255,245,217,.32);
+  color:#fff5d9!important;
+  -webkit-text-fill-color:#fff5d9!important;
+  font:800 14px/1.5 Cairo,"Segoe UI",Tahoma,sans-serif!important;
+  letter-spacing:0;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  box-shadow:0 2px 12px rgba(0,0,0,.35);
+  pointer-events:none;
+}
+body.dark .noor-hero-cap{background:rgba(6,16,24,.66);border-color:rgba(255,245,217,.4)}
+@media(max-width:520px){
+  .noor-hero-cap{font-size:12px!important;padding:4px 10px;right:10px;bottom:10px}
+}
