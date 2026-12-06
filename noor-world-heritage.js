@@ -5,7 +5,7 @@ const photo=[
 './assets/photos/dome-of-the-rock-jerusalem.jpg',
 './assets/photos/umayyad-mosque-damascus.jpg',
 './assets/photos/alhambra-generalife.jpg',
-'./assets/photos/sultan-ahmed-mosque-istanbul-turkey.jpg',
+'./assets/photos/sultan-ahmed-mosque-istanbul-turkey.webp',
 './assets/photos/taj-mahal-in-march-2004.jpg'
 ];
 window.NOOR_HERITAGE_PHOTOS=photo;
@@ -77,7 +77,7 @@ const sites=[
 ['قرطبة','إسبانيا','جامع قرطبة شاهد على العمارة الأندلسية وتحولات المدينة عبر العصور.','جامع قرطبة','https://commons.wikimedia.org/wiki/Special:FilePath/Córdoba_-_Mezquita-Catedral_-_Interior_-_07.jpg?width=1000'],
 ['غرناطة','إسبانيا','قصر الحمراء وحي البيازين من أبرز آثار مملكة غرناطة النصرية.','قصر الحمراء','./assets/photos/alhambra-generalife.jpg'],
 ['فاس','المغرب','مدينة تاريخية ومركز علمي، تضم القرويين وأسواقًا ومدارس تقليدية.','القرويين','https://commons.wikimedia.org/wiki/Special:FilePath/The_minaret_of_Al-Qarawiyyin_Mosque_in_Fez.jpg?width=1000'],
-['إسطنبول','تركيا','مدينة إمبراطورية عثمانية، تشتهر بآيا صوفيا والسليمانية والسلطان أحمد وتوبكابي.','الجامع الأزرق','./assets/photos/sultan-ahmed-mosque-istanbul-turkey.jpg'],
+['إسطنبول','تركيا','مدينة إمبراطورية عثمانية، تشتهر بآيا صوفيا والسليمانية والسلطان أحمد وتوبكابي.','الجامع الأزرق','./assets/photos/sultan-ahmed-mosque-istanbul-turkey.webp'],
 ['سمرقند','أوزبكستان','مركز تيموري على طرق الحرير، يضم ريغستان وشاه زنده وبيبي خانم.','ميدان ريغستان','https://commons.wikimedia.org/wiki/Special:FilePath/Registan_Samarkand.jpg?width=1000'],
 ['بخارى','أوزبكستان','مدينة علمية وتجارية في آسيا الوسطى، تضم آثارًا سامانية ومدارس ومساجد تاريخية.','بخارى القديمة','https://commons.wikimedia.org/wiki/Special:FilePath/Kalan_Minaret_01.jpg?width=1000'],
 ['أصفهان','إيران','ميدان نقش جهان ومساجد الصفويين من روائع العمارة والفنون الإسلامية.','ميدان نقش جهان','https://commons.wikimedia.org/wiki/Special:FilePath/Naghshe_Jahan_Square_Isfahan_modified.jpg?width=1000'],
