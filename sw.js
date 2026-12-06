@@ -1,4 +1,4 @@
-const CACHE_NAME='noor-islam-v658';
+const CACHE_NAME='noor-islam-v659';
 const API_CACHE='noor-islam-api-v171';
 const CORE=["./index.html",
 "./offline.html",
@@ -140,7 +140,7 @@ const CORE=["./index.html",
 "./noor-hero-caption-v651.js",
 "./noor-feature-icons-v654.css",
 "./noor-feature-icons-v654.js",
-"./noor-fix-v655.css","./noor-normalize-v658.js",
+"./noor-fix-v655.css","./noor-normalize-v658.js","./noor-offline-warm-v659.js",
 "./noor-sw-register-v654.js",
 "./noor-deepen-v130.js",
 "./noor-gateway-v642.js",

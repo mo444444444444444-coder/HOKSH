@@ -50,9 +50,19 @@ except Exception as e:
 sw = Path('sw.js').read_text(encoding='utf-8')
 if "serviceWorker.register('./sw.js')" not in Path('app.js').read_text(encoding='utf-8'):
     fail('app.js does not register sw.js')
+# packs are loaded on demand (v637) and warmed into the runtime cache after load,
+# so they must be in the homepage loader list and reachable by the SW fetch handler.
+if 'cache.put' not in sw:
+    fail('sw.js does not runtime-cache same-origin GETs (packs would never be offline)')
+if 'noor-offline-warm-v659.js' not in home:
+    fail('index.html does not load the pack warm-up script')
+if 'window.NOOR_PACKS=P' not in home:
+    fail('index.html does not expose the pack list for warm-up')
 for pk in packs:
-    if pk.name not in sw:
-        fail('sw.js cache list missing pack: ' + pk.name)
+    if pk.name not in home:
+        fail('homepage loader missing pack: ' + pk.name)
+    if pk.name not in Path('noor-offline-warm-v659.js').read_text(encoding='utf-8') and 'window.NOOR_PACKS' not in Path('noor-offline-warm-v659.js').read_text(encoding='utf-8'):
+        fail('warm-up script does not use the shared pack list')
 
 # 5) internal links/assets of core pages resolve to real files
 attr = re.compile(r'''(?:src|href)=["']([^"'#]+)''')
