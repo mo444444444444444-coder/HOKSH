@@ -55,10 +55,10 @@ jobs:
           KEYSTORE_PASSWORD: noorislam2026
           KEY_ALIAS: noor
           KEY_PASSWORD: noorislam2026
+          VER_CODE: ${{ github.run_number }}
+          VER_NAME: 1.0.${{ github.run_number }}
         run: |
-          gradle assembleRelease --no-daemon \
-            -PverCode=${{ github.run_number }} \
-            -PverName=1.0.${{ github.run_number }}
+          gradle assembleRelease --no-daemon
           ls -l app/build/outputs/apk/release/
 
       - name: Verify APK is signed
