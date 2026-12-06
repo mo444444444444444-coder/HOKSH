@@ -26,3 +26,9 @@ html.mf2 #mfFoot{display:flex}
 /* مشغّل التلاوة داخل شيت الأدوات بدل الشريط السفلي */
 html.mf2 #r440Sheet .player{display:flex!important;position:static!important;right:auto!important;left:auto!important;bottom:auto!important;margin:8px 0 0!important;flex-wrap:wrap;background:transparent!important;box-shadow:none!important;border:0!important}
 html.mf2 #r440Sheet .player .now{color:#cfc3a6!important;font-size:12px}
+/* v600.1: إخفاء أي عنصر عائم يغطي النص + ضبط تباعد السطور */
+html.mf2 #recBar,html.mf2 .recBar,html.mf2 #noorToolsFab,html.mf2 .noor-tools-fab,html.mf2 #noorDock,html.mf2 .help-dock{display:none!important}
+html.mf2 .mline-in{justify-content:center!important;gap:0}
+html.mf2 .mline .aynum{font-size:calc(var(--mfs,20px) * .52)!important;min-width:calc(var(--mfs,20px) * 1.12)!important;height:calc(var(--mfs,20px) * 1.12)!important;color:#6b4a12!important}
+html.mf2 .mline-basmala{font-size:calc(var(--mfs,20px) * 1.02)!important;color:#2a2519!important}
+html.mf2 .page-frame{padding-top:calc(34px + env(safe-area-inset-top,0px))!important}
