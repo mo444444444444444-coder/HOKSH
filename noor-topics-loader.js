@@ -11,9 +11,9 @@ function boot(){
   var kicked=false;
   function kick(){if(kicked)return;kicked=true;start();}
   window.noorLoadTopics=kick;
-  var evs=["pointerdown","touchstart","scroll","keydown","wheel"];
+  var evs=["pointerdown","touchstart","keydown","wheel"];
   for(var k=0;k<evs.length;k++){window.addEventListener(evs[k],kick,{passive:true,once:true});}
-  setTimeout(kick,6000);
+  setTimeout(kick,15000);
 }
 if(document.readyState==="complete")boot();else window.addEventListener("load",boot,{once:true});
 })();
