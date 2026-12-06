@@ -11,6 +11,12 @@
       var near = r.top < vh() * 1.2;
       if (!img.getAttribute('loading')) img.setAttribute('loading', near ? 'eager' : 'lazy');
       if (!img.getAttribute('decoding')) img.setAttribute('decoding', 'async');
+      var src = img.getAttribute('src') || '';
+      var m = /\/assets\/photos\/([^\/"']+)\.webp/.exec(src);
+      if (m && !img.getAttribute('srcset') && !/-s\.webp$/.test(m[1])) {
+        img.setAttribute('srcset', src.replace(/\.webp$/, '-s.webp') + ' 480w, ' + src + ' 820w');
+        img.setAttribute('sizes', '(max-width:430px) 340px, 420px');
+      }
     } catch(e){}
   }
   function scan(root){
