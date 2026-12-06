@@ -33,7 +33,8 @@
     return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   }
   function render(text) {
-    var out = [], paras = String(text).split(/\n{2,}/);
+    var out = [], paras = String(text).split(/\n{2,}/), bullets = null;
+    function flush() { if (bullets) { out.push('<ul>' + bullets.join('') + '</ul>'); bullets = null; } }
     paras.forEach(function (par) {
       par = par.trim();
       if (!par) return;
@@ -41,15 +42,18 @@
       if (!lines.length) return;
       var allBullets = lines.every(function (l) { return l.charAt(0) === '\u2022'; });
       if (allBullets) {
-        out.push('<ul>' + lines.map(function (l) {
-          return '<li>' + esc(l.replace(/^\u2022\s*/, '')) + '</li>';
-        }).join('') + '</ul>');
-      } else if (lines.length === 1 && lines[0].length < 40 && !/[.:\u06D4]$/.test(lines[0])) {
+        if (!bullets) bullets = [];
+        lines.forEach(function (l) { bullets.push('<li>' + esc(l.replace(/^\u2022\s*/, '')) + '</li>'); });
+        return;
+      }
+      flush();
+      if (lines.length === 1 && lines[0].length < 40 && !/[.:\u06D4]$/.test(lines[0])) {
         out.push('<h5>' + esc(lines[0]) + '</h5>');
       } else {
         out.push('<p>' + esc(par).replace(/\n/g, '<br>') + '</p>');
       }
     });
+    flush();
     body.innerHTML = out.join('');
   }
 
