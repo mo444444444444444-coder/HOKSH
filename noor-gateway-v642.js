@@ -101,17 +101,21 @@
       try { el.classList.add('ns-out'); } catch(e){}
       setTimeout(function(){ try { if (el.parentNode) el.parentNode.removeChild(el); } catch(e){} }, 520);
     }
-    setTimeout(out, 1200);
+    setTimeout(out, 1100);
+    setTimeout(function(){
+      try { if (el.parentNode && getComputedStyle(el).visibility !== 'hidden') out(); } catch(e){ out(); }
+    }, 2600);
     ['pointerdown','keydown','wheel','touchmove'].forEach(function(ev){
       document.addEventListener(ev, out, { capture: true, once: true, passive: true });
     });
   }
 
-  function boot(){ splash(); showWelcome(); unlock(); }
+  function boot(){ splash(); hideWelcome(); unlock(); }  /* v644: الترحيب مخفي لحد ما أزراره تتأكد */
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
   window.addEventListener('load', function(){ unlock(); });
   setTimeout(unlock, 2500);
   window.noorHideWelcome = hideWelcome;
+  window.noorShowWelcome = showWelcome;   /* للاختبار فقط، مش بيتنفذ تلقائي */
 })();
