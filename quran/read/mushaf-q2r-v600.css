@@ -1,0 +1,28 @@
+/* v600: صفحة مصحف مطبوعة (نمط Quran 2 Read) — تُفعّل بـ ?mf=2 */
+html.mf2,html.mf2 body{background:#f6eed9!important}
+html.mf2 header.qtop,html.mf2 .mushaf-bar,html.mf2 .qprogress,html.mf2 .player,
+html.mf2 .pfoot,html.mf2 .r440-top,html.mf2 #noorTopBtn,html.mf2 .r440-chip{display:none!important}
+html.mf2 .page-frame{margin:0!important;padding:calc(32px + env(safe-area-inset-top,0px)) 10px 34px!important;border:0!important;background:none!important;box-shadow:none!important;min-height:100dvh}
+html.mf2 #pageBody.mp-body{background:transparent!important}
+html.mf2 .mpage{min-height:calc(100dvh - 32px - 34px - env(safe-area-inset-top,0px))!important;color:#17150f}
+html.mf2 .mline .mw:hover{background:rgba(176,138,62,.12)}
+/* الشريط العلوي الرفيع */
+#mfBar{position:fixed;top:0;right:0;left:0;height:calc(32px + env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px);display:none;align-items:center;justify-content:space-between;gap:8px;z-index:64;background:#f6eed9;border-bottom:1px solid rgba(150,120,60,.28);color:#5d5334;font-family:'Tajawal','Cairo',system-ui,sans-serif;font-size:11.5px;line-height:32px;padding-inline:14px;letter-spacing:.2px}
+html.mf2 #mfBar{display:flex}
+#mfBar .mf-c{opacity:.9}
+#mfBar .mf-j,#mfBar .mf-s{opacity:.75}
+/* إطار اسم السورة (cartouche) */
+html.mf2 .mline-head span{position:relative;border:1.5px solid #b08a3e!important;border-radius:6px!important;background:linear-gradient(180deg,#fbf5e4,#f2e7c9)!important;color:#4a3f22!important;padding:3px 26px!important;font-size:calc(var(--mfs,20px) * .58)!important;letter-spacing:.4px}
+html.mf2 .mline-head span::before,html.mf2 .mline-head span::after{content:"";position:absolute;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:#b08a3e;box-shadow:0 0 0 1.5px #fbf5e4,0 0 0 2.5px #b08a3e}
+html.mf2 .mline-head span::before{right:-16px}
+html.mf2 .mline-head span::after{left:-16px}
+/* أرقام الآيات في وردة */
+html.mf2 .mline .aynum{border:0!important;border-radius:0!important;min-width:calc(var(--mfs,20px) * 1.02);height:calc(var(--mfs,20px) * 1.02);
+ background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><path d='M20 2.5l4.4 5.9 7.1-2.4-2 7.2 6 4.3-6 4.3 2 7.2-7.1-2.4L20 37.5l-4.4-5.9-7.1 2.4 2-7.2-6-4.3 6-4.3-2-7.2 7.1 2.4z' fill='none' stroke='%23a97f31' stroke-width='1.7' stroke-linejoin='round'/></svg>") center/contain no-repeat!important;
+ color:#7d5a1e!important;font-size:calc(var(--mfs,20px) * .40)!important;font-weight:700;margin:0 3px!important;padding-bottom:1px}
+/* رقم الصفحة في الفوتر */
+#mfFoot{position:fixed;bottom:0;right:0;left:0;height:calc(30px + env(safe-area-inset-bottom,0px));padding-bottom:env(safe-area-inset-bottom,0px);display:none;align-items:center;justify-content:center;background:#f6eed9;border-top:1px solid rgba(150,120,60,.22);color:#6b6040;font-family:'Tajawal','Cairo',system-ui,sans-serif;font-size:11.5px;letter-spacing:.4px;z-index:63}
+html.mf2 #mfFoot{display:flex}
+/* مشغّل التلاوة داخل شيت الأدوات بدل الشريط السفلي */
+html.mf2 #r440Sheet .player{display:flex!important;position:static!important;right:auto!important;left:auto!important;bottom:auto!important;margin:8px 0 0!important;flex-wrap:wrap;background:transparent!important;box-shadow:none!important;border:0!important}
+html.mf2 #r440Sheet .player .now{color:#cfc3a6!important;font-size:12px}
