@@ -6,7 +6,7 @@ var i=0,B=20;
 function done(){try{if(window.NoorApp&&window.NoorApp.go){var h=(location.hash||"").replace("#","")||"home";window.NoorApp.go(h);}}catch(e){}try{window.dispatchEvent(new Event("noor:topics-ready"));}catch(e){}}
 function step(){if(i>=LIST.length){done();return;}var batch=LIST.slice(i,i+B);i+=B;var left=batch.length;var fin=function(){if(--left<=0)step();};batch.forEach(function(u){var s=document.createElement("script");s.src=u;s.async=false;s.onload=fin;s.onerror=fin;document.head.appendChild(s);});}
 function start(){var ric=window.requestIdleCallback||function(f){return setTimeout(f,300);};ric(function(){step();});}
-function boot(){var h=(location.hash||"").replace("#","");if(h&&h!=="home"){start();return;}var kicked=false;function kick(){if(kicked)return;kicked=true;start();}window.noorLoadTopics=kick;var evs=["pointerdown","touchstart","keydown","wheel"];for(var k=0;k<evs.length;k++){window.addEventListener(evs[k],kick,{passive:true,once:true});}setTimeout(kick,15000);}if(document.readyState==="complete")boot();else window.addEventListener("load",boot,{once:true});
+if(document.readyState==="complete")start();else window.addEventListener("load",start,{once:true});
 })();
 
 ;

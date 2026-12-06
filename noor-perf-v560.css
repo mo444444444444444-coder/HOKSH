@@ -1,8 +1,3 @@
-/* noor-perf-v560 — رسم أسرع للقوائم الطويلة بدون أي تغيير في الشكل */
-#libraryGrid>.content-card,
-#globalResults>.content-card,
-#mediaLibrary .content-card{
-  content-visibility:auto;
-  contain-intrinsic-size:auto 240px;
-}
+/* noor-perf-v560 — (v603) content-visibility removed: it caused scroll jank and late paint.
+   Only layout containment stays; no visual or motion change. */
 #libraryGrid,#globalResults,#mediaLibrary{contain:layout style}
