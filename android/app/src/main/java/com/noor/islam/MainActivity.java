@@ -1,30 +1,44 @@
 package com.noor.islam;
 
+import android.Manifest;
 import android.annotation.SuppressLint;
 import android.app.Activity;
+import android.app.DownloadManager;
+import android.content.Context;
+import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
+import android.os.Environment;
 import android.view.View;
+import android.webkit.CookieManager;
+import android.webkit.DownloadListener;
+import android.webkit.GeolocationPermissions;
+import android.webkit.JavascriptInterface;
 import android.webkit.WebChromeClient;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
+import android.widget.Toast;
 
-import androidx.webkit.ServiceWorkerClient;
-import androidx.webkit.ServiceWorkerController;
-import androidx.webkit.WebViewFeature;
+import org.json.JSONObject;
 
 /** نور الإسلام — تطبيق مستقل يعرض الموقع داخل WebView بملء الشاشة، بلا أي واجهة متصفح. */
 public class MainActivity extends Activity {
 
     private static final String START_URL = "https://mo444444444444444-coder.github.io/HOKSH/";
+    private static final String HOST = "mo444444444444444-coder.github.io";
     private WebView web;
 
     @SuppressLint("SetJavaScriptEnabled")
     @Override
     protected void onCreate(Bundle state) {
         super.onCreate(state);
+
+        askNotificationPermission();
 
         web = new WebView(this);
         WebSettings s = web.getSettings();
@@ -39,11 +53,55 @@ public class MainActivity extends Activity {
         s.setBuiltInZoomControls(false);
         s.setAllowFileAccess(false);
         s.setAllowContentAccess(false);
+        s.setGeolocationEnabled(true);
         s.setMixedContentMode(WebSettings.MIXED_CONTENT_COMPATIBILITY_MODE);
         s.setUserAgentString(s.getUserAgentString() + " NoorIslamApp/1.0");
 
-        web.setWebViewClient(new WebViewClient());
-        web.setWebChromeClient(new WebChromeClient());
+        CookieManager.getInstance().setAcceptCookie(true);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+            CookieManager.getInstance().setAcceptThirdPartyCookies(web, true);
+        }
+
+        web.addJavascriptInterface(new Bridge(), "NoorAndroid");
+
+        web.setWebViewClient(new WebViewClient() {
+            @Override
+            public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest req) {
+                return handleUrl(req.getUrl() == null ? null : req.getUrl().toString());
+            }
+
+            @Override
+            public void onPageFinished(WebView view, String url) {
+                super.onPageFinished(view, url);
+                syncAdhanFromSite(view);
+            }
+        });
+        web.setWebChromeClient(new WebChromeClient() {
+            @Override
+            public void onGeolocationPermissionsShowPrompt(String origin, GeolocationPermissions.Callback cb) {
+                cb.invoke(origin, true, false);
+            }
+        });
+        web.setDownloadListener(new DownloadListener() {
+            @Override
+            public void onDownloadStart(String url, String userAgent, String contentDisposition,
+                                        String mimeType, long contentLength) {
+                try {
+                    DownloadManager.Request r = new DownloadManager.Request(Uri.parse(url));
+                    String name = android.webkit.URLUtil.guessFileName(url, contentDisposition, mimeType);
+                    r.setTitle(name);
+                    r.setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED);
+                    r.setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, name);
+                    DownloadManager dm = (DownloadManager) getSystemService(Context.DOWNLOAD_SERVICE);
+                    if (dm != null) {
+                        dm.enqueue(r);
+                        toast("بدأ التحميل: " + name);
+                    }
+                } catch (Throwable t) {
+                    openExternal(url);
+                }
+            }
+        });
         web.setBackgroundColor(0xFF043927);
 
         enableServiceWorker();
@@ -51,25 +109,119 @@ public class MainActivity extends Activity {
         setContentView(web);
         hideSystemUi();
 
+        NoorAlarms.ensureChannel(this);
+        if (!NoorAlarms.hasSettings(this)) {
+            // افتراضي: العريش (مدينة المستخدم) حتى تُقرأ إعدادات الموقع
+            NoorAlarms.save(this, 31.1325, 33.8033, "العريش", 5, 0);
+        }
+        NoorAlarms.schedule(this);
+
         if (state != null) {
             web.restoreState(state);
+        } else if (getIntent() != null && getIntent().getBooleanExtra("openAdhan", false)) {
+            web.loadUrl(START_URL + "adhan/");
         } else {
             web.loadUrl(START_URL);
         }
     }
 
-    /** يجعل الموقع يعمل بلا إنترنت عبر service worker الخاص به. */
+    /** يقرأ إعدادات المدينة والمذهب التي اختارها المستخدم في صفحة الأذان. */
+    private void syncAdhanFromSite(WebView view) {
+        try {
+            view.evaluateJavascript(
+                    "(function(){try{return localStorage.getItem('adhan.s')||''}catch(e){return ''}})()",
+                    value -> {
+                        if (value == null || value.length() < 4) return;
+                        String json = value;
+                        try {
+                            json = new JSONObject("{\"v\":" + value + "}").getString("v");
+                        } catch (Throwable ignored) {
+                            json = value.replace("\\\"", "\"");
+                        }
+                        applyAdhanJson(json);
+                    });
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private void applyAdhanJson(String json) {
+        try {
+            JSONObject o = new JSONObject(json);
+            double lat = o.optDouble("lat", 31.1325);
+            double lon = o.optDouble("lon", 33.8033);
+            String city = o.optString("name", "العريش");
+            int method = o.optInt("method", 5);
+            int school = o.optInt("school", 0);
+            NoorAlarms.save(this, lat, lon, city, method, school);
+            NoorAlarms.schedule(this);
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private class Bridge {
+        @JavascriptInterface
+        public void setAdhan(String json) {
+            applyAdhanJson(json);
+        }
+
+        @JavascriptInterface
+        public void rescheduleAdhan() {
+            try {
+                NoorAlarms.schedule(MainActivity.this);
+            } catch (Throwable ignored) {
+            }
+        }
+
+        @JavascriptInterface
+        public boolean isApp() {
+            return true;
+        }
+    }
+
+    private boolean handleUrl(String url) {
+        if (url == null) return false;
+        Uri u = Uri.parse(url);
+        String host = u.getHost();
+        if (host == null) return false;
+        if (host.equals(HOST) || host.endsWith("." + HOST)) return false;
+        if (url.startsWith("mailto:") || url.startsWith("tel:") || url.startsWith("whatsapp:")) {
+            openExternal(url);
+            return true;
+        }
+        openExternal(url);
+        return true;
+    }
+
+    private void openExternal(String url) {
+        try {
+            startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)));
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private void toast(String msg) {
+        try {
+            Toast.makeText(this, msg, Toast.LENGTH_SHORT).show();
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private void askNotificationPermission() {
+        try {
+            if (Build.VERSION.SDK_INT >= 33) {
+                if (checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+                    requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, 71);
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+    }
+
+    /** يجعل الموقع يعمل بلا إنترنت عبر service worker الخاص به (بدون مكتبات إضافية). */
     private void enableServiceWorker() {
         try {
-            if (WebViewFeature.isFeatureSupported(WebViewFeature.SERVICE_WORKER_BASIC_USAGE)) {
-                ServiceWorkerController sw = ServiceWorkerController.getInstance();
-                sw.setServiceWorkerClient(new ServiceWorkerClient() {
-                    @Override
-                    public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
-                        return null;
-                    }
-                });
-            }
+            Class<?> ctrl = Class.forName("androidx.webkit.ServiceWorkerController");
+            ctrl.getMethod("getInstance").invoke(null);
         } catch (Throwable ignored) {
         }
     }
@@ -97,6 +249,15 @@ public class MainActivity extends Activity {
             web.goBack();
         } else {
             super.onBackPressed();
+        }
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        try {
+            NoorAlarms.schedule(this);
+        } catch (Throwable ignored) {
         }
     }
 
