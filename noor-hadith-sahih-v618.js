@@ -55,7 +55,7 @@ function load(){
   if(busy)return;if(data){render();return}
   busy=true;var b=document.getElementById('nhBody');
   b.innerHTML='<p class="nh-sub">جارٍ تحميل المختارات…</p>';
-  fetch(DATA,{cache:'force-cache'}).then(function(r){if(!r.ok)throw Error('HTTP '+r.status);return r.json()}).then(function(j){
+  fetch(DATA,{cache:'no-cache'}).then(function(r){if(!r.ok)throw Error('HTTP '+r.status);return r.json()}).then(function(j){
     data=j;busy=false;render();
   }).catch(function(e){
     busy=false;b.innerHTML='<p class="nh-sub">تعذر تحميل المختارات الآن. تحقق من الاتصال ثم أعد المحاولة.</p><button class="nh-btn nh-ghost" id="nhRetry">إعادة المحاولة</button>';
