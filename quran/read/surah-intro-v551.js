@@ -155,9 +155,23 @@
     titleEl = panel.querySelector('#sintroTitle');
   }
 
+  function waitForPage() {
+    return new Promise(function (res) {
+      var n = 0;
+      (function tick() {
+        if (curSurah() || n > 40) return res();
+        n++;
+        setTimeout(tick, 150);
+      })();
+    });
+  }
+
   function boot() {
     buildPanel();
     place();
+    if (/[?&]intro=1\b/.test(location.search)) {
+      waitForPage().then(function () { open(); });
+    }
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
     if (window.MutationObserver) {
       var t = null;
