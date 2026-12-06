@@ -1,7 +1,7 @@
 /* v600: شريط علوي رفيع + رقم الصفحة + أدوات عند لمس الصفحة (وضع صفحة المصحف) */
 (function () {
   'use strict';
-  if (!/[?&]mf=2\b/.test(location.search)) return;
+  if (/[?&]mf=1\b/.test(location.search)) return;
   document.documentElement.classList.add('mf2');
   var bar, foot, hizbTable = null, hizbLoading = null;
 
