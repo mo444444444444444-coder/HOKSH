@@ -1,0 +1,8 @@
+/* v654: section-card icon chips — dark & light, real SVG, never an empty square */
+.feature-icon{display:grid!important;place-items:center!important;line-height:1!important;overflow:hidden!important}
+.feature-icon svg{width:26px;height:26px;display:block;max-width:100%;max-height:100%}
+body:not(.dark) .feature-icon{background:#e6efe9!important;border:1px solid #d2e0d7!important;color:#12503a!important}
+body:not(.dark) .feature:hover .feature-icon{background:#dfece4!important;color:#0e4732!important}
+body.dark .feature-icon{background:#1e3329!important;border:1px solid #3d5747!important;color:#e9d39a!important;box-shadow:none!important}
+body.dark .feature:hover .feature-icon{background:#24402f!important;color:#f3e2b4!important;border-color:#4b6a56!important}
+@media(max-width:480px){.feature-icon svg{width:22px;height:22px}}
