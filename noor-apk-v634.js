@@ -10,7 +10,7 @@
   function isIOS(){ return /iPad|iPhone|iPod/.test(ua()) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1); }
 
   var css = ''
-    + '#noorInstall,#iosInstall,#noorIosTip,.noor-install-card{display:none!important}'
+    + '#noorInstall,#noorInstallCard,#noorInstallBar,#iosInstall,#noorIosTip,.noor-install-card,[id^="noorInstall"],[id^="iosInstall"],[id^="noorIosTip"]{display:none!important}'
     + '.noor-app-dl{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:16px 0 4px;padding:14px 16px;border-radius:16px;'
     + 'background:linear-gradient(135deg,#0f3b2e,#12513c 55%,#0d3327);border:1px solid rgba(212,175,55,.35);'
     + 'box-shadow:0 10px 24px rgba(10,40,30,.18)}'
