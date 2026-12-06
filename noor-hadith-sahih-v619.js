@@ -38,7 +38,7 @@ function panel(){
   var page=document.getElementById('hadith');if(!page)return false;
   var box=document.createElement('div');box.id='nhPanel';
   box.innerHTML='<div class="nh-head"><b>أحاديث موثّقة بالنص والمصدر</b><button class="nh-btn" id="nhLoad">تحميل المختارات</button></div>'+
-  '<p class="nh-sub">مختارات من الصحيحين والأربعين النووية ورياض الصالحين: المتن كما ورد، والراوي في الإسناد، والكتاب والباب ورقم الحديث، والحكم كما ذكره المصدر. تُحمَّل النصوص عند الطلب فقط حتى لا تثقل الصفحة.</p>'+
+  '<p class="nh-sub">مختارات من الصحيحين والأربعين النووية ورياض الصالحين: المتن كما ورد، والراوي من الإسناد (ولا يُكتب «الراوي» إلا إذا كان في النص «رضي الله عنه»)، والكتاب والباب ورقم الحديث، والحكم كما ذكره المصدر. تُحمَّل النصوص عند الطلب فقط حتى لا تثقل الصفحة.</p>'+
   '<div id="nhBody"></div>';
   var lay=page.querySelector('.hadith-layout');
   if(lay&&lay.parentNode===page)page.insertBefore(box,lay);else page.appendChild(box);
@@ -48,7 +48,7 @@ function panel(){
 function note(){
   var n=document.getElementById('nhNote');if(n)return n;
   var p=document.getElementById('nhPanel');n=document.createElement('p');n.id='nhNote';
-  n.innerHTML='المصدر الرقمي: <a href="https://github.com/AhmedBaset/hadith-json" target="_blank" rel="noopener">hadith-json v1.2.0</a> — النصوص منقولة حرفيًا، وترقيم الحديث يتبع النسخة الرقمية لا ترقيم الطبعات الورقية. الراوي مستخرج آليًا من صدر الإسناد في النص نفسه، فارجع إلى الإسناد كاملًا في المتن.';
+  n.innerHTML='المصدر الرقمي: <a href="https://github.com/AhmedBaset/hadith-json" target="_blank" rel="noopener">hadith-json v1.2.0</a> — النصوص منقولة حرفيًا، وترقيم الحديث يتبع النسخة الرقمية لا ترقيم الطبعات الورقية. الراوي مأخوذ من الإسناد المذكور في المتن نفسه؛ وحيث لا يظهر في النص ما يثبت أنه صحابي يُكتب «أول الإسناد» بدل «الراوي».';
   p.appendChild(n);return n;
 }
 function load(){
@@ -92,7 +92,7 @@ function render(){
 }
 function card(x,i){
   return '<article class="nh-card" data-nh-i="'+i+'"><div class="nh-t">'+esc(x.t)+'</div>'+
-  '<div class="nh-m"><div><b>الراوي في الإسناد:</b> '+esc(x.r||'—')+'</div>'+
+  '<div class="nh-m"><div><b>'+(x.rc?'الراوي':'أول الإسناد')+':</b> '+esc(x.r||'—')+'</div>'+
   '<div><b>المصدر:</b> '+esc(x.bn)+' — '+esc(x.c||'')+' — حديث رقم '+esc(x.n)+'</div>'+
   '<div><b>الحكم:</b> <span class="nh-g">'+esc(x.g)+'</span>'+(x.gs?' — «'+esc(x.gs)+'»':'')+'</div></div>'+
   '<div class="nh-act"><button data-nh-copy="'+esc(x.t)+'">نسخ المتن</button><button data-nh-save="'+i+'">♡ حفظ</button></div></article>';
