@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>مقسّم الأسئلة PDF — كل سؤال في صفحة لوحده</title>
-<meta name="description" content="أداة مجانية تقسم ملف PDF فيه أسئلة إلى PDF جديد كل سؤال في صفحة لوحده. تعمل بالكامل داخل المتصفح بدون رفع الملف لأي سيرفر.">
+<title>مقسّم أسئلة PDF — كل سؤال في صفحة (مع تحذير لو التغطية ناقصة)</title>
+<meta name="description" content="أداة مجانية تقسم ملف PDF فيه أسئلة إلى PDF جديد، كل سؤال في صفحة. بتلتقط أنماط الترقيم الشائعة (1. / 1) / 1- / (1) / س1 / السؤال الأول / Q1 / Question 1 / الأرقام العربية ١٢٣) وبتقولك تراجع لو التغطية مش كاملة. تعمل بالكامل داخل المتصفح بدون رفع الملف لأي سيرفر.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -13,6 +13,7 @@
   :root{
     --bg:#0f1410; --card:#18211a; --card2:#1f2b22; --line:#2b3a2f;
     --green:#22a35a; --green2:#1b8a4a; --gold:#d9a441; --text:#eef4ef; --muted:#9db3a4;
+    --warn:#f0b429; --warnbg:#2e2410; --warnline:#5c4a16;
   }
   *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
   body{
@@ -23,7 +24,7 @@
   header{text-align:center; margin:14px 0 20px}
   header .icon{font-size:44px; line-height:1}
   header h1{font-size:24px; margin:8px 0 4px; font-weight:800}
-  header p{color:var(--muted); margin:0; font-size:14px}
+  header p{color:var(--muted); margin:0; font-size:14px; line-height:1.7}
   .card{background:var(--card); border:1px solid var(--line); border-radius:18px; padding:18px; margin-bottom:14px}
   .drop{
     border:2px dashed var(--green); border-radius:16px; padding:34px 16px; text-align:center;
@@ -70,6 +71,14 @@
   }
   .again{display:inline-block; margin-top:10px; color:var(--muted); font-size:14px; text-decoration:underline; cursor:pointer}
   .err{display:none; background:#3a1d1d; border:1px solid #6b2c2c; color:#ffb4b4; border-radius:12px; padding:12px 14px; font-size:14px; margin-top:12px; text-align:right}
+  .warn{display:none; background:var(--warnbg); border:1px solid var(--warnline); color:#ffd98a; border-radius:12px;
+        padding:12px 14px; font-size:13.5px; margin:0 0 14px; text-align:right; line-height:1.85}
+  .warn b{color:#ffc44d}
+  .warn ul{margin:6px 0 0; padding-inline-start:18px}
+  .warn li{margin-bottom:4px}
+  .kinds{font-size:12px; color:var(--muted); margin-top:10px; line-height:1.9}
+  .kinds .chip{display:inline-block; background:var(--card2); border:1px solid var(--line); border-radius:99px;
+              padding:1px 9px; margin:2px 2px; font-size:11.5px; color:var(--text); direction:ltr}
   .howto{font-size:13.5px; color:var(--muted); line-height:1.9}
   .howto b{color:var(--text)}
   .adv summary{cursor:pointer; color:var(--muted); font-size:13.5px; padding:4px 0}
@@ -81,8 +90,8 @@
 <div class="wrap">
   <header>
     <div class="icon">📄✂️</div>
-    <h1>مقسّم الأسئلة PDF</h1>
-    <p>ارفع ملف أسئلة PDF ونزّل ملف جديد كل سؤال في صفحة لوحده</p>
+    <h1>مقسّم أسئلة PDF</h1>
+    <p>ارفع ملف أسئلة PDF ونزّل ملف جديد كل سؤال في صفحة لوحده<br>الأداة بتلتقط بدايات الأسئلة — راجع الناتج قبل الطباعة</p>
     <div class="badge">مجاني ١٠٠٪ · يعمل داخل متصفحك · ملفك لا يغادر جهازك</div>
   </header>
 
@@ -113,7 +122,7 @@
     </div>
     <div class="row">
       <label>مقاس الصفحة</label>
-        <select id="psize">
+      <select id="psize">
         <option value="a4" selected>A4</option>
         <option value="a5">A5</option>
         <option value="letter">Letter</option>
@@ -151,21 +160,29 @@
 
   <div class="card result" id="result">
     <div class="count" id="qcount">0</div>
-    <div class="lbl">سؤال تم اكتشافه وتقسيمه</div>
+    <div class="lbl" id="qlbl">بداية سؤال تم اكتشافها وتقسيمها</div>
     <div class="stats">
       <span id="stPages"></span>
       <span id="stSize"></span>
       <span id="stTime"></span>
     </div>
+    <div class="warn" id="warn"></div>
     <a class="dl" id="dl" href="#">⬇️ نزّل الملف المقسّم</a>
     <br><span class="again" id="again">تقسيم ملف آخر</span>
+    <div class="kinds" id="kinds"></div>
   </div>
 
   <div class="card howto">
     <b>إزاي بتشتغل؟</b><br>
     ١. تختار ملف الـ PDF اللي فيه الأسئلة.<br>
-    ٢. الأداة بتكتشف بداية كل سؤال لوحدها (ترقيم ١. ٢. ٣. أو س١ أو «السؤال الأول» أو الفراغات الكبيرة).<br>
-    ٣. بتطلعلك ملف PDF جديد كل سؤال في صفحة لوحده بنفس جودة الأصل، حتى لو السؤال ممتد على أكتر من صفحة أو فيه صور ورسومات.<br><br>
+    ٢. الأداة بتقرأ نص الصفحة وتدوّر على بدايات الأسئلة: الترقيم الرقمي (1. / 1) / 1- / 1, / (1))، الترقيم العربي (س1 / س ١ / السؤال الأول / السؤال ٣)، والإنجليزي (Q1 / Question 1)، والأرقام العربية الهندية (١٢٣).<br>
+    ٣. بتطلعلك ملف PDF جديد، كل سؤال في صفحة لوحده بنفس جودة الأصل، مع خيارات الإجابة بتاعته، حتى لو السؤال ممتد على أكتر من صفحة أو الملف عمودين.<br><br>
+    <b>مهم:</b> الأداة بتلتقط <b>بدايات</b> الأسئلة من شكل الترقيم، مش بتفهم محتوى السؤال. لو الترقيم في ملفك غير معتاد أو مش موجود، التقسيم هيبقى تقريبي وبيظهرلك تحذير في النتيجة — راجع الملف الناتج قبل ما تطبعه.
+    <div class="kinds">
+      <span class="chip">1.</span><span class="chip">1)</span><span class="chip">1-</span><span class="chip">1,</span>
+      <span class="chip">(1)</span><span class="chip">س1</span><span class="chip">س ١</span><span class="chip">السؤال الأول</span>
+      <span class="chip">Q1</span><span class="chip">Question 1</span><span class="chip">١٢٣</span>
+    </div><br>
     <b>خصوصيتك:</b> كل المعالجة بتتم على جهازك، والملف لا يُرفع لأي سيرفر.
   </div>
 
@@ -176,11 +193,367 @@
 import * as pdfjsLib from 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs';
 pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs';
 
+/* =======================================================================
+   محرّك كشف الأسئلة — الكود ده مشترك بين الصفحة (index.html) وبين سكربت
+   الاختبار (test.mjs) بالحرف، عشان اللي بيتختبر هو اللي بيتنشر.
+   ======================================================================= */
+
+/* ---------- تطبيع الأرقام والنص ---------- */
+const AR_INDIC = '٠١٢٣٤٥٦٧٨٩';
+const EXT_INDIC = '۰۱۲۳۴۵۶۷۸۹';
+function normDigits(s) {
+  let out = '';
+  for (const ch of String(s)) {
+    let i = AR_INDIC.indexOf(ch);
+    if (i >= 0) { out += String(i); continue; }
+    i = EXT_INDIC.indexOf(ch);
+    if (i >= 0) { out += String(i); continue; }
+    out += ch;
+  }
+  return out;
+}
+const BIDI = /[\u200e\u200f\u202a-\u202e\u2066-\u2069\u00a0\u202f\u200b]/g;
+function cleanText(t) {
+  return normDigits(String(t).replace(BIDI, ' ').replace(/\s+/g, ' ').trim());
+}
+
+/* ---------- الأعداد الترتيبية العربية ---------- */
+const ORDINALS = {
+  'الأول': 1, 'الاول': 1, 'الثاني': 2, 'الثانى': 2, 'الثالث': 3, 'الرابع': 4,
+  'الخامس': 5, 'السادس': 6, 'السابع': 7, 'الثامن': 8, 'التاسع': 9, 'العاشر': 10,
+  'الحادي عشر': 11, 'الثاني عشر': 12, 'الثالث عشر': 13, 'الرابع عشر': 14,
+  'الخامس عشر': 15, 'السادس عشر': 16, 'السابع عشر': 17, 'الثامن عشر': 18,
+  'التاسع عشر': 19, 'العشرون': 20
+};
+const ORD_RE = new RegExp('(' + Object.keys(ORDINALS).sort((a, b) => b.length - a.length).join('|') + ')');
+
+/* ---------- أنماط بداية السؤال ---------- */
+/* كل نمط: [regex, نوع, وزن الثقة] — النوع بيستخدم في الإحصاء والتحذير */
+const P_LEAD = [
+  [/^(\d{1,3})\s*[.)\]:,،\-–—\/|]\s*\S/, 'num', 1.0],          // 1.   2)   3-   4,   5:  (6)
+  [/^[(\[{]\s*(\d{1,3})\s*[)\]}]\s*\S/, 'num', 1.0],           // (1)  [2]  {3}
+  [/^(\d{1,3})\s*[.)\]:,،\-–—\/|]\s*$/, 'num', 0.7],           // رقم لوحده في السطر "1."
+  [/^(\d{1,3})\s*[.)\]:,،\-–—\/|]\s*[-–—]/, 'num', 0.8],       // 1.-  2)-
+  [/^س(?:ؤال)?\s*(?:رقم\s*)?[\/\\:.\-)]?\s*(\d{1,4})(?=\s|$)/, 'sa', 1.0],   // س1  س ١  سؤال 1
+  [/^(?:q(?:uestion)?|ques|que)\s*(?:no\.?|number)?\s*[.:\-)]?\s*(\d{1,3})(?=\s|$|[):,.\-])/i, 'q', 1.0] // Q1 Question 1
+];
+/* نفس الأنماط لكن معكوسة (ملفات RTL بيطلع نصها مرتّب بالمقلوب) */
+const P_TRAIL = [
+  [/\S\s*[.)\]:,،\-–—\/|]\s*(\d{1,3})\s*$/, 'num', 0.9],      // "… 1."  في آخر السطر
+  [/\S\s*[)\]}]\s*[(\[{]\s*(\d{1,3})\s*$/, 'num', 0.9],       // ")1(" معكوسة
+  [/(\d{1,4})\s*[\/\\:.\-]?\s*س(?:ؤال)?\s*$/, 'sa', 0.9],     // "1 س"
+  [/\b(\d{1,3})\s*[.:\-)]?\s*q(?:uestion)?\s*$/i, 'q', 0.9]    // "1 Q"
+];
+const ORD_KIND = 1; // السؤال الأول / الثاني
+
+/* سطر "السؤال الأول" / "السؤال 3" / "سؤال رقم 2" */
+function matchSaal(t) {
+  const m = t.match(/^(?:ال)?سؤال\s*(?:رقم\s*)?(?:(\d{1,3})|([^\s:،.\/]{2,20}))/);
+  if (!m) return 0;
+  if (m[1]) return parseInt(m[1], 10) || 0;
+  const w = m[2];
+  if (ORDINALS[w]) return ORDINALS[w];
+  const mm = w.match(ORD_RE);
+  if (mm && ORDINALS[mm[1]]) return ORDINALS[mm[1]];
+  return 0;
+}
+
+/* فلتر سطور مش ممكن تكون بداية سؤال */
+function rejectLine(t) {
+  if (t.length < 2) return true;
+  if (/س\s*=/.test(t)) return true;                                  // معادلة رياضية
+  if ((t.match(/س\s*[\/\\:\-.]?\s*\d/g) || []).length > 1) return true;
+  if (t.length < 30 && /(درج|صح|خطأ|علامة)/.test(t)) return true;    // علامات الدرجات
+  if (/(\.{4,}|…{2,}|_{5,})/.test(t)) return true;                   // فهرس بخطوط منقّطة
+  if (/^\(?\d{1,3}\)?\s*[-–:]\s*[أ-يa-dA-D]\s*$/.test(t)) return true; // مفتاح إجابة "1 - ب"
+  if ((t.match(/\d{1,3}\s*[.)\-]\s*(?=[أ-يa-zA-Z])/g) || []).length >= 3) return true; // صف اختيارات مرقّمة
+  if (/^[\d\s.,،\-–—]+$/.test(t)) return true;                       // سطر أرقام فقط
+  if (/^(\d{1,3})\s*[\-–—]\s*[1-5]\s*$/.test(t)) return true;        // اختيار "- 1"
+  if (/^I{1,3}\s*[-–.]\s*[A-Z]\s*[-–.]\s*\d{1,2}\b/.test(t)) return true;  // صف مفتاح إجابة I-A-1
+  if (/^[A-Z]\s*[-–.]\s*\d{1,2}\b\s*$/.test(t)) return true;         // B-2
+  if (/^\d{1,3}\s*[)\]]\s*[,;:]/.test(t)) return true;                 // "1 ) ," صف مفتاح إجابة
+  return false;
+}
+
+/* هل السطر بداية سؤال؟  بيرجّع {n, kind, conf} أو null */
+function classifyLine(l, pw) {
+  const t = cleanText(l.text);
+  if (!t || t.length > 400) return null;
+  if (l.label) {
+    if (t.length < 6) return null;
+    if ((t.match(/[=\u00d7\u00f7+\-]/g) || []).length >= 2) return null;   // سطر معادلة مش سؤال
+    return { n: l.label, kind: 'bare', conf: 0.95 };
+  }
+  if (rejectLine(t)) return null;
+  const narrow = (l.x1 - l.x0) < 0.45 * pw;
+  for (const [re, kind, conf] of P_LEAD) {
+    const m = t.match(re);
+    if (m) {
+      const n = parseInt(m[1], 10);
+      if (n >= 1 && n <= 400) return { n, kind, conf };
+    }
+  }
+  /* رقم في آخر السطر عند الهامش الأيمن (ملفات RTL: الترقيم بيطلع آخر النص) */
+  if (l.x1 >= pw * 0.86 && t.length > 12) {
+    const mEnd = t.match(/\s(\d{1,3})\s*$/);
+    if (mEnd) {
+      const n = parseInt(mEnd[1], 10);
+      if (n >= 1 && n <= 400) return { n, kind: 'bare_end', conf: 0.6 };
+    }
+  }
+  const nS = matchSaal(t);
+  if (nS >= 1 && nS <= 400) return { n: nS, kind: 'saal', conf: 0.7 };
+  for (const [re, kind, conf] of P_TRAIL) {
+    if (!(narrow || l.x1 >= 0.5 * pw)) continue;
+    const m = t.match(re);
+    if (m) {
+      const n = parseInt(m[1], 10);
+      if (n >= 1 && n <= 400) return { n, kind, conf: conf * 0.9 };
+    }
+  }
+  return null;
+}
+
+/* تقسيم مقطع واحد فيه أكتر من ترقيم على نفس السطر */
+const INLINE_RE = /^(\d{1,3})\s*[.)\]:,،\-–—\/|]\s*\S/;
+function splitInline(items) {
+  if (items.length < 2) return [items];
+  const cuts = [];
+  for (let k = 1; k < items.length; k++) {
+    const it = items[k], prev = items[k - 1];
+    const gap = it.transform[4] - (prev.transform[4] + (prev.width || 0));
+    if (gap < 18) continue;                       // لازم فراغ أفقي حقيقي
+    const t = normDigits(String(it.str).trim());
+    if (!INLINE_RE.test(t)) continue;
+    const before = items.slice(cuts.length ? cuts[cuts.length - 1] : 0, k).map(i => i.str).join(' ').trim();
+    if (before.length < 8) continue;
+    cuts.push(k);
+  }
+  if (!cuts.length) return [items];
+  const out = [];
+  let prev = 0;
+  for (const c of cuts) { out.push(items.slice(prev, c)); prev = c; }
+  out.push(items.slice(prev));
+  return out.filter(g => g.length && g.map(i => i.str).join('').trim().length >= 3);
+}
+
+/* ---------- استخراج أسطر الصفحة بإحداثياتها ---------- */
+async function extractLines(page) {
+  const tc = await page.getTextContent();
+  const map = new Map();
+  for (const it of tc.items) {
+    if (!it.str || !it.str.trim()) continue;
+    const y = Math.round(it.transform[5] / 3) * 3;
+    if (!map.has(y)) map.set(y, []);
+    map.get(y).push(it);
+  }
+  const raw = [];
+  for (const [y, items] of map) {
+    items.sort((a, b) => a.transform[4] - b.transform[4]);
+    /* تقسيم السطر عند الفجوات الأفقية الكبيرة (أعمدة / اختيارات جنب بعض) */
+    const segs = [];
+    let seg = [items[0]];
+    for (let k = 1; k < items.length; k++) {
+      const prev = items[k - 1], it = items[k];
+      const gap = it.transform[4] - (prev.transform[4] + (prev.width || 0));
+      if (gap > 42) { segs.push(seg); seg = [it]; } else seg.push(it);
+    }
+    segs.push(seg);
+    /* تقسيم السطر كمان لو فيه أكتر من ترقيم جوّاه: "1. … 2. …" أو "أ) … ب) …" */
+    const parts = [];
+    for (const s of segs) parts.push(...splitInline(s));
+    for (const s of parts) {
+      const text = s.map(i => i.str).join(' ').replace(/\s+/g, ' ').trim();
+      if (!text) continue;
+      const h = Math.max(...s.map(i => i.height || 10));
+      const x0 = Math.min(...s.map(i => i.transform[4]));
+      const x1 = Math.max(...s.map(i => i.transform[4] + (i.width || 0)));
+      /* حدود السطر من إحداثيات الحروف نفسها (أدق من القيمة المقرّبة) */
+      const top = Math.max(...s.map(i => i.transform[5] + (i.height || 10)));
+      const bot = Math.min(...s.map(i => i.transform[5])) - 0.3 * h;
+      raw.push({ top, bot, cy: (top + bot) / 2, h, text, x0, x1, label: 0, labelTop: null });
+    }
+  }
+  /* دمج أرقام الترقيم اللي واقفة لوحدها في الهامش (شائعة جدًا في ملفات عربية)
+     مع سطر السؤال اللي جنبها، عشان الترقيم يتقري مع سؤاله */
+  const ph = page.view[3];
+  const bare = raw.filter(l => /^\d{1,3}$/.test(l.text) && (l.x1 - l.x0) < 40);
+  const used = new Set();
+  for (const b of bare) {
+    const n = parseInt(b.text, 10);
+    if (n < 1 || n > 300) { used.add(b); continue; }
+    if (b.cy < ph * 0.05 || b.cy > ph * 0.95) { used.add(b); continue; }   // رأس أو تذييل
+    const pw0 = page.view[2];
+    if (!(b.x0 > pw0 * 0.86 || b.x1 < pw0 * 0.14)) { used.add(b); continue; } // لازم يكون في الهامش
+    let best = null, bd = 1e9;
+    for (const l of raw) {
+      if (l === b || used.has(l)) continue;
+      if (/^\d{1,3}$/.test(l.text)) continue;
+      const dy = Math.abs(l.cy - b.cy);
+      if (dy > 16) continue;
+      const gap = Math.max(l.x0 - b.x1, b.x0 - l.x1);
+      if (gap > 45 || gap < -8) continue;
+      /* الترقيم عادةً على نفس سطر بداية السؤال أو تحته شوية: نفضّل السطر اللي فوقه */
+      const cost = dy + (l.cy < b.cy ? 6 : 0) + Math.max(0, gap) * 0.15;
+      if (cost < bd) { bd = cost; best = l; }
+    }
+    if (best) { best.label = n; best.labelTop = Math.max(best.top, b.top); used.add(b); }
+    else used.add(b);   // رقم لوحده من غير نص جنبه (صف إجابات / علامة) — مش ترقيم سؤال
+  }
+  const lines = raw.filter(l => !used.has(l));
+  lines.sort((a, b) => b.top - a.top);
+  return lines;
+}
+
+/* ---------- كشف الأعمدة واتجاه الصفحة ---------- */
+function detectColumns(lines, pw) {
+  if (lines.length < 8) return false;
+  const left = lines.filter(l => l.x0 < pw * 0.12).length;
+  const mid = lines.filter(l => l.x0 > pw * 0.40 && l.x0 < pw * 0.62).length;
+  const wide = lines.filter(l => l.x0 < pw * 0.2 && l.x1 > pw * 0.72).length;
+  return mid >= Math.max(3, lines.length * 0.25) && left >= Math.max(3, lines.length * 0.2) &&
+    wide < lines.length * 0.15;
+}
+function pageDir(lines) {
+  let ar = 0, la = 0;
+  for (const l of lines) {
+    const t = l.text || '';
+    ar += (t.match(/[\u0600-\u06ff]/g) || []).length;
+    la += (t.match(/[A-Za-z]/g) || []).length;
+  }
+  return ar >= la ? 'rtl' : 'ltr';
+}
+/* ترتيب قراءة: صفحة → عمود (حسب اتجاه اللغة) → من فوق لتحت */
+function sortReadingOrder(cands, dir) {
+  cands.sort((a, b) => {
+    if (a.page !== b.page) return a.page - b.page;
+    if (a.col !== b.col) {
+      const first = dir === 'rtl' ? 'R' : 'L';
+      return a.col === first ? -1 : 1;
+    }
+    return b.top - a.top;
+  });
+  return cands;
+}
+
+/* ---------- اختيار بدايات الأسئلة: بناء سلاسل ترقيم + فلترة ---------- */
+/* بيرجّع {keep:Set(index), runs:[...], gaps:[...], rejected:[...]} */
+function selectStarts(cands) {
+  const n = cands.length;
+  const keep = new Set();
+  const runs = [];
+  if (!n) return { keep, runs, gaps: [], rejected: 0 };
+
+  const used = new Array(n).fill(false);
+
+  /* 1) سلاسل تبدأ من 1..3 وتزيد بمقدار 1..3 (مع تخطي شواذ صغيرة) */
+  for (let i = 0; i < n; i++) {
+    if (used[i]) continue;
+    const c = cands[i];
+    if (c.n > 3) continue;
+    let run = [i], last = c.n, j = i + 1;
+    used[i] = true;
+    while (j < n) {
+      let found = -1;
+      for (let k = j; k < Math.min(j + 3, n); k++) {
+        const d = cands[k].n - last;
+        if (d >= 1 && d <= 2) { found = k; break; }
+        if (cands[k].n === 1) break;      // قسم جديد
+      }
+      if (found < 0) break;
+      run.push(found); used[found] = true; last = cands[found].n; j = found + 1;
+    }
+    if (run.length >= 3 ||
+        (run.length === 2 && run[0] === i && cands[i].n <= 2 &&
+         cands[i].text.length >= 10 && cands[run[1]].text.length >= 10)) {
+      runs.push(run);
+    } else {
+      run.forEach(k => used[k] = false);
+    }
+  }
+
+  /* 2) سلاسل استكمال (قسم بدأ في صفحة سابقة أو ترقيم مكمّل من رقم كبير) */
+  for (let i = 0; i < n; i++) {
+    if (used[i]) continue;
+    const c = cands[i];
+    if (c.n <= 3) continue;
+    let run = [i], last = c.n, j = i + 1;
+    while (j < n) {
+      let found = -1;
+      for (let k = j; k < Math.min(j + 3, n); k++) {
+        const d = cands[k].n - last;
+        if (d === 1) { found = k; break; }
+        if (cands[k].n === 1) break;
+      }
+      if (found < 0) break;
+      run.push(found); last = cands[found].n; j = found + 1;
+    }
+    if (run.length >= 4) { run.forEach(k => used[k] = true); runs.push(run); }
+  }
+
+  runs.forEach(r => r.forEach(k => keep.add(k)));
+
+  /* الأرقام الناقصة داخل السلاسل المقبولة */
+  const gaps = [];
+  for (const r of runs) {
+    for (let k = 1; k < r.length; k++) {
+      const a = cands[r[k - 1]].n, b = cands[r[k]].n;
+      for (let v = a + 1; v < b; v++) gaps.push(v);
+    }
+  }
+
+  /* شيل عناوين الأقسام "السؤال الأول" اللي بعدها ترقيم 1،2،3 على نفس الصفحة
+     (دي عنوان قسم مش سؤال) */
+  const finalKeep = new Set();
+  for (const k of keep) {
+    const c = cands[k];
+    if (c.kind === 'saal') {
+      const child = [...keep].some(j => {
+        const d = cands[j];
+        return d !== c && d.page === c.page && d.n === 1 && d.kind !== 'saal' &&
+          Math.abs(d.top - c.top) < 220;
+      });
+      if (child) continue;
+    }
+    finalKeep.add(k);
+  }
+  const rejected = n - finalKeep.size;
+  return { keep: finalKeep, runs, gaps, rejected };
+}
+
+/* ---------- وضع الفراغات (ملفات من غير ترقيم) ---------- */
+function gapStarts(pageData) {
+  const gaps = [];
+  for (const p of pageData) {
+    for (let k = 0; k + 1 < p.lines.length; k++) {
+      const g = p.lines[k].bot - p.lines[k + 1].top;
+      if (g > 0) gaps.push(g);
+    }
+  }
+  gaps.sort((a, b) => a - b);
+  const med = gaps.length ? gaps[Math.floor(gaps.length / 2)] : 12;
+  const th = Math.max(med * 2.4, 22);
+  const heights = [];
+  for (const p of pageData) for (const l of p.lines) heights.push(l.h);
+  heights.sort((a, b) => a - b);
+  const medH = heights.length ? heights[Math.floor(heights.length / 2)] : 10;
+  const out = [];
+  for (const p of pageData) {
+    for (let k = 0; k + 1 < p.lines.length; k++) {
+      const cur = p.lines[k + 1];
+      const g = p.lines[k].bot - cur.top;
+      const heading = cur.h >= medH * 1.18 && cleanText(cur.text).length <= 60;
+      if (g >= th || heading) out.push({ page: p.index, top: cur.top + 3 });
+    }
+  }
+  return out;
+}
+
+
 const $ = id => document.getElementById(id);
 const drop=$('drop'), fileIn=$('file'), settings=$('settings'), go=$('go'), errBox=$('err');
 let pdfBytes=null, pdfName='ملف';
 
-const BIDI=/[\u200e\u200f\u202a-\u202e\u2066-\u2069\u00a0]/g;
 const arDigits=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const fmtMB=b=>b>1048576?(b/1048576).toFixed(1)+' ميجا':Math.max(1,Math.round(b/1024))+' كيلو';
 
@@ -199,105 +572,6 @@ function showErr(m){errBox.textContent=m; errBox.style.display='block';}
 function hideErr(){errBox.style.display='none';}
 $('again').addEventListener('click',()=>{ fileIn.value=''; pdfBytes=null; $('result').style.display='none'; settings.style.display='none'; $('fileinfo').style.display='none'; window.scrollTo({top:0,behavior:'smooth'}); });
 
-/* ---------- كشف بدايات الأسئلة ---------- */
-const RE_START=[
-  /^\s*(\d{1,3})\s*[.)\]:\-\/]\s*(?!\d)\S/,         // 1.  2)  3-  4:  5/
-  /^\s*[.(\[:\-\/]\s*\d{1,3}(?=\s|$)/,              // .1  )2  (بسبب استخراج نصوص RTL)
-  /^\s*س\s*[\/\\:\-.]?\s*\d{1,4}(?=\s|$|:)/,        // س1  س/1  س 1  س:1
-  /^\s*(السؤال|سؤال)\s+(الأول|الثاني|الثالث|الرابع|الخامس|السادس|السابع|الثامن|التاسع|العاشر|\d{1,3})/,
-  /^\s*Q\s*\d{1,3}\b/i
-];
-/* نفس الأنماط في نهاية السطر (ملفات RTL اللي بيترجع نصها معكوسًا) */
-const RE_END=[
-  /[.)\]:\-\/]\s*\d{1,3}\s*$/,
-  /\d{1,3}\s*[.)\]:\-\/]\s*$/,
-  /س\s*[\/\\:\-.]?\s*\d{1,4}\s*$/,
-  /\d{1,4}\s*س\s*$/,                              // «1 س» (استخراج معكوس لـ س/1)
-  /\bQ\s*\d{1,3}\s*$/i
-];
-const AR_ORD={'الأول':1,'الثاني':2,'الثالث':3,'الرابع':4,'الخامس':5,'السادس':6,'السابع':7,'الثامن':8,'التاسع':9,'العاشر':10};
-function numOf(t,fromEnd){
-  const m=t.match(/\d{1,4}/g);
-  if(m) return parseInt(fromEnd?m[m.length-1]:m[0],10)||0;
-  const o=t.match(/(الأول|الثاني|الثالث|الرابع|الخامس|السادس|السابع|الثامن|التاسع|العاشر)/);
-  return o?AR_ORD[o[1]]:0;
-}
-/* فلتر التتابع: يبني سلاسل أرقام متتالية بالترتيب، وبعدها يقبل:
-   - سلسلة جديدة تبدأ من 1 بشرط تكون قسم امتحان حقيقي (٨ أسئلة أو أكتر)
-   - سلسلة تكمّل ترقيم القسم السابق (سماحية ٦ أرقام ضايعة)
-   وبكده جداول المطابقة وأوراق الإجابات والاختيارات المرقمة بتترفض */
-function chainFilter(cands){
-  const n=cands.length, keep=new Array(n).fill(false);
-  if(!n) return keep;
-  const chains=[]; let cur=null;
-  for(let i=0;i<n;i++){
-    const c=cands[i];
-    if(cur && c.n>=cands[cur[cur.length-1]].n+1 && c.n<=cands[cur[cur.length-1]].n+3) cur.push(i);
-    else { cur=[i]; chains.push(cur); }
-  }
-  const MIN_SECTION=8, MIN_CONT=2, WIN=6;
-  let lastEnd=0, accepted=0;
-  for(const ch of chains){
-    const s=cands[ch[0]].n, e=cands[ch[ch.length-1]].n;
-    const isNew=(s===1), isCont=(!isNew && s>lastEnd && s<=lastEnd+WIN);
-    if(!isNew&&!isCont) continue;
-    if(ch.length<(isNew?MIN_SECTION:MIN_CONT)) continue;
-    for(const i of ch) keep[i]=true;
-    lastEnd=Math.max(lastEnd,e); accepted++;
-  }
-  if(!accepted&&chains.length){ // ترقيم غير قياسي: أطول سلسلة
-    let bi=0; for(let k=1;k<chains.length;k++) if(chains[k].length>chains[bi].length) bi=k;
-    for(const i of chains[bi]) keep[i]=true;
-  }
-  return keep;
-}
-function isQStart(l,pageW){
-  const t=l.text.replace(BIDI,' ').replace(/\s+/g,' ').trim();
-  if(t.length<2||t.length>400) return false;
-  if(/س\s*=/.test(t)) return false; // معادلة رياضية وليست ترقيم سؤال
-  if((t.match(/س\s*[\/\\:\-.]?\s*\d/g)||[]).length>1) return false;
-  if(t.length<30 && /(درج|خطأ|صح)/.test(t)) return false; // علامات الدرجات/الإجابة القصيرة وليست ترقيمًا
-  if(/[\-–—]\s*[1-5]\s*$/.test(t) && !/س\s*$/.test(t)) return false; // اختيارات مرقمة «- 1» «- 2»
-  const narrow=(l.xEnd-l.xStart)<0.45*pageW; // مقطع عمود ضيق: الهامش غير لازم
-  if(RE_START.some(r=>r.test(t)) && (narrow || l.xStart<=0.45*pageW)) return numOf(t,false);
-  if(RE_END.some(r=>r.test(t)) && (narrow || l.xEnd>=0.55*pageW)) return numOf(t,true);
-  return false;
-}
-
-/* أسطر الصفحة بمواقعها: top/bottom بإحداثيات PDF (من الأسفل) */
-async function extractLines(page){
-  const tc=await page.getTextContent();
-  const map=new Map();
-  for(const it of tc.items){
-    if(!it.str||!it.str.trim()) continue;
-    const y=Math.round(it.transform[5]/3)*3;
-    if(!map.has(y)) map.set(y,[]);
-    map.get(y).push(it);
-  }
-  const lines=[];
-  for(const [y,items] of map){
-    items.sort((a,b)=>a.transform[4]-b.transform[4]);
-    /* تقسيم السطر عند الفجوات الأفقية الكبيرة (أعمدة / اختيارات جنب بعض) */
-    const segs=[]; let seg=[items[0]];
-    for(let k=1;k<items.length;k++){
-      const prev=items[k-1], it=items[k];
-      const gap=it.transform[4]-(prev.transform[4]+(prev.width||0));
-      if(gap>42){ segs.push(seg); seg=[it]; } else seg.push(it);
-    }
-    segs.push(seg);
-    for(const s of segs){
-      const text=s.map(i=>i.str).join(' ').replace(/\s+/g,' ').trim();
-      if(!text) continue;
-      const h=Math.max(...s.map(i=>i.height||10));
-      const xStart=Math.min(...s.map(i=>i.transform[4]));
-      const xEnd=Math.max(...s.map(i=>i.transform[4]+(i.width||0)));
-      lines.push({top:y+h, bot:y-0.3*h, text, h, xStart, xEnd});
-    }
-  }
-  lines.sort((a,b)=>b.top-a.top); // من أعلى الصفحة لأسفلها
-  return lines;
-}
-
 const PAGE_SIZES={a4:[595.28,841.89],a5:[419.53,595.28],letter:[612,792]};
 const MARGIN=28;
 
@@ -312,9 +586,17 @@ function headerImage(text){
   return c.toDataURL('image/png');
 }
 
+function renderWarn(items){
+  const box=$('warn');
+  if(!items.length){ box.style.display='none'; box.innerHTML=''; return; }
+  box.innerHTML='<b>⚠️ راجع الناتج قبل الطباعة</b><ul>'+
+    items.map(t=>'<li>'+t+'</li>').join('')+'</ul>';
+  box.style.display='block';
+}
+
 go.addEventListener('click',async()=>{
   if(!pdfBytes) return;
-  go.disabled=true; hideErr(); $('result').style.display='none'; $('prog').style.display='block';
+  go.disabled=true; hideErr(); $('result').style.display='none'; renderWarn([]); $('prog').style.display='block';
   const t0=performance.now();
   const setP=(p,t)=>{$('fill').style.width=p+'%'; $('ptxt').textContent=t;};
   try{
@@ -331,72 +613,101 @@ go.addEventListener('click',async()=>{
     const pdf=await pdfjsLib.getDocument({data:pdfBytes.slice(0)}).promise;
     const N=pdf.numPages;
 
-    /* المرحلة 1: استخراج الأسطر واكتشاف حدود الأسئلة */
-    const pageData=[]; let totalQ=0; const allCands=[];
+    /* ---------- المرحلة 1: قراءة الصفحات وكشف بدايات الأسئلة ---------- */
+    const pageData=[]; const allCands=[];
     for(let i=1;i<=N;i++){
       setP(2+18*i/N,`جاري تحليل النص — صفحة ${arDigits(i)} من ${arDigits(N)}`);
       const page=await pdf.getPage(i);
       const lines=await extractLines(page);
-      const pw=page.view[2];
-      const cl=lines.map(l=>({l,n:isQStart(l,pw)})).filter(o=>o.n>0);
-      const dual=cl.some(o=>(o.l.xEnd+o.l.xStart)/2>pw*0.55)&&cl.some(o=>(o.l.xEnd+o.l.xStart)/2<pw*0.45);
-      cl.sort((a,b)=>{ if(dual){const ca=(a.l.xEnd+a.l.xStart)/2>pw/2?0:1, cb=(b.l.xEnd+b.l.xStart)/2>pw/2?0:1; if(ca!==cb) return ca-cb;} return b.l.top-a.l.top; });
-      /* حدود الأعمدة (لو الصفحة فيها عمودين) عشان كل سؤال يتقص من عموده */
+      const pw=page.view[2], ph=page.view[3];
+      const dual=detectColumns(lines,pw);
+      const dir=pageDir(lines);
+      const colOf=l=>(dual?(l.x0>pw*0.45?'R':'L'):'A');
+      const cands=[];
+      for(const l of lines){
+        const c=classifyLine(l,pw);
+        if(c) cands.push({page:i-1,top:(l.labelTop||l.top)+3,n:c.n,kind:c.kind,conf:c.conf,col:colOf(l),text:l.text});
+      }
+      sortReadingOrder(cands,dir);
+      allCands.push(...cands);
+      /* حدود القص: لكل عمود صندوقه، عشان السؤال يتقص من عموده وميتكسرش */
       let boxes=null;
-      const colOf=l=>((l.xEnd+l.xStart)/2>pw/2?'R':'L');
       if(dual){
-        const R=lines.filter(l=>colOf(l)==='R'), L=lines.filter(l=>colOf(l)==='L');
+        /* صندوق كل عمود من سطوره هو بس، عشان سطر عريض (عنوان/قطعة قراءة) ميمدّش القص على العمود التاني */
+        const R=lines.filter(l=>colOf(l)==='R'&&l.x0>=pw*0.45), L=lines.filter(l=>colOf(l)==='L'&&l.x1<=pw*0.55);
         if(R.length&&L.length){
-          const bx=arr2=>({x0:Math.min(...arr2.map(l=>l.xStart))-2,x1:Math.max(...arr2.map(l=>l.xEnd))+2,
-                          cTop:Math.max(...arr2.map(l=>l.top+4)),cBot:Math.min(...arr2.map(l=>l.bot-4))});
+          const bx=a=>({x0:Math.min(...a.map(l=>l.x0))-2,x1:Math.max(...a.map(l=>l.x1))+2,
+                        cTop:Math.max(...a.map(l=>l.top+4)),cBot:Math.min(...a.map(l=>l.bot-4))});
           boxes={R:bx(R),L:bx(L)};
         }
       }
-      const allBox={x0:lines.length?Math.min(...lines.map(l=>l.xStart))-2:0,
-                    x1:lines.length?Math.max(...lines.map(l=>l.xEnd))+2:pw,
-                    cTop:lines.length?Math.max(...lines.map(l=>l.top+4)):page.view[3],
+      const allBox={x0:lines.length?Math.min(...lines.map(l=>l.x0))-2:0,
+                    x1:lines.length?Math.max(...lines.map(l=>l.x1))+2:pw,
+                    cTop:lines.length?Math.max(...lines.map(l=>l.top+4)):ph,
                     cBot:lines.length?Math.min(...lines.map(l=>l.bot-4)):0};
-      cl.forEach(o=>{
-        const c=boxes?colOf(o.l):'A', bx=boxes?boxes[c]:allBox;
-        allCands.push({page:i-1,top:o.l.top+3,n:o.n,col:c,x0:bx.x0,x1:bx.x1,cTop:bx.cTop,cBot:bx.cBot});
-      });
-      const starts=[];
-      pageData.push({lines,starts,ph:page.view[3],pw,boxes,allBox});
+      pageData.push({index:i-1,lines,starts:[],ph,pw,boxes,allBox,dual,dir});
       if(i%10===0) await new Promise(r=>setTimeout(r,0));
     }
 
-    {
-      const keep=chainFilter(allCands);
-      allCands.forEach((c,k)=>{ if(keep[k]) pageData[c.page].starts.push(c); });
-      totalQ=pageData.reduce((a,p)=>a+p.starts.length,0);
-    }
-    /* وضع الفراغات لو مفيش ترقيم اتلاقى */
-    if(totalQ===0){
-      setP(21,'لم يُعثر على ترقيم — التحول لوضع الفراغات الكبيرة…');
-      const gaps=[];
-      for(const p of pageData) for(let k=0;k+1<p.lines.length;k++){
-        const g=p.lines[k].bot-p.lines[k+1].top; if(g>0) gaps.push(g);
-      }
-      gaps.sort((a,b)=>a-b);
-      const med=gaps.length?gaps[Math.floor(gaps.length/2)]:12;
-      const th=Math.max(med*2.4,24);
-      for(const p of pageData) for(let k=0;k+1<p.lines.length;k++){
-        const g=p.lines[k].bot-p.lines[k+1].top;
-        if(g>=th){ const bx=p.allBox; p.starts.push({top:p.lines[k+1].top+3,col:'A',x0:bx.x0,x1:bx.x1,cTop:bx.cTop,cBot:bx.cBot}); }
-      }
-      totalQ=pageData.reduce((s,p)=>s+p.starts.length,0);
-      if(totalQ===0) throw new Error('لم أستطع اكتشاف أسئلة في هذا الملف. تأكد أن الأسئلة مرقّمة أو بينها فراغات واضحة.');
-    }
+    /* اختيار بدايات الأسئلة: سلاسل ترقيم متتابعة بس */
+    const sel=selectStarts(allCands);
+    const accepted=[...sel.keep].sort((a,b)=>a-b).map(k=>allCands[k]);
+    const density=accepted.length/Math.max(1,N);
+    const unreliable=accepted.length<3 || density<0.8 || (sel.rejected>accepted.length*2 && density<2);
 
-    /* المرحلة 2: بناء الأسئلة (كل سؤال = مقاطع من صفحة أو أكثر) */
+    const warnings=[];
+    let mode='numbered';
+    let totalQ=0;
+
+    if(unreliable || !accepted.length){
+      /* مفيش ترقيم موثوق: تقسيم بالفراغات، مع تحذير واضح */
+      mode='gaps';
+      setP(21,'الترقيم مش واضح — التحول لوضع الفراغات الكبيرة…');
+      const gs=gapStarts(pageData);
+      for(const g of gs){
+        const p=pageData[g.page];
+        const bx=p.boxes?(p.boxes.R||p.allBox):p.allBox;
+        p.starts.push({top:g.top,col:p.boxes?'R':'A',x0:bx.x0,x1:bx.x1,cTop:bx.cTop,cBot:bx.cBot,n:0});
+      }
+      totalQ=pageData.reduce((a,p)=>a+p.starts.length,0);
+      if(!totalQ) throw new Error('لم أستطع اكتشاف أسئلة في هذا الملف. تأكد أن الأسئلة مرقّمة أو بينها فراغات واضحة.');
+      warnings.push('الملف ده ترقيمه مش واضح للأداة، فاتقسم بالفراغات الكبيرة بين السطور — التقسيم تقريبي، راجع كل صفحة.');
+      if(accepted.length) warnings.push(`كان فيه ${arDigits(accepted.length)} ترقيم ممكن يكون أسئلة، بس مش كفاية للحكم عليه بثقة.`);
+    }else{
+      for(const c of accepted){
+        const p=pageData[c.page];
+        const bx=p.boxes?(p.boxes[c.col]||p.allBox):p.allBox;
+        p.starts.push({top:c.top+2,col:c.col,x0:bx.x0,x1:bx.x1,cTop:bx.cTop,cBot:bx.cBot,n:c.n});
+      }
+      totalQ=accepted.length;
+      if(sel.gaps.length){
+        const g=sel.gaps.slice(0,8).map(arDigits).join('، ')+(sel.gaps.length>8?'…':'');
+        warnings.push(`فيه أرقام ناقصة في الترقيم (${g}) — ممكن يكون سؤال أو أكتر اتدمج مع اللي قبله. راجع الصفحات اللي فيها الأرقام دي.`);
+      }
+      if(sel.rejected>0 && sel.rejected>=Math.max(3,accepted.length*0.15)){
+        warnings.push(`فيه ${arDigits(sel.rejected)} سطر مرقّم تم تجاهله لأنه مش متأكد إنه بداية سؤال — لو فيه أسئلة ضايعة، دوّر عليها هناك.`);
+      }
+      const kinds={};
+      for(const c of accepted) kinds[c.kind]=(kinds[c.kind]||0)+1;
+      const kn=[]; if(kinds.num)kn.push(arDigits(kinds.num)+' ترقيم رقمي');
+      if(kinds.bare)kn.push(arDigits(kinds.bare)+' رقم في الهامش');
+      if(kinds.sa)kn.push(arDigits(kinds.sa)+' «س»');
+      if(kinds.q)kn.push(arDigits(kinds.q)+' Q/Question');
+      if(kinds.saal)kn.push(arDigits(kinds.saal)+' «السؤال»');
+      $('kinds').textContent='أنماط اتلقطت: '+kn.join(' · ');
+    }
+    if(mode==='gaps') $('kinds').textContent='التقسيم تم بالفراغات (مفيش ترقيم موثوق).';
+    $('qlbl').textContent='بداية سؤال تم اكتشافها وتقسيمها';
+
+    /* ---------- المرحلة 2: بناء الأسئلة (كل سؤال = مقاطع من صفحة أو أكثر) ---------- */
     const questions=[]; let cur=null;
     for(let i=0;i<N;i++){
-      const {starts,ph}=pageData[i];
+      const {starts,ph,dir}=pageData[i];
       const cropT=cropTopPt, cropB=ph-cropBotPt;
-      /* تجميع بدايات الأسئلة حسب العمود: اليمين الأول (ترتيب قراءة عربي) */
       const groups=new Map();
       for(const s of starts){ const k=s.col||'A'; if(!groups.has(k)) groups.set(k,[]); groups.get(k).push(s); }
-      const keys=[...groups.keys()].sort((a,b)=>a===b?0:a==='R'?-1:b==='R'?1:a==='A'?-1:b==='A'?1:0);
+      const order=dir==='rtl'?['R','A','L']:['L','A','R'];
+      const keys=[...groups.keys()].sort((a,b)=>order.indexOf(a)-order.indexOf(b));
       for(let gi=0;gi<keys.length;gi++){
         const arr=groups.get(keys[gi]);
         const ys=[...new Set(arr.map(s=>s.top))].filter(y=>y>cropT&&y<cropB).sort((a,b)=>b-a);
@@ -406,7 +717,7 @@ go.addEventListener('click',async()=>{
         const pts=[cTop,...ys,cBot].filter((v,idx,A)=>idx===0||v<A[idx-1]);
         for(let k=0;k+1<pts.length;k++){
           const a=pts[k], b=pts[k+1];
-          if(k>=1||gi>0){ cur={segs:[]}; questions.push(cur); } // كل بداية سؤال = سؤال جديد
+          if(k>=1||gi>0){ cur={segs:[]}; questions.push(cur); }
           if(a-b>4 && cur) cur.segs.push({page:i,top:a,bot:b,x0:s0.x0,x1:s0.x1});
         }
       }
@@ -414,10 +725,21 @@ go.addEventListener('click',async()=>{
     const qs=questions.filter(q=>q.segs.length);
     const M=qs.length;
     if(!M) throw new Error('لم أستطع اكتشاف أسئلة في هذا الملف.');
+    /* صفحات محتواها أطول بكتير من المتوسط = ممكن يكون فيها أكتر من سؤال مدمج */
+    {
+      const hs=qs.map(q=>q.segs.reduce((a,sg)=>a+(sg.top-sg.bot),0));
+      const sorted=[...hs].sort((a,b)=>a-b);
+      const med=sorted[Math.floor(sorted.length/2)]||0;
+      const big=[]; hs.forEach((h,i)=>{ if(h>Math.max(med*2.5,260)) big.push(i+1); });
+      if(big.length) warnings.push(`فيه ${arDigits(big.length)} صفحة محتواها أطول من المتوسط (السؤال ${big.slice(0,5).map(arDigits).join('، ')}${big.length>5?'…':''}) — ممكن يكون فيها أكتر من سؤال مدمج، راجعها.`);
+    }
+    /* بدايتين على نفس السطر (أسئلة جنب بعض في صف واحد) بيتقصّوا مع بعض */
+    const dupStarts=(mode==='numbered'?accepted.length:0)-M;
+    if(dupStarts>0) warnings.push(`${arDigits(dupStarts)} سؤال كان جنب سؤال تاني على نفس السطر، فاتقصّوا في صفحة واحدة — ممكن تحتاج تفصلهم بإيدك.`);
 
-    /* المرحلة 3: إنشاء ملف الإخراج */
+    /* ---------- المرحلة 3: إنشاء ملف الإخراج ---------- */
     setP(24,`تم اكتشاف ${arDigits(M)} سؤال — جاري إنشاء الصفحات…`);
-    let pageWpt, pageHpt;
+    let pageWpt,pageHpt;
     if(psizeSel==='orig'){ const v=(await pdf.getPage(1)).view; pageWpt=v[2]; pageHpt=v[3]; }
     else [pageWpt,pageHpt]=PAGE_SIZES[psizeSel];
 
@@ -503,9 +825,11 @@ go.addEventListener('click',async()=>{
     $('stPages').textContent='📄 '+arDigits(outCount)+' صفحة';
     $('stSize').textContent='💾 '+fmtMB(out.length);
     $('stTime').textContent='⏱ '+arDigits(Math.round((performance.now()-t0)/1000))+' ثانية';
+    renderWarn(warnings);
     setP(100,'تم!');
     $('result').style.display='block';
     $('result').scrollIntoView({behavior:'smooth'});
+    window.__lastRun={questions:M,pages:outCount,warnings,mode,accepted:accepted.length,rejected:sel.rejected,gaps:sel.gaps,bytes:out.length,ms:Math.round(performance.now()-t0)};
   }catch(e){
     console.error(e);
     showErr(e.message&&e.message.length<200?e.message:'حدث خطأ أثناء المعالجة. جرّب ملفًا آخر.');
