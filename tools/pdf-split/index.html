@@ -311,7 +311,9 @@ function classifyLine(l, pw) {
   const narrow = (l.x1 - l.x0) < 0.45 * pw;
 
   const pres = (String(l.text).match(/[\ufb50-\ufdff\ufe70-\ufeff]/g) || []).length;
-  const rev = Array.from(t0).reverse().join('');
+  /* عكس السطر بيعكس الأرقام كمان، والأرقام بتتكتب من الشمال لليمين دايماً،
+     فبنرجّع ترتيب كل مجموعة أرقام بعد العكس: "10" متبقاش "01" */
+  const rev = Array.from(t0).reverse().join('').replace(/[\d\u0660-\u0669\u06f0-\u06f9]+/g, m => Array.from(m).reverse().join(''));
   const tries = [t0];
   const hasAr = /[\u0600-\u06ff\ufb50-\ufdff\ufe70-\ufeff]/.test(t0);
   const hasLa = /[A-Za-z]{3,}/.test(t0);
