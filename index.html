@@ -121,6 +121,8 @@ footer a,footer *{color:#f7f0df}
 .drawer-group{display:block;margin:10px 0}
 .drawer button{display:inline-flex;align-items:center;gap:6px;margin:3px;padding:6px 10px;border-radius:12px;border:1px solid rgba(23,61,48,.16);background:#fff;color:#173d30;font-size:12.5px}
 
+.feature-grid,.noor-verse-grid,.np-grid{content-visibility:auto;contain-intrinsic-size:auto 620px}
+
 </style>
 <link rel="stylesheet" href="./noor-bundle-v418.css?v=418"><link rel="stylesheet" href="./noor-search-v418.css?v=419"><link rel="stylesheet" href="./noor-perf-v560.css?v=560"><link rel="stylesheet" href="./noor-polish-v561.css?v=561"><link rel="stylesheet" href="./noor-upgrade-v418.css?v=426"><link rel="stylesheet" href="./noor-home-v418.css?v=419">
 
@@ -420,6 +422,7 @@ if(document.readyState==="complete")setTimeout(start,1200);else window.addEventL
 function check(){if(cssOk()){try{sessionStorage.removeItem("noor-css-retry")}catch(e){}return}try{if(sessionStorage.getItem("noor-css-retry")==="1")return;sessionStorage.setItem("noor-css-retry","1")}catch(e){}location.reload()}
 function arm(){setTimeout(check,1500)}
 if(document.readyState==="complete")arm();else window.addEventListener("load",arm);})();</script>
+<script src="./noor-light-v1.js?v=1" defer></script>
 <script src="./noor-legibility-v1.js?v=1" defer></script>
 </body></html>
     
