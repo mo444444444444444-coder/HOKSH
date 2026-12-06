@@ -328,18 +328,19 @@ html.noor-welcome-lock,html.noor-welcome-lock body{overflow:hidden!important;ove
 <script src="./noor-deepen-v130.js?v=154"></script>
 <script>(function(){
 var P=["./noor-pack-0-259ee4dc.js","./noor-pack-1-8db6f29b.js","./noor-pack-2-9e1288f1.js","./noor-pack-3-1dd473c9.js","./noor-pack-4-0faa1a25.js","./noor-pack-5-da21ff53.js","./noor-pack-6-f2ca1af3.js"];
-var started=false;
-function load(){if(started)return;started=true;var i=0;
-(function next(){if(i>=P.length){try{document.dispatchEvent(new Event("noor:packs-ready"))}catch(e){}return;}
-var sc=document.createElement("script");sc.src=P[i++];sc.async=false;sc.onload=next;sc.onerror=next;(document.body||document.head).appendChild(sc);})();}
+var started=false,pending=null,SEL="[data-go],[data-open],#menuBtn,#globalSearchBtn,.drawer button,.drawer a,.noor-path-card,.feature,.np-tile,.chips button,.chips a";
+function after(){ if(pending){ var p=pending; pending=null; setTimeout(function(){ try{p.click()}catch(e){} },40); } try{document.dispatchEvent(new Event("noor:packs-ready"))}catch(e){} }
+function load(){ if(started)return; started=true; var i=0;
+ (function next(){ if(i>=P.length){after();return;} var sc=document.createElement("script"); sc.src=P[i++]; sc.async=false; sc.onload=next; sc.onerror=next; (document.body||document.head).appendChild(sc); })(); }
 window.noorLoadPacks=load;
-function intent(e){var t=e.target;if(!t||!t.closest)return;try{if(t.closest("[data-go],[data-open],#menuBtn,#globalSearchBtn,.drawer button,.drawer a,.noor-path-card,.feature,.np-tile,.chips button,.chips a"))load();}catch(err){}}
-document.addEventListener("pointerdown",intent,true);
-document.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" ")intent(e)},true);
+function el(e){ try{ return e.target&&e.target.closest?e.target.closest(SEL):null }catch(err){ return null } }
+document.addEventListener("pointerover",function(e){ if(el(e)) load(); },true);
+document.addEventListener("focusin",function(e){ if(el(e)) load(); },true);
+document.addEventListener("click",function(e){ var t=el(e); if(!t) return; if(started) return; pending=t; e.preventDefault(); e.stopPropagation(); load(); },true);
 window.addEventListener("hashchange",load);
 document.addEventListener("noor:go",load);
-if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){var h=(location.hash||"").replace("#","");if(h&&h!=="home")load();});
-else{var h0=(location.hash||"").replace("#","");if(h0&&h0!=="home")load();}
+function boot(){ var h=(location.hash||"").replace("#",""); if(h&&h!=="home") load(); }
+if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",boot); else boot();
 })();</script>
 <script src="./noor-upgrade-v418.js?v=426" defer></script>
 <script src="./noor-home-v418.js?v=419" defer></script>
