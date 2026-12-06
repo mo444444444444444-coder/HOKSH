@@ -1,5 +1,5 @@
 /* NOOR ISLAM v101 — bold, high-visibility visual system */
-@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700;800;900&display=swap');
+
 :root{--v101-ink:#18243a;--v101-muted:#53647a;--v101-paper:#fffefa;--v101-bg:#f4f6f3;--v101-teal:#087f78;--v101-teal2:#05a69a;--v101-coral:#e45f4f;--v101-gold:#e4a92d;--v101-purple:#6955a5;--v101-line:#d6e1dc;--v101-shadow:0 18px 48px #172b3a14}
 html{scroll-behavior:smooth}body{font-family:'Tajawal','Cairo',sans-serif!important;background:var(--v101-bg)!important;color:var(--v101-ink)!important;font-size:15px}
 body:before{background:radial-gradient(ellipse at 8% 12%,#cceee7 0,transparent 27%),radial-gradient(ellipse at 92% 30%,#ffe4d9 0,transparent 25%),radial-gradient(ellipse at 55% 100%,#e9e3fa 0,transparent 30%)!important;opacity:.85}
