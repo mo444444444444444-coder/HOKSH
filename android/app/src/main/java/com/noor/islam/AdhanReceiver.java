@@ -54,7 +54,7 @@ public class AdhanReceiver extends BroadcastReceiver {
             } catch (Throwable ignored) {
             }
         }
-        b.setSmallIcon(android.R.drawable.ic_lock_idle_alarm)
+        b.setSmallIcon(R.drawable.ic_stat_noor)
                 .setContentTitle("حان الآن وقت صلاة " + name)
                 .setContentText(city == null || city.isEmpty()
                         ? "نور الإسلام — مواقيت الصلاة"
