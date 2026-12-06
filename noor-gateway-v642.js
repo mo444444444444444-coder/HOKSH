@@ -65,7 +65,15 @@
 
     try { localStorage.setItem(K, '1'); } catch(e){}
     unlock();                       // never lock the page
-    try { w.style.display = ''; w.removeAttribute('hidden'); } catch(e){}
+    try {
+      w.style.display = '';
+      w.removeAttribute('hidden');
+      w.style.setProperty('pointer-events', 'none');            // الصفحة تفضل قابلة للسكرول تحت الشاشة
+      var card = document.getElementById('welcomeCard');
+      if (card) card.style.setProperty('pointer-events', 'auto');
+      var acts = w.querySelectorAll('button,a');
+      for (var i = 0; i < acts.length; i++) acts[i].style.setProperty('pointer-events', 'auto');
+    } catch(e){}
 
     var start = document.getElementById('welcomeStart');
     if (start) start.addEventListener('click', function(e){ e.preventDefault(); closeWelcome(false); });
