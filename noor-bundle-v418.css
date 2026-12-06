@@ -2270,7 +2270,7 @@ body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 
 /* cinematic hero */
 #home .hero-grid{position:relative;overflow:hidden;border-radius:32px;min-height:min(78vh,720px);isolation:isolate;
- background:linear-gradient(100deg,rgba(6,24,22,.92) 0%,rgba(8,38,35,.78) 45%,rgba(8,38,35,.35) 100%),url("./assets/photos/nasir-almulk.jpg") center/cover no-repeat!important;
+ background:linear-gradient(100deg,rgba(6,24,22,.92) 0%,rgba(8,38,35,.78) 45%,rgba(8,38,35,.35) 100%),url("./assets/photos/nasir-almulk.webp") center/cover no-repeat!important;
  border:1px solid rgba(217,184,108,.45);box-shadow:0 40px 90px -30px rgba(5,25,23,.65)}
 #home .hero-grid::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 80% at 80% 20%,rgba(242,220,160,.18),transparent 60%)}
 #home .hero-copy{background:none!important;border:0!important;box-shadow:none!important;color:#fff}
@@ -2302,7 +2302,7 @@ body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 
 /* quote band */
 .np-quote{position:relative;margin:56px 0;border-radius:30px;overflow:hidden;padding:clamp(40px,7vw,90px) clamp(24px,6vw,80px);text-align:center;color:#fff;
- background:linear-gradient(rgba(5,22,20,.78),rgba(5,22,20,.86)),url("./assets/photos/blue-ceiling.jpg") center/cover fixed}
+ background:linear-gradient(rgba(5,22,20,.78),rgba(5,22,20,.86)),url("./assets/photos/blue-ceiling.webp") center/cover fixed}
 .np-quote p{font-family:'Amiri','Scheherazade New',serif;font-size:clamp(28px,5vw,54px);line-height:1.9;margin:0;color:var(--np-gold2)}
 .np-quote small{display:block;margin-top:14px;opacity:.8;font-size:15px}
 
@@ -2437,10 +2437,10 @@ html body #app .noor-path-card:hover::before{transform:scale(1.05)}
 html body #app .noor-path-card *,html body #app .noor-path-card b{color:#fff!important;-webkit-text-fill-color:#fff!important}
 html body #app .noor-path-card .path-tag,html body #app .noor-path-card i{color:#f5dba0!important;-webkit-text-fill-color:#f5dba0!important}
 html body #app .path-symbol{color:#f5dba0!important;background:#ffffff14!important;border:1px solid #ffffff40!important;border-radius:50%;width:48px;height:48px;display:grid;place-items:center;font-size:28px!important;margin-bottom:20px}
-html body #app .path-quran::before,html body #app .path-library::before{background-image:url('./assets/photos/quran-manuscript.jpg')}
-html body #app .path-prophets::before,html body #app .path-seerah::before{background-image:url('./assets/photos/kaaba.jpg')}
-html body #app .path-history::before{background-image:url('./assets/photos/court-lions.jpg')}
-html body #app .path-hadith::before{background-image:url('./assets/photos/blue-ceiling.jpg')}
+html body #app .path-quran::before,html body #app .path-library::before{background-image:url('./assets/photos/quran-manuscript.webp')}
+html body #app .path-prophets::before,html body #app .path-seerah::before{background-image:url('./assets/photos/kaaba.webp')}
+html body #app .path-history::before{background-image:url('./assets/photos/court-lions.webp')}
+html body #app .path-hadith::before{background-image:url('./assets/photos/blue-ceiling.webp')}
 html body #app .noor-command-center{border:0!important;padding:clamp(20px,4vw,48px)!important;border-radius:32px!important;background:#f0f1e9!important;box-shadow:none!important;margin-top:38px!important}
 html body #app .noor-path-grid{gap:20px!important}
 html body #app .noor-knowledge-intro{background:#e8eee5!important;border:0!important;border-radius:28px!important}
@@ -2483,10 +2483,10 @@ html body .np-video-play img{width:100%;height:100%;object-fit:cover;opacity:.72
 html body #app .np-video-play span{position:absolute;top:40%;left:50%;transform:translate(-50%,-50%);border-radius:50%;background:#f2dca0;color:#173b31!important;width:64px;height:64px;display:grid;place-items:center;font-size:30px;box-shadow:0 8px 35px #0008}
 html body #app .np-video-play b{position:absolute;bottom:18px;left:0;right:0;color:#fff!important;text-shadow:0 1px 8px #000;font-family:Cairo,sans-serif}
 html body.np-at-footer .noor-help-dock,html body.np-at-footer #npComfort{visibility:hidden!important;pointer-events:none!important}
-html body #app .page-head{background-image:linear-gradient(90deg,#052a28ec,#0c3023b3),url('./assets/photos/blue-ceiling.jpg')!important;background-size:cover!important;background-position:center!important}
-html body #app #prophets .page-head,html body #app #seerah .page-head{background-image:linear-gradient(90deg,#052a28ed,#0c3023b3),url('./assets/photos/kaaba.jpg')!important}
-html body #app #hadith .page-head,html body #app #library .page-head{background-image:linear-gradient(90deg,#052a28ed,#0c3023c3),url('./assets/photos/quran-manuscript.jpg')!important}
-html body #app #games .games-hero{background:linear-gradient(100deg,#073c36f2,#173e2ed9),url('./assets/photos/court-lions.jpg') center/cover!important}
+html body #app .page-head{background-image:linear-gradient(90deg,#052a28ec,#0c3023b3),url('./assets/photos/blue-ceiling.webp')!important;background-size:cover!important;background-position:center!important}
+html body #app #prophets .page-head,html body #app #seerah .page-head{background-image:linear-gradient(90deg,#052a28ed,#0c3023b3),url('./assets/photos/kaaba.webp')!important}
+html body #app #hadith .page-head,html body #app #library .page-head{background-image:linear-gradient(90deg,#052a28ed,#0c3023c3),url('./assets/photos/quran-manuscript.webp')!important}
+html body #app #games .games-hero{background:linear-gradient(100deg,#073c36f2,#173e2ed9),url('./assets/photos/court-lions.webp') center/cover!important}
 html body #app #games .games-hero :is(h1,h1 em,p,b,span,small){color:#fff!important;-webkit-text-fill-color:#fff!important}
 html body #app #games .games-hero .eyebrow,html body #app #games .games-hero h1 em{color:#f2dca0!important;-webkit-text-fill-color:#f2dca0!important}
 html body.np-at-footer .noor-ai-launch,html body.np-at-footer [class*="back-to-top"]{visibility:hidden!important;pointer-events:none!important}
