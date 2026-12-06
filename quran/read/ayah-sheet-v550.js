@@ -40,21 +40,47 @@
     return surahName(sn).replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED]/g, '').replace(/^سُورَةُ\s*/, '').trim();
   }
 
-  /* ---------- نصوص الآيات ---------- */
-  function loadText() {
-    if (TEXT) return Promise.resolve(TEXT);
-    if (TEXT_LOADING) return TEXT_LOADING;
-    TEXT_LOADING = fetch('../data/search.json', { cache: 'force-cache' })
-      .then(function (r) { return r.json(); })
-      .then(function (arr) {
-        TEXT = {};
-        arr.forEach(function (row) { if (row && row[0]) TEXT[row[0]] = String(row[1] || '').replace(/^\uFEFF/, ''); });
-        return TEXT;
-      })
-      .catch(function () { TEXT = {}; return TEXT; });
-    return TEXT_LOADING;
+  /* ---------- نصوص الآيات ----------
+     النص العثماني بالتشكيل الكامل، من نفس مصدر قارئ الموقع (data/text/NNN.json
+     المبني من data/pages.json). ممنوع استخدام data/search.json هنا لأنه فهرس
+     بحث مُطبَّع بلا تشكيل ولا همزات («الذين امنوا») — مش نص قرآني للعرض. */
+  var TEXT = {}, TEXT_LOADING = {};
+  function loadSurah(sn) {
+    if (TEXT[sn]) return Promise.resolve(TEXT[sn]);
+    if (TEXT_LOADING[sn]) return TEXT_LOADING[sn];
+    var file = '../data/text/' + ('00' + sn).slice(-3) + '.json';
+    TEXT_LOADING[sn] = fetch(file, { cache: 'force-cache' })
+      .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
+      .then(function (arr) { TEXT[sn] = Array.isArray(arr) ? arr : []; return TEXT[sn]; })
+      .catch(function () { return apiSurah(sn); });
+    return TEXT_LOADING[sn];
   }
-  function ayaText(key) { return (TEXT && TEXT[key]) || ''; }
+  /* احتياطي إن فشل الملف المحلي: نفس النص العثماني من مصدر الموقع */
+  function apiSurah(sn) {
+    return fetch('https://api.alquran.cloud/v1/surah/' + sn + '/quran-uthmani')
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        var arr = (d && d.data && d.data.ayahs) ? d.data.ayahs.map(function (a) { return String(a.text || '').replace(/^\uFEFF/, ''); }) : [];
+        TEXT[sn] = arr;
+        return arr;
+      })
+      .catch(function () { TEXT[sn] = null; return null; });
+  }
+  function ayaText(key) {
+    var p = String(key || '').split(':');
+    var arr = TEXT[+p[0]];
+    return (arr && arr[+p[1] - 1]) || '';
+  }
+  function fillText() {
+    var key = state.key;
+    var txt = ayaText(key);
+    if (txt) { elText.textContent = txt; return; }
+    elText.textContent = 'جارٍ تحميل نص الآية…';
+    loadSurah(state.surah).then(function () {
+      if (state.key !== key) return;
+      elText.textContent = ayaText(key) || 'تعذّر تحميل نص الآية — تأكد من الاتصال ثم اضغط الآية تاني';
+    });
+  }
 
   /* ---------- الشيت ---------- */
   var sheet, panel, elText, elHead, elBody, elProg, elTaf, elRange, elList;
@@ -145,7 +171,7 @@
     setKey(key);
     sheet.classList.add('open');
     document.body.style.overflow = 'hidden';
-    loadText().then(function () { elText.textContent = ayaText(state.key); });
+    fillText();
   }
   function close() {
     sheet.classList.remove('open');
@@ -160,11 +186,12 @@
     state.surah = +p[0]; state.ayah = +p[1];
     elHead.textContent = cleanName(state.surah);
     sheet.querySelector('.nas-num').textContent = 'آية ' + arNum(state.ayah);
-    elText.textContent = ayaText(key) || '…';
+    elText.textContent = ayaText(key) || 'جارٍ تحميل نص الآية…';
     var sb = sheet.querySelector('[data-act="save"]');
     sb.classList.toggle('on', saved.indexOf(key) > -1);
     sb.querySelector('span').textContent = saved.indexOf(key) > -1 ? '★' : '☆';
     highlight(key);
+    fillText();
   }
 
   function highlight(key) {
@@ -285,8 +312,6 @@
     if (e.key === 'Escape' && sheet && sheet.classList.contains('open')) close();
   });
 
-  if (window.requestIdleCallback) requestIdleCallback(function () { loadText(); }, { timeout: 4000 });
-  else setTimeout(loadText, 2500);
 
   window.NOOR_AYAH_SHEET = { open: open, close: close, saved: function () { return saved.slice(); }, audio: audio, state: state };
 })();
