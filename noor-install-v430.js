@@ -67,7 +67,7 @@
     document.body.classList.add('noor-install-open');
     build().classList.add('show');
     clearTimeout(autoTimer);
-    autoTimer = setTimeout(function(){ hide(false); }, 14000);
+    autoTimer = setTimeout(function(){ hide(false); }, 16000);
   }
   function hide(permanent){
     document.body.classList.remove('noor-install-open');
@@ -89,13 +89,22 @@
       });
     }
   }
+  /* v652: ممنوع يظهر أول ما الصفحة تفتح — بعد تمرير 60% أو بعد 20 ثانية بس */
   function queue(){
+    if (ls(KEY_SKIP) || ls(KEY_DONE)) return;
     var done = false;
-    function fire(){ if (done) return; done = true; window.removeEventListener('scroll', onScroll); clearTimeout(t1); clearTimeout(t2); show(); }
-    function onScroll(){ if (window.scrollY > 160) fire(); }
+    function pct(){
+      try {
+        var d = document.documentElement;
+        var max = (d.scrollHeight || 0) - (window.innerHeight || 0);
+        if (max < 60) return (window.scrollY || 0) > 40 ? 1 : 0;
+        return (window.scrollY || 0) / max;
+      } catch(e){ return 0; }
+    }
+    function fire(){ if (done) return; done = true; window.removeEventListener('scroll', onScroll); clearTimeout(t2); show(); }
+    function onScroll(){ if (pct() >= 0.6) fire(); }
     window.addEventListener('scroll', onScroll, { passive: true });
-    var t1 = setTimeout(function(){ if (window.scrollY > 160) fire(); }, 1200);
-    var t2 = setTimeout(fire, 9000);
+    var t2 = setTimeout(fire, 20000);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', arm); else arm();
 })();

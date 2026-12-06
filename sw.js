@@ -1,4 +1,4 @@
-const CACHE_NAME='noor-islam-v651';
+const CACHE_NAME='noor-islam-v652';
 const API_CACHE='noor-islam-api-v171';
 const CORE=["./index.html","./offline.html","./manifest.webmanifest","./noor-bundle-v418.css","./noor-search-v418.css","./noor-perf-v560.css","./noor-polish-v561.css","./noor-upgrade-v418.css","./noor-home-v418.css","./noor-welcome-mobile-v424.css","./noor-install-v430.css","./noor-inner-v470.css","./noor-audit-v486.css","./noor-mobile-tools-v421.css","./noor-home-v418.js","./noor-upgrade-v418.js","./quran/surahs.json","./noor-apk-v634.js","./noor-nav-top-v651.js","./noor-darkfix-v651.css","./noor-hero-caption-v651.js","./assets/icon-192.png","./assets/icon-512.png"];
 /* Offline-first: precache every local asset. Cross-origin only for stable content (quran text, quran audio CDN) via cache-first runtime cache. Prayer times stay network-only so they are never stale. */

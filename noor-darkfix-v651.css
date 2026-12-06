@@ -42,8 +42,8 @@ body.dark .feature-icon *{
 .hero-art.hero-photo-scene:after{content:none!important;display:none!important}
 .noor-hero-cap{
   position:absolute;
-  right:12px;
-  bottom:12px;
+  right:16px;
+  bottom:16px;
   z-index:3;
   max-width:calc(100% - 24px);
   padding:5px 13px;
@@ -62,5 +62,5 @@ body.dark .feature-icon *{
 }
 body.dark .noor-hero-cap{background:rgba(6,16,24,.66);border-color:rgba(255,245,217,.4)}
 @media(max-width:520px){
-  .noor-hero-cap{font-size:12px!important;padding:4px 10px;right:10px;bottom:10px}
+  .noor-hero-cap{font-size:12px!important;padding:4px 10px;right:16px;bottom:16px}
 }
