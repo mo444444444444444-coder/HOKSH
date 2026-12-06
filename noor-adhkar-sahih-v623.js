@@ -31,8 +31,8 @@ function panel(){
   if(document.getElementById('adPanel'))return true;
   var page=document.getElementById('adhkar');if(!page)return false;
   var box=document.createElement('div');box.id='adPanel';
-  box.innerHTML='<div class="ad-head"><b>أدعية وأذكار ثابتة في صحيح البخاري</b><button class="ad-btn" id="adLoad">تحميل الأذكار</button></div>'+
-  '<p class="ad-sub">نصوص دعاء وذكر ثابتة في صحيح البخاري، منقولة حرفيًا، لكل ذكر: متنه، وراويه، ورقم الحديث في كتاب الدعوات، وحكمه. تُحمَّل عند الطلب فقط. (مسلم يُضاف بعد التحقق من رواته.)</p><div id="adBody"></div>';
+  box.innerHTML='<div class="ad-head"><b>أدعية وأذكار ثابتة في الصحيحين</b><button class="ad-btn" id="adLoad">تحميل الأذكار</button></div>'+
+  '<p class="ad-sub">نصوص دعاء وذكر ثابتة في الصحيحين (البخاري ومسلم)، منقولة حرفيًا، لكل ذكر: متنه، وراويه حيث يثبت في الإسناد، ورقم الحديث، وحكمه. تُحمَّل عند الطلب فقط.</p><div id="adBody"></div>';
   var first=page.querySelector('.panel')||page.querySelector('.page-head');
   if(first&&first.parentNode===page)page.insertBefore(box,first.nextSibling);else page.appendChild(box);
   document.getElementById('adLoad').onclick=load;
