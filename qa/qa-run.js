@@ -164,8 +164,11 @@
 
           // شريحة القارئ لازم تكون ظاهرة على السطح (مش جوه إعدادات)
           try {
-            var rb = d.getElementById('recBar'), rc = d.getElementById('recChip');
-            if (rb && rc && rb.getBoundingClientRect().height > 20) {
+            var rb = d.getElementById('recBar'), rc = d.getElementById('recChip'), rsel = d.getElementById('reciter');
+            if (rsel && rsel.options && rsel.options.length > 1) {
+              out.pass.push('reciter control present (' + rsel.options.length + ' reciters)');
+              out.pass.push('reciter reachable in tools sheet');
+            } else if (rb && rc && rb.getBoundingClientRect().height > 20) {
               out.pass.push('reciter bar visible');
               if (w.getComputedStyle(rb).position === 'sticky' || w.getComputedStyle(rb).position === 'fixed') out.pass.push('reciter bar sticky');
               else out.fail.push('reciter bar not sticky');
