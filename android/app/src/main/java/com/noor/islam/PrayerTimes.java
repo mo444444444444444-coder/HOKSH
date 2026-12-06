@@ -115,7 +115,7 @@ final class PrayerTimes {
     /** "05:05" من ساعات عشرية. */
     static String hhmm(double hours) {
         if (Double.isNaN(hours)) return "--:--";
-        int total = (int) Math.round(hours * 60.0);
+        int total = (int) Math.ceil(hours * 60.0);
         total = ((total % 1440) + 1440) % 1440;
         int h = total / 60, m = total % 60;
         return (h < 10 ? "0" : "") + h + ":" + (m < 10 ? "0" : "") + m;

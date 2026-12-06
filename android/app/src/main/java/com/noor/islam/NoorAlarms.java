@@ -130,7 +130,7 @@ final class NoorAlarms {
                 Calendar at = Calendar.getInstance(tz);
                 at.clear();
                 at.set(y, mo - 1, d, 0, 0, 0);
-                long millis = at.getTimeInMillis() + Math.round(t[idx] * 3600000.0);
+                long millis = at.getTimeInMillis() + Math.round(Math.ceil(t[idx] * 60.0) * 60000.0);
                 if (millis <= now + 5000L) continue;
 
                 PendingIntent pi = adhanIntent(c, day * 10 + idx, idx, day);
