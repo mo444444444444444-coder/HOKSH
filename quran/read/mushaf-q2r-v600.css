@@ -32,3 +32,7 @@ html.mf2 .mline-in{justify-content:center!important;gap:0}
 html.mf2 .mline .aynum{font-size:calc(var(--mfs,20px) * .52)!important;min-width:calc(var(--mfs,20px) * 1.12)!important;height:calc(var(--mfs,20px) * 1.12)!important;color:#6b4a12!important}
 html.mf2 .mline-basmala{font-size:calc(var(--mfs,20px) * 1.02)!important;color:#2a2519!important}
 html.mf2 .page-frame{padding-top:calc(34px + env(safe-area-inset-top,0px))!important}
+/* v600.2: سقف لحجم الخط في الصفحات القليلة الكلمات + خلفية نظيفة للإطار */
+html.mf2 .mline{font-size:min(var(--mfs,20px),34px)!important}
+html.mf2 #frame{background:#f6eed9!important;box-shadow:none!important}
+html.mf2 .mline-head span{font-size:min(calc(var(--mfs,20px) * .58),19px)!important}
