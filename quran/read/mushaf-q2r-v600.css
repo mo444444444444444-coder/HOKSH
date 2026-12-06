@@ -46,3 +46,6 @@ html.mf2 #mfBar .mf-c{opacity:1;font-weight:700;color:#6b4a12}
 /* v608: الصفحات القصيرة تتوسط رأسيًا (السطور الفاضية ماتحجزش مكان) */
 html.mf2 .mline-empty{display:none!important}
 html.mf2 .mpage{justify-content:space-evenly!important}
+
+/* v626: هامش داخلي أسفل/أعلى صفحة المصحف حتى لا يلتصق آخر سطر بالحد */
+html.mf2 .mpage{padding:6px 0 7px!important;box-sizing:border-box!important;min-height:calc(100dvh - 32px - 34px - 13px - env(safe-area-inset-top,0px))!important}

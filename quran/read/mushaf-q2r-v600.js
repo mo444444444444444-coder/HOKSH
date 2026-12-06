@@ -43,7 +43,8 @@
       var h = t[String(p)];
       bar.querySelector('.mf-c').textContent = h ? ('الحزب ' + arNum(h)) : '';
     });
-    if (foot) foot.textContent = p ? ('الصفحة ' + arNum(p)) : '';
+    var pn = parseInt(p, 10) || 0;
+    if (foot) foot.textContent = pn > 0 ? ('الصفحة ' + arNum(pn)) : '';
   }
   function movePlayer() {
     var sheet = document.querySelector('#r440Sheet .r440-panel');
