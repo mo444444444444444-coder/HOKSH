@@ -4,6 +4,11 @@
   var DATA_URL = '../data/surah-intro.json';
   var LS_KEY = 'noor_surah_intro_v1';
   var data = null, loading = null, panel, body, titleEl, btn, obs = null;
+  var reqSurah = 0, reqPage = 0, wantIntro = false;
+  try {
+    var qs = new URLSearchParams(location.search);
+    if (qs.get('intro') === '1') { wantIntro = true; reqSurah = parseInt(qs.get('s'), 10) || 0; }
+  } catch (e) {}
 
   function lsGet() { try { var v = localStorage.getItem(LS_KEY); return v ? JSON.parse(v) : null; } catch (e) { return null; } }
   function lsSet(o) { try { localStorage.setItem(LS_KEY, JSON.stringify(o)); } catch (e) {} }
@@ -57,8 +62,11 @@
     body.innerHTML = out.join('');
   }
 
+  function pageNow() { try { return window.NOOR_READER && window.NOOR_READER.page ? window.NOOR_READER.page() : 0; } catch (e) { return 0; } }
+
   function paint() {
     var sn = curSurah();
+    if (reqSurah && (!reqPage || pageNow() === reqPage)) sn = reqSurah;
     if (!sn) { titleEl.textContent = 'المعنى الإجمالي'; body.innerHTML = '<p class="sintro-note">افتح صفحة من المصحف أولًا.</p>'; return; }
     titleEl.textContent = surahName(sn);
     body.innerHTML = '<p class="sintro-note">جارٍ تحميل المعنى الإجمالي…</p>';
@@ -169,8 +177,8 @@
   function boot() {
     buildPanel();
     place();
-    if (/[?&]intro=1\b/.test(location.search)) {
-      waitForPage().then(function () { open(); });
+    if (wantIntro) {
+      waitForPage().then(function () { reqPage = pageNow(); open(); });
     }
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
     if (window.MutationObserver) {
