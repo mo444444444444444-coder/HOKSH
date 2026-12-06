@@ -64,8 +64,12 @@
   function toggleTheme() {
     var dark = !isDark();
     document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+    try { document.body.classList.toggle('dark', dark); } catch (e) {}
+    try { localStorage.setItem('noor.theme', dark ? 'dark' : 'light'); } catch (e) {}
+    try { localStorage.setItem('noor_quran_theme', dark ? 'night' : 'day'); } catch (e) {}
     try {
-      localStorage.setItem('noor_quran_theme', dark ? 'night' : 'day');
+      var tb = document.querySelector('#noorToolsSheet [data-act="theme"]');
+      if (tb) tb.textContent = dark ? 'الوضع النهاري' : 'الوضع الليلي';
     } catch (e) {}
   }
 
@@ -113,7 +117,18 @@
     (window.requestAnimationFrame || function (f) { setTimeout(f, 60); })(syncTop);
   }, { passive: true });
 
+  function restoreTheme() {
+    try {
+      if (localStorage.getItem('noor.theme') === 'dark') {
+        document.body.classList.add('dark');
+        document.documentElement.setAttribute('data-theme', 'dark');
+        var tb0 = document.querySelector('#noorToolsSheet [data-act="theme"]');
+        if (tb0) tb0.textContent = 'الوضع النهاري';
+      }
+    } catch (e) {}
+  }
   function mount() {
+    restoreTheme();
     if (!document.getElementById('noorToolsFab')) document.body.appendChild(fab);
     if (!document.getElementById('noorToolsSheet')) document.body.appendChild(sheet);
     if (!document.getElementById('noorTopBtn')) document.body.appendChild(topBtn);
