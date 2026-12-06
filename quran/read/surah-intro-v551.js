@@ -85,19 +85,59 @@
   }
   function close() { panel.classList.remove('open'); panel.hidden = true; }
 
-  function build() {
+  function makeBtn(cls, label) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = cls || '';
+    b.id = 'introBtn';
+    b.title = 'المعنى الإجمالي للسورة';
+    b.textContent = label;
+    b.addEventListener('click', function () { panel.classList.contains('open') ? close() : open(); });
+    return b;
+  }
+
+  function place() {
+    /* الموبايل: القسم داخل لوحة إعدادات القارئ (v440) — بجوار قسم التفسير */
+    var panelSheet = document.querySelector('#r440Sheet .r440-panel');
+    if (panelSheet && !document.getElementById('introSheetBtn')) {
+      var sec = document.createElement('div');
+      sec.className = 'r440-sec';
+      sec.id = 'introSec';
+      sec.innerHTML = '<div class="r440-lbl">معنى السورة</div>';
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.id = 'introSheetBtn';
+      b.className = 'sintro-sheetbtn';
+      b.textContent = 'المعنى الإجمالي للسورة';
+      b.addEventListener('click', function () {
+        var sh = document.getElementById('r440Sheet');
+        if (sh) sh.classList.remove('open');
+        setTimeout(open, 130);
+      });
+      sec.appendChild(b);
+      var tafSec = null;
+      Array.prototype.forEach.call(panelSheet.querySelectorAll('.r440-sec'), function (x) {
+        var l = x.querySelector('.r440-lbl');
+        if (!tafSec && l && l.textContent.trim() === 'التفسير') tafSec = x;
+      });
+      if (tafSec && tafSec.parentNode) tafSec.parentNode.insertBefore(sec, tafSec.nextSibling);
+      else panelSheet.appendChild(sec);
+    }
+    /* سطح المكتب: زر في شريط المصحف */
     var anchor = document.getElementById('surahInfo');
     var bar = document.querySelector('.mushaf-bar .navb') || document.querySelector('.mushaf-bar');
-    if (bar && !document.getElementById('introBtn')) {
-      btn = document.createElement('button');
-      btn.id = 'introBtn';
-      btn.type = 'button';
-      btn.title = 'المعنى الإجمالي للسورة';
-      btn.textContent = 'المعنى الإجمالي';
-      btn.addEventListener('click', function () { panel.classList.contains('open') ? close() : open(); });
-      if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(btn, anchor.nextSibling);
-      else bar.appendChild(btn);
+    if (!document.getElementById('introBtn') && bar && !document.querySelector('.r440-top')) {
+      var d = makeBtn('', 'المعنى الإجمالي');
+      if (anchor && anchor.parentNode && anchor.parentNode.className.indexOf('r440') < 0) {
+        anchor.parentNode.insertBefore(d, anchor.nextSibling);
+      } else {
+        bar.appendChild(d);
+      }
     }
+    if (!panel) buildPanel();
+  }
+
+  function buildPanel() {
     if (document.getElementById('sintro')) { panel = document.getElementById('sintro'); }
     else {
       panel = document.createElement('aside');
@@ -113,10 +153,21 @@
     }
     body = panel.querySelector('#sintroBody');
     titleEl = panel.querySelector('#sintroTitle');
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
   }
 
-  function boot() { build(); }
+  function boot() {
+    buildPanel();
+    place();
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+    if (window.MutationObserver) {
+      var t = null;
+      new MutationObserver(function () {
+        if (t) return;
+        t = setTimeout(function () { t = null; place(); }, 250);
+      }).observe(document.body, { childList: true, subtree: true });
+    }
+  }
+
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
   window.NOOR_SURAH_INTRO = { open: open, close: close };
 })();
