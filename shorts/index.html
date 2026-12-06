@@ -60,6 +60,9 @@ body{background:#050f0c;color:#fff;font-family:"Cairo",sans-serif;overflow:hidde
     {url:'https://mo444444444444444-coder.github.io/video-library/religious/',name:'السلسلة الدينية',cls:'religious'}
   ];
   var PINNED=[{num:1,title:'قصة الهدهد وسليمان',poster:'',src:'https://github.com/mo444444444444444-coder/video-media/releases/download/shorts/shorts-q001.mp4',sec:'شورتس',cls:'religious',badge:'جديد'},{num:2,title:'سيدنا يونس في بطن الحوت',poster:'',src:'https://github.com/mo444444444444444-coder/video-media/releases/download/shorts/shorts-q002.mp4',sec:'شورتس',cls:'religious',badge:'جديد'},{num:3,title:'الرجل الذي سقى الكلب',poster:'',src:'https://github.com/mo444444444444444-coder/video-media/releases/download/shorts/shorts-s001.mp4',sec:'شورتس',cls:'religious',badge:'جديد'},{num:4,title:'ابتسامتك صدقة',poster:'',src:'https://github.com/mo444444444444444-coder/video-media/releases/download/shorts/shorts-s003.mp4',sec:'شورتس',cls:'religious',badge:'جديد'},{num:5,title:'إن مع العسر يسرا',poster:'',src:'https://github.com/mo444444444444444-coder/video-media/releases/download/shorts/shorts-h003.mp4',sec:'شورتس',cls:'religious',badge:'جديد'}];
+  // شورتس مضافة في آخر القايمة (دفعة ٦ ديسمبر ٢٠٢٦)
+  var APPENDED=[{num:5,title:'سيدنا نوح والسفينة',poster:'',src:'https://github.com/mo444444444444444-coder/video-media/releases/download/shorts/shorts-q005.mp4',sec:'شورتس',cls:'religious'},{num:6,title:'قصة ذي القرنين',poster:'',src:'https://github.com/mo444444444444444-coder/video-media/releases/download/shorts/shorts-q006.mp4',sec:'شورتس',cls:'religious'},{num:8,title:'أصحاب الفيل',poster:'',src:'https://github.com/mo444444444444444-coder/video-media/releases/download/shorts/shorts-q008.mp4',sec:'شورتس',cls:'religious'},{num:10,title:'سيدنا إبراهيم والنار',poster:'',src:'https://github.com/mo444444444444444-coder/video-media/releases/download/shorts/shorts-q010.mp4',sec:'شورتس',cls:'religious'},{num:7,title:'سيدنا موسى والخضر',poster:'',src:'https://github.com/mo444444444444444-coder/video-media/releases/download/shorts/shorts-q007.mp4',sec:'شورتس',cls:'religious'},{num:9,title:'قصة أيوب والصبر',poster:'',src:'https://github.com/mo444444444444444-coder/video-media/releases/download/shorts/shorts-q009.mp4',sec:'شورتس',cls:'religious'},{num:11,title:'قصة قارون والكنز',poster:'',src:'https://github.com/mo444444444444444-coder/video-media/releases/download/shorts/shorts-q011.mp4',sec:'شورتس',cls:'religious'},{num:12,title:'سيدنا زكريا ودعاء الذرية',poster:'',src:'https://github.com/mo444444444444444-coder/video-media/releases/download/shorts/shorts-q012.mp4',sec:'شورتس',cls:'religious'}];
+
   var feed=document.getElementById('feed'),counter=document.getElementById('counter'),muteBtn=document.getElementById('muteBtn');
   var muted=true,items=[],observer=null,current=-1;
   var totalPages=1,loadedPages=0,total=0;
@@ -153,7 +156,7 @@ body{background:#050f0c;color:#fff;font-family:"Cairo",sans-serif;overflow:hidde
     try{localStorage.setItem(CACHE_KEY,JSON.stringify(list));}catch(e){}
     return list;
   }).catch(function(){var c=fromCache();if(!c.length)throw 0;return c;}).then(function(list){
-    items=PINNED.concat(list.filter(function(x){return !x.badge;}));total=items.length;build();
+    items=PINNED.concat(list.filter(function(x){return !x.badge;})).concat(APPENDED);total=items.length;build();
   }).catch(function(){
     document.getElementById('state').innerHTML='<div><b>تعذّر تحميل الفيديوهات الآن</b>تحقّق من الاتصال ثم أعد المحاولة، أو تصفّح مكتبة الفيديو كاملة:<br><a href="https://mo444444444444444-coder.github.io/video-library/">فتح مكتبة الفيديو</a></div>';
   });
