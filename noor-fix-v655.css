@@ -1,21 +1,16 @@
-/* v655: surah index on mobile (no overlapping rows, no clipped names) + section-card icon chips */
-#surahList{grid-auto-rows:minmax(0,auto)!important;align-items:stretch!important;gap:6px!important}
-#surahList .surah-item{height:auto!important;min-height:48px!important;padding:9px 8px!important;gap:9px!important;align-items:center!important;overflow:hidden!important;border-radius:11px!important}
-#surahList .surah-item>span:last-child{min-width:0!important;flex:1 1 auto!important;display:block!important}
-#surahList .surah-item b{display:block!important;line-height:1.55!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
-#surahList .surah-item small{display:block!important;line-height:1.5!important;margin-top:2px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;font-size:9.5px!important}
+/* v656: فهرس السور — عمود واحد مضمون (grid كان بيطلّع صفوف بارتفاع 0 فالكروت تتراكب)
+   + شرائح أيقونات كروت الأقسام في الليلي والنهاري */
+#surahList{display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important;gap:6px!important;grid-template-columns:none!important;grid-template-rows:none!important;grid-auto-rows:none!important;overflow:auto!important}
+#surahList .surah-item{flex:0 0 auto!important;display:flex!important;align-items:center!important;gap:10px!important;width:100%!important;height:auto!important;min-height:52px!important;padding:10px 11px!important;margin:0!important;overflow:hidden!important;border-radius:12px!important;text-align:right!important}
+#surahList .surah-item>span:last-child{min-width:0!important;flex:1 1 auto!important;display:block!important;overflow:hidden!important}
+#surahList .surah-item b{display:block!important;font-size:13px!important;line-height:1.6!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+#surahList .surah-item small{display:block!important;font-size:10px!important;line-height:1.5!important;margin-top:2px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
 #surahList .surah-num{flex:0 0 28px!important;width:28px!important;height:28px!important;font-size:11px!important}
-@media(max-width:760px){
-  #surahList .surah-item b{font-size:12px!important}
-  #surahList .surah-item small{font-size:9px!important}
+@media(min-width:761px){
+  #surahList .surah-item b{font-size:12.5px!important}
+  #surahList .surah-item small{font-size:9.5px!important}
 }
-@media(max-width:480px){
-  #surahList{grid-template-columns:1fr!important}
-  #surahList .surah-item{min-height:52px!important;padding:10px 10px!important}
-  #surahList .surah-item b{font-size:13px!important}
-  #surahList .surah-item small{font-size:10px!important}
-}
-/* icon chip: real SVG only, never an empty white square */
+/* شرائح الأيقونات: SVG حقيقي بس، ومفيش مربع فاضي في أي وضع */
 .feature-icon{display:grid!important;place-items:center!important;line-height:0!important;overflow:hidden!important}
 .feature-icon svg{width:26px!important;height:26px!important;display:block!important;max-width:100%!important;max-height:100%!important;flex:none!important}
 body:not(.dark) .feature .feature-icon{background:#e6efe9!important;border:1px solid #d2e0d7!important;color:#12503a!important;box-shadow:none!important}
