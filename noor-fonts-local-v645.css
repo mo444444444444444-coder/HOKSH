@@ -12,3 +12,6 @@
 
 /* احتياطي عربي سليم لو الخط المحلي ما وصلش: Noto Naskh (أندرويد) / Traditional Arabic (ويندوز) / Geeza Pro (آيفون) */
 .hero-copy h1,.page-head h1,.na-head h2,.np-enrich h3,.np-source-card h3,.np-teach h3,.na-card b,.welcome-card h1,#noorSplash .ns-title,#noorSplash .ns-author,#prophetsGrid .prophet-photo-card h3,#prophetsGrid .prophet-photo-card h2,.np-gallery-head h2{font-family:'Amiri','Noto Naskh Arabic','Traditional Arabic','Geeza Pro','Segoe UI',Tahoma,serif!important}
+/* عنوان الهيرو بخط Cairo Bold — Amiri بيرسم بعض الحروف مقطوعة/بمقاس غلط في المقاس الكبير */
+#home .hero-copy h1,.hero-copy h1{font-family:'Cairo','Segoe UI',Tahoma,sans-serif!important;font-weight:800!important;letter-spacing:0!important;font-size:clamp(30px,4.2vw,52px)!important;line-height:1.5!important}
+#home .hero-copy h1 em,.hero-copy h1 em{font-family:inherit!important;font-weight:inherit!important}
