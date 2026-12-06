@@ -39,5 +39,5 @@
 }
 
 /* v628: أسماء السور في القائمة بخط واجهة واضح — خط المصحف في مقاس صغير كان يسبب تداخل الحروف والتشكيل */
-.scard .name{font-family:'Amiri','Noto Naskh Arabic','Segoe UI',serif!important;font-size:16px!important;line-height:1.95!important;letter-spacing:0!important;white-space:nowrap!important;overflow:visible!important}
+.scard .name{font-family:'Noto Naskh Arabic','Amiri','Segoe UI',serif!important;font-size:17px!important;line-height:2.05!important;letter-spacing:0!important;white-space:nowrap!important;overflow:visible!important;padding-top:2px}
 @media(min-width:431px){.scard .name{font-size:18px!important}}
