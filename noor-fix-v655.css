@@ -1,0 +1,24 @@
+/* v655: surah index on mobile (no overlapping rows, no clipped names) + section-card icon chips */
+#surahList{grid-auto-rows:minmax(0,auto)!important;align-items:stretch!important;gap:6px!important}
+#surahList .surah-item{height:auto!important;min-height:48px!important;padding:9px 8px!important;gap:9px!important;align-items:center!important;overflow:hidden!important;border-radius:11px!important}
+#surahList .surah-item>span:last-child{min-width:0!important;flex:1 1 auto!important;display:block!important}
+#surahList .surah-item b{display:block!important;line-height:1.55!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+#surahList .surah-item small{display:block!important;line-height:1.5!important;margin-top:2px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;font-size:9.5px!important}
+#surahList .surah-num{flex:0 0 28px!important;width:28px!important;height:28px!important;font-size:11px!important}
+@media(max-width:760px){
+  #surahList .surah-item b{font-size:12px!important}
+  #surahList .surah-item small{font-size:9px!important}
+}
+@media(max-width:480px){
+  #surahList{grid-template-columns:1fr!important}
+  #surahList .surah-item{min-height:52px!important;padding:10px 10px!important}
+  #surahList .surah-item b{font-size:13px!important}
+  #surahList .surah-item small{font-size:10px!important}
+}
+/* icon chip: real SVG only, never an empty white square */
+.feature-icon{display:grid!important;place-items:center!important;line-height:0!important;overflow:hidden!important}
+.feature-icon svg{width:26px!important;height:26px!important;display:block!important;max-width:100%!important;max-height:100%!important;flex:none!important}
+body:not(.dark) .feature .feature-icon{background:#e6efe9!important;border:1px solid #d2e0d7!important;color:#12503a!important;box-shadow:none!important}
+body.dark .feature .feature-icon{background:#1e3329!important;border:1px solid #3d5747!important;color:#e9d39a!important;box-shadow:none!important}
+body.dark .feature:hover .feature-icon{background:#26402f!important;border-color:#4d6c58!important;color:#f5e3b6!important}
+@media(max-width:480px){.feature-icon svg{width:22px!important;height:22px!important}}

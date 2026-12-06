@@ -17,18 +17,33 @@
     if(g==='\u263E')return 'quran';
     return null;
   }
+  function paint(el){
+    var dark=document.body.classList.contains('dark');
+    el.style.setProperty('background',dark?'#1e3329':'#e6efe9','important');
+    el.style.setProperty('border','1px solid '+(dark?'#3d5747':'#d2e0d7'),'important');
+    el.style.setProperty('color',dark?'#e9d39a':'#12503a','important');
+    el.style.setProperty('display','grid','important');
+    el.style.setProperty('place-items','center','important');
+    el.style.setProperty('line-height','0','important');
+    el.style.setProperty('overflow','hidden','important');
+  }
   function apply(){
     var els=document.querySelectorAll('.feature-icon');
     for(var i=0;i<els.length;i++){
       var el=els[i];
-      if(el.querySelector('svg'))continue;
+      if(el.querySelector('svg')){paint(el);continue;}
       var k=pick(el);
       if(!k)continue;
       el.innerHTML=ICONS[k];
       el.setAttribute('aria-hidden','true');
+      paint(el);
     }
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply);else apply();
   window.addEventListener('load',apply);
   setTimeout(apply,1200);
+  try{
+    new MutationObserver(function(){var els=document.querySelectorAll('.feature-icon');for(var i=0;i<els.length;i++)paint(els[i]);})
+      .observe(document.body,{attributes:true,attributeFilter:['class']});
+  }catch(e){}
 })();
