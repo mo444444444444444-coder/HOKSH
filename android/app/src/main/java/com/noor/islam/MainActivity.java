@@ -31,6 +31,23 @@ public class MainActivity extends Activity {
 
     private static final String START_URL = "https://mo444444444444444-coder.github.io/HOKSH/";
     private static final String HOST = "mo444444444444444-coder.github.io";
+
+    /** صفحة احتياطية تظهر لو أول فتح حصل من غير إنترنت. */
+    private static final String OFFLINE_HTML =
+        "<!doctype html><html lang=\"ar\" dir=\"rtl\"><head><meta charset=\"utf-8\">"
+      + "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">"
+      + "<style>html,body{margin:0;height:100%;background:#043927;color:#f7f1dd;"
+      + "font-family:system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif}"
+      + "body{display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box}"
+      + ".box{max-width:340px;text-align:center}.c{font-size:54px;line-height:1;color:#e9c85c}"
+      + "h1{font-size:20px;margin:14px 0 8px}p{font-size:14px;line-height:1.8;color:#cfe3d8;margin:0 0 18px}"
+      + "button{background:linear-gradient(135deg,#e9c85c,#d4af37);color:#1b2a22;border:0;"
+      + "border-radius:12px;padding:13px 22px;font-size:15px;font-weight:800;width:100%}</style></head>"
+      + "<body><div class=\"box\"><div class=\"c\">\u263E</div>"
+      + "<h1>لا يوجد اتصال بالإنترنت</h1>"
+      + "<p>أول فتح للتطبيق محتاج إنترنت مرة واحدة بس عشان ينزّل المحتوى ويحفظه. بعد كده التطبيق يفتح من غير نت.</p>"
+      + "<button onclick=\"location.href='https://mo444444444444444-coder.github.io/HOKSH/'\">حاول تاني</button>"
+      + "</div></body></html>";
     private WebView web;
 
     @SuppressLint("SetJavaScriptEnabled")
@@ -68,6 +85,13 @@ public class MainActivity extends Activity {
             @Override
             public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest req) {
                 return handleUrl(req.getUrl() == null ? null : req.getUrl().toString());
+            }
+
+            @Override
+            public void onReceivedError(WebView view, WebResourceRequest req, android.webkit.WebResourceError err) {
+                if (req != null && req.isForMainFrame()) {
+                    view.loadDataWithBaseURL("about:blank", OFFLINE_HTML, "text/html", "utf-8", null);
+                }
             }
 
             @Override
