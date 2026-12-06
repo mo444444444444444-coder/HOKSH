@@ -212,17 +212,12 @@ function normDigits(s) {
   }
   return out;
 }
-const BIDI = /[\u200e\u200f\u202a-\u202e\u2066-\u2069\u061c\ufeff\u00a0\u202f\u200b]/g;
+const BIDI = /[\u200e\u200f\u202a-\u202e\u2066-\u2069\u00a0\u202f\u200b]/g;
 function cleanText(t) {
-  let s = String(t).replace(BIDI, '');
-  /* بعض الملفات (تصدير Chrome بخط عربي) بتطلع كل حرف في عنصر لوحده وبترتيب بصري:
-     بنلزق الحروف المتقطّعة، وبعدين نعكس السطر لو أغلب حروفه أشكال عرضية */
-  if (/[\ufb50-\ufdff\ufe70-\ufeff]/.test(s)) {
-    /* بنلزق الحروف المتقطّعة بس؛ عكس السطر بقى بيتم في classifyLine كخطة بديلة */
-    s = s.replace(/([\ufb50-\ufdff\ufe70-\ufeff])\s+(?=[\ufb50-\ufdff\ufe70-\ufeff])/g, '$1');
-  }
+  let s = String(t);
+  /* توحيد الأشكال العربية (ﺱ ﺍ …) للحروف الأصلية قبل المطابقة */
   try { s = s.normalize('NFKC'); } catch (e) {}
-  return normDigits(s.replace(/\s+/g, ' ').trim());
+  return normDigits(s.replace(BIDI, ' ').replace(/\s+/g, ' ').trim());
 }
 
 /* ---------- الأعداد الترتيبية العربية ---------- */
@@ -245,8 +240,6 @@ const P_LEAD = [
   [/^[([{]\s*(\d{1,3})\s*[)\]}]\s*$/, 'num', 0.7],              // "(5)" لوحدها في السطر
   [/^(\d{1,3})\s*[.)\]:,،\-–—\/|(\[]\s*[-–—]/, 'num', 0.8],       // 1.-  2)-
   [/^س(?:ؤال)?\s*(?:رقم\s*)?[\/\\:.\-)]?\s*(\d{1,4})(?=\s|$|[):.,،\-])/, 'sa', 1.0],   // س1  س ١  سؤال 1
-  [/^(\d{1,4})\s*[.:\-)]?\s*س(?:ؤال)?(?=\s|$|[:.,،\-])/, 'sa', 0.95],   // "2س" معكوسة
-  [/^(\d{1,3})\s*[.:\-)]?\s*q(?:uestion)?\b/i, 'q', 0.95],        // "6 Q." معكوسة
   [/^(?:q(?:uestion)?|ques|que)\s*(?:no\.?|number)?\s*[.:\-)]?\s*(\d{1,3})(?=\s|$|[):,.\-])/i, 'q', 1.0] // Q1 Question 1
 ];
 /* نفس الأنماط لكن معكوسة (ملفات RTL بيطلع نصها مرتّب بالمقلوب) */
@@ -254,23 +247,19 @@ const P_TRAIL = [
   [/\S\s*[.)\]:,،\-–—\/|]\s*(\d{1,3})\s*$/, 'num', 0.9],      // "… 1."  في آخر السطر
   [/\S\s*[)\]}]\s*[(\[{]\s*(\d{1,3})\s*$/, 'num', 0.9],       // ")1(" معكوسة
   [/(\d{1,4})\s*[\/\\:.\-]?\s*س(?:ؤال)?\s*$/, 'sa', 0.9],     // "1 س"
-  [/\bq(?:uestion)?\s*[.:\-)]?\s*(\d{1,3})\s*$/i, 'q', 0.9],  // "Question 8" في آخر السطر
   [/\b(\d{1,3})\s*[.:\-)]?\s*q(?:uestion)?\s*$/i, 'q', 0.9]    // "1 Q"
 ];
 const ORD_KIND = 1; // السؤال الأول / الثاني
 
 /* سطر "السؤال الأول" / "السؤال 3" / "سؤال رقم 2" */
 function matchSaal(t) {
-  const c = t.replace(/\s+/g, '');
-  const m = c.match(/^(?:ال)?سؤال(?:رقم)?(\d{1,3})/);
-  if (m) return parseInt(m[1], 10) || 0;
-  const m2 = c.match(/^(?:ال)?سؤال(?:رقم)?([^\d\s]{2,22})/);
-  if (m2) {
-    const w = m2[1];
-    if (ORDINALS[w]) return ORDINALS[w];
-    const mm = w.match(ORD_RE);
-    if (mm && ORDINALS[mm[1]]) return ORDINALS[mm[1]];
-  }
+  const m = t.match(/^(?:ال)?سؤال\s*(?:رقم\s*)?(?:(\d{1,3})|([^\s:،.\/]{2,20}))/);
+  if (!m) return 0;
+  if (m[1]) return parseInt(m[1], 10) || 0;
+  const w = m[2];
+  if (ORDINALS[w]) return ORDINALS[w];
+  const mm = w.match(ORD_RE);
+  if (mm && ORDINALS[mm[1]]) return ORDINALS[mm[1]];
   return 0;
 }
 
@@ -291,54 +280,43 @@ function rejectLine(t) {
   return false;
 }
 
-/* هل السطر بداية سؤال؟  بيرجّع {n, kind, conf} أو null
-   بنحسب المرشّحين على النص زي ما هو وعلى النسخة المعكوسة، ونختار الأعلى ثقة:
-   ملفات تصدير Chrome بخط عربي بتطلع السطر بترتيب بصري، والملفات العادية لأ. */
+/* هل السطر بداية سؤال؟  بيرجّع {n, kind, conf} أو null */
 function classifyLine(l, pw) {
-  const t0 = cleanText(l.text);
-  if (!t0 || t0.length > 400) return null;
+  const t = cleanText(l.text);
+  if (!t || t.length > 400) return null;
   if (l.label) {
-    if (t0.length < 6) return null;
-    if ((t0.match(/[=\u00d7\u00f7+\-]/g) || []).length >= 2) return null;   // سطر معادلة مش سؤال
+    if (t.length < 6) return null;
+    if ((t.match(/[=\u00d7\u00f7+\-]/g) || []).length >= 2) return null;   // سطر معادلة مش سؤال
     return { n: l.label, kind: 'bare', conf: 0.95 };
   }
-  if (rejectLine(t0)) return null;
+  if (rejectLine(t)) return null;
   const narrow = (l.x1 - l.x0) < 0.45 * pw;
-
-  const pres = (String(l.text).match(/[\ufb50-\ufdff\ufe70-\ufeff]/g) || []).length;
-  const rev = Array.from(t0).reverse().join('');
-  const tries = [t0];
-  const hasAr = /[\u0600-\u06ff\ufb50-\ufdff\ufe70-\ufeff]/.test(t0);
-  const hasLa = /[A-Za-z]{3,}/.test(t0);
-  /* العكس بيتمّ بس لو السطر عربي/مختلط أو طالع بخطوط عرضية (تصدير Chrome)،
-     عشان منقلبش نص إنجليزي عادي ونطلّع أرقام وهمية */
-  if (rev !== t0 && (pres > 2 || (hasLa && hasAr))) tries.push(rev);
-
-  let best = null;
-  const take = (n, kind, conf) => {
-    if (!(n >= 1 && n <= 400)) return;
-    if (!best || conf > best.conf) best = { n, kind, conf };
-  };
-
-  for (let k = 0; k < tries.length; k++) {
-    const t = tries[k], mul = k === 0 ? 1 : 0.85;
-    for (const [re, kind, conf] of P_LEAD) {
-      const m = t.match(re);
-      if (m) { take(parseInt(m[1], 10), kind, conf * mul); break; }
-    }
-    /* رقم في آخر السطر عند الهامش الأيمن (ملفات RTL: الترقيم بيطلع آخر النص) */
-    if (l.x1 >= pw * 0.86 && t.length > 12) {
-      const mEnd = t.match(/\s(\d{1,3})\s*$/);
-      if (mEnd) take(parseInt(mEnd[1], 10), 'bare_end', 0.6 * mul);
-    }
-    take(matchSaal(t), 'saal', 0.7 * mul);
-    for (const [re, kind, conf] of P_TRAIL) {
-      if (!(narrow || l.x1 >= 0.5 * pw)) continue;
-      const m = t.match(re);
-      if (m) { take(parseInt(m[1], 10), kind, conf * 0.9 * mul); break; }
+  for (const [re, kind, conf] of P_LEAD) {
+    const m = t.match(re);
+    if (m) {
+      const n = parseInt(m[1], 10);
+      if (n >= 1 && n <= 400) return { n, kind, conf };
     }
   }
-  return best;
+  /* رقم في آخر السطر عند الهامش الأيمن (ملفات RTL: الترقيم بيطلع آخر النص) */
+  if (l.x1 >= pw * 0.86 && t.length > 12) {
+    const mEnd = t.match(/\s(\d{1,3})\s*$/);
+    if (mEnd) {
+      const n = parseInt(mEnd[1], 10);
+      if (n >= 1 && n <= 400) return { n, kind: 'bare_end', conf: 0.6 };
+    }
+  }
+  const nS = matchSaal(t);
+  if (nS >= 1 && nS <= 400) return { n: nS, kind: 'saal', conf: 0.7 };
+  for (const [re, kind, conf] of P_TRAIL) {
+    if (!(narrow || l.x1 >= 0.5 * pw)) continue;
+    const m = t.match(re);
+    if (m) {
+      const n = parseInt(m[1], 10);
+      if (n >= 1 && n <= 400) return { n, kind, conf: conf * 0.9 };
+    }
+  }
+  return null;
 }
 
 /* تقسيم مقطع واحد فيه أكتر من ترقيم على نفس السطر */
