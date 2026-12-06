@@ -1,0 +1,18 @@
+/* v551: لوحة المعنى الإجمالي للسورة */
+#introBtn{background:rgba(200,156,85,.16);border:1px solid rgba(200,156,85,.55);color:inherit;border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;line-height:1.2;cursor:pointer}
+#introBtn:hover{background:rgba(200,156,85,.28)}
+#sintro{position:fixed;inset:auto 0 0 0;max-height:72vh;overflow:auto;z-index:9990;background:#12302a;color:#f2ead9;border-top:2px solid #c89c55;border-radius:16px 16px 0 0;box-shadow:0 -8px 30px rgba(0,0,0,.45);transform:translateY(100%);transition:transform .22s ease;padding:0 0 env(safe-area-inset-bottom,0)}
+#sintro.open{transform:translateY(0)}
+#sintro[hidden]{display:none}
+#sintro .sintro-head{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;background:#12302a;border-bottom:1px solid rgba(200,156,85,.35)}
+#sintro .sintro-head b{font-size:15px;color:#e8c887}
+#sintro .sintro-x{background:transparent;border:1px solid rgba(242,234,217,.35);color:#f2ead9;border-radius:50%;width:30px;height:30px;line-height:1;cursor:pointer}
+#sintro .sintro-body{padding:14px 16px 22px;font-size:15px;line-height:1.95;text-align:right}
+#sintro .sintro-body h5{margin:14px 0 6px;color:#e8c887;font-size:14px;font-weight:700}
+#sintro .sintro-body h5:first-child{margin-top:0}
+#sintro .sintro-body ul{margin:0 0 10px;padding-inline-start:18px}
+#sintro .sintro-body li{margin:0 0 6px}
+#sintro .sintro-body p{margin:0 0 10px}
+#sintro .sintro-note{color:#cfc3a6}
+#sintro .sintro-src{margin-top:14px;padding-top:10px;border-top:1px dashed rgba(200,156,85,.35);font-size:12.5px;color:#bdb29a}
+@media (min-width:760px){#sintro{inset:auto auto 0 50%;transform:translate(-50%,100%);width:min(720px,92vw);border-radius:16px 16px 0 0}#sintro.open{transform:translate(-50%,0)}}
