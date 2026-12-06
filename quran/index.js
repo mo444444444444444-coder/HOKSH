@@ -55,7 +55,7 @@ function build(){
   var d=document.createElement('div');
   d.className='scard';d.dataset.n=s.n;d.dataset.q=norm(s.name)+' '+norm(s.type)+' '+s.n;
   d.innerHTML='<button class="hifz" type="button" aria-label="تحديد للحفظ">\u2606</button>'+
-   '<div class="row"><span class="num">'+s.n+'</span><span class="name">'+s.name+'</span></div>'+
+   '<div class="row"><span class="num">'+s.n+'</span><span class="name">'+s.name.replace(/[\u06E1\u06ED]/g,'')+'</span></div>'+
    '<div class="meta"><span>'+s.type+'</span><span>'+s.ayahs+' آية</span><span>صفحة '+s.page+'</span></div>';
   d.addEventListener('click',function(e){
    if(e.target.classList.contains('hifz')){
