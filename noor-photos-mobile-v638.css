@@ -1,0 +1,13 @@
+/* noor-photos-mobile-v638.css — مصغّرات 480w لصور الخلفية على الموبايل فقط (توفير بيانات) */
+@media (max-width:430px){
+/* cinematic hero */ #home .hero-grid{background-image:linear-gradient(100deg,rgba(6,24,22,.92) 0%,rgba(8,38,35,.78) 45%,rgba(8,38,35,.35) 100%), url("./assets/photos/nasir-almulk-s.webp")!important}
+/* quote band */ .np-quote{background-image:linear-gradient(rgba(5,22,20,.78),rgba(5,22,20,.86)), url("./assets/photos/blue-ceiling-s.webp")!important}
+html body #app .path-quran::before,html body #app .path-library::before{background-image:url('./assets/photos/quran-manuscript-s.webp')!important}
+html body #app .path-prophets::before,html body #app .path-seerah::before{background-image:url('./assets/photos/kaaba-s.webp')!important}
+html body #app .path-history::before{background-image:url('./assets/photos/court-lions-s.webp')!important}
+html body #app .path-hadith::before{background-image:url('./assets/photos/blue-ceiling-s.webp')!important}
+html body #app .page-head{background-image:linear-gradient(90deg,#052a28ec,#0c3023b3),url('./assets/photos/blue-ceiling-s.webp')!important}
+html body #app #prophets .page-head,html body #app #seerah .page-head{background-image:linear-gradient(90deg,#052a28ed,#0c3023b3),url('./assets/photos/kaaba-s.webp')!important}
+html body #app #hadith .page-head,html body #app #library .page-head{background-image:linear-gradient(90deg,#052a28ed,#0c3023c3),url('./assets/photos/quran-manuscript-s.webp')!important}
+html body #app #games .games-hero{background-image:linear-gradient(100deg,#073c36f2,#173e2ed9), url('./assets/photos/court-lions-s.webp')!important}
+}
