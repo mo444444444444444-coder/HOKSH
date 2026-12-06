@@ -52,6 +52,17 @@
     return panel;
   }
 
+  function killLegacy(){
+    var sel = '#noorInstallCard,#noorInstall,#noorInstallBar,#iosInstall,#noorIosTip,[id^="noorInstall"],[id^="iosInstall"],[id^="noorIosTip"]';
+    var list = document.querySelectorAll(sel);
+    for (var i = 0; i < list.length; i++) {
+      try {
+        list[i].style.setProperty('display', 'none', 'important');
+        list[i].setAttribute('aria-hidden', 'true');
+      } catch (e) {}
+    }
+  }
+
   function place(){
     if (inApp()) return;
     if (document.getElementById('noorAppDl')) return;
@@ -65,6 +76,11 @@
       if (home) home.insertBefore(panel, home.firstChild);
     }
     var btn = document.getElementById('noorApkBtn');
+    if (btn) {
+      btn.style.setProperty('color', '#1b2a22', 'important');
+      btn.style.setProperty('-webkit-text-fill-color', '#1b2a22', 'important');
+      btn.style.setProperty('background', 'linear-gradient(135deg,#e9c85c,#d4af37)', 'important');
+    }
     if (btn) btn.addEventListener('click', function(){
       try { if (window.noorToast) window.noorToast('بيبدأ التحميل… افتح الملف بعد ما ينزل واسمح بالتثبيت من هذا المصدر.'); } catch(e){}
     });
@@ -83,9 +99,13 @@
     else nav.appendChild(g);
   }
 
-  function init(){ place(); drawerLink(); }
+  function init(){ killLegacy(); place(); drawerLink(); killLegacy(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
+  setTimeout(init, 300);
   setTimeout(init, 1200);
   setTimeout(init, 3000);
+  try {
+    new MutationObserver(function(){ killLegacy(); }).observe(document.documentElement, {childList: true, subtree: true});
+  } catch (e) {}
 })();
