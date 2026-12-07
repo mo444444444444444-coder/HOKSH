@@ -144,15 +144,21 @@ function fitGrid(mp,grid){
   var padB=parseFloat(cs.paddingBottom)||0;
   var W=wAvail-4;
   var H=(mp.clientHeight||600)-padB;
-  mp.style.setProperty('--mfs','20px');
-  var max=0;
-  mp.querySelectorAll('.mline-in').forEach(function(el){var w=el.scrollWidth;if(w>max)max=w});
-  if(max<10)return;
-  var fs=20*(W/max)*0.995;
   var rowH=H/grid;
-  fs=Math.min(fs,rowH*0.84);
-  fs=Math.max(7,fs);
-  mp.style.setProperty('--mfs',fs.toFixed(2)+'px');
+  var cap=rowH*0.95;
+  mp.style.setProperty('--mfs','20px');
+  /* حلقة تصحيح: نقيس ونكبّر/نصغّر لغاية ما أطول سطر يملا العرض */
+  for(var it=0;it<4;it++){
+   var cur=parseFloat(mp.style.getPropertyValue('--mfs'))||20;
+   var max=0;
+   mp.querySelectorAll('.mline-in').forEach(function(el){var t=0;for(var ci=0;ci<el.children.length;ci++){t+=el.children[ci].getBoundingClientRect().width}if(t>max)max=t});
+   if(max<10)break;
+   var next=cur*(W/max)*0.995;
+   next=Math.min(next,cap);
+   if(next<7)next=7;
+   mp.style.setProperty('--mfs',next.toFixed(2)+'px');
+   if(Math.abs(next-cur)<0.4)break;
+  }
  }catch(e){}
 }
 
