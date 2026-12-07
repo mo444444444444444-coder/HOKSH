@@ -70,3 +70,15 @@ header nav a,.site-nav a{white-space:nowrap}
 html[data-theme="dark"] .feature,html[data-theme="dark"] .category-item,html[data-theme="dark"] .topic-card{background-image:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,0) 46%)}
 /* 5) شريط علوي بحدّ ذهبي رقيق يوحد الهوية */
 header.site,header[class*="site"],.topbar{border-bottom:1px solid rgba(192,154,83,.45)}
+
+/* ---- الدفعة الثالثة: إصلاح كسر عنوان الهيرو على 360 ---- */
+@media(max-width:430px){
+ .hero h1{font-size:clamp(1.4rem,7.4vw,1.95rem)!important;line-height:1.58!important;letter-spacing:0}
+ .hero h1 br{display:none}
+ .hero h1{text-wrap:balance}
+ .hero p{font-size:.95rem;line-height:1.9}
+ .hero-cta{gap:10px}
+ .hero-cta .btn{width:100%}
+}
+.hero h1{text-wrap:balance;line-height:1.42}
+@media(min-width:900px){.hero h1{line-height:1.3}}
