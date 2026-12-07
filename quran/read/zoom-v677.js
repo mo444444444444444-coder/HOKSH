@@ -65,8 +65,8 @@
   paint();
  }
  function boot(){
-  cur=stored();
-  window.NOOR_MUSHAF_LINES=cur;
+  cur=15;
+  window.NOOR_MUSHAF_LINES=15;
   build(); watch(); setTimeout(refit,150);
   if(cur!==15 && window.NOOR_MUSHAF_SETLINES) window.NOOR_MUSHAF_SETLINES(cur);
  }

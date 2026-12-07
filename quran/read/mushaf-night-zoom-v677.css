@@ -32,3 +32,5 @@ html.mz-zoom #pageBody.mp-body{padding-bottom:54px!important}
 /* منع انضغاط الكلمات: توزيع السطور بالخط لا بضغط الحروف */
 html.mz-zoom #pageBody .mline-in .mw,html.mz-zoom #pageBody .mline-in .aynum{flex:0 0 auto!important;min-width:0!important}
 html.mz-zoom #pageBody .mline-in{flex-wrap:nowrap!important}
+/* إخفاء أزرار عدد السطور مؤقتًا: النسخ ١١/١٣ لا تكبّر الخط فعليًا على صفحة ثابتة العرض */
+.mzbox{display:none!important}
