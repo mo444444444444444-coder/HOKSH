@@ -82,6 +82,7 @@ function fit(mp){
 }
 
 window.NOOR_MUSHAF_RENDER=render;
+window.NOOR_MUSHAF_FIT=fit;
 
 /* أسهم لوحة المفاتيح تُترك للقارئ، والسحب هنا */
 var frameEl=document.getElementById('frame');

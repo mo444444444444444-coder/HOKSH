@@ -18,3 +18,5 @@ html.zoom-on #pageBody.mp-body{overflow:auto!important}
 html.zoom-on #pageBody .mline{overflow:visible!important}
 html.zoom-on #pageBody .mline-in{overflow:visible!important}
 html.zoom-on #pageBody .mpage{overflow:visible!important}
+html.zoom-on #pageBody.mp-body{overflow-x:auto!important;overflow-y:auto!important}
+html.zoom-on #pageBody .mpage{max-width:none!important}

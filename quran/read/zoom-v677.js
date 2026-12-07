@@ -8,8 +8,11 @@
  function target(){ return document.querySelector('#pageBody .mpage'); }
  function apply(){
   var r=factor(), t=target(); if(!t) return;
-  if(Math.abs(r-1)<0.02){ t.style.zoom=''; t.style.transform=''; document.documentElement.classList.remove('zoom-on'); return; }
-  t.style.zoom=r.toFixed(3);
+  t.style.zoom=''; t.style.transform='';
+  if(Math.abs(r-1)<0.02){ t.style.width=''; document.documentElement.classList.remove('zoom-on'); if(window.NOOR_MUSHAF_FIT) window.NOOR_MUSHAF_FIT(t); return; }
+  t.style.width=(r*100).toFixed(1)+'%';
+  document.documentElement.classList.add('zoom-on');
+  if(window.NOOR_MUSHAF_FIT) window.NOOR_MUSHAF_FIT(t);
   document.documentElement.classList.add('zoom-on');
  }
  function toast(msg){
