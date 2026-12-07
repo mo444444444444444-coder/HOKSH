@@ -356,16 +356,21 @@ setTimeout(kill,2600);
 <script src="./noor-deepen-v130.js?v=154"></script>
 <script src="./noor-quran-read-v692.js?v=692"></script>
 <script>(function(){
-var P=["./noor-pack-0-259ee4dc.js?v=654","./noor-pack-1-8db6f29b.js?v=648","./noor-pack-2-9e1288f1.js?v=648","./noor-pack-3-1dd473c9.js?v=648","./noor-pack-4-0faa1a25.js?v=648","./noor-pack-5-da21ff53.js?v=648","./noor-pack-6-f2ca1af3.js?v=648"];window.NOOR_PACKS=P;
+var NAV=2;var P=["./noor-pack-1-8db6f29b.js?v=697","./noor-pack-3-1dd473c9.js?v=697","./noor-pack-0-259ee4dc.js?v=654","./noor-pack-2-9e1288f1.js?v=648","./noor-pack-4-0faa1a25.js?v=648","./noor-pack-5-da21ff53.js?v=648","./noor-pack-6-f2ca1af3.js?v=648"];window.NOOR_PACKS=P;
 var started=false,pending=null,SEL="[data-go],[data-open],#menuBtn,#globalSearchBtn,.drawer button,.drawer a,.noor-path-card,.feature,.np-tile,.chips button,.chips a";
 function after(){ if(pending){ var p=pending; pending=null; setTimeout(function(){ try{p.click()}catch(e){} },40); } try{document.dispatchEvent(new Event("noor:packs-ready"))}catch(e){} }
+var released=false;
 function load(){ if(started)return; started=true; var i=0;
- (function next(){ if(i>=P.length){after();return;} var sc=document.createElement("script"); sc.src=P[i++]; sc.async=false; sc.onload=next; sc.onerror=next; (document.body||document.head).appendChild(sc); })(); }
+ (function next(){ if(i>=P.length){ if(!released){released=true;after();} return; }
+   var sc=document.createElement("script"); sc.src=P[i++]; sc.async=false;
+   sc.onload=function(){ if(!released&&i>=NAV){released=true;after();} next(); };
+   sc.onerror=function(){ if(!released&&i>=NAV){released=true;after();} next(); };
+   (document.body||document.head).appendChild(sc); })(); }
 window.noorLoadPacks=load;
 function el(e){ try{ return e.target&&e.target.closest?e.target.closest(SEL):null }catch(err){ return null } }
 document.addEventListener("pointerover",function(e){ if(el(e)) load(); },true);
 document.addEventListener("focusin",function(e){ if(el(e)) load(); },true);
-document.addEventListener("click",function(e){ var t=el(e); if(!t) return; if(started) return; pending=t; e.preventDefault(); e.stopPropagation(); load(); },true);
+document.addEventListener("click",function(e){ var t=el(e); if(!t) return; if(started){ if(!released){ pending=t; e.preventDefault(); e.stopPropagation(); } return; } pending=t; e.preventDefault(); e.stopPropagation(); load(); },true);
 window.addEventListener("hashchange",load);
 document.addEventListener("noor:go",load);
 function boot(){ var h=(location.hash||"").replace("#",""); if(h&&h!=="home") load(); }
