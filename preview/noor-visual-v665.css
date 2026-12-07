@@ -133,7 +133,8 @@ html[data-theme="dark"] .feature,html[data-theme="dark"] .category-item,html[dat
   padding:11px 12px!important;border-radius:12px!important;font-family:inherit!important;font-size:1.02rem!important;
   font-weight:600!important;color:#f3ecdc!important;text-decoration:none!important;white-space:nowrap!important}
 .noor-more-panel a:active,.noor-more-panel button:active,.noor-more-panel a:hover,.noor-more-panel button:hover{background:rgba(233,205,138,.15)!important;color:#fff8e8!important}
-.noor-more-panel .nmp-ico{font-size:1.05rem!important;line-height:1!important;filter:saturate(.9)}
+.noor-more-panel .nmp-ico{display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:0 0 20px!important;width:20px!important;height:20px!important;color:#e9cd8a!important}
+.noor-more-panel .nmp-ico svg{width:18px!important;height:18px!important;display:block!important;stroke:#e9cd8a!important}
 .noor-more-panel .nmp-lbl{flex:1}
 .noor-more-panel .nmp-sep{height:1px!important;background:rgba(233,205,138,.28)!important;margin:6px 6px!important}
 @media print{.noor-more-panel,.noor-more-ov{display:none!important}}
