@@ -227,14 +227,20 @@ setTimeout(kill,2600);
   <button class="feature feature-history" data-go="prophets"><span class="feature-icon">☾</span><small>قصص الوحي</small><b>الأنبياء والرسل</b><p>الأنبياء المذكورون في القرآن، وقصصهم والعبر الثابتة.</p><span class="feature-link">ابدأ الرحلة ←</span></button>
   <button class="feature feature-library" data-go="seerah"><span class="feature-icon">⌁</span><small>السيرة والتاريخ</small><b>السيرة والهجرة</b><p>محطات الدعوة، الهجرة، بناء المجتمع، والغزوات والأحداث.</p><span class="feature-link">اكتشف السيرة ←</span></button>
  </div>
- <a class="noor-manasik-banner" href="manasik/" style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;text-decoration:none;margin:18px 0 6px;padding:16px 18px;border-radius:18px;background:linear-gradient(135deg,#0d2a22,#12604a 62%,#0d2a22);border:1px solid rgba(233,205,138,.45);box-shadow:0 10px 26px rgba(16,42,34,.16)">
-  <span aria-hidden="true" style="font-size:1.7rem;line-height:1;color:#e9cd8a">◈</span>
-  <span style="flex:1;min-width:190px">
-   <small style="display:block;color:#e9cd8a;font-size:.78rem;letter-spacing:.4px">جديد · أدلة موثقة</small>
-   <b style="display:block;color:#fff;font-size:1.12rem;margin-top:2px">دليل المناسك: الحج والعمرة خطوة بخطوة</b>
-   <span style="display:block;color:#d8e6dd;font-size:.9rem;margin-top:3px">من الميقات إلى طواف الوداع، مع علامات إنجاز تُحفظ على جهازك.</span>
-  </span>
-  <span style="color:#e9cd8a;font-size:.95rem;white-space:nowrap">افتح الدليل ←</span>
+ <style id="noorManasikCSS">
+.noor-manasik-banner{display:flex;align-items:center;gap:14px;flex-wrap:wrap;text-decoration:none;margin:18px 0 6px;padding:16px 18px;border-radius:18px;background:linear-gradient(135deg,#0d2a22,#12604a 62%,#0d2a22);border:1px solid rgba(233,205,138,.45);box-shadow:0 10px 26px rgba(16,42,34,.16)}
+.noor-manasik-banner .nmb-txt{flex:1;min-width:180px;text-align:right}
+.noor-manasik-banner .nmb-icon{font-size:1.7rem;line-height:1;color:#e9cd8a}
+.noor-manasik-banner .nmb-cta{color:#e9cd8a;font-size:.95rem;white-space:nowrap}
+.noor-manasik-banner small{display:block;color:#e9cd8a;font-size:.78rem;letter-spacing:.4px}
+.noor-manasik-banner b{display:block;color:#fff;font-size:1.12rem;margin-top:2px}
+.noor-manasik-banner .nmb-sub{display:block;color:#d8e6dd;font-size:.9rem;margin-top:3px}
+@media(max-width:520px){.noor-manasik-banner{padding:14px}.noor-manasik-banner .nmb-cta{width:100%;text-align:left;margin-top:2px}}
+</style>
+ <a class="noor-manasik-banner" href="manasik/">
+  <span class="nmb-icon" aria-hidden="true">◈</span>
+  <span class="nmb-txt"><small>جديد · أدلة موثقة</small><b>دليل المناسك: الحج والعمرة خطوة بخطوة</b><span class="nmb-sub">من الميقات إلى طواف الوداع، مع علامات إنجاز تُحفظ على جهازك.</span></span>
+  <span class="nmb-cta">افتح الدليل ←</span>
  </a>
  <div class="section-heading"><div><span class="eyebrow">معرفة منظمة</span><h2>المزيد من أبواب الإسلام</h2></div></div>
  <div class="category-grid" id="homeCategories"></div>
