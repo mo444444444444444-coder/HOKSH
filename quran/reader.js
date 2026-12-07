@@ -36,19 +36,19 @@ function loadFont(p){
  if(loadedFonts[p])return;
  loadedFonts[p]=1;
  var st=document.createElement('style');
- st.textContent='@font-face{font-family:"QCF'+p+'";src:url("../fonts/QCF_P'+String(p).padStart(3,'0')+'.woff2") format("woff2");font-display:swap}';
+ st.textContent='@font-face{font-family:"QCF'+p+'";src:url("../fonts/QCF_P'+String(p).padStart(3,'0')+'.woff2") format("woff2");font-display:block}';
  document.head.appendChild(st);
 }
 var bsmlLoaded=false;
 function loadBsml(){if(bsmlLoaded)return;bsmlLoaded=true;
  var st=document.createElement('style');
- st.textContent='@font-face{font-family:"QCFBSML";src:url("../fonts/QCF_BSML.woff2") format("woff2");font-display:swap}';
+ st.textContent='@font-face{font-family:"QCFBSML";src:url("../fonts/QCF_BSML.woff2") format("woff2");font-display:block}';
  document.head.appendChild(st);}
 function arNum(n){return String(n).replace(/[0-9]/g,function(c){return '٠١٢٣٤٥٦٧٨٩'[+c]})}
 function surahOf(key){return +key.split(':')[0]}
 /* ---------- عرض الصفحة ---------- */
 function render(p){
- page=Math.min(604,Math.max(1,p));if(!window.NOOR_NO_QCF)loadFont(page);
+ page=Math.min(604,Math.max(1,p));loadFont(page);
  var ayas=PAGES[page]||[];
  var surahStart={};ayas.forEach(function(a){if(a.k.split(':')[1]==='1')surahStart[surahOf(a.k)]=1});
  var html='',lastSurah=0;
@@ -61,7 +61,7 @@ function render(p){
   }
   lastSurah=sn;
   var mem=hifz.done.indexOf(sn)>-1||hifzPages.indexOf(page)>-1;
-  html+='<span class="aya'+(mem?' memorized':'')+'" data-k="'+a.k+'" data-g="'+a.g+'">'+a.t+'</span> ';
+  html+='<span class="aya'+(mem?' memorized':'')+'" data-k="'+a.k+'" data-g="'+a.g+'">'+a.c+'</span> ';
  });
  $('#pageBody').innerHTML=html;
  $('#pageBody').style.setProperty('--qfont','QCF'+page);
@@ -253,7 +253,7 @@ Promise.all([
  fetch('../data/pages.json').then(function(r){return r.json()})
 ]).then(function(all){
  META=all[0];PAGES=all[1];
- if(!window.NOOR_NO_QCF)loadBsml();
+ loadBsml();
  var q=new URLSearchParams(location.search);
  var p=+q.get('p')||0;
  if(!p&&q.get('s')){var s=META[+q.get('s')-1];p=s?s.page:1}

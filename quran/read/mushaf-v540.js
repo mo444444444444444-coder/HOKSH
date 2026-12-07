@@ -1,14 +1,13 @@
-/* v710: صفحة المصحف بالنص العثماني الحقيقي (حقل t) بخط واحد — بدل أكواد الجليف QCF */
+/* v711: صفحة المصحف بخط QCF لكل صفحة (الحقل c) + تحميل مضمون قبل الرسم + خطة بديلة بالنص العثماني */
 (function(){
 'use strict';
-window.NOOR_NO_QCF=1;
 var cache={};
+var SKEL_MS=4000;
 function pad(n){return ('00'+n).slice(-3)}
 function meta(){try{return window.NOOR_READER&&window.NOOR_READER.meta?window.NOOR_READER.meta():[]}catch(e){return []}}
 function pagesData(){try{return window.NOOR_READER&&window.NOOR_READER.pages?window.NOOR_READER.pages():null}catch(e){return null}}
 function arNum(n){return String(n).replace(/[0-9]/g,function(c){return '\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669'[+c]})}
 function frame(){return document.getElementById('pageBody')}
-
 var BASMALA='';
 function basmala(pd){
  if(BASMALA)return BASMALA;
@@ -16,11 +15,138 @@ function basmala(pd){
  return BASMALA;
 }
 
-/* ---------- نص عثماني حقيقي ---------- */
+/* ---------- تحميل خط الصفحة ---------- */
+var faceCache={};
+function fontUrl(p){return '../fonts/QCF_P'+pad(p)+'.woff2'}
+function ensureFace(p){
+ var name='QCF'+p;
+ if(faceCache[name])return faceCache[name];
+ var url='url("'+fontUrl(p)+'")';
+ var face;
+ try{face=new FontFace(name,url,{display:'block'})}catch(e){face=null}
+ if(!face||!document.fonts){faceCache[name]=Promise.resolve(false);return faceCache[name]}
+ document.fonts.add(face);
+ faceCache[name]=face.load().then(function(f){try{document.fonts.add(f)}catch(e){};return true}).catch(function(){return false});
+ return faceCache[name];
+}
+function ensureBsml(){
+ if(faceCache.QCFBSML)return faceCache.QCFBSML;
+ var face;
+ try{face=new FontFace('QCFBSML','url("../fonts/QCF_BSML.woff2")',{display:'block'})}catch(e){face=null}
+ if(!face||!document.fonts){faceCache.QCFBSML=Promise.resolve(false);return faceCache.QCFBSML}
+ document.fonts.add(face);
+ faceCache.QCFBSML=face.load().then(function(f){try{document.fonts.add(f)}catch(e){};return true}).catch(function(){return false});
+ return faceCache.QCFBSML;
+}
+function prefetch(p){
+ if(p<1||p>604)return;
+ try{ensureFace(p);ensureBsml()}catch(e){}
+}
+
+/* ---------- هيكل التحميل ---------- */
+function skeleton(){
+ var f=frame();if(!f)return;
+ var html='<div class="mpage mpage-skel">';
+ for(var i=0;i<15;i++)html+='<div class="skl"></div>';
+ html+='</div>';
+ f.innerHTML=html;
+ f.dataset.mushaf='1';
+}
+
+/* ---------- الرسم ---------- */
+function render(p){
+ var f=frame();if(!f)return;
+ skeleton();
+ var settled=false;
+ var finish=function(ok){
+  if(settled)return;settled=true;
+  if(window.NOOR_READER&&window.NOOR_READER.page&&window.NOOR_READER.page()!==p)return;
+  if(ok){
+   getLines(p,function(d){paintGlyph(d);prefetch(p+1);prefetch(p-1)});
+  }else{
+   var pd=pagesData();
+   if(pd&&pd[p]&&pd[p].length){paintText(p,pd);prefetch(p+1);prefetch(p-1)}
+   else getLines(p,function(d){paintGlyph(d)});
+  }
+ };
+ var t=setTimeout(function(){finish(false)},SKEL_MS);
+ Promise.all([ensureFace(p),ensureBsml()]).then(function(r){
+  clearTimeout(t);
+  var ok=!!(r&&r[0]);
+  try{if(ok&&document.fonts&&document.fonts.check&&!document.fonts.check('16px "QCF'+p+'"'))ok=false}catch(e){}
+  finish(ok);
+ }).catch(function(){clearTimeout(t);finish(false)});
+}
+
+function getLines(p,cb){
+ if(cache[p])return cb(cache[p]);
+ fetch('../data/mushaf/'+pad(p)+'.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){cache[p]=d;cb(d)}).catch(function(){
+  var pd=pagesData();
+  if(pd&&pd[p]&&pd[p].length)paintText(p,pd);
+ });
+}
+
+function paintGlyph(d){
+ var f=frame();if(!f)return;
+ var M=meta();
+ var mp=document.createElement('div');mp.className='mpage';
+ var frag=document.createDocumentFragment();
+ d.lines.forEach(function(line,li){
+  var row=document.createElement('div');row.className='mline';
+  if(!line||!line.length){row.className+=' mline-empty';frag.appendChild(row);return}
+  var head=line[0];
+  if(head.type==='head'){
+   row.className+=' mline-head';
+   var m=M[head.surah-1]||{};
+   var s=document.createElement('span');s.textContent=(m.name||('سورة '+head.surah));
+   row.appendChild(s);frag.appendChild(row);return;
+  }
+  if(head.type==='basmala'){
+   row.className+=' mline-basmala';row.innerHTML='!';frag.appendChild(row);return;
+  }
+  var inner=document.createElement('div');inner.className='mline-in';
+  line.forEach(function(w,i){
+   var sp=document.createElement('span');sp.className='mw';sp.innerHTML=w.t;sp.dataset.k=w.k;
+   inner.appendChild(sp);
+   var next=line[i+1];
+   var endsHere=!next||next.k!==w.k;
+   if(endsHere){
+    var vk=w.k.split(':');var sn=+vk[0],an=+vk[1];
+    var total=(M[sn-1]&&M[sn-1].ayahs)||0;
+    var isLastOfSurah=total&&an===total;
+    var nextLine=d.lines[li+1];
+    var nextKey=nextLine&&nextLine[0]&&nextLine[0].k;
+    var continuesOnNextPage=!nextLine;
+    if(isLastOfSurah||!continuesOnNextPage){
+     var b=document.createElement('span');b.className='aynum';b.textContent=arNum(an);inner.appendChild(b);
+    }
+   }
+  });
+  row.appendChild(inner);frag.appendChild(row);
+ });
+ mp.appendChild(frag);
+ f.innerHTML='';f.className='qpage mp-body';f.appendChild(mp);
+ fit(mp);
+}
+
+function fit(mp){
+ var w=mp.clientWidth||320;
+ mp.style.setProperty('--mfs','20px');
+ var max=0;
+ mp.querySelectorAll('.mline-in').forEach(function(el){if(el.scrollWidth>max)max=el.scrollWidth});
+ mp.querySelectorAll('.mline-head span').forEach(function(el){if(el.scrollWidth>max)max=el.scrollWidth});
+ if(max>10){
+  var fs=20*(w/max)*0.985;
+  fs=Math.max(11,Math.min(44,fs));
+  mp.style.setProperty('--mfs',fs.toFixed(2)+'px');
+ }
+}
+
+/* ---------- خطة بديلة: النص العثماني بخط واحد ---------- */
 function paintText(p,pd){
  var f=frame();if(!f)return;
  var M=meta(),ayas=pd[p]||[];
- if(!ayas.length)return false;
+ if(!ayas.length)return;
  var mp=document.createElement('div');mp.className='mpage mpage-txt';
  var box=document.createElement('div');box.className='mtext';
  var bs=basmala(pd);
@@ -46,7 +172,7 @@ function paintText(p,pd){
  mp.appendChild(box);
  f.innerHTML='';f.className='qpage mp-body';f.dataset.mushaf='1';f.appendChild(mp);
  fitText(mp,box);
- return true;
+ window.NOOR_QCF_FALLBACK=1;
 }
 
 function fitText(mp,box){
@@ -56,69 +182,6 @@ function fitText(mp,box){
  var fs=Math.min(base*1.14,30),guard=0;
  mp.style.setProperty('--mfs',fs.toFixed(2)+'px');
  while(box.scrollHeight>avail&&fs>base*0.8&&guard++<80){fs-=0.4;mp.style.setProperty('--mfs',fs.toFixed(2)+'px')}
- mp.dataset.fitted='1';
-}
-
-/* ---------- المسار القديم (أكواد الجليف) — احتياطي فقط ---------- */
-function render(p){
- var f=frame();if(!f)return;
- var pd=pagesData();
- if(pd&&pd[p]&&pd[p].length){paintText(p,pd);return}
- if(cache[p]){paintGlyph(cache[p]);return}
- if(!f.dataset.mushaf){f.dataset.mushaf='1'}
- if(!f.querySelector('.mpage'))f.innerHTML='<div class="mpage-loading">جارٍ فتح الصفحة…</div>';
- fetch('../data/mushaf/'+pad(p)+'.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
-  cache[p]=d;
-  if(window.NOOR_READER&&window.NOOR_READER.page&&window.NOOR_READER.page()!==p)return;
-  paintGlyph(d);
- }).catch(function(){
-  f.dataset.mushaf='';
-  if(window.NOOR_READER&&window.NOOR_READER.go)window.NOOR_READER.go(p);
- });
-}
-
-function paintGlyph(d){
- var f=frame();if(!f)return;
- var M=meta();
- var mp=document.createElement('div');mp.className='mpage';
- var frag=document.createDocumentFragment();
- d.lines.forEach(function(line){
-  var row=document.createElement('div');row.className='mline';
-  if(!line||!line.length){row.className+=' mline-empty';frag.appendChild(row);return}
-  var head=line[0];
-  if(head.type==='head'){
-   row.className+=' mline-head';
-   var m=M[head.surah-1]||{};
-   var s=document.createElement('span');s.textContent=(m.name||('سورة '+head.surah));
-   row.appendChild(s);frag.appendChild(row);return;
-  }
-  if(head.type==='basmala'){
-   row.className+=' mline-basmala';row.textContent='!';frag.appendChild(row);return;
-  }
-  var inner=document.createElement('div');inner.className='mline-in';
-  line.forEach(function(w){
-   var sp=document.createElement('span');sp.className='mw';sp.textContent=w.t;sp.dataset.k=w.k;
-   inner.appendChild(sp);
-  });
-  row.appendChild(inner);frag.appendChild(row);
- });
- mp.appendChild(frag);
- f.innerHTML='';f.className='qpage mp-body';f.appendChild(mp);
- fit(mp);
-}
-
-function fit(mp){
- var w=mp.clientWidth||320;
- mp.style.setProperty('--mfs','20px');
- var max=0;
- mp.querySelectorAll('.mline-in').forEach(function(el){if(el.scrollWidth>max)max=el.scrollWidth});
- var heads=mp.querySelectorAll('.mline-head span');
- heads.forEach(function(el){if(el.scrollWidth>max)max=el.scrollWidth});
- if(max>10){
-  var fs=20*(w/max)*0.985;
-  fs=Math.max(11,Math.min(44,fs));
-  mp.style.setProperty('--mfs',fs.toFixed(2)+'px');
- }
 }
 
 window.NOOR_MUSHAF_RENDER=render;
@@ -129,7 +192,6 @@ window.NOOR_MUSHAF_SETLINES=function(n){window.NOOR_MUSHAF_LINES=+n||15;cache={}
 var navAt=0;
 window.NOOR_SWIPE_OK=function(){return (Date.now()-navAt)>350};
 window.NOOR_SWIPE_DONE=function(){navAt=Date.now()};
-window.NOOR_NAV_HIT=function(){navAt=Date.now()};
 
 var frameEl=document.getElementById('frame');
 if(frameEl){

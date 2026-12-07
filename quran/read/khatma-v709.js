@@ -112,8 +112,9 @@
     + 'html[data-theme="night"] .nk-mfinfo{color:#9fb8ac}'
     + '.nk-mfinfo .nk-pi-x{font-weight:700;max-width:38vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}'
     + "#mfBar .mf-s,.nk-pi-s,.nk-mfinfo{font-family:'Amiri Quran',serif}"
-    + '.qpage{font-family:\'Amiri Quran\',serif!important}'
-    + '.mtext{width:100%;text-align:justify;text-align-last:center;font-size:var(--mfs,20px);line-height:2.02}'
+    + '.mtext{width:100%;text-align:justify;text-align-last:center;font-size:var(--mfs,20px);line-height:2.02;font-family:\'Amiri Quran\',serif}'
+    + '.mpage-skel{display:flex;flex-direction:column;justify-content:space-between;padding:14px 16px}'
+    + '.mpage-skel .skl{height:14px;border-radius:7px;background:linear-gradient(90deg,#eee6d3,#f7f2e5,#eee6d3);opacity:.8}'
     + 'html.mf2 .mpage-txt,.mpage-txt{justify-content:flex-start!important;align-content:flex-start!important}'
     + '.mtext{margin-top:4px}'
     + '.mtext .aynum{min-width:calc(var(--mfs,20px) * .82)!important;height:calc(var(--mfs,20px) * .82)!important;font-size:calc(var(--mfs,20px) * .44)!important;margin:0 5px!important}'
