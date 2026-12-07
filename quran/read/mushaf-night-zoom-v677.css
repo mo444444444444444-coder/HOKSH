@@ -13,3 +13,8 @@ html.mf2[data-theme="night"] #frame *{border-color:#2a3a31}
 html.mf2.zoom-on #pageBody.mp-body{overflow:auto!important}
 .mzoom-hint{position:fixed;left:50%;transform:translateX(-50%);bottom:86px;background:rgba(16,27,22,.92);color:#f3e9cf;border:1px solid #8a6b34;border-radius:14px;padding:6px 14px;font:700 13px/1 Tajawal,Cairo,sans-serif;z-index:9999;opacity:0;transition:opacity .2s;pointer-events:none}
 .mzoom-hint.on{opacity:1}
+/* التكبير: اسمح للسطور بالخروج بدل القص + تمرير */
+html.zoom-on #pageBody.mp-body{overflow:auto!important}
+html.zoom-on #pageBody .mline{overflow:visible!important}
+html.zoom-on #pageBody .mline-in{overflow:visible!important}
+html.zoom-on #pageBody .mpage{overflow:visible!important}
