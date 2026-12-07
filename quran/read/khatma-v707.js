@@ -68,6 +68,9 @@
     + 'background:rgba(255,255,255,.05);color:#fdf8e9;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit}'
     + '.nk-chip.on{background:linear-gradient(135deg,#e9c85c,#d4af37);color:#1b2a22;border-color:transparent}'
     + '.nk-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:6px}'
+    + '.nk-row2{margin-top:10px}'
+    + '.nk-or{font-size:13px;color:#a9c7b7}'
+    + '.nk-sel{flex:1 1 auto;width:auto;min-width:150px;max-width:240px;font-size:13.5px;text-align:center;cursor:pointer;padding:10px 8px}'
     + '.nk-num{width:92px;padding:9px 10px;border-radius:11px;border:1px solid rgba(212,175,55,.35);'
     + 'background:rgba(255,255,255,.07);color:#fdf8e9;font-size:15px;text-align:center;font-family:inherit}'
     + '.nk-out{margin-top:14px;padding:13px 14px;border-radius:14px;background:rgba(212,175,55,.1);'
@@ -117,6 +120,8 @@
       '<label class="nk-lbl" id="nkLblStart">تبدأ من صفحة</label>' +
       '<div class="nk-row"><input class="nk-num" id="nkStart" type="number" min="1" max="604" inputmode="numeric">' +
       '<button class="nk-chip" id="nkHere" type="button">الصفحة الحالية</button></div>' +
+      '<div class="nk-row nk-row2"><span class="nk-or">أو ابدأ من</span>' +
+      '<select class="nk-num nk-sel" id="nkJuz" aria-label="ابدأ من جزء"><option value="">اختر جزءًا…</option></select></div>' +
       '<div class="nk-out" id="nkOut"></div>' +
       '<div class="nk-bar" id="nkBarWrap"><i id="nkBar"></i></div>' +
       '<div class="nk-foot" id="nkBarTxt"></div>' +
@@ -146,6 +151,7 @@
 
     panel.querySelector('#nkX').addEventListener('click', close);
     scrim.addEventListener('click', close);
+    loadJuz();
     panel.querySelector('#nkHere').addEventListener('click', function () {
       elStart.value = curPage(); paint();
     });
@@ -181,6 +187,8 @@
     var l1 = document.getElementById('nkLblDays'), l2 = document.getElementById('nkLblStart');
     if (l1) l1.style.display = plan ? 'none' : '';
     if (l2) l2.style.display = plan ? 'none' : '';
+    var r2 = elStart.parentNode.parentNode.querySelector('.nk-row2');
+    if (r2) r2.style.display = plan ? 'none' : '';
     elStart.value = elStart.value || curPage();
 
     if (!plan) {
@@ -217,7 +225,37 @@
     elCancelBtn.disabled = false;
   }
 
+  var juzLoaded = false;
+  function loadJuz() {
+    if (juzLoaded) return;
+    juzLoaded = true;
+    var sel = document.getElementById('nkJuz');
+    if (!sel) return;
+    fetch('../data/page-hizb.json', { cache: 'force-cache' }).then(function (r) { return r.json(); }).then(function (map) {
+      var starts = {}, p, hz, j;
+      for (p = 1; p <= TOTAL; p++) {
+        hz = map[String(p)];
+        if (!hz) continue;
+        j = Math.ceil(hz / 2);
+        if (!starts[j]) starts[j] = p;
+      }
+      var html = '<option value="">اختر جزءًا…</option>';
+      for (j = 1; j <= 30; j++) {
+        if (!starts[j]) continue;
+        html += '<option value="' + starts[j] + '">الجزء ' + ar(j) + ' · صفحة ' + ar(starts[j]) + '</option>';
+      }
+      sel.innerHTML = html;
+      sel.addEventListener('change', function () {
+        if (!sel.value) return;
+        elStart.value = sel.value;
+        paint();
+      });
+    }).catch(function () { sel.style.display = 'none'; });
+  }
+
   function open() {
+    if (!panel || !document.getElementById('nkPanel')) { mount(); }
+    if (!panel || !document.getElementById('nkPanel')) { setTimeout(open, 500); return; }
     state.plan = read();
     if (elStart && !elStart.value) elStart.value = curPage();
     paint();
