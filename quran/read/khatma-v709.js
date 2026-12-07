@@ -48,6 +48,8 @@
   }
 
   var css = ''
+    + "@font-face{font-family:'Amiri Quran';font-style:normal;font-weight:400;font-display:swap;"
+    + "src:url('../../assets/fonts/amiri-400-ar.woff2') format('woff2')}"
     + '.nk-scrim{position:fixed;inset:0;background:rgba(8,24,18,.55);z-index:99988;opacity:0;transition:opacity .18s;pointer-events:none}'
     + '.nk-scrim.on{opacity:1;pointer-events:auto}'
     + '.nk-panel{position:fixed;z-index:99989;left:0;right:0;bottom:0;max-height:86vh;overflow:auto;'
@@ -104,7 +106,12 @@
     + '.nk-pi-sj{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;'
     + 'border:1px solid rgba(200,156,85,.6);color:#8a6a1f;font-weight:800;font-size:11.5px;background:rgba(212,175,55,.14)}'
     + 'html[data-theme="night"] .nk-pinfo{color:#9fb8ac}'
-    + 'html[data-theme="night"] .nk-pi-sj{color:#f2d98a;background:rgba(212,175,55,.18)}'
+    + '.nk-mfinfo{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#6b8a7a}'
+    + '#mfBar .nk-pi-sj{line-height:1.5;padding:2px 8px;font-size:11px}'
+    + '#mfBar .nk-mfinfo{line-height:1.5}'
+    + 'html[data-theme="night"] .nk-mfinfo{color:#9fb8ac}'
+    + '.nk-mfinfo .nk-pi-x{font-weight:700;max-width:38vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}'
+    + "#mfBar .mf-s,.nk-pi-s,.nk-mfinfo{font-family:'Amiri Quran',serif}"
     + 'html.mf2 .page-frame{max-width:100%!important}'
     + '@media(min-width:700px){.nk-panel{left:auto;right:50%;transform:translate(50%,102%);width:430px;border-radius:20px;bottom:18px}'
     + '.nk-panel.on{transform:translate(50%,0)}}';
@@ -290,10 +297,8 @@
     if (mf) {
       infoEl = document.createElement('span');
       infoEl.id = 'nkPageInfo';
-      infoEl.className = 'nk-pi-sj';
+      infoEl.className = 'nk-mfinfo';
       infoEl.style.display = 'none';
-      infoEl.textContent = '\u06E9 سجدة';
-      infoEl.title = 'موضع سجدة تلاوة';
       mf.appendChild(infoEl);
       return infoEl;
     }
@@ -310,32 +315,33 @@
     var el = ensureInfo();
     if (!el) return;
     var pg = curPage();
-    var sj0 = sajdaMap && sajdaMap[String(pg)];
-    if (el.parentNode && el.parentNode.id === 'mfBar') {
-      var k0 = pg + '|' + (sj0 || '');
-      if (k0 === lastKey) return;
-      lastKey = k0;
-      el.style.display = sj0 ? '' : 'none';
-      return;
-    }
     var names = [], i;
-    var heads = document.querySelectorAll('#pageBody .surah-head .sn');
+    var heads = document.querySelectorAll('#pageBody .surah-head .sn, #pageBody .mline-head > span');
     for (i = 0; i < heads.length; i++) {
       var t = (heads[i].textContent || '').trim();
       if (t && names.indexOf(t) === -1) names.push(t);
     }
     if (!names.length) {
       var si = document.getElementById('surahInfo');
-      var t2 = si ? (si.textContent || '').split('الجزء')[0].trim() : '';
+      var t2 = si ? (si.textContent || '').split('\u0627\u0644\u062c\u0632\u0621')[0].trim() : '';
       if (t2) names.push(t2);
     }
-    var key = pg + '|' + names.join(',');
+    var sj = sajdaMap && sajdaMap[String(pg)];
+    var key = pg + '|' + names.join(',') + '|' + (sj || '');
     if (key === lastKey) return;
     lastKey = key;
-    var html = '<span class="nk-pi-s">' + names.join(' · ') + '</span><span class="nk-pi-b">';
-    var sj = sajdaMap && sajdaMap[String(pg)];
-    if (sj) html += '<span class="nk-pi-sj" title="موضع سجدة تلاوة">\u06E9 سجدة</span>';
-    html += '<span class="nk-pi-p">صفحة ' + ar(pg) + '</span></span>';
+
+    if (el.parentNode && el.parentNode.id === 'mfBar') {
+      var extra = names.length > 1 ? names.slice(1).join(' \u00b7 ') : '';
+      el.innerHTML = (extra ? '<span class="nk-pi-x">' + extra + '</span>' : '') +
+        (sj ? '<span class="nk-pi-sj" title="\u0645\u0648\u0636\u0639 \u0633\u062c\u062f\u0629 \u062a\u0644\u0627\u0648\u0629">\u06E9 \u0633\u062c\u062f\u0629</span>' : '');
+      el.style.display = (extra || sj) ? '' : 'none';
+      return;
+    }
+
+    var html = '<span class="nk-pi-s">' + names.join(' \u00b7 ') + '</span><span class="nk-pi-b">';
+    if (sj) html += '<span class="nk-pi-sj" title="\u0645\u0648\u0636\u0639 \u0633\u062c\u062f\u0629 \u062a\u0644\u0627\u0648\u0629">\u06E9 \u0633\u062c\u062f\u0629</span>';
+    html += '<span class="nk-pi-p">\u0635\u0641\u062d\u0629 ' + ar(pg) + '</span></span>';
     el.innerHTML = html;
   }
 
