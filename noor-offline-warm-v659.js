@@ -20,10 +20,21 @@
       }catch(e){}
     }
   }
+  /* v693: لا نسخّن 1.6MB من الباكات على نت ضعيف — التسخين كان بينافس تحميل الصفحة نفسها */
+  function slowNet(){
+    try{
+      var c = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+      if(!c) return false;
+      if(c.saveData) return true;
+      var t = String(c.effectiveType||'');
+      return t==='slow-2g' || t==='2g' || t==='3g';
+    }catch(e){ return false; }
+  }
   function later(){
+    if(slowNet()) return;
     if(!packs().length){ setTimeout(later, 1500); return; }
-    if('requestIdleCallback' in window) requestIdleCallback(warm, {timeout: 6000});
-    else setTimeout(warm, 3000);
+    if('requestIdleCallback' in window) requestIdleCallback(warm, {timeout: 12000});
+    else setTimeout(warm, 8000);
   }
   if(document.readyState === 'complete') later();
   else window.addEventListener('load', later);
