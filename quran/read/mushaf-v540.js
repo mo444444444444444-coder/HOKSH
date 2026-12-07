@@ -125,6 +125,9 @@ function paintGlyph(d){
   row.appendChild(inner);frag.appendChild(row);
  });
  mp.appendChild(frag);
+ /* صفحة قصيرة (أقل من 13 سطر): تتلم فوق زي المصحف المطبوع بدل ما تتفرش على الطول كله */
+ var nLines=mp.querySelectorAll('.mline-in,.mline-head,.mline-basmala').length;
+ if(nLines<13)mp.className+=' mline-pack';
  f.innerHTML='';f.className='qpage mp-body';f.appendChild(mp);
  fit(mp);
 }

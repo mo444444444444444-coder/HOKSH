@@ -116,6 +116,7 @@
     + '.mpage-skel{display:flex;flex-direction:column;justify-content:space-between;padding:14px 16px}'
     + '.mpage-skel .skl{height:14px;border-radius:7px;background:linear-gradient(90deg,#eee6d3,#f7f2e5,#eee6d3);opacity:.8}'
     + 'html.mf2 .mpage-txt,.mpage-txt{justify-content:flex-start!important;align-content:flex-start!important}'
+    + '.mpage.mline-pack{justify-content:flex-start!important;align-content:flex-start!important;padding-top:2px}'
     + '.mtext{margin-top:4px}'
     + '.mtext .aynum{min-width:calc(var(--mfs,20px) * .82)!important;height:calc(var(--mfs,20px) * .82)!important;font-size:calc(var(--mfs,20px) * .44)!important;margin:0 5px!important}'
     + '#pageBody.mp-body .mtext .aya,.mtext .aya{display:inline!important;font-family:\'Amiri Quran\',serif!important;padding:0!important;background:none!important;border:0!important;border-radius:0!important}'
