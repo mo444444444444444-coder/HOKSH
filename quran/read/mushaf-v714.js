@@ -81,8 +81,12 @@ function render(p){
 function paint(p,d,glyph){
  var f=frame();if(!f)return;
  if(window.NOOR_READER&&window.NOOR_READER.page&&window.NOOR_READER.page()!==p)return;
+ if(!d)d=DATA;
  var page=d&&d[String(p)];
- if(!page){return}
+ if(!page){
+  if(!paint._retry){paint._retry=1;loadData().then(function(dd){paint._retry=0;if(dd&&dd[String(p)])paint(p,dd,glyph)})}
+  return;
+ }
  var M=meta(),bs=basmalaText();
  var st=startAyah(p),cur={s:st?st.s:1,a:st?st.a:1};
  curGrid=page.grid||15;
@@ -116,7 +120,11 @@ function paint(p,d,glyph){
    var sp=document.createElement('span');sp.className='mw';
    if(glyph){sp.innerHTML=w[0]}else{sp.textContent=w[1]}
    inner.appendChild(sp);
-   if(w[2]===1){var b=document.createElement('span');b.className='aynum';b.textContent=arNum(cur.a);inner.appendChild(b);cur.a++}
+   if(w[2]===1){
+    var isNum=/^[\u0660-\u0669\u06F0-\u06F9]+$/.test(String(w[1]||'').trim());
+    if(!isNum){var b=document.createElement('span');b.className='aynum';b.textContent=arNum(cur.a);inner.appendChild(b)}
+    cur.a++;
+   }
   });
   row.appendChild(inner);mp.appendChild(row);
  });
@@ -144,7 +152,8 @@ function fitGrid(mp,grid){
   var padB=parseFloat(cs.paddingBottom)||0;
   var W=wAvail-4;
   var H=(mp.clientHeight||600)-padB;
-  var rowH=H/grid;
+  var rowH=H/15;               /* ارتفاع سطر المصحف ثابت مهما كان عدد أسطر الصفحة */
+  mp.style.setProperty('--rowh',rowH.toFixed(2)+'px');
   var cap=rowH*0.95;
   mp.style.setProperty('--mfs','20px');
   /* حلقة تصحيح: نقيس ونكبّر/نصغّر لغاية ما أطول سطر يملا العرض */
