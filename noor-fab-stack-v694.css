@@ -1,8 +1,8 @@
 /* v694: أزرار المساعدة العائمة كانت فوق بعضها في نفس الركن (تعارض ظاهر على الموبايل).
    نفس الأزرار زي ما هي، بس متوزّعة في عمود واحد من غير تراكب. */
 @media (max-width:640px){
-  #noorToolsFab{ bottom:14px !important; }
-  .noor-help-dock{ bottom:70px !important; }
-  #askFab.noor-ask-fab, .noor-ask-widget{ transform:translateY(-112px) !important; }
-  .noor-ai-launch{ transform:translateY(-112px) !important; }
+  html body #noorToolsFab{ bottom:14px !important; }
+  html body .noor-help-dock{ bottom:78px !important; }
+  html body #askFab.noor-ask-fab, html body .noor-ask-widget{ transform:translateY(-112px) !important; }
+  html body .noor-ai-launch{ transform:translateY(-112px) !important; }
 }
