@@ -10,12 +10,11 @@
   window.addEventListener('pagehide',save);
   document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')save()});
   function chip(){
-    var q=new URLSearchParams(location.search);
-    if(q.get('p')||q.get('s')) return;
     var p=0; try{p=+localStorage.getItem(KEY)||0}catch(e){}
     if(!p||p<2) return;
     var now=cur();
-    if(now&&Math.abs(now-p)<1) return;
+    if(now!==1) return;
+    if(Math.abs(now-p)<1) return;
     if(document.getElementById('nrChip')) return;
     var b=document.createElement('button');
     b.id='nrChip'; b.type='button'; b.className='nr-chip';
