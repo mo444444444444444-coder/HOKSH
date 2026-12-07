@@ -1076,9 +1076,11 @@ try{
   function later(){
     if(slowNet()) return;
     if(!packs().length){ setTimeout(later, 1500); return; }
-    /* v700: الباكات بقت تتحمّل عند الضغط مش قبلها — التسخين يستنى ٣٠ ثانية خمول عشان ما يزاحمش الصفحة */
-    if('requestIdleCallback' in window) requestIdleCallback(warm, {timeout: 30000});
-    else setTimeout(warm, 30000);
+    /* v701: الباكات بقت تتحمّل عند الضغط مش قبلها — التسخين يستنى ٣٠ ثانية فعليًا، مش أول خمول */
+    setTimeout(function(){
+      if('requestIdleCallback' in window) requestIdleCallback(warm, {timeout: 8000});
+      else warm();
+    }, 30000);
   }
   if(document.readyState === 'complete') later();
   else window.addEventListener('load', later);
