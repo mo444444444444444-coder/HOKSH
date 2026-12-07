@@ -8,8 +8,8 @@
  function target(){ return document.querySelector('#pageBody .mpage'); }
  function apply(){
   var r=factor(), t=target(); if(!t) return;
-  if(Math.abs(r-1)<0.02){ t.style.transform=''; document.documentElement.classList.remove('zoom-on'); return; }
-  t.style.transform='scale('+r.toFixed(3)+')';
+  if(Math.abs(r-1)<0.02){ t.style.zoom=''; t.style.transform=''; document.documentElement.classList.remove('zoom-on'); return; }
+  t.style.zoom=r.toFixed(3);
   document.documentElement.classList.add('zoom-on');
  }
  function toast(msg){
