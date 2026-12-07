@@ -1,0 +1,51 @@
+/* v665 — طبقة تصميم: تحسين بصري فقط. لا تحذف شيئًا ولا تعيد بناء أي مكوّن.
+   الهدف: إيقاع رأسي منتظم، تسلسل هرمي واضح، أسطح وكروت موحّدة، وقراءة عربية مريحة. */
+:root{
+  --noor-r-sm:10px;--noor-r-md:16px;--noor-r-lg:22px;
+  --noor-gap:clamp(12px,2vw,20px);
+  --noor-shadow-1:0 1px 2px rgba(16,42,34,.05),0 8px 22px rgba(16,42,34,.06);
+  --noor-shadow-2:0 2px 6px rgba(16,42,34,.07),0 18px 44px rgba(16,42,34,.13);
+  --noor-ease:cubic-bezier(.22,.61,.36,1);
+}
+html{-webkit-text-size-adjust:100%}
+body{font-feature-settings:"kern" 1,"liga" 1,"calt" 1;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+img,video,svg{max-width:100%}
+img{height:auto}
+/* إيقاع الأقسام */
+main section,#home>section{padding-block:clamp(18px,3.2vw,34px)}
+.section-heading{margin-bottom:clamp(14px,2.4vw,22px);align-items:flex-end;gap:12px}
+.section-heading h2{font-size:clamp(1.35rem,2.9vw,2rem);line-height:1.35;letter-spacing:0}
+.eyebrow{font-size:clamp(.72rem,1.5vw,.8rem);letter-spacing:.08em;font-weight:700;opacity:.9}
+/* الكروت */
+.feature,.category-item,.noor-path-card,.np-tile,.noor-verse-card,.topic-card,.content-card{
+  border-radius:var(--noor-r-md);transition:transform .22s var(--noor-ease),box-shadow .22s var(--noor-ease),border-color .22s var(--noor-ease);
+  will-change:transform;
+}
+.feature:hover,.category-item:hover,.noor-path-card:hover,.np-tile:hover,.topic-card:hover{transform:translateY(-2px)}
+@media(hover:hover){
+ .feature:hover,.noor-path-card:hover,.topic-card:hover{box-shadow:var(--noor-shadow-2)}
+}
+.feature p,.category-item p{line-height:1.75}
+/* الأزرار: هدف لمس مريح */
+.btn,.feature-link,.text-link,button.btn{min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn{border-radius:12px;padding-inline:20px;font-weight:700;letter-spacing:0}
+.btn:active{transform:translateY(1px)}
+/* حقول الإدخال */
+.field,input[type=search],input[type=text],textarea{border-radius:12px;min-height:46px;font-size:1rem}
+.field:focus,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid #c09a53;outline-offset:2px}
+/* إتاحة: تركيز ظاهر لكل عنصر تفاعلي */
+a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:2px solid #c09a53;outline-offset:3px;border-radius:8px}
+/* نصوص القراءة */
+article p,.intro,.lesson p,.topic-body p{line-height:1.95}
+article h2{line-height:1.45;margin-top:clamp(18px,2.6vw,30px)}
+/* شبكات متجاوبة بمسافات موحّدة */
+.feature-grid,.category-grid,.content-grid{gap:var(--noor-gap)}
+@media(max-width:430px){
+ .feature-grid,.category-grid,.content-grid{gap:12px}
+ .section-heading h2{font-size:1.3rem}
+ .feature{padding:14px}
+}
+/* حركة أقل عند طلب المستخدم */
+@media(prefers-reduced-motion:reduce){
+ .feature,.category-item,.noor-path-card,.np-tile,.topic-card{transition:none!important;transform:none!important}
+}
