@@ -1,0 +1,253 @@
+/* khatma-v706.js — خطة الختمة: احسب لنفسك وردًا يوميًا ثابتًا حتى تختم المصحف */
+(function () {
+  if (window.__noorKhatma) return;
+  window.__noorKhatma = 1;
+
+  var KEY = 'noor_khatma_v1';
+  var TOTAL = 604;
+
+  function ar(n) {
+    var s = String(n);
+    var d = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+    return s.replace(/[0-9]/g, function (c) { return d[+c]; });
+  }
+  function read() {
+    try { var o = JSON.parse(localStorage.getItem(KEY) || 'null'); return (o && o.days > 0 && o.start > 0) ? o : null; }
+    catch (e) { return null; }
+  }
+  function save(o) { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} }
+  function clear() { try { localStorage.removeItem(KEY); } catch (e) {} }
+  function curPage() {
+    try { if (window.NOOR_READER && window.NOOR_READER.page) { var p = +window.NOOR_READER.page(); if (p > 0) return p; } } catch (e) {}
+    var i = document.getElementById('pageIn');
+    var v = i ? +i.value : 0;
+    return v > 0 ? v : 1;
+  }
+  function goPage(n) {
+    n = Math.max(1, Math.min(TOTAL, n | 0));
+    try { if (window.NOOR_READER && window.NOOR_READER.go) { window.NOOR_READER.go(n); return true; } } catch (e) {}
+    var i = document.getElementById('pageIn'), b = document.getElementById('goP');
+    if (i && b) { i.value = n; b.click(); return true; }
+    return false;
+  }
+  function perDay(plan) { return Math.max(1, Math.ceil((TOTAL - plan.start + 1) / plan.days)); }
+  function dayIndex(plan) {
+    var ms = Date.now() - plan.startedAt;
+    var d = Math.floor(ms / 86400000);
+    return d < 0 ? 0 : d;
+  }
+  function todayRange(plan) {
+    var pd = perDay(plan), di = dayIndex(plan);
+    var from = plan.start + pd * di;
+    var to = Math.min(TOTAL, from + pd - 1);
+    return { from: Math.min(from, TOTAL), to: to };
+  }
+  function fmtDate(ts) {
+    try { return new Date(ts).toLocaleDateString('ar-EG', { day: 'numeric', month: 'long', year: 'numeric' }); }
+    catch (e) { return ''; }
+  }
+
+  var css = ''
+    + '.nk-scrim{position:fixed;inset:0;background:rgba(8,24,18,.55);z-index:99988;opacity:0;transition:opacity .18s;pointer-events:none}'
+    + '.nk-scrim.on{opacity:1;pointer-events:auto}'
+    + '.nk-panel{position:fixed;z-index:99989;left:0;right:0;bottom:0;max-height:86vh;overflow:auto;'
+    + 'background:linear-gradient(160deg,#0f3b2e,#12513c 60%,#0d3327);color:#fdf8e9;'
+    + 'border-top:1px solid rgba(212,175,55,.45);border-radius:20px 20px 0 0;'
+    + 'box-shadow:0 -12px 40px rgba(0,0,0,.35);padding:16px 16px calc(18px + env(safe-area-inset-bottom));'
+    + 'transform:translateY(102%);transition:transform .22s ease;direction:rtl;text-align:right;'
+    + 'font-family:inherit;font-size:15px;line-height:1.6}'
+    + '.nk-panel.on{transform:translateY(0)}'
+    + '.nk-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px}'
+    + '.nk-head b{font-size:17px;color:#f2d98a;font-weight:800}'
+    + '.nk-x{flex:0 0 auto;width:34px;height:34px;border-radius:10px;border:1px solid rgba(212,175,55,.35);'
+    + 'background:rgba(255,255,255,.06);color:#fdf8e9;font-size:16px;cursor:pointer}'
+    + '.nk-sub{font-size:12.5px;color:#a9c7b7;margin:0 0 12px}'
+    + '.nk-lbl{display:block;font-size:13px;color:#cfe3d8;margin:14px 0 7px;font-weight:700}'
+    + '.nk-chips{display:flex;flex-wrap:wrap;gap:8px}'
+    + '.nk-chip{flex:0 0 auto;padding:9px 14px;border-radius:11px;border:1px solid rgba(212,175,55,.35);'
+    + 'background:rgba(255,255,255,.05);color:#fdf8e9;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit}'
+    + '.nk-chip.on{background:linear-gradient(135deg,#e9c85c,#d4af37);color:#1b2a22;border-color:transparent}'
+    + '.nk-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:6px}'
+    + '.nk-num{width:92px;padding:9px 10px;border-radius:11px;border:1px solid rgba(212,175,55,.35);'
+    + 'background:rgba(255,255,255,.07);color:#fdf8e9;font-size:15px;text-align:center;font-family:inherit}'
+    + '.nk-out{margin-top:14px;padding:13px 14px;border-radius:14px;background:rgba(212,175,55,.1);'
+    + 'border:1px solid rgba(212,175,55,.3);font-size:14px}'
+    + '.nk-out b{color:#f2d98a}'
+    + '.nk-out .big{display:block;font-size:20px;font-weight:800;color:#fdf8e9;margin-bottom:4px}'
+    + '.nk-bar{height:9px;border-radius:99px;background:rgba(255,255,255,.13);overflow:hidden;margin:12px 0 6px}'
+    + '.nk-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#e9c85c,#d4af37);transition:width .25s}'
+    + '.nk-acts{display:flex;gap:10px;margin-top:16px}'
+    + '.nk-btn{flex:1 1 0;padding:13px 12px;border-radius:13px;border:none;font-size:15px;font-weight:800;'
+    + 'font-family:inherit;cursor:pointer;background:linear-gradient(135deg,#e9c85c,#d4af37);color:#1b2a22}'
+    + '.nk-btn.ghost{background:rgba(255,255,255,.08);color:#fdf8e9;border:1px solid rgba(212,175,55,.35)}'
+    + '.nk-btn[disabled]{opacity:.45;cursor:default}'
+    + '.nk-foot{font-size:11.5px;color:#a9c7b7;margin-top:12px;text-align:center}'
+    + '.nk-fab{position:fixed;z-index:70;inset-inline-end:12px;bottom:calc(88px + env(safe-area-inset-bottom));'
+    + 'display:inline-flex;align-items:center;gap:7px;padding:10px 14px;border-radius:999px;'
+    + 'border:1px solid rgba(200,156,85,.65);background:#173d30;color:#f2d98a;'
+    + 'font-family:inherit;font-size:13px;font-weight:800;cursor:pointer;'
+    + 'box-shadow:0 8px 20px rgba(8,30,22,.28);line-height:1}'
+    + '.nk-fab span{font-size:14px}'
+    + '@media(max-width:430px){.nk-fab{padding:9px 12px;font-size:12.5px}}'
+    + '@media(min-width:700px){.nk-panel{left:auto;right:50%;transform:translate(50%,102%);width:430px;border-radius:20px;bottom:18px}'
+    + '.nk-panel.on{transform:translate(50%,0)}}';
+
+  var st = document.createElement('style');
+  st.id = 'nkCss';
+  st.textContent = css;
+  (document.head || document.documentElement).appendChild(st);
+
+  var scrim, panel, elDays, elStart, elOut, elBar, elBarTxt, elStartBtn, elCancelBtn;
+
+  function build() {
+    scrim = document.createElement('div');
+    scrim.className = 'nk-scrim';
+    scrim.id = 'nkScrim';
+    panel = document.createElement('div');
+    panel.className = 'nk-panel';
+    panel.id = 'nkPanel';
+    panel.setAttribute('role', 'dialog');
+    panel.setAttribute('aria-modal', 'true');
+    panel.setAttribute('aria-label', 'خطة الختمة');
+    panel.innerHTML =
+      '<div class="nk-head"><b>خطة الختمة</b><button class="nk-x" id="nkX" aria-label="إغلاق">✕</button></div>' +
+      '<p class="nk-sub">حدّد عدد الأيام، والنور هيحسب لك وردًا ثابتًا كل يوم لحد ما تختم المصحف.</p>' +
+      '<label class="nk-lbl" id="nkLblDays">في كام يوم تحب تختم؟</label>' +
+      '<div class="nk-chips" id="nkDays"></div>' +
+      '<label class="nk-lbl" id="nkLblStart">تبدأ من صفحة</label>' +
+      '<div class="nk-row"><input class="nk-num" id="nkStart" type="number" min="1" max="604" inputmode="numeric">' +
+      '<button class="nk-chip" id="nkHere" type="button">الصفحة الحالية</button></div>' +
+      '<div class="nk-out" id="nkOut"></div>' +
+      '<div class="nk-bar" id="nkBarWrap"><i id="nkBar"></i></div>' +
+      '<div class="nk-foot" id="nkBarTxt"></div>' +
+      '<div class="nk-acts"><button class="nk-btn" id="nkStartBtn" type="button">ابدأ الخطة</button>' +
+      '<button class="nk-btn ghost" id="nkCancelBtn" type="button">إلغاء</button></div>' +
+      '<div class="nk-foot">الخطة بتتحفظ على جهازك بس، ومش بترفع أي حاجة.</div>';
+    document.body.appendChild(scrim);
+    document.body.appendChild(panel);
+
+    elDays = panel.querySelector('#nkDays');
+    elStart = panel.querySelector('#nkStart');
+    elOut = panel.querySelector('#nkOut');
+    elBar = panel.querySelector('#nkBar');
+    elBarTxt = panel.querySelector('#nkBarTxt');
+    elStartBtn = panel.querySelector('#nkStartBtn');
+    elCancelBtn = panel.querySelector('#nkCancelBtn');
+
+    [30, 60, 90, 180, 365].forEach(function (d) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'nk-chip';
+      b.setAttribute('data-days', d);
+      b.textContent = ar(d) + ' يوم';
+      b.addEventListener('click', function () { state.days = d; paint(); });
+      elDays.appendChild(b);
+    });
+
+    panel.querySelector('#nkX').addEventListener('click', close);
+    scrim.addEventListener('click', close);
+    panel.querySelector('#nkHere').addEventListener('click', function () {
+      elStart.value = curPage(); paint();
+    });
+    elStart.addEventListener('input', paint);
+    elStartBtn.addEventListener('click', function () {
+      if (state.plan) { var r = todayRange(state.plan); goPage(r.from); close(); return; }
+      var s = Math.max(1, Math.min(TOTAL, +elStart.value || curPage()));
+      state.plan = { start: s, days: state.days, startedAt: Date.now() };
+      save(state.plan);
+      paint();
+      var r2 = todayRange(state.plan);
+      goPage(r2.from);
+      close();
+    });
+    elCancelBtn.addEventListener('click', function () {
+      if (state.plan) { clear(); state.plan = null; paint(); return; }
+      close();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && panel.classList.contains('on')) close();
+    });
+  }
+
+  var state = { days: 60, plan: null };
+
+  function paint() {
+    var plan = state.plan;
+    Array.prototype.forEach.call(elDays.children, function (b) {
+      b.classList.toggle('on', +b.getAttribute('data-days') === state.days && !plan);
+    });
+    elDays.style.display = plan ? 'none' : '';
+    elStart.parentNode.style.display = plan ? 'none' : '';
+    var l1 = document.getElementById('nkLblDays'), l2 = document.getElementById('nkLblStart');
+    if (l1) l1.style.display = plan ? 'none' : '';
+    if (l2) l2.style.display = plan ? 'none' : '';
+    elStart.value = elStart.value || curPage();
+
+    if (!plan) {
+      var start = Math.max(1, Math.min(TOTAL, +elStart.value || curPage()));
+      var left = TOTAL - start + 1;
+      var pd = Math.max(1, Math.ceil(left / state.days));
+      var end = new Date(Date.now() + (state.days - 1) * 86400000);
+      elOut.innerHTML = '<span class="big">' + ar(pd) + ' صفحة كل يوم</span>' +
+        'تبدأ من صفحة <b>' + ar(start) + '</b> وتخلص عند صفحة <b>' + ar(TOTAL) + '</b> في <b>' + ar(state.days) + ' يوم</b>' +
+        '<br>آخر يوم في الخطة: <b>' + fmtDate(end.getTime()) + '</b>';
+      elBar.style.width = '0%';
+      elBarTxt.textContent = 'لسه ما بدأتش خطة';
+      elStartBtn.textContent = 'ابدأ الخطة';
+      elCancelBtn.textContent = 'إلغاء';
+      elCancelBtn.disabled = false;
+      return;
+    }
+
+    var pd2 = perDay(plan);
+    var r = todayRange(plan);
+    var done = Math.max(0, Math.min(TOTAL - plan.start + 1, curPage() - plan.start + 1));
+    var total = TOTAL - plan.start + 1;
+    var pct = Math.round(done / total * 100);
+    var di = dayIndex(plan);
+    var finish = new Date(plan.startedAt + (plan.days - 1) * 86400000);
+    elOut.innerHTML = '<span class="big">وردك النهارده: صفحة ' + ar(r.from) + ' → ' + ar(r.to) + '</span>' +
+      'اليوم <b>' + ar(di + 1) + '</b> من <b>' + ar(plan.days) + '</b> · <b>' + ar(pd2) + ' صفحة كل يوم</b>' +
+      '<br>باقي <b>' + ar(Math.max(0, total - done)) + ' صفحة</b> و<b>' + ar(Math.max(0, plan.days - di - 1)) + ' يوم</b>' +
+      '<br>آخر يوم في الخطة: <b>' + fmtDate(finish.getTime()) + '</b>';
+    elBar.style.width = Math.max(0, Math.min(100, pct)) + '%';
+    elBarTxt.textContent = 'خلصت ' + ar(done) + ' من ' + ar(total) + ' صفحة (' + ar(pct) + '٪)';
+    elStartBtn.textContent = 'افتح صفحة النهارده';
+    elCancelBtn.textContent = 'إلغاء الخطة';
+    elCancelBtn.disabled = false;
+  }
+
+  function open() {
+    state.plan = read();
+    if (elStart && !elStart.value) elStart.value = curPage();
+    paint();
+    scrim.classList.add('on');
+    panel.classList.add('on');
+  }
+  function close() {
+    scrim.classList.remove('on');
+    panel.classList.remove('on');
+  }
+
+  function mount() {
+    if (document.getElementById('nkPanel')) return;
+    build();
+    var btn = document.createElement('button');
+    btn.id = 'noorKhatmaBtn';
+    btn.type = 'button';
+    btn.title = 'خطة الختمة';
+    btn.className = 'nk-fab';
+    btn.innerHTML = '<span aria-hidden="true">◉</span> خطة الختمة';
+    btn.addEventListener('click', open);
+    document.body.appendChild(btn);
+    if (read()) { try { btn.innerHTML = '<span aria-hidden="true">◉</span> خطتك'; } catch (e) {} }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount);
+  else mount();
+  if (/#khatma\b/.test(location.hash)) setTimeout(open, 600);
+  setTimeout(mount, 400);
+  setTimeout(mount, 1500);
+  setTimeout(mount, 3500);
+  try { window.NOOR_KHATMA = { open: open, close: close, plan: read }; } catch (e) {}
+})();
