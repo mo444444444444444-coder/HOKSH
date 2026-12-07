@@ -1,0 +1,1561 @@
+.hero-art::before
+.art-orbit
+.orbit-one
+.orbit-two
+.art-medallion
+.art-medallion::before, .art-medallion::after
+.art-medallion::before
+.art-medallion::after
+.art-medallion span
+.art-medallion b
+.art-medallion small
+.art-star
+.star-a
+.star-b
+.art-caption
+.category-item
+.category-item span
+.surah-item
+.surah-num
+.surah-item b
+.surah-item small
+.ayah-card
+.ayah-text
+.ayah-num
+.ayah-tools
+.ayah-tools button
+.ayah-translation
+.content-card
+.content-card h3
+.content-card p
+.person-card
+.person-card .person-icon
+.person-card h3
+.person-card p
+.person-card small
+.timeline::before
+.timeline-item
+.timeline-item::before
+.timeline-item small
+.timeline-item h3
+.timeline-item p
+.timeline-item .evidence
+.book-button
+.book-button b
+.book-button small
+.hadith-card
+.hadith-card p
+.hadith-card small
+.toast.show
+body.dark
+body.dark .topbar
+body.dark .field, body.dark .quran-controls select, body.dark .book-button
+body.dark .ayah-text
+body.dark .ayah-card
+body.dark .home-bottom
+body.dark .home-bottom p
+body.dark .notice
+body.dark .mini-btn
+body.dark .art-medallion
+.art-medallion
+.art-medallion b
+.art-medallion
+.art-medallion b
+.art-orbit
+.orbit-two
+.book-button
+.category-item
+.book-button
+.ayah-text
+.ayah-card
+body.dark .qiraat-grid article
+body.dark .qiraat-grid b
+.name-tile
+.name-tile small
+.name-tile b
+.name-tile span
+body.dark .name-tile
+body.dark .tajweed-grid article
+.quran-image
+.quran-image img
+.quran-image small
+body.dark .quran-image
+.evidence-verse
+.evidence-verse .arabic
+.media-library-card
+.media-library-card .video-frame, .media-inline .video-frame
+.media-library-card .video-frame iframe, .media-inline .video-frame iframe
+.media-inline
+.media-inline h4
+#lessonEvidence
+.media-library-card .eyebrow
+.page-quick-actions
+.page-quick-actions
+.community-grid
+.staff-entry
+.staff-login
+.question-card
+.question-card h3
+.question-card p
+.question-meta
+.question-answer
+.question-reply
+.question-reply textarea
+.timeline-controls
+.timeline-controls button
+.timeline-progress
+.timeline-progress span
+.timeline-item.is-current
+.timeline-item
+.community-grid
+.staff-login
+.noor-back-top.visible
+.noor-modal-card .question-card
+.noor-modal-card .reply-submit
+.noor-modal-card .question-reply
+.noor-modal-card .question-reply textarea
+body.dark .noor-ask-panel, body.dark .noor-modal-card
+.mushaf-mode-bar
+.mushaf-mode-bar h2
+.mushaf-mode-bar p
+.mushaf-mode-actions, .mushaf-page-controls
+.mushaf-page-viewer
+.mushaf-page-toolbar
+.mushaf-page-toolbar small, .mushaf-page-toolbar b
+.mushaf-page-toolbar small
+.mushaf-page-toolbar b
+.mushaf-page-controls select
+.mushaf-paper
+.mushaf-paper::before
+.mushaf-paper-head, .mushaf-paper-foot
+.mushaf-paper-head
+.mushaf-basmalah
+.mushaf-page-text
+.mushaf-ayah
+.mushaf-end
+.mushaf-paper-foot
+.mushaf-paper-foot b
+.mushaf-ayah-menu
+.mushaf-ayah-menu b
+.mushaf-ayah-menu button
+#ayahList .ayah-card
+#ayahList .ayah-text
+#ayahList .mushaf-ayah-menu
+.mushaf-mode-bar, .mushaf-page-toolbar
+.mushaf-mode-actions > *
+.mushaf-paper
+.mushaf-page-text
+.mushaf-page-controls
+.mushaf-page-controls select
+body.dark .mushaf-paper
+.account-login-panel
+.account-login-intro
+.account-login-icon
+.account-login-intro h2
+.account-login-intro p
+.visitor-auth-box
+.auth-help
+.visitor-account-box .community-form
+.media-filter
+.media-library-card
+.media-library-card .video-frame
+.account-login-intro
+.account-login-icon
+.account-login-intro
+.account-login-intro h2
+body.dark .account-login-panel
+body.dark .google-login-button
+body.dark .auth-status
+body.dark
+.brand-mark::before
+.brand-mark::after
+.art-star, .art-medallion::before, .art-medallion::after
+.hero-scene
+.scene-arch
+.scene-sky
+.scene-moon
+.scene-cloud
+.cloud-one
+.cloud-two
+.scene-dome
+.scene-dome::after
+.scene-minaret
+.scene-minaret::before
+.scene-minaret i
+.scene-building
+.scene-building span
+.scene-garden
+.scene-garden i
+.scene-path
+.scene-label
+.scene-label b
+.scene-label span
+body.dark .scene-arch
+body.dark .scene-label
+.hero-scene
+.scene-arch
+.scene-building
+.scene-minaret
+.scene-dome
+#mediaFilters .media-filter
+#media .media-feed
+.media-feed-item
+.media-feed-meta
+.media-feed-meta span
+.media-feed-item h3
+.media-feed-item p
+.media-feed-item .video-frame
+.media-feed-item
+.media-feed-item .video-frame
+.hero-scene
+.hero-scene::before
+.scene-arch
+.scene-sky
+.scene-moon
+.scene-dome
+.scene-building
+.scene-label
+.scene-label b
+.scene-label span
+.scene-float
+.scene-float span
+.scene-float b
+.scene-float small
+.scene-float-one
+.scene-float-two
+.welcome-strip::after
+.category-item
+.content-card, .person-card
+body.dark .hero-copy h1 em
+body.dark .hero-copy > p
+body.dark .hero-trust span
+body.dark .scene-label, body.dark .scene-float
+body.dark .scene-label b, body.dark .scene-float b
+body.dark .scene-float span
+body.dark .home-bottom
+.scene-float-one
+.hero-scene
+.scene-arch
+.scene-float
+.scene-float-one
+.scene-float-two
+.scene-label
+.scene-label b
+.hero-scene
+.scene-arch
+.scene-float
+.scene-float span
+.ayah-text
+.hadith-card p
+input::placeholder, textarea::placeholder
+.hero-photo-shade
+.hero-photo-caption
+.hero-photo-caption span
+.hero-photo-caption small
+.hero-photo-scene .scene-float
+.hero-photo-scene .scene-float-one
+.hero-photo-scene .scene-float-two
+.heritage-book-card
+.heritage-book-card::before
+.heritage-book-card .book-mark
+.heritage-book-card .book-title
+.heritage-book-card .book-note
+.heritage-book-card .book-kind
+#prophetsGrid .prophet-art-card
+.prophet-card-art
+.prophet-card-art::before, .prophet-card-art::after
+.prophet-card-art::after
+.prophet-card-art span
+.prophet-card-body
+.prophet-card-kicker
+.prophet-card-body h3
+.prophet-card-body p
+.prophet-card-fact
+.prophet-card-open
+.seerah-explorer
+.seerah-steps
+.seerah-step
+.seerah-step::before
+.seerah-step small
+.seerah-step b
+.seerah-detail
+.seerah-detail .detail-index
+.seerah-detail h3
+.seerah-detail p
+.seerah-detail .detail-evidence
+.seerah-detail .detail-progress
+.seerah-detail .detail-progress i
+.seerah-explorer + .timeline
+.library-category-chip
+.hero-photo-scene .scene-float-one
+.hero-photo-scene .scene-float-two
+.seerah-explorer
+.seerah-steps
+.seerah-step
+.seerah-detail
+.prophet-card-art
+.seerah-steps
+.heritage-book-card
+.heritage-book-card .book-title
+.prophet-card-body
+.prophet-card-body h3
+.heritage-book-card
+.heritage-book-card .book-copy
+.heritage-book-card .book-kicker
+.heritage-book-card .book-title
+.heritage-book-card .book-note
+.heritage-book-card .book-open
+.heritage-book-card .book-index
+#prophetsGrid .prophet-art-card
+.prophet-card-art
+.prophet-card-art small
+.prophet-card-art span
+.prophet-art-1
+.prophet-art-2
+.prophet-art-3
+.prophet-art-4
+.prophet-art-5
+.prophet-card-body
+.prophet-card-body .prophet-second-fact
+.prophet-card-fact
+.seerah-explorer
+.seerah-explorer-intro
+.seerah-photo
+.seerah-photo img
+.seerah-photo::after
+.seerah-photo span
+.seerah-progress-card
+.seerah-progress-card small, .seerah-progress-card b
+.seerah-progress-card small
+.seerah-progress-card b
+.seerah-progress-card p
+.seerah-progress, .detail-progress
+.seerah-progress i
+.seerah-interactive
+.seerah-steps
+.seerah-step
+.seerah-step-number
+.seerah-detail
+.seerah-detail h3
+.seerah-controls
+.library-category-chip
+#libraryGrid .content-card[hidden]
+#librarySummary[data-visible]::after
+.community-form-refined
+#publishedAnswers .answer-card-refined
+#community .account-login-panel
+.seerah-explorer
+.seerah-photo
+.seerah-steps
+.seerah-detail
+.heritage-book-card
+#prophetsGrid .prophet-art-card
+.prophet-card-body
+.prophet-card-body h3
+.prophet-card-body p
+.prophet-card-open
+.heritage-book-card
+.heritage-book-card .book-mark
+.heritage-book-card .book-title
+.seerah-detail
+.heritage-book-card, #prophetsGrid .prophet-art-card
+#heritage .heritage-cover
+#heritage .heritage-cover > img
+#heritage .heritage-cover > div
+#heritage .heritage-cover span
+#heritage .heritage-cover h2
+#heritage .heritage-cover p
+.heritage-stat-row
+.heritage-stat-row article
+.heritage-stat-row b
+.heritage-stat-row span, .heritage-filter span
+.heritage-tabs
+.heritage-tabs button
+.heritage-filter
+.heritage-filter input
+.heritage-state-grid
+.heritage-state-card, .heritage-region-card, .heritage-site-card
+.heritage-state-image, .heritage-site-image
+.heritage-state-image img, .heritage-site-image img
+.heritage-state-image > span, .heritage-site-image > span
+.image-fallback
+.heritage-state-copy
+.heritage-state-copy > small
+.heritage-state-copy h3, .heritage-region-card h3, .heritage-site-card h3
+.heritage-state-copy p, .heritage-region-card p, .heritage-site-card p
+.heritage-state-copy button
+.heritage-state-more
+.heritage-state-more b
+.heritage-region-grid
+.heritage-region-card
+.heritage-region-card > span
+.heritage-region-card h3
+.heritage-region-card b
+.heritage-lead
+.heritage-spread-note
+.heritage-spread-note li
+.heritage-site-grid
+.heritage-site-image
+.heritage-site-card > div + div
+.heritage-site-card small
+.heritage-method
+.heritage-sources
+.heritage-sources b
+.heritage-sources a
+#prophetsGrid .prophet-photo-card
+#prophetsGrid .prophet-photo-card .prophet-card-art
+#prophetsGrid .prophet-photo-card .prophet-card-art > span
+#prophetsGrid .prophet-photo-card .prophet-card-art > small
+#prophetsGrid .prophet-photo-card .prophet-card-art > strong
+#prophetsGrid .prophet-photo-card .prophet-card-body h3
+#heritage .heritage-cover
+#heritage .heritage-cover > img
+#heritage .heritage-cover > div
+.heritage-state-grid, .heritage-region-grid
+.heritage-site-grid
+.heritage-stat-row
+.heritage-stat-row article
+.heritage-filter
+.heritage-filter input
+.heritage-site-grid
+#prophetsGrid .prophet-photo-card .prophet-card-art
+.prophet-card-art
+.prophet-card-art > img
+.prophet-card-art-shade
+.prophet-card-art > span, .prophet-card-art > small, .prophet-card-art > strong
+.prophet-card-art > span
+.prophet-card-art > small
+.prophet-card-art > strong
+.prophet-card-art.image-fallback
+.prophet-reader-art
+.prophet-reader-art img
+.prophet-reader-art span
+.heritage-state-image, .prophet-card-art
+.heritage-state-image img, .prophet-card-art > img
+.heritage-photo-credit
+.heritage-state-image.image-fallback, .prophet-card-art.image-fallback
+.heritage-state-image.image-fallback::after, .prophet-card-art.image-fallback::after
+.ai-chat-top small
+.ai-bubble-user
+.ai-bubble-error
+.game-question
+.game-options
+.game-option, .memory-card, .order-chip
+.game-option.correct
+.game-option.wrong
+.memory-grid
+.memory-card
+.memory-card.flipped
+.memory-card.matched
+.order-list
+.order-chip
+.order-chip button
+.game-action
+.word-blanks
+.word-blanks span
+.word-letters
+.word-letters button
+.game-progress
+.game-stage .field
+.game-options
+.memory-grid
+.memory-card
+.global-atlas-grid a::after
+#libraryGrid .content-card
+#lessonReader h2
+#lessonReader h3
+#lessonReader p, #lessonReader li
+.brand-logo-image
+.drawer-brand-logo
+.hero-brand-scene
+.hero-brand-scene::before
+.hero-brand-photo
+.prophet-reader-art
+.prophet-reader-art img
+.prophet-story-section
+.brand-logo-image
+.hero-brand-scene
+.hero-brand-photo
+.welcome-card::after
+.welcome-lamp-stage
+.welcome-light-beam
+.noor-welcome.lamp-on .welcome-light-beam
+.welcome-lamp
+.lamp-shade
+.lamp-shade::after
+.lamp-shade span
+.lamp-neck
+.lamp-joint
+.lamp-base-arm
+.lamp-base
+.lamp-pull
+.lamp-cord
+.lamp-pull button
+.lamp-hint
+.welcome-lamp-stage
+.welcome-lamp
+.welcome-light-beam
+.lamp-hint
+.history-expanded, .seerah-expanded
+.history-expanded .section-heading p, .seerah-expanded .section-heading p
+.dynasty-grid
+.dynasty-card
+.dynasty-card b
+.dynasty-card em
+.dynasty-number
+.dynasty-reader
+.dynasty-reader h2
+.dynasty-reader h3
+.dynasty-reader li
+.dynasty-meta
+.dynasty-meta span, .game-hints span
+.seerah-chapters
+.seerah-chapter
+.seerah-chapter summary
+.seerah-chapter summary::-webkit-details-marker
+.seerah-chapter summary > span
+.seerah-chapter summary b
+.seerah-chapter summary i
+.seerah-chapter[open]
+.seerah-chapter p
+.seerah-chapter a, .dynasty-reader a
+.game-howto
+.game-howto h2
+.game-howto p, .game-instruction
+.game-hints
+.game-instruction
+#gameStage .game-option, #gameStage .memory-card, #gameStage .word-letters button
+#gameStage .game-option
+#gameStage .game-question
+#gameStage .order-chip
+#gameStage .order-chip button
+.history-expanded, .seerah-expanded
+.dynasty-grid
+.dynasty-card
+.dynasty-card b
+.seerah-chapters
+.game-howto
+.icon-btn#themeBtn
+.moon-aura
+.welcome-moon
+.moon-core
+.welcome-moon::after
+.moon-star
+.star-one
+.star-two
+.star-three
+.moon-hint
+.moon-orbit
+.moon-orbit-two
+.noor-welcome.moon-lit .moon-aura
+body.dark
+body.dark .topbar
+body.dark .brand, body.dark .brand b, body.dark .drawer-foot b
+body.dark .desktop-nav button, body.dark .text-link
+body.dark .icon-btn, body.dark .menu-btn, body.dark .account-top-btn
+body.dark h1, body.dark h2, body.dark h3, body.dark h4, body.dark .page-head h1, body.dark .section-heading h2, body.dark .content-card h3, body.dark .person-card h3, body.dark .timeline-item h3, body.dark .dynasty-reader h2, body.dark .dynasty-reader h3
+body.dark .field, body.dark input, body.dark textarea, body.dark select, body.dark .quran-controls select, body.dark .book-button
+body.dark input::placeholder, body.dark textarea::placeholder
+body.dark .btn-outline, body.dark .mini-btn, body.dark .game-option, body.dark .book-button
+body.dark .drawer-group button
+body.dark .home-bottom
+body.dark .home-bottom p
+body.dark .category-item
+body.dark .notice
+body.dark .quran-main, body.dark .quran-side, body.dark .hadith-main, body.dark .hadith-side
+body.dark .ayah-card
+body.dark .ayah-text, body.dark .arabic
+body.dark .toast
+.welcome-moon
+.moon-orbit
+.moon-orbit-two
+.moon-hint
+.media-feed-item
+.welcome-moon, .moon-aura, .moon-orbit
+.brand-mark.brand-crescent::before, .brand-mark.brand-crescent::after
+.hero-art.hero-photo-scene::before
+.hero-art.hero-photo-scene::after
+.welcome-moon
+.moon-core
+.moon-orbit
+.icon-btn#themeBtn
+body.dark
+body.dark .topbar
+body.dark .hero-art.hero-photo-scene
+body.dark .icon-btn#themeBtn
+body.dark .feature-quran, body.dark .feature-hadith, body.dark .feature-history, body.dark .feature-library
+body.dark .category-item
+body.dark .hero-trust span
+body.dark .home-bottom
+body.dark .home-ornament
+.hero-art.hero-photo-scene::after
+.welcome-moon
+.moon-orbit
+.moon-orbit-two
+.icon-btn#themeBtn
+#community .login-visual::before, #community .login-visual::after
+#community .login-visual::before
+#community .login-visual::after
+#community .login-arch::before
+#community .login-divider::before, #community .login-divider::after
+#community .login-auth-state [disabled]
+body.dark #community .login-page-wrap
+body.dark #community .login-form-side
+body.dark #community .login-form-head h2, body.dark #community .login-signed-in h3
+body.dark #community .login-form-head p, body.dark #community .login-auth-status, body.dark #community .login-security-note p
+body.dark #community .login-form-kicker, body.dark #community .login-security-note
+body.dark #community .login-google-primary
+body.dark #community .login-signed-in
+body.dark #community .login-signed-in h3
+body.dark #community .login-form-foot
+.theme-switch
+.theme-switch-icon
+.theme-switch-label
+body.dark .theme-switch
+body.dark .welcome-login
+.theme-switch
+.theme-switch-label
+.theme-switch-label
+.theme-switch
+body.dark .noor-help-dock .noor-ask-fab
+body.dark .noor-help-dock .noor-ask-fab > span
+body.dark
+body.dark .btn-gold, body.dark .welcome-start
+body.dark .btn-dark
+body.dark .btn-outline
+body.dark .ayah-text, body.dark .arabic, body.dark .quran-text, body.dark .hadith-card p
+body.dark .audio-dock
+body.dark .welcome-strip
+body.dark .welcome-strip p
+body.dark .notice
+body.dark .drawer-group button
+body.dark .topbar
+body.dark .desktop-nav button, body.dark .text-link
+body.dark footer
+body.dark .toast
+body.dark .noor-help-dock .noor-ask-fab
+body.dark .noor-help-dock .noor-ai-launch
+.theme-switch
+.theme-switch .theme-switch-label
+.theme-switch .theme-switch-icon
+.welcome-theme
+.welcome-theme span
+body.dark .theme-switch
+body.dark .theme-switch .theme-switch-label, body.dark .theme-switch .theme-switch-icon
+body.dark .welcome-theme
+body.dark .welcome-theme span
+.theme-switch
+.theme-switch .theme-switch-label
+.welcome-theme
+body.dark
+#themeBtn, #welcomeTheme
+.welcome-moon
+.category-item
+input::placeholder, textarea::placeholder
+.ayah-text, .arabic, .quran-text, .hadith-card p
+body.dark .page-head h1, body.dark .page-head h2, body.dark .page-head p
+body.dark .welcome-card h1, body.dark .welcome-card p
+body.dark
+#themeBtn, #welcomeTheme
+.hero-art.hero-photo-scene::before
+.hero-art.hero-photo-scene::after
+.category-item
+.page-head::after
+input::placeholder, textarea::placeholder
+.ayah-text, .arabic, .quran-text, .hadith-card p
+body.dark .page-head h1, body.dark .page-head h2, body.dark .page-head p, body.dark .audio-dock b
+body.dark .welcome-card h1, body.dark .welcome-card p
+.noor-inspiration::before, .noor-inspiration::after
+.noor-inspiration::before
+.noor-inspiration::after
+.noor-verse-featured::after
+.ask-guidance-band::after
+#ai-assistant .ai-bubble-user
+#ai-assistant .ai-bubble-error
+#ai-assistant #aiPrompt::placeholder
+#community .login-visual::before
+#noorWelcome::before, #noorWelcome::after
+#noorWelcome::before
+#noorWelcome::after
+#noorWelcome .moon-hint, #noorWelcome .welcome-moon
+.noor-knowledge-intro::after
+#prophetReader
+#prophetReader h2
+#prophetReader h3
+#prophetReader p, #prophetReader li
+#prophetReader .prophet-story-intro
+#prophetReader .prophet-story-section, #prophetReader .prophet-video-block, #prophetReader .evidence-verse
+#prophetReader .evidence-verse .arabic
+.media-feed
+.media-feed-item
+.media-feed-item h3
+.media-feed-item p
+body.dark .noor-knowledge-intro
+body.dark .noor-knowledge-copy h2, body.dark .noor-knowledge-copy p
+body.dark .noor-knowledge-seal
+body.dark .noor-knowledge-seal span
+body.dark .noor-knowledge-links a
+body.dark #prophetReader
+body.dark #prophetReader .prophet-story-intro
+.media-feed
+.library-category-chip
+#libraryGrid .library-visual-card
+#libraryGrid .library-visual-card .eyebrow
+#libraryGrid .library-visual-card h3
+#libraryGrid .library-visual-card p
+#lessonReader p, #lessonReader li
+#lessonReader .arabic
+#hadithBooks .heritage-book-card
+#hadithBooks .book-copy
+#hadithBooks .book-title
+#hadithBooks .book-note
+#hadithBooks .book-kicker, #hadithBooks .book-open
+#hadithBooks .book-index
+body.dark .library-category-chip
+body.dark #lessonReader .arabic
+body.dark #hadithBooks .book-title
+body.dark #hadithBooks .book-note
+#libraryGrid .library-visual-card
+.library-category-chip
+#libraryGrid .library-visual-card, .library-category-chip
+body.dark
+body.dark, body.dark main, body.dark .page
+body.dark .topbar
+body.dark .desktop-nav button, body.dark .text-link
+body.dark .drawer-group button
+body.dark footer
+body.dark .toast
+body.dark .audio-dock
+.seerah-deep-library
+.seerah-deep-heading
+.seerah-deep-heading h2
+.seerah-deep-heading p
+.seerah-deep-count
+.seerah-deep-count b
+.seerah-deep-count span
+.seerah-deep-tools
+.seerah-deep-tools .field
+.seerah-deep-grid
+.seerah-deep-card
+.seerah-deep-card[open]
+.seerah-deep-card summary
+.seerah-deep-card summary::-webkit-details-marker
+.seerah-deep-number
+.seerah-deep-title
+.seerah-deep-title b
+.seerah-deep-title small
+.seerah-deep-mark
+.seerah-deep-card[open] .seerah-deep-mark
+.seerah-deep-body
+.seerah-deep-body h3
+.seerah-deep-body h4
+.seerah-deep-body p
+.seerah-deep-body li
+.seerah-deep-intro
+.seerah-deep-evidence
+.seerah-deep-evidence b
+.seerah-deep-evidence small
+.seerah-deep-sources
+.seerah-open-library
+body.dark .seerah-deep-library
+body.dark .seerah-deep-heading h2, body.dark .seerah-deep-title b, body.dark .seerah-deep-body h3
+body.dark .seerah-deep-heading p, body.dark .seerah-deep-title small, body.dark .seerah-deep-body, body.dark .seerah-deep-body p, body.dark .seerah-deep-body li
+body.dark .seerah-deep-card
+body.dark .seerah-deep-intro, body.dark .seerah-deep-evidence
+body.dark .seerah-deep-evidence b, body.dark .seerah-deep-body h4
+body.dark .seerah-deep-tools .field
+body.dark .seerah-deep-count
+.noor-help-dock .noor-ai-launch > b::after
+.noor-help-dock .noor-ai-launch::before
+body.dark .noor-help-dock .noor-ai-launch
+body.dark .noor-help-dock .noor-ai-launch > b
+body.dark .noor-help-dock .noor-ai-launch > b::after
+body.dark .noor-help-dock .noor-ai-launch > span
+.seerah-deep-heading
+.seerah-deep-count
+.seerah-deep-grid
+.seerah-deep-tools
+.seerah-journey-v94
+.sj-hero
+.sj-hero::after
+.sj-hero-ornament
+.sj-hero-copy
+.sj-kicker
+.sj-hero h2
+.sj-hero p
+.sj-hero-actions
+.sj-hero-actions button
+.sj-hero-actions span
+.sj-seal
+.sj-seal span
+.sj-seal small
+.sj-dashboard
+.sj-dashboard > div
+.sj-dashboard > div > b
+.sj-dashboard > div > span, .sj-progress span
+.sj-progress > div
+.sj-progress > div > b
+.sj-progress i
+.sj-progress u
+.sj-toolbar
+.sj-search
+.sj-search input
+.sj-toolbar > button
+.sj-layout
+.sj-rail, .sj-reader
+.sj-rail
+.sj-rail-title
+.sj-rail > small
+.sj-nav-item
+.sj-nav-item > span
+.sj-nav-item > b
+.sj-nav-item > i
+.sj-reader
+.sj-reader-welcome
+.sj-reader-welcome > span
+.sj-reader-welcome h3
+.sj-reader-welcome p
+.sj-reader-top
+.sj-reader-top button
+.sj-chapter-kicker
+.sj-reader h3
+.sj-story
+.sj-story p
+.sj-insight, .sj-detail-sections, .sj-evidence, .sj-sources, .sj-reflection
+.sj-reader h4
+.sj-insight ul, .sj-sources ul
+.sj-detail-sections details
+.sj-detail-sections summary
+.sj-detail-sections details p
+.sj-evidence
+.sj-evidence p
+.sj-evidence small
+.sj-reflection
+.sj-reflection p
+.sj-reflection textarea
+.sj-reflection button, .sj-reader-nav button
+.sj-reflection small
+.sj-reader-nav
+.sj-bottom-note
+.sj-bottom-note b
+.sj-bottom-note p
+.sj-empty
+body.dark .sj-dashboard > div, body.dark .sj-rail, body.dark .sj-reader, body.dark .sj-search, body.dark .sj-toolbar > button
+body.dark .sj-dashboard > div > b, body.dark .sj-reader h3, body.dark .sj-detail-sections summary
+body.dark .sj-dashboard > div > span, body.dark .sj-progress span, body.dark .sj-story p, body.dark .sj-insight ul, body.dark .sj-detail-sections details p, body.dark .sj-sources ul
+body.dark .sj-story, body.dark .sj-reflection, body.dark .sj-bottom-note, body.dark .sj-evidence, body.dark .sj-detail-sections details
+body.dark .sj-search input, body.dark .sj-reflection textarea
+body.dark .sj-reader-welcome h3
+.sj-dashboard
+.sj-progress
+.sj-layout
+.sj-rail
+.sj-nav-item
+.sj-hero
+.sj-seal
+.sj-seal span
+.sj-hero
+.sj-seal
+.sj-hero-actions
+.sj-toolbar
+.sj-search
+.sj-toolbar > button
+.sj-story
+.sj-story p
+.sj-reader-nav button
+body.dark
+body.dark .sj-dashboard > div > b, body.dark .sj-rail-title, body.dark .sj-reader h3, body.dark .sj-detail-sections summary
+body.dark .sj-dashboard > div > span, body.dark .sj-progress span, body.dark .sj-rail > small, body.dark .sj-reader-welcome p
+body.dark .sj-nav-item
+body.dark .sj-nav-item > span
+body.dark .sj-story, body.dark .sj-reflection, body.dark .sj-bottom-note, body.dark .sj-evidence, body.dark .sj-detail-sections details
+body.dark .sj-story p, body.dark .sj-insight ul, body.dark .sj-detail-sections details p, body.dark .sj-sources ul, body.dark .sj-reflection p
+body.dark .sj-reader h4, body.dark .sj-bottom-note b, body.dark .sj-evidence p
+body.dark .sj-bottom-note p, body.dark .sj-evidence small
+body.dark .sj-reader-top, body.dark .sj-chapter-kicker
+body.dark .sj-reflection textarea
+body.dark .sj-reader-top button, body.dark .sj-reflection button, body.dark .sj-reader-nav button
+body.dark
+body.dark, body.dark main, body.dark .page
+body.dark .btn-dark
+body.dark .btn-glass, body.dark .btn-outline
+body.dark .topbar
+body.dark .brand-mark
+body.dark .hero-copy h1
+body.dark .hero-copy h1 em
+body.dark .welcome-strip
+body.dark .noor-knowledge-intro
+body.dark .noor-knowledge-links a
+body.dark .feature-quran
+body.dark .feature-hadith
+body.dark .feature-history
+body.dark .feature-library
+body.dark .feature-icon
+body.dark .category-item
+body.dark .category-item span
+body.dark .home-bottom
+body.dark .home-ornament
+body.dark footer
+.noor-home-search input::placeholder
+#noorWelcome::before, #noorWelcome::after
+#noorWelcome .welcome-card::after
+body.dark
+body.dark .topbar
+body.dark .brand, body.dark .desktop-nav button, body.dark .account-top-btn
+body.dark .noor-command-center
+body.dark .noor-live-mark
+body.dark .noor-home-search
+body.dark .noor-home-search input
+body.dark .noor-interactive-bar
+body.dark .section-heading h2, body.dark .page-head h1
+body.dark #noorWelcome
+body.dark #noorWelcome .welcome-card
+body.dark #noorWelcome .welcome-card h1
+body.dark #noorWelcome .welcome-card p, body.dark #noorWelcome .welcome-note
+body.dark #noorWelcome .welcome-kicker
+body.dark #noorWelcome .welcome-login
+body.dark #noorWelcome .welcome-bottom, body.dark #noorWelcome .portal-caption
+.noor-home-search input::placeholder
+.field::placeholder
+body.dark
+body.dark .topbar
+body.dark .brand, body.dark .desktop-nav button
+body.dark .noor-command-head h2, body.dark .noor-inspiration-heading h2
+body.dark .noor-command-head p, body.dark .noor-inspiration-heading p
+body.dark .noor-home-search
+body.dark .noor-home-search input
+body.dark .field, body.dark input.field, body.dark textarea.field
+body.dark .field::placeholder
+body.dark #noorWelcome
+body.dark #noorWelcome .welcome-card
+body.dark #noorWelcome .welcome-card h1
+body.dark #noorWelcome .welcome-card p, body.dark #noorWelcome .welcome-note, body.dark #noorWelcome .welcome-bottom
+body.dark #noorWelcome .welcome-login
+body.dark .drawer-group button
+body.dark .noor-ask-panel
+body.dark .noor-ask-form label
+body.dark .notice
+body::before
+.noor-home-search input::placeholder
+.welcome-strip .round-arrow
+.category-item
+.field::placeholder
+#noorWelcome::before, #noorWelcome::after
+body.dark
+body.dark::before
+body.dark .topbar
+body.dark .brand b, body.dark .desktop-nav button
+body.dark .noor-home-search, body.dark .field, body.dark input.field, body.dark textarea.field, body.dark select.field
+body.dark .noor-knowledge-intro, body.dark .home-bottom
+body.dark .category-item
+body.dark #noorWelcome
+body.dark #noorWelcome .welcome-card
+body.dark #noorWelcome .welcome-card h1
+body.dark #noorWelcome .welcome-card p, body.dark #noorWelcome .welcome-note
+body.dark #noorWelcome .welcome-login
+body.dark .drawer-group button
+body.dark .noor-ask-panel
+body::before
+::selection
+.noor-home-search input::placeholder
+.page-quick-actions
+.page-quick-actions button
+input::placeholder, textarea::placeholder, .field::placeholder
+body.dark
+body.dark::before
+body.dark .topbar
+body.dark .brand b, body.dark .desktop-nav button
+body.dark .account-top-btn, body.dark .icon-btn, body.dark .menu-btn
+body.dark .welcome-strip, body.dark .noor-interactive-bar
+body.dark .welcome-strip *, body.dark .noor-interactive-bar *
+body.dark .drawer-group button
+body.dark input, body.dark textarea, body.dark select, body.dark .field
+body.dark input::placeholder, body.dark textarea::placeholder
+body.dark .noor-ask-panel
+body.dark .noor-ask-panel *
+body.dark footer
+.np-gallery
+.np-gallery-head
+.np-gallery-head h2
+.np-grid
+.np-t1
+.np-t2
+.np-t3
+.np-t4
+.np-t5
+.np-credits
+.np-credits a
+.np-quote
+.np-quote p
+.np-quote small
+.np-reveal
+.np-grid
+.np-t1
+.np-t2, .np-t3, .np-t4, .np-t5
+.np-t5
+.np-quote
+.np-reveal
+#prophetsGrid .prophet-card-art
+#prophetsGrid .prophet-card-art img, #prophetsGrid .prophet-card-art .heritage-photo-credit
+#prophetsGrid .prophet-card-art::before
+#prophetsGrid .prophet-photo-card h3, #prophetsGrid .prophet-photo-card h2
+.np-enrich
+.np-enrich h3
+.np-enrich h4
+.np-tafsir-item
+.np-aya
+.np-taf
+.np-had
+.np-had summary
+.np-had-body p
+.np-source
+.np-load
+.na-arena
+.na-head h2
+.na-head p
+.na-hud
+.na-hud div
+.na-hud small
+.na-hud b
+.na-menu
+.na-card
+.na-ic
+.na-card b
+.na-card small
+.na-card i
+.na-bar
+.na-bar i
+.na-meta
+.na-q
+.na-clue
+.na-quran
+.na-opts
+.na-opt
+.na-opt.right
+.na-opt.wrong
+.na-picked
+.na-picked span
+.na-fb
+.na-fb.bad
+.na-foot
+.na-end
+.na-trophy
+.na-actions
+.na-credit
+.na-load
+.na-classic
+.na-classic summary
+.na-arena, .na-arena *
+.na-arena .eyebrow
+.na-arena .na-head h2, .na-arena .na-hud b, .na-arena .na-card i, .na-arena .na-end b
+.na-arena .na-fb.bad
+.na-arena .btn-gold
+.na-arena .btn-outline
+.na-arena .na-credit
+body #games .na-arena, body #games .na-arena *
+body #games .na-arena .eyebrow, body #games .na-arena .na-head h2, body #games .na-arena .na-hud b, body #games .na-arena .na-card i, body #games .na-arena .na-end b
+body #games .na-arena .btn-gold, body #games .na-arena .btn-gold *
+body #games .na-arena .na-fb.bad
+body #games .na-arena .na-hud small, body #games .na-arena .na-credit
+html[data-np-theme="night"]
+#npComfort
+.np-c-fab
+.np-c-panel
+.np-c-panel[hidden]
+.np-c-panel b
+.np-c-row
+.np-c-row button
+#npComfort
+html body #npComfort .np-c-row button
+.np-yt-fallback
+#npFootAdd
+#npFootAdd a
+#npFootAdd small
+body #npFootAdd, body #npFootAdd *
+body #npFootAdd a
+html body .np-c-fab
+html body #npComfort
+html body .np-c-fab
+html body #npComfort .np-c-fab
+html body .np-video-play
+html body .np-video-play img
+html body.np-at-footer .noor-help-dock, html body.np-at-footer #npComfort
+html body.np-at-footer .noor-ai-launch, html body.np-at-footer [class*="back-to-top"]
+.np-source-card, .np-teach
+.np-source-card h3, .np-teach h3
+.np-source-card dl
+.np-source-card dl > div
+.np-source-card dt
+.np-source-card dd
+.np-source-card a
+.np-cite-line
+.np-scope
+.np-teach-grid
+.np-teach h4
+.np-teach ol
+.np-teach small
+.np-topic-index
+.np-topic-index summary
+.np-topic-chips
+.np-topic-chip
+.np-deep-search
+.np-deep-search h2
+.np-ds-form
+.np-ds-form input
+html body .np6-wrap
+html body .np6-card
+html body .np6-card h2
+html body .np6-hero
+html body .np6-hero::after
+html body .np6-top
+html body .np6-eyebrow
+html body .np6-next
+html body .np6-next small
+html body .np6-next b
+html body .np6-next span
+html body .np6-hijri
+html body .np6-controls
+html body .np6-hero select
+html body .np6-hero select option
+html body .np6-btn
+html body .np6-ghost
+html body .np6-times
+html body .np6-t
+html body .np6-t span
+html body .np6-t b
+html body .np6-verify
+html body .np6-grid2
+html body .np6-card select
+html body .np6-row
+html body .np6-empty
+html body .np6-qibla
+html body .np6-dial
+html body .np6-dial em
+html body .np6-dial i
+html body .np6-dial i::before
+html body .np6-dial span
+html body .np6-dial.live
+html body .np6-qibla p
+html body .np6-qibla p b
+html body .np6-qibla p small
+html body .np6-tasbih
+html body .np6-tasbih h2
+html body .np6-ring
+html body .np6-ring svg
+html body .np6-ring .bg
+html body .np6-ring span
+html body .np6-ring small
+html body .np6-ring.pop span
+html body .np6-total
+html body .np6-mhead
+html body .np6-mhead h2
+html body .np6-list
+html body .np6-list li
+html body .np6-list li b
+html body .np6-list li span
+html body .np6-list a
+html body .np6-credit
+html body .np6-install
+html body .np6-ihead
+html body .np6-ihead h2
+html body .np6-ihead p
+html body .np6-install summary
+html body .np6-steps2
+html body .np6-steps2 ol
+html body .np6-note
+html body .np6-lib
+html body .np6-libgrid
+html body .np6-libcard
+html body .np6-libcard b
+html body .np6-libcard span
+html body .np6-libcard small
+html body #np7Toast
+html body #np7Toast button
+html body .np6-steps
+html body #np7Install h3
+html body .np6-hero .np6-next *, html body .np6-hero .np6-eyebrow, html body .np6-hero .np6-hijri, html body .np6-hero .np6-t span, html body .np6-hero .np6-t b
+html body .np6-hero select
+html body .np6-hero .np6-btn
+html body .np6-hero .np6-next b
+html body .np6-hero select option
+html body .np6-datebar
+html body .np6-datebar button
+html body .np6-datebar input
+html body .page .np6-hero .np6-datebar
+html body .page .np6-hero .np6-datebar button
+html body .page .np6-hero .np6-datebar input
+html body .page .np6-hero .np6-datebar
+html body .page .np6-hero .np6-datebar input
+html body #occasions .oc-wrap
+html body #occasions .oc-h
+html body #occasions .oc-sub, html body #occasions .oc-note
+html body #occasions .oc-hero
+html body #occasions .oc-hero *
+html body #occasions .oc-ht
+html body #occasions .oc-cd
+html body #occasions .oc-list
+html body #occasions .oc-card
+html body #occasions .oc-card header
+html body #occasions .oc-card h3
+html body #occasions .oc-cat
+html body #occasions .oc-dates, html body #occasions .oc-ev
+html body #occasions .oc-dates li
+html body #occasions .oc-fadl
+html body #occasions .oc-ev li
+html body #occasions .oc-evt
+html body #occasions .oc-src
+html body #occasions .oc-tag
+html body #occasions .oc-grade
+html body #occasions .oc-diff
+html body #newmuslim .nm-wrap
+html body #newmuslim .nm-prog, html body #newmuslim .nm-step
+html body #newmuslim .nm-tasks, html body #newmuslim .nm-list
+html body #newmuslim .nm-tasks
+html body #newmuslim .nm-tasks label
+html body #newmuslim .nm-tasks input
+html body #newmuslim .nm-go
+html body #newmuslim .nm-tasks input
+html body #ramadan .rm-wrap
+html body #ramadan .rm-card
+html body #ramadan .rm-mut
+html body #ramadan .rm-bar
+html body #ramadan #rmBar
+html body #ramadan .rm-juz
+html body #ramadan .rm-j
+html body #ramadan .rm-j input
+html body #ramadan .rm-imrow
+html body #ramadan .rm-imrow .field
+html body #ramadan .rm-t
+html body #ramadan .rm-t th, html body #ramadan .rm-t td
+html body #ramadan .rm-t tr.rm-today td
+html body #ramadan .rm-dua
+html body #ramadan .rm-duatxt
+html body #ramadan .rm-ev
+html body #ramadan .rm-evtxt
+html body #ramadan .rm-plan
+html body #ramadan .rm-list
+html body #ramadan .rm-link
+html body #daily .dy-wrap
+html body #daily .dy-grid
+html body #daily .dy-ayah
+html body #daily .dy-hd
+html body #daily .dy-hd2
+html body #daily .dy-occ
+html body #daily .dy-wird
+html body #daily .dy-tasks
+html body #daily .rm-j
+html body #daily .rm-j input
+html body #daily .nm-go
+html body #lessonReader .np-review
+html body #lessonReader .np-mut
+html body #lessonReader .np-card
+html body #lessonReader .np-card-front
+html body #lessonReader .np-card-back
+html body #lessonReader .np-card-btns
+html body #lessonReader .np-quiz
+html body #lessonReader .np-opt
+html body #lessonReader .np-opt.bad
+html body #lessonReader .np-ok
+html body #lessonReader .np-bad
+html body #paths .pt-wrap
+html body #paths .pt-card
+html body #paths .pt-mut
+html body #paths .pt-badges
+html body #paths .pt-badge
+html body #paths .pt-list
+html body #paths .pt-list input
+html body #paths .rm-link
+html body #hifz .hz-wrap
+html body #hifz .hz-card
+html body #hifz .hz-mut
+html body #hifz .hz-opts
+html body #hifz .hz-new
+html body #hifz .hz-btns
+html body #hifz .hz-due
+html body #hifz .hz-mini
+html body #madhhab .md-wrap
+html body #madhhab .md-card
+html body #madhhab .md-pos div
+html body #madhhab .md-pos dt
+html body #madhhab .md-pos dd
+html body #madhhab h4
+html body #maps .mp-wrap
+html body #maps .mp-map
+html body #maps .mp-list
+html body #maps .mp-legend
+html body #maps .mp-c
+html body #maps .mp-c.c1
+html body #maps .mp-c.c2
+html body #maps .mp-c.c3
+html body #maps .rm-link
+html body #kids .kd-wrap
+html body #kids .kd-card
+html body #kids .kd-ref
+html body #kids .kd-steps
+html body #kids .kd-quiz
+html body #kids .kd-q
+html body #kids .kd-q p
+html body #kids .kd-opt
+html body #kids .kd-opt.bad
+html body #kids .kd-act
+html body #audiolib .au-wrap
+html body #audiolib .au-ctl
+html body #audiolib .au-ctl label
+html body #audiolib .au-ctl .field
+html body #audiolib .au-now
+html body #audiolib .au-meta
+html body #audiolib .au-btns
+html body #lessonReader .np-reviewed
+html body #search .ns-group
+html body #search .ns-gh
+html body .nv-wrap
+html body .nv-face
+html body .nv-face img
+html body .nv-face .nv-play
+html body .nv-meta
+html body .nv-frame iframe
+html body .nv-none
+html body .nsx
+html body .nsx-h
+html body .nsx-dots
+html body .nsx-dot
+html body .nsx-refs
+html body .nsx-actions
+html body .nsx-nav
+html body .nsx-q
+html body .nsx-a
+html body .nsx-a.nsx-ok
+html body .nsx-a.nsx-bad
+html body .nsx-fb
+html body .nsx-score
+html body.dark .noor-command-center .eyebrow, html body.dark .feature-link
+html body.dark .noor-knowledge-seal, html body.dark .noor-knowledge-seal *
+html body.dark .noor-inspiration-heading span, html body.dark .footer-mark
+html body.dark small, html body.dark .muted, html body.dark .np-credits, html body.dark .np-credits a
+html body.dark .oc-tag, html body.dark .oc-grade
+html body .oc-tag, html body .oc-grade
+html body #occasions .oc-sub, html body #occasions .oc-note, html body #occasions .oc-src, html body #occasions .oc-dates span
+html body.dark section.noor-command-center
+html body.dark .noor-command-center .noor-command-head, html body.dark .noor-command-center .noor-command-head *
+html body #npComfort
+html body.dark .noor-help-dock .noor-ask-fab span
+html body #npComfort .np-c-fab, html body #npComfort button.np-c-fab
+#noorAyahBar
+#noorAyahBar[hidden]
+#noorAyahBar .ab-t
+#noorAyahBar button
+html body .nsx-dot
+html body .nsx-dots
+html body .nv-face
+html body .na-ic svg
+html body .na-ic
+html body #npComfort
+html body.dark .noor-ask-head b
+html body.dark .noor-ask-head small
+body #games .na-arena .na-card small, body #games .na-arena .na-card span, body #games .na-arena .na-hud small, body #games .na-arena .na-meta, body #games .na-arena .na-meta *, body #games .na-arena .na-foot, body #games .na-arena .na-q small
+body #games .na-arena .eyebrow
+body #games .na-arena .na-head p
+html body .hg-wrap
+html body .hg-lead
+html body .hg-tools
+html body .hg-chips
+html body .hg-chip
+html body .hg-h
+html body .hg-grid
+html body .hg-card
+html body .hg-card summary
+html body .hg-card summary::-webkit-details-marker
+html body .hg-card summary b
+html body .hg-card summary span
+html body .hg-card[open] summary
+html body .hg-card p
+html body.dark .hg-card, html body.dark .hg-chip
+html body.dark .hg-card summary b, html body.dark .hg-h
+html body .hg-grid
+html body .hg-wrap [hidden]
+html body .pm-bar
+html body .pm-bar button
+html body .pm-scroll
+html body .pm-table
+html body .pm-table th, html body .pm-table td
+html body .pm-table thead th
+html body .pm-note, html body .pm-cal
+html body.dark .pm-bar button
+html body .dynasty-card
+html body .dynasty-card .dynasty-number
+html body #pmCard, html body #np6Month, html body .pm-scroll
+html body .pm-table
+html body .pm-table th, html body .pm-table td
+html body .pm-bar button
+html body .pm-table
+html body .pm-table th, html body .pm-table td
+.nq
+.nq[hidden]
+.nq-panel
+.nq-bar
+.nq-bar input
+.nq-bar input::placeholder
+.nq-x
+.nq-hint
+.nq-list
+.nq-list li
+.nq-list a
+.nq-empty
+.nq-foot
+.nq-foot kbd
+.nq
+.nq-panel
+.nq-list
+.nq-panel
+.nq-bar
+.nq-bar input
+.nq-hint
+.nq-list a
+.nq-foot
+.nq-foot kbd
+.nq-bar input[type="search"]::-webkit-search-cancel-button, .nq-bar input[type="search"]::-webkit-search-decoration
+.content-card
+.content-card h3
+.evidence
+header.topbar.nr-compact
+#noorInstall
+#noorInstall.show
+#noorInstall .ni-icon
+#noorInstall .ni-body
+#noorInstall .ni-title
+#noorInstall .ni-sub
+#noorInstall .ni-cta
+#noorInstall .ni-close
+.page-quick-actions
+header .icon-btn svg, header .menu-btn svg, header .search-action svg
+.noor-top-nav::-webkit-scrollbar
+#noorTopNav > a svg, #noorTopNav > button svg
+.noor-load-more
+.noor-net-banner
+.noor-update-banner
+.noor-update-banner > span
+.noor-update-banner > button
+.noor-update-banner > button.noor-update-x
+#noorTopNav #noorMoreBtn668[aria-expanded="true"]
+.noor-more-panel[data-open="1"]
+img.noor-img-fail
+.short .overlay
+.short .overlay h2
+.short .hint
+.topbar .icon-btn svg, .top-actions button svg
+.sm
+.noor-install-home
+.noor-install-home .nih-ic
+.noor-install-home .nih-tx
+.noor-install-home .nih-tx b
+.noor-install-home .nih-tx small
+.noor-install-home .nih-go
+.noor-install-home .nih-x
+.noor-install-home .nih-steps
+.noor-install-home .nih-tx b
+.noor-install-home .nih-tx small
+.noor-install-home .nih-x
+.noor-install-home .nih-go
+#muteBtn
+#muteBtn svg
+#muteBtn, #muteBtn *
+#muteBtn
+#muteBtn svg
+.scard .num
+#juzL, #juzL *
+.psettings h4, .psettings .ps-title
+.psettings > span, .psettings > div > span, .psettings label, .psettings > p, .psettings small
+body #noorInstall
+body #noorInstall .ni-icon
+body #noorInstall .ni-body
+body #noorInstall .ni-title
+body #noorInstall .ni-sub
+body #noorInstall .ni-cta
+body #noorInstall .ni-close
+body #noorInstall
+body #noorInstallHome
+body #noorUpdateBanner
+body #noorEmailAuth
+.nea-tabs
+.nea-tab
+.nea-switch
+.nea-sw
+#noorEmailAuth label
+.nea-field
+.nea-submit
+.nea-msg
+body #noorEmailAuth .nea-submit
+body #noorEmailAuth .nea-tab
+body #noorEmailAuth .nea-sw
+body #noorUpdateBanner
+body #community .login-visual > .login-visual-foot
+body .qtop nav
+body .qtop nav a
+body #lessonReader p, body #lessonReader li
+body #lessonReader h2, body #lessonReader h3
+body #lessonReader p, body #lessonReader li
+body .noor-prayer-card[hidden]
+body #noorInstallCard
+body #noorInstallCard .nic-ic
+body #noorInstallCard .nic-tx
+body #noorInstallCard .nic-tx b
+body #noorInstallCard .nic-tx small
+body #noorInstallCard .nic-go
+body #noorInstallCard .nic-x
+body #noorInstallCard .nic-hint
+body #noorInstallCard
+body #noorWvBar
+body #noorWvBar .wv-tx
+body #noorWvBar .wv-tx b
+body #noorWvBar .wv-tx small
+body #noorWvBar .wv-copy
+body #noorIosTip
+body #noorIosTip .it-card
+body #noorIosTip .it-ic
+body #noorIosTip .it-t
+body #noorIosTip .it-s
+body #noorIosTip .it-steps
+body #noorIosTip .it-steps li
+body #noorIosTip .it-steps li span
+body #noorIosTip .it-steps li i
+body #noorIosTip .it-ok
+body #noorIosTip .it-arrow
+body #noorIosTip .it-arrow
+body #noorIosTip
+.np-quote
+html[data-theme="dark"] #noorToolsSheet .nt-panel
+html[data-theme="dark"] #noorToolsSheet .nt-title
+html[data-theme="dark"] #noorToolsSheet .nt-grid button
+#noorTopBtn.show
+html[data-theme="dark"] #noorTopBtn, html[data-theme="night"] #noorTopBtn
+#ai-assistant .ai-chat-top small
+#ai-assistant .ai-chat-top .mini-btn
+.ai-bubble.ai-md
+.ai-md h3, .ai-md h4
+.ai-md p
+.ai-md ul, .ai-md ol
+.ai-md li
+.ai-md strong
+.ai-md .ai-aya
+.ai-md .ai-hadith
+.ai-md blockquote
+.ai-md .ai-ref
+.ai-md pre
+.ai-md code
+body > main ul
+body > main ul li
+body > main ul li a
+body.dark .account-top-btn, body.dark .account-top-btn *, body.dark .icon-btn, body.dark .icon-btn *, body.dark .search-action, body.dark .search-action *, body.dark .menu-btn, body.dark .menu-btn *
+body.dark .account-top-btn, body.dark .icon-btn, body.dark .search-action, body.dark .menu-btn
+body.dark .section-heading, body.dark .section-heading small, body.dark .section-heading span
+body.dark .eyebrow
+body.dark .feature-icon, body.dark .feature-icon *
+.hero-art.hero-photo-scene::after
+body.dark .noor-hero-cap
+body.dark .feature-icon
+#surahList .surah-item
+#surahList .surah-item b
+#surahList .surah-item small
+#surahList .surah-num
+#surahList .surah-item b
+#surahList .surah-item small
