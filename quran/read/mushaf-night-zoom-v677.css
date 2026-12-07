@@ -1,0 +1,15 @@
+/* v677 — وضع ليلي حقيقي لصفحة المصحف + تكبير الخط */
+html.mf2[data-theme="night"] #frame{background:#0e1512!important;border-color:#2a3a31!important}
+html.mf2[data-theme="night"] .mpage,html.mf2[data-theme="night"] #pageBody.mp-body{background:transparent!important}
+html.mf2[data-theme="night"] .mline{color:#e7e1cf!important}
+html.mf2[data-theme="night"] .mline-basmala{color:#e7e1cf!important}
+html.mf2[data-theme="night"] .mline-head span{background:linear-gradient(180deg,#1a2a22,#131e18)!important;border-color:#8a6b34!important;color:#e3c88a!important}
+html.mf2[data-theme="night"] .mline .aynum{color:#d9b871!important;border-color:#8a6b34!important}
+html.mf2[data-theme="night"] .mpage{background:transparent!important}
+html.mf2[data-theme="night"] #frame *{border-color:#2a3a31}
+/* تكبير الخط: تكبير الصفحة كلها مع تمرير */
+#pageBody.mp-body{overflow:auto!important;-webkit-overflow-scrolling:touch}
+#pageBody.mp-body .mpage{transform-origin:top center;transition:transform .18s ease}
+html.mf2.zoom-on #pageBody.mp-body{overflow:auto!important}
+.mzoom-hint{position:fixed;left:50%;transform:translateX(-50%);bottom:86px;background:rgba(16,27,22,.92);color:#f3e9cf;border:1px solid #8a6b34;border-radius:14px;padding:6px 14px;font:700 13px/1 Tajawal,Cairo,sans-serif;z-index:9999;opacity:0;transition:opacity .2s;pointer-events:none}
+.mzoom-hint.on{opacity:1}
