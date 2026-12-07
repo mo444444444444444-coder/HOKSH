@@ -169,13 +169,14 @@ public class MainActivity extends Activity {
     }
 
     /**
-     * يفتح الصفحة من الشبكة دايماً وقت وجود إنترنت (مش من كاش قديم)،
+     * وقت وجود إنترنت: يفتح من الكاش فوراً (LOAD_DEFAULT) والويب فيو يحدّث في الخلفية،
+     * فالصفحة بتظهر بسرعة بدل ما تستنى الشبكة كل مرة.
      * ولو مفيش إنترنت يفتح من الكاش المحفوظ عشان التطبيق يفضل شغال أوفلاين.
      */
     private void loadFresh(String url) {
         try {
             if (isOnline()) {
-                web.getSettings().setCacheMode(WebSettings.LOAD_NO_CACHE);
+                web.getSettings().setCacheMode(WebSettings.LOAD_DEFAULT);
             } else {
                 web.getSettings().setCacheMode(WebSettings.LOAD_CACHE_ELSE_NETWORK);
             }
