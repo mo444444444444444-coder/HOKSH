@@ -26,6 +26,14 @@
     document.body.appendChild(b);
     setTimeout(function(){ if(b.parentNode) b.remove(); },12000);
   }
-  function boot(){ setTimeout(chip,1500); }
+  function boot(){
+    var n=0;
+    var iv=setInterval(function(){
+      n++;
+      if(!(window.NOOR_READER&&window.NOOR_READER.page)){ if(n>12) clearInterval(iv); return; }
+      if(cur()>0){ clearInterval(iv); chip(); }
+      else if(n>12){ clearInterval(iv); }
+    },700);
+  }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',boot); else boot();
 })();
