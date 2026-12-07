@@ -92,6 +92,20 @@
     + 'box-shadow:0 8px 20px rgba(8,30,22,.28);line-height:1}'
     + '.nk-fab span{font-size:14px}'
     + '@media(max-width:430px){.nk-fab{padding:9px 12px;font-size:12.5px}}'
+    + '.nk-pinfo{display:flex;align-items:center;justify-content:space-between;gap:10px;'
+    + 'max-width:760px;margin:6px auto 0;padding:0 14px;font-size:12px;line-height:1.5;color:#6b8a7a;'
+    + 'direction:rtl;font-family:inherit}'
+    + '.nk-pinfo:empty{display:none}'
+    + 'html.mf2 .nk-pinfo{max-width:100%;margin-top:2px}'
+    + 'html[data-theme="night"] .nk-pinfo{color:#9fb8ac}'
+    + '.nk-pi-s{font-weight:700;opacity:.95;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}'
+    + '.nk-pi-b{display:inline-flex;align-items:center;gap:8px;flex:0 0 auto}'
+    + '.nk-pi-p{opacity:.75}'
+    + '.nk-pi-sj{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;'
+    + 'border:1px solid rgba(200,156,85,.6);color:#8a6a1f;font-weight:800;font-size:11.5px;background:rgba(212,175,55,.14)}'
+    + 'html[data-theme="night"] .nk-pinfo{color:#9fb8ac}'
+    + 'html[data-theme="night"] .nk-pi-sj{color:#f2d98a;background:rgba(212,175,55,.18)}'
+    + 'html.mf2 .page-frame{max-width:100%!important}'
     + '@media(min-width:700px){.nk-panel{left:auto;right:50%;transform:translate(50%,102%);width:430px;border-radius:20px;bottom:18px}'
     + '.nk-panel.on{transform:translate(50%,0)}}';
 
@@ -267,6 +281,79 @@
     panel.classList.remove('on');
   }
 
+  /* ---- معلومات الصفحة: أسماء السور اللي في الصفحة + موضع السجدة ---- */
+  var sajdaMap = null, infoEl = null, lastKey = '';
+
+  function ensureInfo() {
+    if (infoEl && document.body.contains(infoEl)) return infoEl;
+    var mf = document.getElementById('mfBar');
+    if (mf) {
+      infoEl = document.createElement('span');
+      infoEl.id = 'nkPageInfo';
+      infoEl.className = 'nk-pi-sj';
+      infoEl.style.display = 'none';
+      infoEl.textContent = '\u06E9 سجدة';
+      infoEl.title = 'موضع سجدة تلاوة';
+      mf.appendChild(infoEl);
+      return infoEl;
+    }
+    var bar = document.querySelector('.mushaf-bar') || document.getElementById('frame');
+    if (!bar || !bar.parentNode) return null;
+    infoEl = document.createElement('div');
+    infoEl.id = 'nkPageInfo';
+    infoEl.className = 'nk-pinfo';
+    bar.parentNode.insertBefore(infoEl, bar.nextSibling);
+    return infoEl;
+  }
+
+  function updateInfo() {
+    var el = ensureInfo();
+    if (!el) return;
+    var pg = curPage();
+    var sj0 = sajdaMap && sajdaMap[String(pg)];
+    if (el.parentNode && el.parentNode.id === 'mfBar') {
+      var k0 = pg + '|' + (sj0 || '');
+      if (k0 === lastKey) return;
+      lastKey = k0;
+      el.style.display = sj0 ? '' : 'none';
+      return;
+    }
+    var names = [], i;
+    var heads = document.querySelectorAll('#pageBody .surah-head .sn');
+    for (i = 0; i < heads.length; i++) {
+      var t = (heads[i].textContent || '').trim();
+      if (t && names.indexOf(t) === -1) names.push(t);
+    }
+    if (!names.length) {
+      var si = document.getElementById('surahInfo');
+      var t2 = si ? (si.textContent || '').split('الجزء')[0].trim() : '';
+      if (t2) names.push(t2);
+    }
+    var key = pg + '|' + names.join(',');
+    if (key === lastKey) return;
+    lastKey = key;
+    var html = '<span class="nk-pi-s">' + names.join(' · ') + '</span><span class="nk-pi-b">';
+    var sj = sajdaMap && sajdaMap[String(pg)];
+    if (sj) html += '<span class="nk-pi-sj" title="موضع سجدة تلاوة">\u06E9 سجدة</span>';
+    html += '<span class="nk-pi-p">صفحة ' + ar(pg) + '</span></span>';
+    el.innerHTML = html;
+  }
+
+  function loadSajda() {
+    fetch('../data/sajda.json', { cache: 'force-cache' }).then(function (r) { return r.json(); })
+      .then(function (m) { sajdaMap = m || {}; lastKey = ''; updateInfo(); })
+      .catch(function () { sajdaMap = {}; });
+  }
+
+  function watchPage() {
+    var pb = document.getElementById('pageBody');
+    if (!pb) return false;
+    try {
+      new MutationObserver(function () { setTimeout(updateInfo, 30); }).observe(pb, { childList: true });
+    } catch (e) { return false; }
+    return true;
+  }
+
   function mount() {
     if (document.getElementById('nkPanel')) return;
     build();
@@ -285,6 +372,7 @@
   else mount();
   if (/#khatma\b/.test(location.hash)) setTimeout(open, 600);
   setTimeout(mount, 400);
+  setTimeout(function () { loadSajda(); if (!watchPage()) setTimeout(watchPage, 800); }, 700);
   setTimeout(mount, 1500);
   setTimeout(mount, 3500);
   try { window.NOOR_KHATMA = { open: open, close: close, plan: read }; } catch (e) {}
