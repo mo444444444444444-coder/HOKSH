@@ -482,7 +482,52 @@ b.addEventListener('click',function(){var m=document.getElementById('menuBtn');i
 var d=document.getElementById('drawer');if(d)d.classList.add('open');});
 n.appendChild(b);}
 document.addEventListener('DOMContentLoaded',add);setTimeout(add,900);setTimeout(add,2500);})();
-</script></body></html>
+</script>
+<script id="noorNavPreview668">
+/* معاينة v668: شريط الموبايل = القرآن، المكتبة، السيرة + «المزيد» (لوحة ثابتة الموضع حتى لا يقصّها شريط التمرير) */
+(function(){
+  var tries=0;
+  function build(){
+    var strip=document.getElementById('noorTopNav');
+    if(!strip){ if(tries++<80) return setTimeout(build,200); return; }
+    if(strip.dataset.p668) return; strip.dataset.p668='1';
+    var dn=document.querySelector('.desktop-nav');
+    function src(go){ return dn?dn.querySelector('[data-go="'+go+'"]'):null; }
+    function srcLink(txt){ if(!dn) return null; var a=dn.querySelectorAll('a'); for(var i=0;i<a.length;i++){ if(a[i].textContent.trim()===txt) return a[i]; } return null; }
+    strip.innerHTML='';
+    [['quran','القرآن'],['library','المكتبة'],['seerah','السيرة']].forEach(function(p){
+      var b=document.createElement('button'); b.type='button'; b.textContent=p[1];
+      b.addEventListener('click',function(){ var t=src(p[0]); if(t) t.click(); });
+      strip.appendChild(b);
+    });
+    var mb=document.createElement('button'); mb.type='button'; mb.className='noor-more-btn';
+    mb.setAttribute('aria-haspopup','true'); mb.setAttribute('aria-expanded','false');
+    mb.innerHTML='المزيد <span aria-hidden="true">▾</span>';
+    var panel=document.createElement('div'); panel.className='noor-more-panel'; panel.setAttribute('role','menu'); panel.dataset.open='0';
+    function addBtn(go,label){ var b=document.createElement('button'); b.type='button'; b.setAttribute('role','menuitem'); b.textContent=label;
+      b.addEventListener('click',function(){ hide(); var t=src(go); if(t) t.click(); }); panel.appendChild(b); }
+    function addLink(href,label){ var a=document.createElement('a'); a.href=href; a.setAttribute('role','menuitem'); a.textContent=label;
+      a.addEventListener('click',function(){ hide(); }); panel.appendChild(a); }
+    var s1=srcLink('شورتس'), a1=srcLink('مواقيت الأذان');
+    addLink(s1?s1.getAttribute('href'):'./shorts/','شورتس');
+    addLink(a1?a1.getAttribute('href'):'./adhan/','مواقيت الأذان');
+    var sep=document.createElement('div'); sep.className='nmp-sep'; panel.appendChild(sep);
+    addBtn('ai-assistant','المساعد الذكي'); addBtn('prophets','الأنبياء'); addBtn('history','التاريخ');
+    addBtn('occasions','المناسبات'); addBtn('ramadan','رمضان'); addBtn('games','الألعاب'); addBtn('community','اسأل الشيخ');
+    document.body.appendChild(panel);
+    function place(){ var r=mb.getBoundingClientRect(); panel.style.top=(r.bottom+8)+'px';
+      var w=panel.offsetWidth||220; var left=Math.min(Math.max(8, r.left), window.innerWidth-w-8); panel.style.left=left+'px'; panel.style.right='auto'; }
+    function show(){ place(); panel.dataset.open='1'; mb.setAttribute('aria-expanded','true'); }
+    function hide(){ panel.dataset.open='0'; mb.setAttribute('aria-expanded','false'); }
+    mb.addEventListener('click',function(e){ e.stopPropagation(); if(panel.dataset.open==='1') hide(); else show(); });
+    document.addEventListener('pointerdown',function(e){ if(!panel.contains(e.target)&&e.target!==mb&&!mb.contains(e.target)) hide(); },true);
+    window.addEventListener('resize',function(){ if(panel.dataset.open==='1') place(); });
+    strip.appendChild(mb);
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',build); else build();
+})();
+</script>
+</body></html>
     
 
 
