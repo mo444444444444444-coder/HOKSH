@@ -13,6 +13,7 @@
   if(lbl) lbl.textContent='سطور: '+String(cur).replace(/[0-9]/g,function(c){return '\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669'[+c]});
   var i=LADDER.indexOf(cur);
   var out=document.getElementById('mzOut'), inn=document.getElementById('mzIn');
+  document.documentElement.classList.toggle('mz-zoom', cur!==15);
   if(out) out.disabled=(i>=LADDER.length-1);
   if(inn) inn.disabled=(i<=0);
  }

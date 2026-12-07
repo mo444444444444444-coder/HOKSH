@@ -27,3 +27,5 @@ html[data-theme="night"] .mzbox{background:rgba(20,32,26,.96)}
 .mzbox button:disabled{opacity:.38;cursor:default}
 .mzbox button:active{background:rgba(200,156,85,.25)}
 .mzlbl{color:#e3c88a;font:700 11px/1 Tajawal,Cairo,sans-serif;padding:0 3px;white-space:nowrap}
+/* مساحة أسفل الصفحة عند التكبير/التصغير حتى لا تغطي الأزرار العائمة آخر سطر */
+html.mz-zoom #pageBody.mp-body{padding-bottom:54px!important}
