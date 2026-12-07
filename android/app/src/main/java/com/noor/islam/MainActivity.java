@@ -6,7 +6,10 @@ import android.app.Activity;
 import android.app.DownloadManager;
 import android.content.Context;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
+import android.net.ConnectivityManager;
+import android.net.NetworkInfo;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
@@ -130,6 +133,10 @@ public class MainActivity extends Activity {
 
         enableServiceWorker();
 
+        // v1.1: أول تشغيل بعد أي تحديث للتطبيق يمسح كاش الـWebView القديم مرة واحدة،
+        // وبعد كده التطبيق بيجيب الصفحة من الشبكة كل مرة (مش من كاش قديم).
+        clearOldWebCacheOnce();
+
         setContentView(web);
         hideSystemUi();
 
@@ -143,10 +150,56 @@ public class MainActivity extends Activity {
         if (state != null) {
             web.restoreState(state);
         } else if (getIntent() != null && getIntent().getBooleanExtra("openAdhan", false)) {
-            web.loadUrl(START_URL + "adhan/");
+            loadFresh(START_URL + "adhan/");
         } else {
-            web.loadUrl(START_URL);
+            loadFresh(START_URL);
         }
+    }
+
+    /** متصل بالإنترنت؟ */
+    private boolean isOnline() {
+        try {
+            ConnectivityManager cm = (ConnectivityManager) getSystemService(Context.CONNECTIVITY_SERVICE);
+            if (cm == null) return true;
+            NetworkInfo ni = cm.getActiveNetworkInfo();
+            return ni != null && ni.isConnected();
+        } catch (Throwable t) {
+            return true;
+        }
+    }
+
+    /**
+     * يفتح الصفحة من الشبكة دايماً وقت وجود إنترنت (مش من كاش قديم)،
+     * ولو مفيش إنترنت يفتح من الكاش المحفوظ عشان التطبيق يفضل شغال أوفلاين.
+     */
+    private void loadFresh(String url) {
+        try {
+            if (isOnline()) {
+                web.getSettings().setCacheMode(WebSettings.LOAD_NO_CACHE);
+            } else {
+                web.getSettings().setCacheMode(WebSettings.LOAD_CACHE_ELSE_NETWORK);
+            }
+        } catch (Throwable t) {
+            // لو حصل أي خطأ نرجع للسلوك الافتراضي
+            try { web.getSettings().setCacheMode(WebSettings.LOAD_DEFAULT); } catch (Throwable ignored) {}
+        }
+        web.loadUrl(url);
+    }
+
+    /** يمسح كاش الـWebView مرة واحدة بس بعد كل تحديث للتطبيق. */
+    private void clearOldWebCacheOnce() {
+        try {
+            int code = 1;
+            try {
+                code = getPackageManager().getPackageInfo(getPackageName(), 0).versionCode;
+            } catch (Throwable ignored) {}
+            SharedPreferences sp = getSharedPreferences("noor_app", MODE_PRIVATE);
+            if (sp.getInt("cacheClearedFor", 0) < code) {
+                web.clearCache(true);
+                web.clearHistory();
+                sp.edit().putInt("cacheClearedFor", code).apply();
+            }
+        } catch (Throwable ignored) {}
     }
 
     /** يقرأ إعدادات المدينة والمذهب التي اختارها المستخدم في صفحة الأذان. */
