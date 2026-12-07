@@ -88,8 +88,10 @@ function paint(p,d,glyph){
    var box=document.createElement('div');box.className='msurah';
    var m=M[r.surah-1]||{};
    var nm=document.createElement('span');nm.className='msn';
-   nm.textContent=(m.name||'')+'\u00A0\u00B7\u00A0'+arNum(r.surah);
+   nm.textContent=(m.name||'');
    box.appendChild(nm);
+   var nb=document.createElement('span');nb.className='msnum';nb.textContent=arNum(r.surah);
+   box.appendChild(nb);
    if(r.basmala&&bs){var bb=document.createElement('span');bb.className='mbas';bb.textContent=bs;box.appendChild(bb)}
    row.appendChild(box);mp.appendChild(row);
    cur={s:r.surah,a:1};return;
@@ -110,6 +112,10 @@ function paint(p,d,glyph){
  });
  f.innerHTML='';f.className='qpage mp-body';f.appendChild(mp);
  fitGrid(mp,curGrid);
+ /* تمرير قياس تاني بعد ما خط الصفحة يتطبق فعلاً على العناصر */
+ var again=function(){try{fitGrid(mp,curGrid)}catch(e){}};
+ if(window.requestAnimationFrame)requestAnimationFrame(again);
+ setTimeout(again,160);
  prefetch(p+1);prefetch(p-1);
 }
 
