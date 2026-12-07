@@ -46,6 +46,16 @@ function ensureFace(p){
 }
 function prefetch(p){if(p<1||p>604)return;try{ensureFace(p)}catch(e){}}
 
+/* يضمن إن خط الصفحة اتطبق فعلاً قبل الرسم، ويعيد المحاولة بعد document.fonts.ready */
+function readyFace(p,tries){
+ return ensureFace(p).then(function(ok){
+  try{if(ok&&document.fonts&&document.fonts.check&&!document.fonts.check('16px "QCF'+p+'"'))ok=false}catch(e){}
+  if(ok||tries<=0)return ok;
+  var w=(document.fonts&&document.fonts.ready)?document.fonts.ready:Promise.resolve();
+  return w.then(function(){return readyFace(p,tries-1)});
+ });
+}
+
 /* ---------- الهيكل ---------- */
 function skeleton(){
  var f=frame();if(!f)return;
@@ -60,7 +70,7 @@ function render(p){
  var f=frame();if(!f)return;
  curPage=p;
  var t=setTimeout(function(){paint(p,null,false)},6000);
- Promise.all([loadData(),ensureFace(p)]).then(function(r){
+ Promise.all([loadData(),readyFace(p,2)]).then(function(r){
   clearTimeout(t);
   var ok=!!r[1];
   try{if(ok&&document.fonts&&document.fonts.check&&!document.fonts.check('16px "QCF'+p+'"'))ok=false}catch(e){ok=false}
