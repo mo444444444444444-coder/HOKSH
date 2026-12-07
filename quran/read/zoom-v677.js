@@ -8,11 +8,9 @@
  function target(){ return document.querySelector('#pageBody .mpage'); }
  function apply(){
   var r=factor(), t=target(); if(!t) return;
-  t.style.zoom=''; t.style.transform='';
-  if(Math.abs(r-1)<0.02){ t.style.width=''; document.documentElement.classList.remove('zoom-on'); if(window.NOOR_MUSHAF_FIT) window.NOOR_MUSHAF_FIT(t); return; }
-  t.style.width=(r*100).toFixed(1)+'%';
-  document.documentElement.classList.add('zoom-on');
-  if(window.NOOR_MUSHAF_FIT) window.NOOR_MUSHAF_FIT(t);
+  /* التكبير على صفحة المصحف مؤجل لنسخة قادمة: لا نغيّر مقاس الصفحة حتى لا يُقص أي نص */
+  t.style.zoom=''; t.style.transform=''; t.style.width='';
+  document.documentElement.classList.remove('zoom-on');
   document.documentElement.classList.add('zoom-on');
  }
  function toast(msg){
