@@ -1,8 +1,9 @@
-const CACHE_NAME='noor-islam-v666';
+const CACHE_NAME='noor-islam-v667';
 const API_CACHE='noor-islam-api-v171';
 const CORE=["./index.html",
 "./offline.html",
 "./manasik/index.html",
+"./aalam/index.html",
 "./mustalah/index.html",
 "./sitemap/index.html",
 "./manifest.webmanifest",
