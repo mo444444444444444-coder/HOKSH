@@ -112,6 +112,18 @@
     + 'html[data-theme="night"] .nk-mfinfo{color:#9fb8ac}'
     + '.nk-mfinfo .nk-pi-x{font-weight:700;max-width:38vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}'
     + "#mfBar .mf-s,.nk-pi-s,.nk-mfinfo{font-family:'Amiri Quran',serif}"
+    + '.qpage{font-family:\'Amiri Quran\',serif!important}'
+    + '.mtext{width:100%;text-align:justify;text-align-last:center;font-size:var(--mfs,20px);line-height:2.02}'
+    + 'html.mf2 .mpage-txt,.mpage-txt{justify-content:flex-start!important;align-content:flex-start!important}'
+    + '.mtext{margin-top:4px}'
+    + '.mtext .aynum{min-width:calc(var(--mfs,20px) * .82)!important;height:calc(var(--mfs,20px) * .82)!important;font-size:calc(var(--mfs,20px) * .44)!important;margin:0 5px!important}'
+    + '#pageBody.mp-body .mtext .aya,.mtext .aya{display:inline!important;font-family:\'Amiri Quran\',serif!important;padding:0!important;background:none!important;border:0!important;border-radius:0!important}'
+    + '.mtext .mline-head{display:flex;justify-content:center;margin:2px 0 6px}'
+    + '.mtext .mline-head span{font-family:\'Amiri Quran\',serif!important}'
+    + '.mtext .mline-basmala{font-family:\'Amiri Quran\',serif!important;text-align:center;margin:0 0 8px}'
+    + '.mtext .aynum{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;margin:0 4px;font-family:\'Tajawal\',sans-serif}'
+    + '@media (max-width:820px),(pointer:coarse){*{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}'
+    + '.scene-float,#noorWelcome .portal-arch-outer,#noorWelcome .portal-star,body #noorIosTip .it-arrow{animation:none!important}}'
     + 'html.mf2 .page-frame{max-width:100%!important}'
     + '@media(min-width:700px){.nk-panel{left:auto;right:50%;transform:translate(50%,102%);width:430px;border-radius:20px;bottom:18px}'
     + '.nk-panel.on{transform:translate(50%,0)}}';

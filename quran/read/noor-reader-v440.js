@@ -199,16 +199,19 @@
       if (a) setTimeout(function(){ markPlay(a); }, 20);
     });
 
-    var sx = 0, sy = 0, swiping = false;
+    var sx = 0, sy = 0, swiping = false, sT = 0;
     frame.addEventListener('touchstart', function(e){
-      if (e.touches.length !== 1) return;
-      sx = e.touches[0].clientX; sy = e.touches[0].clientY; swiping = true;
+      if (e.touches.length !== 1) { swiping = false; return; }
+      sx = e.touches[0].clientX; sy = e.touches[0].clientY; swiping = true; sT = Date.now();
     }, { passive: true });
     frame.addEventListener('touchend', function(e){
       if (!swiping) return; swiping = false;
       var t = e.changedTouches[0];
       var dx = t.clientX - sx, dy = t.clientY - sy;
-      if (Math.abs(dx) < 60 || Math.abs(dy) > 80) return;
+      if (Date.now() - sT > 800) return;
+      if (Math.abs(dx) < 70 || Math.abs(dy) > 60) return;
+      if (window.NOOR_SWIPE_OK && !window.NOOR_SWIPE_OK()) return;
+      if (window.NOOR_SWIPE_DONE) window.NOOR_SWIPE_DONE();
       var btn = document.getElementById(dx < 0 ? 'nextP' : 'prevP');
       if (btn) btn.click();
     }, { passive: true });

@@ -48,7 +48,7 @@ function arNum(n){return String(n).replace(/[0-9]/g,function(c){return '٠١٢٣
 function surahOf(key){return +key.split(':')[0]}
 /* ---------- عرض الصفحة ---------- */
 function render(p){
- page=Math.min(604,Math.max(1,p));loadFont(page);
+ page=Math.min(604,Math.max(1,p));if(!window.NOOR_NO_QCF)loadFont(page);
  var ayas=PAGES[page]||[];
  var surahStart={};ayas.forEach(function(a){if(a.k.split(':')[1]==='1')surahStart[surahOf(a.k)]=1});
  var html='',lastSurah=0;
@@ -61,7 +61,7 @@ function render(p){
   }
   lastSurah=sn;
   var mem=hifz.done.indexOf(sn)>-1||hifzPages.indexOf(page)>-1;
-  html+='<span class="aya'+(mem?' memorized':'')+'" data-k="'+a.k+'" data-g="'+a.g+'">'+a.c+'</span> ';
+  html+='<span class="aya'+(mem?' memorized':'')+'" data-k="'+a.k+'" data-g="'+a.g+'">'+a.t+'</span> ';
  });
  $('#pageBody').innerHTML=html;
  $('#pageBody').style.setProperty('--qfont','QCF'+page);
@@ -253,11 +253,11 @@ Promise.all([
  fetch('../data/pages.json').then(function(r){return r.json()})
 ]).then(function(all){
  META=all[0];PAGES=all[1];
- loadBsml();
+ if(!window.NOOR_NO_QCF)loadBsml();
  var q=new URLSearchParams(location.search);
  var p=+q.get('p')||0;
  if(!p&&q.get('s')){var s=META[+q.get('s')-1];p=s?s.page:1}
  render(p||1);
 });
-window.NOOR_READER={go:go,page:function(){return page},meta:function(){return META}};
+window.NOOR_READER={go:go,page:function(){return page},meta:function(){return META},pages:function(){return PAGES}};
 })();
