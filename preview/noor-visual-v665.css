@@ -99,3 +99,11 @@ header.site,header[class*="site"],.topbar{border-bottom:1px solid rgba(192,154,8
 .hero-cta .btn-gold{box-shadow:0 12px 32px -8px rgba(192,154,83,.55),inset 0 2px 0 rgba(255,255,255,.18)}
 .feature,.category-item,.noor-path-card,.topic-card{box-shadow:0 1px 2px rgba(16,42,34,.05),0 14px 34px -14px rgba(16,42,34,.28)}
 html[data-theme="dark"] .feature,html[data-theme="dark"] .category-item,html[data-theme="dark"] .topic-card{box-shadow:0 1px 2px rgba(0,0,0,.4),0 18px 40px -16px rgba(0,0,0,.7)}
+
+/* ---- التنقل على 360: 4 عناصر + «المزيد» يفتح قائمة الموقع ---- */
+@media(max-width:430px){
+ nav.desktop-nav{overflow:visible;gap:8px}
+ nav.desktop-nav > *{display:none!important}
+ nav.desktop-nav > [data-go="quran"],nav.desktop-nav > [data-go="library"],nav.desktop-nav > [data-go="seerah"],nav.desktop-nav > .noor-more-btn{display:inline-flex!important;align-items:center}
+ nav.desktop-nav > .noor-more-btn{border:1px solid rgba(192,154,83,.45);background:rgba(233,205,138,.12);color:#f4e3bd;border-radius:11px;padding:8px 12px;font-family:inherit;font-size:.85rem;font-weight:700;cursor:pointer}
+}
