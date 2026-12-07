@@ -484,13 +484,14 @@ n.appendChild(b);}
 document.addEventListener('DOMContentLoaded',add);setTimeout(add,900);setTimeout(add,2500);})();
 </script>
 <script id="noorNavPreview668">
-/* معاينة v668: شريط الموبايل = القرآن، المكتبة، السيرة + «المزيد» (لوحة ثابتة الموضع حتى لا يقصّها شريط التمرير) */
+/* معاينة v668: شريط الموبايل = القرآن، المكتبة، السيرة + «المزيد» كقائمة زجاجية داكنة */
 (function(){
+  if(window.__noorNav668) return; window.__noorNav668=1;
   var tries=0;
   function build(){
     var strip=document.getElementById('noorTopNav');
     if(!strip){ if(tries++<80) return setTimeout(build,200); return; }
-    if(strip.dataset.p668) return; strip.dataset.p668='1';
+    if(document.querySelector('.noor-more-panel')) return;
     var dn=document.querySelector('.desktop-nav');
     function src(go){ return dn?dn.querySelector('[data-go="'+go+'"]'):null; }
     function srcLink(txt){ if(!dn) return null; var a=dn.querySelectorAll('a'); for(var i=0;i<a.length;i++){ if(a[i].textContent.trim()===txt) return a[i]; } return null; }
@@ -500,31 +501,48 @@ document.addEventListener('DOMContentLoaded',add);setTimeout(add,900);setTimeout
       b.addEventListener('click',function(){ var t=src(p[0]); if(t) t.click(); });
       strip.appendChild(b);
     });
-    var mb=document.createElement('button'); mb.type='button'; mb.className='noor-more-btn';
+    var mb=document.createElement('button'); mb.type='button'; mb.className='noor-more-btn'; mb.id='noorMoreBtn668';
     mb.setAttribute('aria-haspopup','true'); mb.setAttribute('aria-expanded','false');
-    mb.innerHTML='المزيد <span aria-hidden="true">▾</span>';
+    mb.innerHTML='المزيد <span aria-hidden="true" class="nmb-caret">▾</span>';
+    var ov=document.createElement('div'); ov.className='noor-more-ov'; ov.hidden=true;
     var panel=document.createElement('div'); panel.className='noor-more-panel'; panel.setAttribute('role','menu'); panel.dataset.open='0';
-    function addBtn(go,label){ var b=document.createElement('button'); b.type='button'; b.setAttribute('role','menuitem'); b.textContent=label;
-      b.addEventListener('click',function(){ hide(); var t=src(go); if(t) t.click(); }); panel.appendChild(b); }
-    function addLink(href,label){ var a=document.createElement('a'); a.href=href; a.setAttribute('role','menuitem'); a.textContent=label;
-      a.addEventListener('click',function(){ hide(); }); panel.appendChild(a); }
+    var ITEMS=[['link','./shorts/','🎬','شورتس'],['link','./adhan/','🕌','مواقيت الأذان'],['sep'],
+               ['go','ai-assistant','🤖','المساعد الذكي'],['go','prophets','🌿','الأنبياء'],['go','history','🏛️','التاريخ'],
+               ['go','occasions','🗓️','المناسبات'],['go','ramadan','🌙','رمضان'],['go','games','🎮','الألعاب'],['go','community','💬','اسأل الشيخ']];
     var s1=srcLink('شورتس'), a1=srcLink('مواقيت الأذان');
-    addLink(s1?s1.getAttribute('href'):'./shorts/','شورتس');
-    addLink(a1?a1.getAttribute('href'):'./adhan/','مواقيت الأذان');
-    var sep=document.createElement('div'); sep.className='nmp-sep'; panel.appendChild(sep);
-    addBtn('ai-assistant','المساعد الذكي'); addBtn('prophets','الأنبياء'); addBtn('history','التاريخ');
-    addBtn('occasions','المناسبات'); addBtn('ramadan','رمضان'); addBtn('games','الألعاب'); addBtn('community','اسأل الشيخ');
-    document.body.appendChild(panel);
-    function place(){ var r=mb.getBoundingClientRect(); panel.style.top=(r.bottom+8)+'px';
-      var w=panel.offsetWidth||220; var left=Math.min(Math.max(8, r.left), window.innerWidth-w-8); panel.style.left=left+'px'; panel.style.right='auto'; }
-    function show(){ place(); panel.dataset.open='1'; mb.setAttribute('aria-expanded','true'); }
-    function hide(){ panel.dataset.open='0'; mb.setAttribute('aria-expanded','false'); }
-    mb.addEventListener('click',function(e){ e.stopPropagation(); if(panel.dataset.open==='1') hide(); else show(); });
-    document.addEventListener('pointerdown',function(e){ if(!panel.contains(e.target)&&e.target!==mb&&!mb.contains(e.target)) hide(); },true);
+    ITEMS.forEach(function(it){
+      if(it[0]==='sep'){ var d=document.createElement('div'); d.className='nmp-sep'; panel.appendChild(d); return; }
+      var node, icon=it[2], label=it[3];
+      if(it[0]==='link'){ node=document.createElement('a'); node.href=(label==='شورتس'&&s1?s1.getAttribute('href'):(a1&&label==='مواقيت الأذان'?a1.getAttribute('href'):it[1])); }
+      else { node=document.createElement('button'); node.type='button'; }
+      node.setAttribute('role','menuitem');
+      node.innerHTML='<span class="nmp-ico" aria-hidden="true">'+icon+'</span><span class="nmp-lbl">'+label+'</span>';
+      node.addEventListener('click',function(){ hide(); if(it[0]==='go'){ var t=src(it[1]); if(t) t.click(); } });
+      panel.appendChild(node);
+    });
+    document.body.appendChild(ov); document.body.appendChild(panel);
+    function place(){ var r=mb.getBoundingClientRect(); var w=panel.offsetWidth||250;
+      panel.style.top=(r.bottom+10)+'px';
+      panel.style.left=Math.max(10, Math.min(r.left, window.innerWidth-w-10))+'px'; }
+    function show(){ place(); ov.hidden=false; mb.setAttribute('aria-expanded','true');
+      var done=false; function apply(){ if(done) return; done=true; ov.classList.add('on'); panel.dataset.open='1'; }
+      requestAnimationFrame(function(){ requestAnimationFrame(apply); }); setTimeout(apply,40); }
+    function hide(){ ov.classList.remove('on'); panel.dataset.open='0'; mb.setAttribute('aria-expanded','false'); setTimeout(function(){ ov.hidden=true; },180); }
+    window.__noorNavHide668=hide;
+    document.addEventListener('click',function(e){
+      var t=e.target && e.target.closest ? e.target.closest('#noorMoreBtn668') : null;
+      if(t===mb){ e.preventDefault(); e.stopPropagation(); if(panel.dataset.open==='1') hide(); else show(); return; }
+      if(panel.dataset.open==='1' && !panel.contains(e.target)) hide();
+    },true);
     window.addEventListener('resize',function(){ if(panel.dataset.open==='1') place(); });
     strip.appendChild(mb);
   }
-  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',build); else build();
+  function start(){ build(); if(!document.querySelector('.noor-more-panel')){
+      var mo=new MutationObserver(function(){ if(document.getElementById('noorTopNav') && !document.querySelector('.noor-more-panel')) build(); });
+      mo.observe(document.body,{childList:true,subtree:true});
+      setTimeout(function(){ try{mo.disconnect();}catch(e){} },20000);
+    } }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',start); else start();
 })();
 </script>
 </body></html>
