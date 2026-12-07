@@ -4,7 +4,7 @@
 
   var BASE = './';
   try { var _l = document.querySelector('link[href*="noor-home-css"]'); if (_l) { var _h = _l.getAttribute('href') || ''; BASE = _h.replace(/[^\/]*$/, ''); } } catch (e) {}
-  var APK = BASE + 'app/noor-islam-1.0.8.apk';
+  var APK = BASE + 'app/noor-islam-1.0.9.apk';
   var REL = 'https://github.com/mo444444444444444-coder/HOKSH/releases/latest';
 
   function ua(){ return navigator.userAgent || ''; }
