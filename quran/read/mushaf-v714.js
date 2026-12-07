@@ -1,0 +1,173 @@
+/* v714: شبكة أسطر ثابتة زي المصحف المدني (grid لكل صفحة) + خط QCF لكل صفحة + بسملة بأميري */
+(function(){
+'use strict';
+var DATA=null, loading=null, faces={}, curGrid=15, curPage=1;
+function pad(n){return ('00'+n).slice(-3)}
+function frame(){return document.getElementById('pageBody')}
+function meta(){try{return window.NOOR_READER&&window.NOOR_READER.meta?window.NOOR_READER.meta():[]}catch(e){return []}}
+function oldPages(){try{return window.NOOR_READER&&window.NOOR_READER.pages?window.NOOR_READER.pages():null}catch(e){return null}}
+function arNum(n){return String(n).replace(/[0-9]/g,function(c){return '\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669'[+c]})}
+
+/* ---------- البيانات ---------- */
+function loadData(){
+ if(loading)return loading;
+ loading=fetch('../data/pages-v2.json',{cache:'force-cache'}).then(function(r){return r.json()}).then(function(d){DATA=d;return d}).catch(function(){return null});
+ return loading;
+}
+function basmalaText(){
+ try{
+  var rows=DATA['1'].rows;
+  for(var i=0;i<rows.length;i++){
+   if(rows[i].type!=='text')continue;
+   var ws=[];
+   for(var j=0;j<rows[i].w.length;j++){ws.push(rows[i].w[j][1]);if(rows[i].w[j][2]===1)break}
+   return ws.join(' ');
+  }
+ }catch(e){}
+ return '';
+}
+function startAyah(p){
+ try{
+  var pd=oldPages();var a=pd&&pd[p];if(!a||!a.length)return null;
+  var k=a[0].k;if(!k)return null;var v=k.split(':');
+  return {s:+v[0],a:+v[1]};
+ }catch(e){return null}
+}
+
+/* ---------- الخطوط ---------- */
+function ensureFace(p){
+ var n='QCF'+p;if(faces[n])return faces[n];
+ var f=null;
+ try{f=new FontFace(n,'url("../fonts/QCF_P'+pad(p)+'.woff2")',{display:'block'})}catch(e){f=null}
+ if(!f||!document.fonts){faces[n]=Promise.resolve(false);return faces[n]}
+ try{document.fonts.add(f)}catch(e){}
+ faces[n]=f.load().then(function(ff){try{document.fonts.add(ff)}catch(e){};return true}).catch(function(){return false});
+ return faces[n];
+}
+function prefetch(p){if(p<1||p>604)return;try{ensureFace(p)}catch(e){}}
+
+/* ---------- الهيكل ---------- */
+function skeleton(){
+ var f=frame();if(!f)return;
+ var h='<div class="mpage mp-grid mp-skel" style="--grid:'+curGrid+'">';
+ for(var i=0;i<curGrid;i++)h+='<div class="mline"><div class="skl"></div></div>';
+ f.innerHTML=h+'</div>';
+ f.dataset.mushaf='1';
+}
+
+/* ---------- الرسم ---------- */
+function render(p){
+ var f=frame();if(!f)return;
+ curPage=p;
+ var t=setTimeout(function(){paint(p,null,false)},6000);
+ Promise.all([loadData(),ensureFace(p)]).then(function(r){
+  clearTimeout(t);
+  var ok=!!r[1];
+  try{if(ok&&document.fonts&&document.fonts.check&&!document.fonts.check('16px "QCF'+p+'"'))ok=false}catch(e){ok=false}
+  paint(p,r[0],ok);
+ }).catch(function(){clearTimeout(t);paint(p,null,false)});
+}
+
+function paint(p,d,glyph){
+ var f=frame();if(!f)return;
+ if(window.NOOR_READER&&window.NOOR_READER.page&&window.NOOR_READER.page()!==p)return;
+ var page=d&&d[String(p)];
+ if(!page){return}
+ var M=meta(),bs=basmalaText();
+ var st=startAyah(p),cur={s:st?st.s:1,a:st?st.a:1};
+ curGrid=page.grid||15;
+ var mp=document.createElement('div');
+ mp.className='mpage mp-grid'+(glyph?'':' mp-txt');
+ mp.style.setProperty('--grid',curGrid);
+ mp.style.setProperty('--qfam',glyph?('QCF'+p):"'Amiri Quran',serif");
+ page.rows.forEach(function(r){
+  var row=document.createElement('div');row.className='mline';
+  if(r.type==='empty'){row.className+=' mline-empty';mp.appendChild(row);return}
+  if(r.type==='surah'){
+   row.className+=' mline-surah';
+   var box=document.createElement('div');box.className='msurah';
+   var m=M[r.surah-1]||{};
+   var nm=document.createElement('span');nm.className='msn';
+   nm.textContent=(m.name||'')+'\u00A0\u00B7\u00A0'+arNum(r.surah);
+   box.appendChild(nm);
+   if(r.basmala&&bs){var bb=document.createElement('span');bb.className='mbas';bb.textContent=bs;box.appendChild(bb)}
+   row.appendChild(box);mp.appendChild(row);
+   cur={s:r.surah,a:1};return;
+  }
+  if(r.type==='basmala'){
+   row.className+=' mline-bas';
+   var bi=document.createElement('div');bi.className='mline-in';bi.textContent=bs;
+   row.appendChild(bi);mp.appendChild(row);return;
+  }
+  var inner=document.createElement('div');inner.className='mline-in';
+  r.w.forEach(function(w){
+   var sp=document.createElement('span');sp.className='mw';
+   if(glyph){sp.innerHTML=w[0]}else{sp.textContent=w[1]}
+   inner.appendChild(sp);
+   if(w[2]===1){var b=document.createElement('span');b.className='aynum';b.textContent=arNum(cur.a);inner.appendChild(b);cur.a++}
+  });
+  row.appendChild(inner);mp.appendChild(row);
+ });
+ f.innerHTML='';f.className='qpage mp-body';f.appendChild(mp);
+ fitGrid(mp,curGrid);
+ prefetch(p+1);prefetch(p-1);
+}
+
+function fitGrid(mp,grid){
+ try{
+  /* ارتفاع الصفحة: نحسبه من الشاشة لأن #pageBody ارتفاعه تلقائي */
+  var rc=mp.getBoundingClientRect();
+  var avail=window.innerHeight-rc.top-42;
+  if(!avail||avail<320)avail=window.innerHeight-150;
+  mp.style.setProperty('height',avail+'px','important');
+  mp.style.setProperty('min-height',avail+'px','important');
+  var wAvail=(mp.clientWidth||0)-4;
+  if(!(wAvail>200)){wAvail=window.innerWidth-24;mp.style.setProperty('width',wAvail+'px','important')}
+  mp.style.setProperty('max-width','none','important');
+  var cs=getComputedStyle(mp);
+  var padB=parseFloat(cs.paddingBottom)||0;
+  var W=wAvail-4;
+  var H=(mp.clientHeight||600)-padB;
+  mp.style.setProperty('--mfs','20px');
+  var max=0;
+  mp.querySelectorAll('.mline-in').forEach(function(el){var w=el.scrollWidth;if(w>max)max=w});
+  if(max<10)return;
+  var fs=20*(W/max)*0.995;
+  var rowH=H/grid;
+  fs=Math.min(fs,rowH*0.84);
+  fs=Math.max(7,fs);
+  mp.style.setProperty('--mfs',fs.toFixed(2)+'px');
+ }catch(e){}
+}
+
+/* ---------- التصدير + السحب ---------- */
+window.NOOR_MUSHAF_RENDER=function(p){try{render(p)}catch(e){}};
+window.NOOR_MUSHAF_FIT=function(mp){try{fitGrid(mp,curGrid)}catch(e){}};
+window.NOOR_MUSHAF_SETLINES=function(){/* الشبكة ثابتة من بيانات الصفحة */};
+
+var navAt=0;
+window.NOOR_SWIPE_OK=function(){return Date.now()-navAt>350};
+window.NOOR_SWIPE_DONE=function(){navAt=Date.now()};
+
+var frameEl=document.getElementById('frame');
+if(frameEl){
+ var x0=null,y0=null,t0=0;
+ frameEl.addEventListener('touchstart',function(e){if(e.touches.length!==1){x0=null;return}x0=e.touches[0].clientX;y0=e.touches[0].clientY;t0=Date.now()},{passive:true});
+ frameEl.addEventListener('touchend',function(e){
+  if(x0===null)return;
+  var t=e.changedTouches[0];
+  var dx=t.clientX-x0,dy=t.clientY-y0,dt=Date.now()-t0;
+  x0=null;
+  if(dt>800||Math.abs(dx)<70||Math.abs(dy)>60)return;
+  if(!window.NOOR_READER||!window.NOOR_READER.go)return;
+  if(window.NOOR_SWIPE_OK&&!window.NOOR_SWIPE_OK())return;
+  if(window.NOOR_SWIPE_DONE)window.NOOR_SWIPE_DONE();
+  var p=window.NOOR_READER.page();
+  if(dx>0)window.NOOR_READER.go(p-1);else window.NOOR_READER.go(p+1);
+ },{passive:true});
+}
+addEventListener('resize',function(){
+ var mp=document.querySelector('.mpage');if(!mp)return;
+ fitGrid(mp,curGrid);
+});
+})();
