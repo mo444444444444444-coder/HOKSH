@@ -54,8 +54,11 @@ if "serviceWorker.register('./sw.js')" not in Path('app.js').read_text(encoding=
 # so they must be in the homepage loader list and reachable by the SW fetch handler.
 if 'cache.put' not in sw:
     fail('sw.js does not runtime-cache same-origin GETs (packs would never be offline)')
-if 'noor-offline-warm-v659.js' not in home:
-    fail('index.html does not load the pack warm-up script')
+# the homepage scripts are bundled into one file (v697), so look in both places
+_hb = Path('noor-home-js-v697.js')
+homejs = home + (_hb.read_text(encoding='utf-8') if _hb.is_file() else '')
+if 'noor-offline-warm-v659.js' not in homejs:
+    fail('homepage does not load the pack warm-up script (index.html nor the bundle)')
 if 'window.NOOR_PACKS=P' not in home:
     fail('index.html does not expose the pack list for warm-up')
 for pk in packs:
