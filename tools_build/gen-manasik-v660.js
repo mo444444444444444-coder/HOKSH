@@ -37,7 +37,9 @@ const extraCss = `
 .mk-note{border:1px dashed var(--gold);border-radius:12px;padding:12px 14px;background:rgba(192,154,83,.07);margin:12px 0;font-size:.95rem}
 .mk-note b{color:var(--gold2)}
 .mk-tags{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.toc ol{list-style-type:arabic-indic}
 .mk-tags span{background:rgba(192,154,83,.13);border:1px solid var(--line);border-radius:99px;padding:3px 11px;font-size:.85rem;color:var(--gold2)}
+@media(max-width:520px){.mk-bar{gap:8px}.mk-bar .mk-track{order:3;flex-basis:100%}.mk-bar b{order:1}.mk-bar small{order:2;margin-inline-start:auto}}
 @media print{header.site,.tools,.mk-check,.mk-bar .mk-reset{display:none!important}.mk-steps li{break-inside:avoid}}
 `;
 
@@ -205,7 +207,7 @@ var st=load();
 boxes.forEach(function(b){var id=b.getAttribute('data-mk');if(st[id]){b.checked=true;b.closest('li').classList.add('done')}});
 function upd(){var o={};boxes.forEach(function(b){if(b.checked)o[b.getAttribute('data-mk')]=1});save(o);
 var n=boxes.filter(function(b){return b.checked}).length,p=boxes.length?Math.round(n*100/boxes.length):0;
-var f=d.getElementById('mkFill'),c=d.getElementById('mkCount');if(f)f.style.width=p+'%';if(c)c.textContent='أنجزت '+n+' من '+boxes.length+' خطوة';}
+var f=d.getElementById('mkFill'),c=d.getElementById('mkCount');var ar=function(x){try{return Number(x).toLocaleString('ar-EG')}catch(e){return x}};if(f)f.style.width=p+'%';if(c)c.textContent='أنجزت '+ar(n)+' من '+ar(boxes.length)+' خطوة';}
 boxes.forEach(function(b){b.addEventListener('change',function(){b.closest('li').classList.toggle('done',b.checked);upd()})});
 var r=d.getElementById('mkReset');if(r)r.addEventListener('click',function(){boxes.forEach(function(b){b.checked=false;b.closest('li').classList.remove('done')});upd()});
 upd();

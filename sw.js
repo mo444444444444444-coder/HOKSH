@@ -1,4 +1,4 @@
-const CACHE_NAME='noor-islam-v660';
+const CACHE_NAME='noor-islam-v661';
 const API_CACHE='noor-islam-api-v171';
 const CORE=["./index.html",
 "./offline.html",
