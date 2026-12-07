@@ -20,7 +20,12 @@ function basmalaText(){
   for(var i=0;i<rows.length;i++){
    if(rows[i].type!=='text')continue;
    var ws=[];
-   for(var j=0;j<rows[i].w.length;j++){ws.push(rows[i].w[j][1]);if(rows[i].w[j][2]===1)break}
+   for(var j=0;j<rows[i].w.length;j++){
+    var tx=String(rows[i].w[j][1]||'').trim();
+    if(/^[\u0660-\u0669\u06F0-\u06F9]+$/.test(tx))break;   /* ما نضيفش رقم الآية جوه البسملة */
+    ws.push(rows[i].w[j][1]);
+    if(rows[i].w[j][2]===1)break;
+   }
    return ws.join(' ');
   }
  }catch(e){}
