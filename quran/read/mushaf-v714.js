@@ -157,22 +157,21 @@ function fitGrid(mp,grid){
   var padB=parseFloat(cs.paddingBottom)||0;
   var W=wAvail-4;
   var H=(mp.clientHeight||600)-padB;
-  var rowH=H/15;               /* ارتفاع سطر المصحف ثابت مهما كان عدد أسطر الصفحة */
+  var rowH=H/grid;
   mp.style.setProperty('--rowh',rowH.toFixed(2)+'px');
-  var cap=rowH*0.95;
-  mp.style.setProperty('--mfs','20px');
-  /* حلقة تصحيح: نقيس ونكبّر/نصغّر لغاية ما أطول سطر يملا العرض */
-  for(var it=0;it<4;it++){
-   var cur=parseFloat(mp.style.getPropertyValue('--mfs'))||20;
-   var max=0;
-   mp.querySelectorAll('.mline-in').forEach(function(el){var t=0;for(var ci=0;ci<el.children.length;ci++){t+=el.children[ci].getBoundingClientRect().width}if(t>max)max=t});
-   if(max<10)break;
-   var next=cur*(W/max)*0.995;
-   next=Math.min(next,cap);
-   if(next<7)next=7;
-   mp.style.setProperty('--mfs',next.toFixed(2)+'px');
-   if(Math.abs(next-cur)<0.4)break;
+  /* بحث ثنائي على مقاس الخط: نكبّر لغاية ما أي سطر يبدأ يتعدى عرض المحتوى */
+  var lo=7, hi=Math.min(64, rowH*0.92), best=lo;
+  for(var k=0;k<8;k++){
+   var mid=(lo+hi)/2;
+   mp.style.setProperty('--mfs',mid.toFixed(2)+'px');
+   var over=false;
+   mp.querySelectorAll('.mline-in').forEach(function(el){
+    var t=0;for(var ci=0;ci<el.children.length;ci++){t+=(el.children[ci].offsetWidth||0)}
+    if(t>W*0.90)over=true;   /* هامش أمان لأن عرض الجليف الفعلي أكبر من القياس */
+   });
+   if(!over){best=mid;lo=mid}else{hi=mid}
   }
+  mp.style.setProperty('--mfs',(best*0.995).toFixed(2)+'px');
  }catch(e){}
 }
 
