@@ -96,15 +96,18 @@
     root().classList.remove('noor-booting');
     if (!el) return;
     var gone = false;
+    function drop(){ try { if (el.parentNode) el.parentNode.removeChild(el); } catch(e){} }
     function out(){
       if (gone) return; gone = true;
       try { el.classList.add('ns-out'); } catch(e){}
-      setTimeout(function(){ try { if (el.parentNode) el.parentNode.removeChild(el); } catch(e){} }, 520);
+      var removed = false;
+      function rm(){ if (removed) return; removed = true; drop(); }
+      try { el.addEventListener('transitionend', function(ev){ if (!ev || ev.propertyName === 'opacity') rm(); }, { once: true }); } catch(e){}
+      setTimeout(rm, 620);
     }
     setTimeout(out, 1100);
-    setTimeout(function(){
-      try { if (el.parentNode && getComputedStyle(el).visibility !== 'hidden') out(); } catch(e){ out(); }
-    }, 2600);
+    setTimeout(function(){ if (el.parentNode) { try { if (getComputedStyle(el).visibility !== 'hidden') out(); } catch(e){ out(); } } }, 2600);
+    setTimeout(function(){ if (el.parentNode) drop(); }, 3400);
     ['pointerdown','keydown','wheel','touchmove'].forEach(function(ev){
       document.addEventListener(ev, out, { capture: true, once: true, passive: true });
     });
