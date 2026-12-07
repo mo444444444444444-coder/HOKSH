@@ -27,7 +27,8 @@
 
  function refit(){
   var mp=document.querySelector('#pageBody .mpage'); if(!mp) return;
-  if(cur===15){ if(window.NOOR_MUSHAF_FIT) window.NOOR_MUSHAF_FIT(mp); return; }
+  var linesNow=+(window.NOOR_MUSHAF_LINES||15);
+  if(linesNow===15){ if(window.NOOR_MUSHAF_FIT) window.NOOR_MUSHAF_FIT(mp); return; }
   var w=mp.clientWidth||320;
   mp.style.setProperty('--mfs','20px');
   var max=0;
