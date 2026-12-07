@@ -31,7 +31,7 @@
 | الفقه | داخل الرئيسية | 48 مسألة فقهية بأدلتها |
 | تعلّم | [`/learn/`](https://mo444444444444444-coder.github.io/HOKSH/learn/) | فهرس قصص الأنبياء وسير الصحابة والسيرة، و[المناسبات الإسلامية](https://mo444444444444444-coder.github.io/HOKSH/learn/occasions.html)، و[دليل المسلم الجديد](https://mo444444444444444-coder.github.io/HOKSH/learn/new-muslim.html) (ومنه نسخة [إنجليزية](https://mo444444444444444-coder.github.io/HOKSH/en/new-muslim.html) و[فرنسية](https://mo444444444444444-coder.github.io/HOKSH/fr/new-muslim.html)) |
 | الأبواب | [`/bab/`](https://mo444444444444444-coder.github.io/HOKSH/bab/) | كل أبواب الموسوعة في صفحة واحدة |
-| فهرس الموقع | [`/sitemap/`](https://mo444444444444444-coder.github.io/HOKSH/sitemap/) | 1325 موضوعًا و10 أقسام مجموعة بالأبواب، مع `sitemap.xml` يضم 1450 رابطًا |
+| فهرس الموقع | [`/sitemap/`](https://mo444444444444444-coder.github.io/HOKSH/sitemap/) | 1326 موضوعًا و10 أقسام مجموعة بالأبواب، مع `sitemap.xml` يضم 1451 رابطًا |
 
 قسم أعلام الأمة له توثيق مستقل عند مسؤول القسم في `aalam/`، وأي إضافة فيه تُضاف إلى `sitemap.xml` من مالك الفهرس.
 
@@ -45,7 +45,7 @@
 - **بيانات محلية (JSON):**
   - `quran/data/mushaf/NNN.json` — 604 صفحات، كل صفحة 15 سطرًا من كلمات المصحف ومواضع الآيات.
   - `hadith/data/sahih-v1.json`، `adhkar/data/adhkar-v1.json`، `seerah/data/events-v1.json`، `fiqh/data/masail-v1.json`.
-  - `topic/` — 1326 صفحة موضوع.
+  - `topic/` — 1326 صفحة موضوع (كلها مدرجة في `sitemap.xml`).
 - **الصوت:** تلاوة الآية من `everyayah.com`، والمصحف الكامل من `cdn.mp3quran.net` (يُتحقَّق من كل ملف قبل إدراجه).
 - **الخدمات:** Supabase لتسجيل الدخول وإشعارات الأذان (`assets/vendor/supabase.min.js`)، ودالة خلفية للمساعد الذكي في `supabase_function/noor-ai-chat.index.ts`.
 - **SEO:** `sitemap.xml`، `feed.xml`، وسوم Open Graph وTwitter، وبيانات BreadcrumbList منظمة في الصفحات.
