@@ -29,6 +29,10 @@ for(const d of fs.readdirSync(tdir)){
     const links=[...cr[1].matchAll(/<a href="[^"]*bab\/[^"]*\/">([^<]+)<\/a>/g)];
     if(links.length)bab=links[0][1].trim();
   }
+  if(bab==='مواضيع عامة'){
+    const chip=t.match(/<span class="chip">([^<]*باب[^<]*)<\/span>/);
+    if(chip)bab=chip[1].trim();
+  }
   topics.push({slug:d,title:h1.trim(),bab});
 }
 const byBab={};
