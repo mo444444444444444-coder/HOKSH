@@ -20,3 +20,10 @@ html.zoom-on #pageBody .mline-in{overflow:visible!important}
 html.zoom-on #pageBody .mpage{overflow:visible!important}
 html.zoom-on #pageBody.mp-body{overflow-x:auto!important;overflow-y:auto!important}
 html.zoom-on #pageBody .mpage{max-width:none!important}
+/* أزرار التكبير/التصغير */
+.mzbox{position:fixed;left:10px;bottom:96px;display:flex;align-items:center;gap:4px;background:rgba(16,27,22,.92);border:1px solid #8a6b34;border-radius:14px;padding:3px 5px;z-index:9998;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+html[data-theme="night"] .mzbox{background:rgba(20,32,26,.96)}
+.mzbox button{border:0;background:transparent;color:#f3e9cf;font:800 15px/1 Tajawal,Cairo,sans-serif;padding:6px 9px;border-radius:10px;cursor:pointer;min-width:34px}
+.mzbox button:disabled{opacity:.38;cursor:default}
+.mzbox button:active{background:rgba(200,156,85,.25)}
+.mzlbl{color:#e3c88a;font:700 11px/1 Tajawal,Cairo,sans-serif;padding:0 3px;white-space:nowrap}

@@ -3,6 +3,7 @@
 'use strict';
 var cache={};
 function pad(n){return ('00'+n).slice(-3)}
+function dir(){var n=+(window.NOOR_MUSHAF_LINES||15);return n===15?'../data/mushaf/':'../data/mushaf'+n+'/'}
 function meta(){try{return window.NOOR_READER&&window.NOOR_READER.meta?window.NOOR_READER.meta():[]}catch(e){return []}}
 function arNum(n){return String(n).replace(/[0-9]/g,function(c){return '\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669'[+c]})}
 function frame(){return document.getElementById('pageBody')}
@@ -12,7 +13,7 @@ function render(p){
  if(cache[p]){paint(cache[p]);return}
  if(!f.dataset.mushaf){f.dataset.mushaf='1'}
  if(!f.querySelector('.mpage'))f.innerHTML='<div class="mpage-loading">جارٍ فتح الصفحة…</div>';
- fetch('../data/mushaf/'+pad(p)+'.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
+ fetch(dir()+pad(p)+'.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
   cache[p]=d;
   if(window.NOOR_READER&&window.NOOR_READER.page&&window.NOOR_READER.page()!==p)return;
   paint(d);
@@ -83,6 +84,7 @@ function fit(mp){
 
 window.NOOR_MUSHAF_RENDER=render;
 window.NOOR_MUSHAF_FIT=fit;
+window.NOOR_MUSHAF_SETLINES=function(n){window.NOOR_MUSHAF_LINES=+n||15;cache={};try{if(window.NOOR_READER&&window.NOOR_READER.page)render(window.NOOR_READER.page())}catch(e){}};
 
 /* أسهم لوحة المفاتيح تُترك للقارئ، والسحب هنا */
 var frameEl=document.getElementById('frame');
