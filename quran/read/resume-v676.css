@@ -1,0 +1,7 @@
+.nr-chip{position:fixed;z-index:70;inset-inline-start:12px;bottom:calc(140px + env(safe-area-inset-bottom));
+  display:inline-flex;align-items:center;gap:6px;padding:10px 14px;border-radius:999px;border:1px solid rgba(233,205,138,.5);
+  background:rgba(13,42,34,.94);color:#e9cd8a;font-family:inherit;font-size:.9rem;font-weight:700;cursor:pointer;
+  box-shadow:0 10px 24px rgba(0,0,0,.28);backdrop-filter:blur(8px);animation:nrIn .3s ease}
+.nr-chip:active{transform:scale(.97)}
+@keyframes nrIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media print{.nr-chip{display:none!important}}
