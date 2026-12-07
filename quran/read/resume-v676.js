@@ -4,7 +4,7 @@
   var KEY='noor_quran_lastpage';
   function ar(n){return String(n).replace(/[0-9]/g,function(c){return '٠١٢٣٤٥٦٧٨٩'[+c]})}
   function cur(){try{return (window.NOOR_READER&&window.NOOR_READER.page)?window.NOOR_READER.page():0}catch(e){return 0}}
-  function save(){var p=cur(); if(p>0){try{localStorage.setItem(KEY,String(p))}catch(e){}}}
+  function save(){var p=cur(); if(p>0&&p!==firstPage){try{localStorage.setItem(KEY,String(p))}catch(e){}}}
   var last=0, firstPage=0;
   setInterval(function(){
     var p=cur(); if(!p) return;
