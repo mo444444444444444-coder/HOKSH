@@ -225,6 +225,14 @@ $('#fsz').addEventListener('input',function(e){
 /* ---------- التفسير ---------- */
 var ts=$('#tafSel');
 TAFSIRS.forEach(function(t,i){var o=document.createElement('option');o.value=t[1];o.textContent=t[0];ts.appendChild(o)});
+/* نسخ محلية (بدون إنترنت) + سطر مصدر مسمّى لكل سورة */
+var LOCAL_TAFSIR={'ar-tafsir-muyassar':'muyassar'};
+var TAFSIR_SRC={
+ 'ar-tafsir-muyassar':'التفسير الميسر — QUL (tarteel.ai) #38، عبر spa5k/tafsir_api',
+ 'ar-tafsir-al-jalalayn':'تفسير الجلالين — عبر spa5k/tafsir_api'
+};
+function tafsirLocal(slug,sn){var f=LOCAL_TAFSIR[slug];return f?('../data/tafsir/'+f+'/'+('00'+sn).slice(-3)+'.json'):null}
+function tafsirRemote(slug,sn){return 'https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@main/tafsir/'+slug+'/'+sn+'.json'}
 function openTafsir(key){
  tafKey=key;$('#tafsir').classList.remove('hidden');showTafsir();
 }
@@ -244,13 +252,17 @@ function showTafsir(){
    if(e.ayah===an||e.ayah_number===an||e.numberInSurah===an){entry=e;break}}
   if(!entry)entry=list[an]||list[an-1]||list[0];
   var ayaText='';(PAGES[page]||[]).forEach(function(a){if(a.k===tafKey)ayaText=a.t});
+  var srcTxt=TAFSIR_SRC[slug]||('عبر spa5k/tafsir_api ('+slug+')');
+  var snName=(META[sn-1]&&META[sn-1].name)?META[sn-1].name:('سورة '+sn);
   $('#tBody').innerHTML='<div class="taya">﴿'+ayaText+'﴾ <small style="font-family:var(--ui-font);color:var(--muted)">['+tafKey+']</small></div>'+
-   '<div>'+(entry?String(entry.text||'').replace(/\n/g,'<br>'):'لا يوجد تفسير لهذه الآية في هذا المصدر')+'</div>';
+   '<div>'+(entry?String(entry.text||'').replace(/\n/g,'<br>'):'لا يوجد تفسير لهذه الآية في هذا المصدر')+'</div>'+
+   '<div class="tsrc" style="margin-top:10px;padding-top:8px;border-top:1px solid rgba(150,120,60,.25);font-family:var(--ui-font);font-size:12px;color:var(--muted)">'+snName+' · المصدر: '+srcTxt+'</div>';
  }
  if(tafCache[ck]){done(tafCache[ck]);return}
- fetch('https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@main/tafsir/'+slug+'/'+sn+'.json')
-  .then(function(r){if(!r.ok)throw 0;return r.json()})
-  .then(function(j){tafCache[ck]=j;done(j)})
+ var local=tafsirLocal(slug,sn);
+ function viaNet(){return fetch(tafsirRemote(slug,sn)).then(function(r){if(!r.ok)throw 0;return r.json()})}
+ var first=local?fetch(local).then(function(r){if(!r.ok)throw 0;return r.json()}).catch(viaNet):viaNet();
+ first.then(function(j){tafCache[ck]=j;done(j)})
   .catch(function(){$('#tBody').innerHTML='<div style="color:var(--muted)">تعذر تحميل التفسير — يحتاج اتصالًا أول مرة ثم يعمل دون اتصال</div>'});
 }
 ts.addEventListener('change',showTafsir);

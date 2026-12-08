@@ -1,0 +1,12 @@
+{
+  "slug": "ar-tafsir-muyassar",
+  "name_ar": "التفسير الميسر",
+  "name_en": "Tafsir Muyassar",
+  "source_url": "https://qul.tarteel.ai/resources/tafsir/38",
+  "source_label": "QUL (qul.tarteel.ai) #38 — Tafsir Muyassar",
+  "via": "spa5k/tafsir_api (cdn.jsdelivr.net/gh/spa5k/tafsir_api@main)",
+  "api_license": "MIT (spa5k/tafsir_api repository)",
+  "fetched": "2026-12-08",
+  "files": "001.json … 114.json — نص منقول كما هو بدون أي تعديل",
+  "note": "نسخة محلية للعمل بدون إنترنت؛ لو الملف المحلي مش موجود بيرجع للـCDN تلقائيًا."
+}

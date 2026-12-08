@@ -280,16 +280,49 @@
     playCurrent();
   }
 
+  /* نسخة محلية بدون إنترنت + سطر مصدر مسمّى */
+  var LOCAL_TAF = { 'ar-tafsir-muyassar': 'muyassar' };
+  var TAF_SRC = {
+    'ar-tafsir-muyassar': 'التفسير الميسر — مركز تفسير للدراسات القرآنية (QUL #38)، عبر spa5k/tafsir_api',
+    'ar-tafsir-al-jalalayn': 'تفسير الجلالين — عبر spa5k/tafsir_api',
+    'ar-tafsir-ibn-kathir': 'تفسير ابن كثير — عبر spa5k/tafsir_api'
+  };
+  function tafLocalUrl(slug, su) {
+    var f = LOCAL_TAF[slug];
+    return f ? ('../data/tafsir/' + f + '/' + ('00' + su).slice(-3) + '.json') : null;
+  }
+  function tafNetUrl(slug, su) {
+    return 'https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@main/tafsir/' + slug + '/' + su + '.json';
+  }
+  function tafSrcLine(body) {
+    var src = sheet.querySelector('.nas-tafsrc');
+    if (!src) {
+      src = document.createElement('div');
+      src.className = 'nas-tafsrc';
+      src.style.cssText = 'margin-top:10px;padding-top:7px;border-top:1px solid rgba(150,120,60,.28);font-size:11.5px;line-height:1.7;color:var(--muted);opacity:.9';
+      if (body && body.parentNode) body.parentNode.insertBefore(src, body.nextSibling);
+    }
+    return src;
+  }
   function showTafsir(key, slug) {
     slug = slug || TAFSIRS[0][1];
     var body = sheet.querySelector('.nas-tafbody');
     body.textContent = 'جارٍ التحميل…';
+    var old = sheet.querySelector('.nas-tafsrc');
+    if (old) old.textContent = '';
     var p = key.split(':');
-    fetch('https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@main/tafsir/' + slug + '/' + p[0] + '.json')
-      .then(function (r) { return r.json(); })
+    function viaNet() {
+      return fetch(tafNetUrl(slug, p[0])).then(function (r) { if (!r.ok) throw 0; return r.json(); });
+    }
+    var local = tafLocalUrl(slug, p[0]);
+    var req = local
+      ? fetch(local).then(function (r) { if (!r.ok) throw 0; return r.json(); }).catch(viaNet)
+      : viaNet();
+    req
       .then(function (arr) {
         var row = (arr.ayahs || arr || []).filter(function (a) { return +a.ayah === +p[1] || +a.ayah_number === +p[1]; })[0];
         body.textContent = (row && (row.text || row.body)) || 'التفسير مش متاح للآية دي';
+        tafSrcLine(body).textContent = 'المصدر: ' + (TAF_SRC[slug] || ('spa5k/tafsir_api — ' + slug));
       })
       .catch(function () { body.textContent = 'التفسير مش متحمّل — جرب تاني'; });
   }
