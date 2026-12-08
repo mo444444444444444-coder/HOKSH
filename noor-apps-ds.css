@@ -1,0 +1,66 @@
+/* ============================================================
+   نور الإسلام — هوية موحّدة لتطبيقات الأقسام (مكتبة/قراء/أذان/شورتس/كتب)
+   طبقة بصرية فقط: لا تحذف ولا تغيّر نصًا أو عنصرًا.
+   ============================================================ */
+@font-face{
+  font-family:'NoorRuqaa';
+  font-style:normal;font-weight:700;font-display:swap;
+  src:url('./assets/fonts/aref-ruqaa-700-ar.woff2') format('woff2');
+  unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FEFF;
+}
+body.app{
+  --app-gold:#b8892b;
+  --app-gold-2:#e2c67e;
+  --app-gold-line:rgba(184,137,43,.34);
+  --app-gold-soft:rgba(184,137,43,.12);
+  --app-grad-gold:linear-gradient(135deg,#b8892b 0%,#e2c67e 42%,#f6ecd0 62%,#c9a227 100%);
+  --app-r:20px;
+  --app-sh:0 14px 34px rgba(8,38,28,.10);
+}
+/* شريط ذهبي رفيع أعلى كل تطبيق */
+body.app::before{
+  content:'';display:block;height:3px;width:100%;
+  background:var(--app-grad-gold);
+}
+/* العناوين بخط الرقعة */
+body.app h1,body.app h2,body.app h3,
+body.app .brand,body.app .t,body.app .next-n{
+  font-family:'NoorRuqaa','Aref Ruqaa',serif !important;
+  letter-spacing:0 !important;
+  font-weight:700 !important;
+}
+/* فواصل ذهبية رقيقة */
+body.app .topbar,body.app .top,body.app .rtop{
+  border-bottom:1px solid var(--app-gold-line);
+}
+/* أسطح البطاقات */
+body.app .card,body.app .panel,body.app .note,body.app .player{
+  border:1px solid var(--app-gold-line);
+  border-radius:var(--app-r);
+  box-shadow:var(--app-sh);
+}
+/* الشرائح والوسوم */
+body.app .pill,body.app .badge{
+  background:var(--app-grad-gold) !important;
+  color:#3a2a06 !important;
+  border:0 !important;
+  border-radius:999px !important;
+  font-weight:700 !important;
+}
+/* الأزرار */
+body.app .btn{
+  border-radius:14px !important;
+  border:1px solid var(--app-gold-line) !important;
+  font-weight:700 !important;
+}
+body.app .btn:not(.ghost){
+  background:linear-gradient(160deg,#062b20 0%,#0b4433 58%,#0d5540 100%) !important;
+  color:#f6ecd0 !important;
+}
+body.app .btn.ghost{
+  background:var(--app-gold-soft) !important;
+  color:#3a2a06 !important;
+}
+/* صفوف الأذان */
+body.app .row{border-radius:16px !important}
+body.app .row.now{border-color:var(--app-gold-2) !important}
