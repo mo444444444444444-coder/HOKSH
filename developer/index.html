@@ -59,30 +59,14 @@ img{max-width:100%}
 .wrap{max-width:640px;margin:0 auto;padding:0 14px 40px}
 .card{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 14px 34px rgba(20,40,30,.07)}
 .about{margin-top:-18px;padding:24px 20px 22px}
-.about h2,.works h2,.contact h2{margin:0;font-family:Amiri,"Noto Naskh Arabic",serif;font-size:22px;font-weight:700;line-height:1.35;color:var(--green);display:flex;align-items:center;gap:10px}
-.about h2:after,.works h2:after,.contact h2:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(201,162,74,.55),transparent)}
+.about h2,.contact h2{margin:0;font-family:Amiri,"Noto Naskh Arabic",serif;font-size:22px;font-weight:700;line-height:1.35;color:var(--green);display:flex;align-items:center;gap:10px}
+.about h2:after,.contact h2:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(201,162,74,.55),transparent)}
 .about p{margin:14px 0 0;font-size:16px;line-height:2.05;color:#26362e}
 .about p strong{color:var(--green);font-weight:800}
 .about .end{color:var(--green2);font-weight:700}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 .chips span{display:inline-flex;align-items:center;gap:6px;padding:6px 13px;border-radius:999px;background:#f2f7f2;border:1px solid #dfe9e0;color:#2c5741;font-size:12.5px;font-weight:700}
 .chips span:before{content:"✓";color:#3f8f62;font-weight:900}
-
-.works{margin-top:26px}
-.works-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
-.works-sub{margin:4px 0 0;font-size:13.5px;color:var(--muted)}
-.work-list{margin-top:14px;padding:6px;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 14px 34px rgba(20,40,30,.07)}
-.work{display:flex;align-items:center;gap:13px;min-height:72px;padding:11px 12px;border-radius:18px;transition:background .18s ease,transform .18s ease}
-.work+.work{position:relative}
-.work+.work:before{content:"";position:absolute;top:0;right:62px;left:14px;height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent)}
-.work:active{background:#f4f8f4;transform:scale(.995)}
-.work .ico{flex:0 0 46px;width:46px;height:46px;display:grid;place-items:center;border-radius:15px;background:linear-gradient(160deg,#0b5a40,#043927);color:var(--gold2);box-shadow:0 8px 18px rgba(4,57,39,.22)}
-.work .ico svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.work .txt{flex:1;min-width:0}
-.work b{display:block;font-size:15.5px;font-weight:800;color:var(--green);line-height:1.5}
-.work small{display:block;font-size:12.8px;color:var(--muted);line-height:1.7;margin-top:1px}
-.work .go{flex:0 0 26px;color:#b9c8bd;display:grid;place-items:center}
-.work .go svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
 .contact{margin-top:26px;padding:22px 18px 20px;text-align:center}
 .contact h2{justify-content:center}
@@ -99,16 +83,14 @@ img{max-width:100%}
 .dev-foot a{color:var(--green);font-weight:800}
 .dev-foot .mark{display:inline-block;color:var(--gold);font-size:14px;margin-left:4px}
 
-@media(max-width:359px){.btns{grid-template-columns:1fr}.work .ico{flex-basis:42px;width:42px;height:42px}.dev-brand{font-size:13.5px;gap:7px}.dev-brand .mark{width:30px;height:30px;font-size:15px}.dev-back{padding:0 12px}.dev-back .lbl{display:none}.hero{padding-top:22px}}
+@media(max-width:359px){.btns{grid-template-columns:1fr}.dev-brand{font-size:13.5px;gap:7px}.dev-brand .mark{width:30px;height:30px;font-size:15px}.dev-back{padding:0 12px}.dev-back .lbl{display:none}.hero{padding-top:22px}}
 @media(min-width:520px){
   .wrap{padding:0 20px 48px}
   .about{padding:28px 26px 24px}
-  .works-head{display:block}
-  .work{padding:12px 14px}
 }
 @media(prefers-reduced-motion:no-preference){
-  .portrait,.dev-name,.about,.work-list,.contact{animation:devIn .6s ease both}
-  .dev-name{animation-delay:.05s}.about{animation-delay:.1s}.work-list{animation-delay:.14s}.contact{animation-delay:.18s}
+  .portrait,.dev-name,.about,.contact{animation:devIn .6s ease both}
+  .dev-name{animation-delay:.05s}.about{animation-delay:.1s}.contact{animation-delay:.18s}
   @keyframes devIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 }
 </style>
@@ -147,52 +129,6 @@ img{max-width:100%}
       <span>مجاني بالكامل</span>
       <span>بلا إعلانات</span>
       <span>لوجه الله</span>
-    </div>
-  </section>
-
-  <section class="works" aria-label="الأعمال">
-    <div class="works-head">
-      <h2>أعمالي</h2>
-    </div>
-    <p class="works-sub">ما تراه هنا بنيتُه سطرًا سطرًا — تفتحه من هنا مباشرة:</p>
-    <div class="work-list">
-
-      <a class="work" href="../quran/">
-        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 4.5h9a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h9"/><path d="M9 8h4"/></svg></span>
-        <span class="txt"><b>المصحف الشريف</b><small>١١٤ سورة، تلاوات وقراءات وتفاسير، وواجهة قراءة كالمصحف</small></span>
-        <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></span>
-      </a>
-
-      <a class="work" href="../books/">
-        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4.5 5.5h3.4v13H4.5zM9.5 5.5h3.4v13H9.5z"/><path d="M14.6 6.9l3.3-.9 2.2 12.1-3.3.9z"/></svg></span>
-        <span class="txt"><b>المكتبة العلمية</b><small>أبواب وموضوعات في العقيدة والفقه والسيرة وعلوم القرآن</small></span>
-        <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></span>
-      </a>
-
-      <a class="work" href="../adhan/">
-        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/></svg></span>
-        <span class="txt"><b>مواقيت الأذان</b><small>مواقيت دقيقة بحسب موقعك، مع أذان وإشعارات</small></span>
-        <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></span>
-      </a>
-
-      <a class="work" href="../reciters/">
-        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M6 11a6 6 0 0 0 12 0"/><path d="M12 17v3.5"/></svg></span>
-        <span class="txt"><b>القرّاء</b><small>تلاوات كاملة بأصوات نخبة من القرّاء</small></span>
-        <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></span>
-      </a>
-
-      <a class="work" href="../library/">
-        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="4"/><path d="M10.5 9.2l4.6 2.8-4.6 2.8z"/></svg></span>
-        <span class="txt"><b>مكتبة الفيديو</b><small>حلقات مصوّرة في قصص الأنبياء والسيرة</small></span>
-        <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></span>
-      </a>
-
-      <a class="work" href="../">
-        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="3.5"/><path d="M12 7.5v6"/><path d="M9.4 11l2.6 2.6L14.6 11"/></svg></span>
-        <span class="txt"><b>تطبيق على شاشتك</b><small>يُثبَّت من الموقع نفسه ويعمل بدون إنترنت</small></span>
-        <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></span>
-      </a>
-
     </div>
   </section>
 
