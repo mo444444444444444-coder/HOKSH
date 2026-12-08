@@ -32,6 +32,14 @@
   "description":"موسوعة نور الإسلام: القرآن الكريم وتفسيره وعلومه، والسنة النبوية، وقصص الأنبياء، والسيرة والتاريخ الإسلامي، والعقيدة والفقه والأذكار."
 }
 </script>
+<style id="noorWelcomeOnceCss">/* v777: مودال الترحيب مرة واحدة لكل زائر، طبقة فوق المحتوى من غير ما تزحزح الصفحة */
+#noorWelcome.nw-show{display:block!important;position:fixed;inset:0;z-index:3000;overflow-y:auto;background:#0e2b22;animation:nwFade .25s ease-out both}
+@keyframes nwFade{from{opacity:0}to{opacity:1}}
+#noorWelcome.nw-show .welcome-card,#noorWelcome.nw-show .welcome-moon-stage{max-width:520px;margin-inline:auto}
+/* v777: القائمة (الدرج) تملأ الشاشة كلها وزر الإغلاق واضح */
+#drawer.drawer{height:100dvh!important;max-height:100dvh!important;top:0!important;bottom:0!important;overscroll-behavior:contain}
+#drawer #closeDrawer,#drawer .icon-btn{color:#173d30!important;-webkit-text-fill-color:#173d30!important;background:#f3ece0!important;border-color:rgba(23,61,48,.28)!important;font-size:20px!important;font-weight:700!important}
+</style>
 <style id="noorCriticalCSS">
 /* Critical fallback CSS — only takes effect when the external stylesheets fail.
    Every rule here is intentionally simple and free of !important so the real
@@ -364,25 +372,42 @@ setTimeout(function(){drop(document.getElementById('noorSplash'))},4300);
 <script src="./noor-deepen-v130.js?v=154"></script>
 <script src="./noor-quran-read-v692.js?v=692"></script>
 <script>(function(){
-var NAV=2;var P=["./noor-pack-1-8db6f29b.js?v=697","./noor-pack-3-1dd473c9.js?v=697","./noor-pack-0-259ee4dc.js?v=654","./noor-pack-2-9e1288f1.js?v=649","./noor-pack-4-0faa1a25.js?v=648","./noor-pack-5-da21ff53.js?v=648","./noor-pack-6-f2ca1af3.js?v=648"];window.NOOR_PACKS=P;
-var started=false,pending=null,SEL="[data-go],[data-open],#menuBtn,#globalSearchBtn,.drawer button,.drawer a,.noor-path-card,.feature,.np-tile,.chips button,.chips a";
-function after(){ if(pending){ var p=pending; pending=null; setTimeout(function(){ try{p.click()}catch(e){} },40); } try{document.dispatchEvent(new Event("noor:packs-ready"))}catch(e){} }
-var released=false;
-function load(){ if(started)return; started=true; var i=0;
- (function next(){ if(i>=P.length){ if(!released){released=true;after();} return; }
-   var sc=document.createElement("script"); sc.src=P[i++]; sc.async=false;
-   sc.onload=function(){ if(!released&&i>=NAV){released=true;after();} next(); };
-   sc.onerror=function(){ if(!released&&i>=NAV){released=true;after();} next(); };
-   (document.body||document.head).appendChild(sc); })(); }
+var P=["./noor-pack-1-8db6f29b.js?v=697","./noor-pack-3-1dd473c9.js?v=697","./noor-pack-0-259ee4dc.js?v=654","./noor-pack-2-9e1288f1.js?v=649","./noor-pack-4-0faa1a25.js?v=648","./noor-pack-5-da21ff53.js?v=648","./noor-pack-6-f2ca1af3.js?v=648"];window.NOOR_PACKS=P;
+var started=false,left=P.length;
+/* v777: تحميل متوازي للحزم بدون اعتراض أي لمسة — مفيش نقر بيضيع */
+function done(){ if(--left>0) return; window.__noorPacksReady=true; try{document.dispatchEvent(new Event("noor:packs-ready"))}catch(e){} }
+function load(){ if(started)return; started=true;
+  for(var i=0;i<P.length;i++){ (function(src){ var sc=document.createElement("script"); sc.src=src; sc.async=true;
+    sc.onload=done; sc.onerror=done; (document.body||document.head).appendChild(sc); })(P[i]); } }
 window.noorLoadPacks=load;
-function el(e){ try{ return e.target&&e.target.closest?e.target.closest(SEL):null }catch(err){ return null } }
-document.addEventListener("pointerover",function(e){ if(el(e)) load(); },true);
-document.addEventListener("focusin",function(e){ if(el(e)) load(); },true);
-document.addEventListener("click",function(e){ var t=el(e); if(!t) return; if(started){ if(!released){ pending=t; e.preventDefault(); e.stopPropagation(); } return; } pending=t; e.preventDefault(); e.stopPropagation(); load(); },true);
+document.addEventListener("pointerover",function(){ load(); },{capture:true,passive:true});
+document.addEventListener("focusin",function(){ load(); },true);
+document.addEventListener("click",function(){ load(); },true);
 window.addEventListener("hashchange",load);
 document.addEventListener("noor:go",load);
 function boot(){ var h=(location.hash||"").replace("#",""); if(h&&h!=="home") load(); }
 if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",boot); else boot();
+})();
+/* v777: تنقل فوري من أول لمسة — القائمة والأقسام تشتغل قبل ما الحزم تجهز، ولما تجهز كود الحزم هو اللي يشتغل */
+(function(){
+  function byId(id){ return document.getElementById(id) }
+  function closeD(){ var d=byId('drawer'),s=byId('scrim'); if(d)d.classList.remove('open'); if(s)s.classList.remove('open') }
+  function openD(){ var d=byId('drawer'),s=byId('scrim'); if(d)d.classList.add('open'); if(s)s.classList.add('open') }
+  function go(id){
+    if(window.__noorPacksReady) return false;
+    if(!byId(id)) id='home';
+    var pages=document.querySelectorAll('.page'); for(var i=0;i<pages.length;i++) pages[i].classList.toggle('active', pages[i].id===id);
+    var btns=document.querySelectorAll('[data-go]'); for(var j=0;j<btns.length;j++) btns[j].classList.toggle('active', btns[j].getAttribute('data-go')===id);
+    closeD(); try{ if(location.hash!=='#'+id) history.pushState({page:id},'','#'+id) }catch(e){}
+    window.scrollTo(0,0); return true;
+  }
+  document.addEventListener('click',function(e){
+    var t=e.target; if(!t||!t.closest) return;
+    if(t.closest('#menuBtn')){ openD(); if(window.noorLoadPacks) window.noorLoadPacks(); return; }
+    if(t.closest('#closeDrawer')||t.closest('#scrim')){ closeD(); return; }
+    var nav=t.closest('[data-go]');
+    if(nav && go(nav.getAttribute('data-go'))){ e.preventDefault(); }
+  },false);
 })();</script>
 <script src="./noor-home-js-v697.js?v=748" defer></script>
 <style id="noorShineCSS">
@@ -470,11 +495,8 @@ function load(){
 function start(){load();setInterval(tick,1000);document.addEventListener("visibilitychange",function(){if(!document.hidden)tick()})}
 if(document.readyState==="complete")setTimeout(start,1200);else window.addEventListener("load",function(){setTimeout(start,1200)});
 })();</script>
-<script>(function(){try{if(!("serviceWorker" in navigator))return;navigator.serviceWorker.addEventListener("controllerchange",function(){try{var last=+(sessionStorage.getItem("noor-sw-reload")||0);if(Date.now()-last<15000)return;sessionStorage.setItem("noor-sw-reload",String(Date.now()))}catch(e){}location.reload()});}catch(e){}})();</script>
-<script>(function(){function cssOk(){try{var ss=document.styleSheets,ok=false;for(var i=0;i<ss.length;i++){try{var h=ss[i].href||"";if(h.indexOf("noor-bundle-v418.css")>-1&&ss[i].cssRules&&ss[i].cssRules.length>500){ok=true;break}}catch(e){}}return ok}catch(e){return true}}
-function check(){if(cssOk()){try{sessionStorage.removeItem("noor-css-retry")}catch(e){}return}try{if(sessionStorage.getItem("noor-css-retry")==="1")return;sessionStorage.setItem("noor-css-retry","1")}catch(e){}location.reload()}
-function arm(){setTimeout(check,1500)}
-if(document.readyState==="complete")arm();else window.addEventListener("load",arm);})();</script>
+<script>/* v777: شيلنا إعادة التحميل القسرية عند تحديث السيرفس وركر — كانت بتعمل شاشة فاضية وسبلاش تاني. شريط «فيه تحديث جديد» في الأسفل بيكفي. */</script>
+<script>/* v777: اتشال فحص الـCSS القديم — كان بيعمل reload مرة كل جلسة لأنه بيدور على ملف مش محمّل أصلًا */</script>
 
 
 
@@ -485,6 +507,20 @@ if(document.readyState==="complete")arm();else window.addEventListener("load",ar
 <script src="./noor-asbab-nuzul-v1.js?v=2" defer></script>
 <link rel="stylesheet" href="noor-ds-v1.css?v=20">
 <script src="noor-ds-v1.js?v=23" defer></script>
+<script>/* v777: الترحيب يظهر مرة واحدة بس لكل زائر وبعد كده متخزن */
+window.addEventListener('load',function(){ setTimeout(function(){ try{
+  if(localStorage.getItem('noor_welcome_seen_v2')==='1') return;
+  var w=document.getElementById('noorWelcome'); if(!w) return;
+  localStorage.setItem('noor_welcome_seen_v2','1');
+  try{ w.style.removeProperty('display'); w.removeAttribute('hidden'); w.removeAttribute('aria-hidden'); }catch(e){}
+  w.classList.add('nw-show');
+  var shut=function(){ try{ w.classList.remove('nw-show'); document.documentElement.classList.add('nw-skip'); }catch(e){}
+    setTimeout(function(){ try{ if(w.parentNode) w.parentNode.removeChild(w) }catch(e){} },320); };
+  var s=document.getElementById('welcomeStart'), l=document.getElementById('welcomeLogin');
+  if(s) s.addEventListener('click',function(e){ e.preventDefault(); shut(); });
+  if(l) l.addEventListener('click',function(e){ e.preventDefault(); shut(); try{ location.hash='#community'; }catch(_){}
+    setTimeout(function(){ var b=document.querySelector('.account-top-btn'); if(b) b.click(); },320); });
+}catch(e){} }, 3000); });</script>
 </body></html>
     
 

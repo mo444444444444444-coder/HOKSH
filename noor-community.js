@@ -6,7 +6,8 @@ let client=null,staffClient=null,currentUser=null,staffToken=null;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const say=(id,msg)=>{const n=$(id);if(n)n.textContent=msg};
 const rpc=async(name,args)=>{const {data,error}=await (staffClient||client).rpc(name,args);if(error)throw error;return data};
-function init(){
+let bound=false,tried=0;
+function bind(){ if(bound)return; bound=true;
  $('askFab')?.addEventListener('click',()=>{$('askPanel')?.classList.toggle('hidden');if(!$('askPanel')?.classList.contains('hidden'))$('questionTitle')?.focus()});
  $('askClose')?.addEventListener('click',()=>$('askPanel')?.classList.add('hidden'));
  $('questionForm')?.addEventListener('submit',sendQuestion);
@@ -21,7 +22,16 @@ function init(){
  $('staffLogout')?.addEventListener('click',staffLogout);
  $('backToTop')?.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
  window.addEventListener('scroll',()=>{$('backToTop')?.classList.toggle('visible',window.scrollY>450)},{passive:true});
- if(!ready()){say('authStatus','الاتصال بالخدمة غير متاح حاليًا.');say('questionStatus','تعذر الاتصال بالخدمة؛ حاول لاحقًا.');return}
+ }
+function init(){
+ bind();
+ if(!ready()){
+  if(tried++){say('authStatus','الاتصال بالخدمة غير متاح حاليًا.');say('questionStatus','تعذر الاتصال بالخدمة؛ حاول لاحقًا.');return}
+  say('authStatus','جارٍ تجهيز خدمة الحسابات…');say('questionStatus','جارٍ تجهيز الخدمة…');
+  var again=function(){ init(); };
+  if(window.noorLoadSupabase) window.noorLoadSupabase(again); else setTimeout(again,1500);
+  return}
+ if(client) return;
  client=window.supabase.createClient(cfg.url,cfg.anonKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
  staffClient=window.supabase.createClient(cfg.url,cfg.anonKey,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}});
  window.noorAuth={get client(){return client},get user(){return currentUser}};
