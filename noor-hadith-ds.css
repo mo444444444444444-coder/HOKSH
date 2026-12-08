@@ -93,3 +93,4 @@ html body .intro, html body .wrap .intro, html body .summary, html body .lead{ t
   .bar .tools button, .bar button{ padding:6px 7px !important; min-width:0 !important; }
   .bar .brand span{ font-size:.95rem !important; }
 }
+.wrap .intro, .wrap .intro p, .wrap div.intro{ text-align:right !important; }
