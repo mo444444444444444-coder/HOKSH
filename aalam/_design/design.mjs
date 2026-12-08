@@ -111,6 +111,36 @@ export const ERAS = {
     tint: '#eceff0', accent: '#4a5a62',
     ground: 'kufi', frameStyle: 'thin',
   },
+  umayyad: {
+    label: 'العصر الأموي', short: 'الأموي',
+    deep: '#3d2c10', deep2: '#553d17', gold: '#dcb56a', gold2: '#f6e5b8',
+    tint: '#f4efe2', accent: '#a9791f',
+    ground: 'chevron', frameStyle: 'crenel',
+  },
+  abbasid: {
+    label: 'العصر العباسي', short: 'العباسي',
+    deep: '#101f38', deep2: '#172c4c', gold: '#cfae6b', gold2: '#eee1bd',
+    tint: '#eceff5', accent: '#2f7d8a',
+    ground: 'girih10', frameStyle: 'rosette',
+  },
+  andalus: {
+    label: 'العصر الأندلسي', short: 'الأندلسي',
+    deep: '#33202c', deep2: '#482c3a', gold: '#d3ae6a', gold2: '#f2e2bd',
+    tint: '#f2eef0', accent: '#2f6b4f',
+    ground: 'interlace', frameStyle: 'horseshoe',
+  },
+  mamluk: {
+    label: 'عصر المماليك والأيوبيين', short: 'المماليك والأيوبيون',
+    deep: '#14222c', deep2: '#1e323f', gold: '#cdae6f', gold2: '#efe1bf',
+    tint: '#ecf0f2', accent: '#9c2f2f',
+    ground: 'diamond', frameStyle: 'roundel',
+  },
+  ottoman: {
+    label: 'العصر العثماني', short: 'العثماني',
+    deep: '#2a1030', deep2: '#3c1745', gold: '#d5ae6b', gold2: '#f4e3bf',
+    tint: '#f3eef4', accent: '#8f2b3a',
+    ground: 'tulip', frameStyle: 'tulip',
+  },
   egypt: {
     label: 'أعلام مصر', short: 'أعلام مصر',
     deep: '#1e2a1a', deep2: '#2e3f27', gold: '#c9a227', gold2: '#f0dda6',
@@ -184,6 +214,32 @@ export function cornerSVG(key, which) {
         `<rect x="3" y="3" width="30" height="30" fill="none" stroke="${g2}" stroke-width=".7" opacity=".3"/>` +
         `<polygon points="${starPts(18, 18, 7, 3)}" fill="none" stroke="${g2}" stroke-width="1.2"/>`;
       break;
+    case 'umayyad': // شرفات متدرجة ونجمة
+      inner = `<path d="M3 3 L3 34 M3 3 L34 3" fill="none" stroke="${g}" stroke-width="1.3"/>` +
+        `<path d="M3 11 L11 11 L11 19 L19 19 L19 27 L27 27 L27 35" fill="none" stroke="${g}" stroke-width="1.8"/>` +
+        `<polygon points="${starPts(24, 24, 7.5, 3.1)}" fill="none" stroke="${g2}" stroke-width="1.2"/>`;
+      break;
+    case 'abbasid': // وريدة عشرة بتلات
+      inner = `<path d="M3 3 L3 32 M3 3 L32 3" fill="none" stroke="${g}" stroke-width="1.3"/>` +
+        `<path d="${lobedPath(21, 21, 15, 10, 1.12)}" fill="none" stroke="${g}" stroke-width="1.5"/>` +
+        `<circle cx="21" cy="21" r="3.4" fill="${g2}"/>`;
+      break;
+    case 'andalus': // قوس حدوة ونجمة
+      inner = `<path d="M3 3 L3 30 M3 3 L30 3" fill="none" stroke="${g}" stroke-width="1.3"/>` +
+        `<path d="M7 42 L7 24 Q7 8 24 8 Q41 8 41 24" fill="none" stroke="${g}" stroke-width="1.6"/>` +
+        `<polygon points="${starPts(19, 19, 9.5, 4)}" fill="none" stroke="${g2}" stroke-width="1.2"/>`;
+      break;
+    case 'mamluk': // طبق دائري
+      inner = `<path d="M3 3 L3 32 M3 3 L32 3" fill="none" stroke="${g}" stroke-width="1.3"/>` +
+        `<circle cx="21" cy="21" r="14" fill="none" stroke="${g}" stroke-width="1.5"/>` +
+        `<circle cx="21" cy="21" r="9.5" fill="none" stroke="${g2}" stroke-width="1"/>` +
+        `<polygon points="${starPts(21, 21, 6.5, 2.7, 8, 0)}" fill="none" stroke="${g2}" stroke-width="1.1"/>`;
+      break;
+    case 'ottoman': // توليب وسعفة
+      inner = `<path d="M3 3 L3 30 M3 3 L30 3" fill="none" stroke="${g}" stroke-width="1.3"/>` +
+        `<path d="M20 44 C 12 33, 12 21, 20 11 C 28 21, 28 33, 20 44 Z" fill="none" stroke="${g}" stroke-width="1.5"/>` +
+        `<path d="M7 7 C 16 12, 24 21, 27 32" fill="none" stroke="${g2}" stroke-width="1.1"/>`;
+      break;
   }
   const rot = { tl: 0, tr: 90, br: 180, bl: 270 }[which] || 0;
   return fatten(svg(56, 56, `<g transform="rotate(${rot} 28 28)">${inner}</g>`), 1.7);
@@ -223,6 +279,19 @@ export function dividerSVG(key, variant = 0) {
       break;
     case 'egypt':
       center = `<polygon points="${starPts(cx, cy, R, 5.2, 8, 0)}" fill="none" stroke="${g}" stroke-width="1.3"/><polygon points="${starPts(cx, cy, R * 0.48, 2.2, 8, 0)}" fill="${g2}" opacity=".9"/>`;
+      break;
+    case 'umayyad':
+      center = `<path d="M${P(cx - 20)} 32 L${P(cx - 10)} 15 L${cx} 32 L${P(cx + 10)} 15 L${P(cx + 20)} 32" fill="none" stroke="${g}" stroke-width="1.7"/><circle cx="${cx}" cy="15" r="2.4" fill="${g2}"/>`;
+      break;
+    case 'abbasid': center = rosette(cx, cy, R, v % 2 ? 10 : 12, g, 1); break;
+    case 'andalus':
+      center = `<path d="${lobedPath(cx, cy, R, 8, 1.18)}" fill="none" stroke="${g}" stroke-width="1.3"/><polygon points="${starPts(cx, cy, R * 0.5, 2.4, 8, 0)}" fill="none" stroke="${g2}" stroke-width="1.1"/>`;
+      break;
+    case 'mamluk':
+      center = `<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="${g}" stroke-width="1.4"/><polygon points="${starPts(cx, cy, R * 0.72, 3, 8, 0)}" fill="none" stroke="${g2}" stroke-width="1.1"/>`;
+      break;
+    case 'ottoman':
+      center = `<path d="M${cx} ${P(cy + 15)} C ${P(cx - 9)} ${P(cy + 2)}, ${P(cx - 9)} ${P(cy - 11)}, ${cx} ${P(cy - 15)} C ${P(cx + 9)} ${P(cy - 11)}, ${P(cx + 9)} ${P(cy + 2)}, ${cx} ${P(cy + 15)} Z" fill="none" stroke="${g}" stroke-width="1.5"/><path d="M${P(cx - 22)} ${cy} L${P(cx - 12)} ${cy} M${P(cx + 12)} ${cy} L${P(cx + 22)} ${cy}" stroke="${g2}" stroke-width="1.1"/>`;
       break;
   }
 
@@ -271,6 +340,21 @@ export function tileSVG(key) {
     case 'egypt':
       inner = `${lattice(0, 0, 16, g, 0.6, 0.4)}<rect x="12" y="12" width="24" height="24" fill="none" stroke="${g2}" stroke-width=".6" opacity=".24"/>`;
       break;
+    case 'umayyad':
+      inner = `<path d="M0 18 L12 6 L24 18 L36 6 L48 18" fill="none" stroke="${g}" stroke-width=".9" opacity=".3"/><path d="M0 42 L12 30 L24 42 L36 30 L48 42" fill="none" stroke="${g}" stroke-width=".9" opacity=".24"/>`;
+      break;
+    case 'abbasid':
+      inner = `<path d="M24 2 L46 24 L24 46 L2 24 Z" fill="none" stroke="${g}" stroke-width=".8" opacity=".28"/><circle cx="24" cy="24" r="2" fill="${g2}" opacity=".4"/>`;
+      break;
+    case 'andalus':
+      inner = `<polygon points="${starPts(24, 24, 13, 5.4)}" fill="none" stroke="${g}" stroke-width=".8" opacity=".26"/><path d="M0 0 L48 48 M48 0 L0 48" stroke="${g}" stroke-width=".5" opacity=".16"/>`;
+      break;
+    case 'mamluk':
+      inner = `<path d="M24 4 L44 24 L24 44 L4 24 Z" fill="none" stroke="${g}" stroke-width=".8" opacity=".26"/><path d="M0 24 L48 24 M24 0 L24 48" stroke="${g}" stroke-width=".5" opacity=".14"/>`;
+      break;
+    case 'ottoman':
+      inner = `<path d="M24 41 C 13 33, 13 21, 24 11 C 35 21, 35 33, 24 41 Z" fill="none" stroke="${g}" stroke-width=".9" opacity=".3"/><path d="M0 8 Q12 16 24 8 Q36 0 48 8" fill="none" stroke="${g}" stroke-width=".6" opacity=".2"/>`;
+      break;
   }
   return svg(S, S, inner);
 }
@@ -288,6 +372,11 @@ export function markSVG(key) {
     case 'fiqh': inner = `<path d="M9 2 L15 15 L9 12 L3 15 Z" fill="none" stroke="${g}" stroke-width="1.4"/>`; break;
     case 'modern': inner = `<circle cx="9" cy="9" r="6" fill="none" stroke="${g}" stroke-width="1.2"/><circle cx="9" cy="9" r="1.8" fill="${g2}"/>`; break;
     case 'egypt': inner = `<polygon points="${starPts(9, 9, 7.5, 3.4, 8, 0)}" fill="none" stroke="${g}" stroke-width="1.3"/>`; break;
+    case 'umayyad': inner = `<path d="M2 15 L9 4 L16 15" fill="none" stroke="${g}" stroke-width="1.7"/><path d="M5 15 L9 9 L13 15" fill="none" stroke="${g2}" stroke-width="1.1"/>`; break;
+    case 'abbasid': inner = `<path d="${lobedPath(9, 9, 7, 10, 1.15)}" fill="none" stroke="${g}" stroke-width="1.4"/><circle cx="9" cy="9" r="1.8" fill="${g2}"/>`; break;
+    case 'andalus': inner = `<path d="M3 16 L3 9 Q3 3 9 3 Q15 3 15 9 L15 16" fill="none" stroke="${g}" stroke-width="1.6"/>`; break;
+    case 'mamluk': inner = `<circle cx="9" cy="9" r="6.6" fill="none" stroke="${g}" stroke-width="1.4"/><polygon points="${starPts(9, 9, 4, 1.7, 8, 0)}" fill="none" stroke="${g2}" stroke-width="1.1"/>`; break;
+    case 'ottoman': inner = `<path d="M9 16 C 4.5 11, 4.5 5.5, 9 2 C 13.5 5.5, 13.5 11, 9 16 Z" fill="none" stroke="${g}" stroke-width="1.5"/>`; break;
   }
   return svg(18, 18, inner);
 }
@@ -306,6 +395,11 @@ export function crestSVG(key) {
     case 'fiqh': center = `<path d="M88 30 L100 4 L112 30 Z" fill="none" stroke="${g}" stroke-width="1.3"/><path d="M94 24 L100 12 L106 24" fill="none" stroke="${g2}" stroke-width="1"/>`; break;
     case 'modern': center = `<path d="M80 17 L120 17" stroke="${g}" stroke-width="1.2"/><circle cx="100" cy="17" r="4" fill="none" stroke="${g2}" stroke-width="1.2"/>`; break;
     case 'egypt': center = `<polygon points="${starPts(100, 17, 12, 5, 8, 0)}" fill="none" stroke="${g}" stroke-width="1.3"/><polygon points="${starPts(100, 17, 5.5, 2.3, 8, 0)}" fill="${g2}" opacity=".85"/>`; break;
+    case 'umayyad': center = `<path d="M84 28 L92 8 L100 28 L108 8 L116 28" fill="none" stroke="${g}" stroke-width="1.6"/><circle cx="100" cy="8" r="2.2" fill="${g2}"/>`; break;
+    case 'abbasid': center = rosette(100, 17, 11, 10, g, 1); break;
+    case 'andalus': center = `<path d="${lobedPath(100, 17, 11, 8, 1.18)}" fill="none" stroke="${g}" stroke-width="1.3"/><polygon points="${starPts(100, 17, 5, 2.1, 8, 0)}" fill="none" stroke="${g2}" stroke-width="1"/>`; break;
+    case 'mamluk': center = `<circle cx="100" cy="17" r="11" fill="none" stroke="${g}" stroke-width="1.3"/><polygon points="${starPts(100, 17, 7.5, 3.1, 8, 0)}" fill="none" stroke="${g2}" stroke-width="1.1"/>`; break;
+    case 'ottoman': center = `<path d="M100 31 C 92 23, 92 11, 100 3 C 108 11, 108 23, 100 31 Z" fill="none" stroke="${g}" stroke-width="1.5"/><path d="M78 17 L90 17 M110 17 L122 17" stroke="${g2}" stroke-width="1"/>`; break;
   }
   const arms = `<path d="M28 17 L74 17" stroke="${g}" stroke-width="1" opacity=".7"/><path d="M126 17 L172 17" stroke="${g}" stroke-width="1" opacity=".7"/>`;
   return svg(W, H, arms + center);

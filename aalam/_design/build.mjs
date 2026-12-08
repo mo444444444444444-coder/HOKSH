@@ -3,6 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { ERAS, ERA_BY_LABEL } from './design.mjs';
+import { classify } from './eras.mjs';
 import { buildCSS } from './css.mjs';
 import { cardHTML } from './ogcard.mjs';
 
@@ -31,14 +32,17 @@ function collect() {
     const html = fs.readFileSync(file, 'utf8');
     const grab = (re) => { const m = html.match(re); return m ? strip(m[1]) : ''; };
     const eraLabel = grab(/<b>العصر:<\/b>\s*([^<]*)/);
-    const key = ERA_BY_LABEL[eraLabel];
+    const dates = grab(/<b>التواريخ:<\/b>\s*([^<]*)/);
+    const place = grab(/<b>مكان الوفاة:<\/b>\s*([^<]*)/);
+    // تقسيم «العصور اللاحقة» لعصور فرعية — سنة وفاة مؤكدة فقط
+    const sub = classify({ dates, place, eraLabel });
+    const key = sub ? sub.key : ERA_BY_LABEL[eraLabel];
     if (!key) { console.warn('!! era unknown', slug, JSON.stringify(eraLabel)); continue; }
     rows.push({
-      slug, file, html, key, eraLabel,
+      slug, file, html, key, eraLabel, subLabel: sub ? sub.label : '',
       name: grab(/<h1>([\s\S]*?)<\/h1>/),
       bab: grab(/<b>الباب:<\/b>\s*([^<]*)/),
-      dates: grab(/<b>التواريخ:<\/b>\s*([^<]*)/),
-      place: grab(/<b>مكان الوفاة:<\/b>\s*([^<]*)/),
+      dates, place,
       intro: grab(/<div class="intro">([\s\S]*?)<\/div>/),
       variant: hash(slug) % 4,
     });
@@ -56,8 +60,17 @@ function rewriteHTML(d) {
   if (!h.includes('aalam-visual-v1.css')) {
     h = h.replace('</head>', `<link rel="stylesheet" href="../assets/aalam-visual-v1.css?v=${CSSV}">\n</head>`);
   }
+  // شريحة العصر الفرعي — تُضاف بعد الشرائح الموجودة، والنص الأصلي كما هو
+  if (d.subLabel && !h.includes('chip-era-sub')) {
+    const at = h.indexOf('<div class="meta">');
+    const end = at >= 0 ? h.indexOf('</div>', at) : -1;
+    if (end > 0) {
+      h = h.slice(0, end) + `<span class="chip chip-era-sub">${d.subLabel}</span>` + h.slice(end);
+    }
+  }
   const og = `${SITE}assets/og/${d.slug}.jpg`;
-  const alt = esc(`أعلام الأمة — ${d.name}${d.eraLabel ? ' · ' + d.eraLabel : ''} · نور الإسلام`);
+  const eraTxt = d.subLabel || d.eraLabel;
+  const alt = esc(`أعلام الأمة — ${d.name}${eraTxt ? ' · ' + eraTxt : ''} · نور الإسلام`);
   const ogTags = `<meta property="og:image" content="${og}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:alt" content="${alt}">`;
   if (/<meta property="og:image" content="[^"]*">/.test(h)) {
     h = h.replace(/<meta property="og:image" content="[^"]*">/, ogTags);

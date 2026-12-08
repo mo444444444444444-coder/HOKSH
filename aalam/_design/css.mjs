@@ -134,6 +134,12 @@ unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+0020
   border-radius:999px;padding:2px 10px;
   font-size:.78rem;letter-spacing:0;
 }
+.aalam-page .meta .chip.chip-era-sub{
+  background:rgba(255,255,255,.1);
+  border-color:var(--era-gold);
+  font-weight:700;
+  box-shadow:inset 0 0 0 1px var(--era-gold-14);
+}
 
 /* ---- خلفية الصفحة: تدرّج لون العصر أعلى الورقة ---- */
 html:not([data-theme="dark"]) body.aalam-page{background:linear-gradient(180deg,var(--era-tint) 0,var(--paper) 380px) no-repeat}
