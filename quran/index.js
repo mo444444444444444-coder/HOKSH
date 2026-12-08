@@ -47,6 +47,9 @@ function loadJuz(){
  }).catch(function(){});
 }
 
+/* أرقام عربية-هندية زي باقي الموقع */
+function arN(n){return String(n).replace(/[0-9]/g,function(c){return '\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669'[+c]})}
+
 /* ---------- بناء الفهرس مرة واحدة ---------- */
 function build(){
  var g=$('#sgrid');g.innerHTML='';
@@ -55,8 +58,8 @@ function build(){
   var d=document.createElement('div');
   d.className='scard';d.dataset.n=s.n;d.dataset.q=norm(s.name)+' '+norm(s.type)+' '+s.n;
   d.innerHTML='<button class="hifz" type="button" aria-label="تحديد للحفظ">\u2606</button>'+
-   '<div class="row"><span class="num">'+s.n+'</span><span class="name">'+s.name.replace(/[\u06E1\u06ED]/g,'')+'</span></div>'+
-   '<div class="meta"><span>'+s.type+'</span><span>'+s.ayahs+' آية</span><span>صفحة '+s.page+'</span></div>';
+   '<div class="row"><span class="num">'+arN(s.n)+'</span><span class="name">'+s.name.replace(/[\u06E1\u06ED]/g,'')+'</span></div>'+
+   '<div class="meta"><span>'+s.type+'</span><span>'+arN(s.ayahs)+' آية</span><span>صفحة '+arN(s.page)+'</span></div>';
   d.addEventListener('click',function(e){
    if(e.target.classList.contains('hifz')){
     var cur=hifz.done.indexOf(s.n)>-1?'done':(hifz.reading.indexOf(s.n)>-1?'reading':'');
@@ -85,7 +88,7 @@ function buildQuick(){
  QUICK.forEach(function(n){
   var s=META[n-1];if(!s)return;
   var a=document.createElement('a');a.href='read/?p='+s.page;
-  a.innerHTML=NAMES[n]+'<small>'+s.type+' \u00B7 '+s.ayahs+' آية</small>';
+  a.innerHTML=NAMES[n]+'<small>'+s.type+' \u00B7 '+arN(s.ayahs)+' آية</small>';
   qk.appendChild(a);
  });
 }
@@ -126,7 +129,7 @@ function renderJuz(){
  var frag=document.createDocumentFragment();
  JUZ.forEach(function(j){
   var d=document.createElement('div');d.className='jcard';
-  d.innerHTML='الجزء '+j.j+'<small>صفحة '+j.page+'</small>';
+  d.innerHTML='الجزء '+arN(j.j)+'<small>صفحة '+arN(j.page)+'</small>';
   d.addEventListener('click',function(){location.href='read/?p='+j.page});
   frag.appendChild(d);
  });
