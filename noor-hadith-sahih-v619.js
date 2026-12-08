@@ -1,6 +1,6 @@
 /* نور الإسلام — مكتبة أحاديث موثّقة (تحميل عند الطلب) v1 */
 (function(){
-var DATA='hadith/data/sahih-v1.json',PER=15,state={book:'all',q:'',shown:PER},data=null,busy=false;
+var DATA='hadith/data/sahih-v2.json',PER=15,state={book:'all',q:'',shown:PER},data=null,busy=false;
 var NAMES={bukhari:'صحيح البخاري',muslim:'صحيح مسلم',nawawi:'الأربعون النووية',riyad:'رياض الصالحين'};
 var ORDER=['bukhari','muslim','nawawi','riyad'];
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
