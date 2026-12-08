@@ -100,6 +100,7 @@ function skeleton(){
 function render(p){
  var f=frame();if(!f)return;
  curPage=p;
+ try{skeleton()}catch(e){}   /* v778: هيكل خفيف بدل شاشة فاضية لحد ما خط الصفحة يجهز */
  var t=setTimeout(function(){paint(p,null,false)},6000);
  Promise.all([loadPage(p),readyFace(p,2)]).then(function(r){
   clearTimeout(t);
@@ -169,7 +170,9 @@ function fitGrid(mp,grid){
  try{
   /* ارتفاع الصفحة: نحسبه من الشاشة لأن #pageBody ارتفاعه تلقائي */
   var rc=mp.getBoundingClientRect();
-  var avail=window.innerHeight-rc.top-42;
+  var reserve=42;
+  try{var nv=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--rn-nav-h'));if(nv>0)reserve=nv+42}catch(e){}
+  var avail=window.innerHeight-rc.top-reserve;
   if(!avail||avail<320)avail=window.innerHeight-150;
   mp.style.setProperty('height',avail+'px','important');
   mp.style.setProperty('min-height',avail+'px','important');
@@ -190,11 +193,23 @@ function fitGrid(mp,grid){
    var over=false;
    mp.querySelectorAll('.mline-in').forEach(function(el){
     var t=0;for(var ci=0;ci<el.children.length;ci++){t+=(el.children[ci].offsetWidth||0)}
-    if(t>W*0.985)over=true;   /* هامش أمان لأن عرض الجليف الفعلي أكبر من القياس */
+    if(t>W*0.90)over=true;   /* هامش أمان: عرض حبر الجليف أكبر من عرض الصندوق المقاس */
    });
    if(!over){best=mid;lo=mid}else{hi=mid}
   }
   mp.style.setProperty('--mfs',best.toFixed(2)+'px');
+  /* v778: تصحيح نهائي بالقياس الفعلي — ما فيش حرف يتقطع من الطرفين */
+  for(var it=0;it<5;it++){
+   var worst=0;
+   mp.querySelectorAll('.mline-in').forEach(function(el){
+    var sw=el.scrollWidth||0,cw=el.clientWidth||0;
+    if(cw>0&&sw>cw+1)worst=Math.max(worst,sw/cw);
+   });
+   if(!worst)break;
+   best=best/(worst*1.03);
+   if(best<7)break;
+   mp.style.setProperty('--mfs',best.toFixed(2)+'px');
+  }
  }catch(e){}
 }
 

@@ -31,6 +31,7 @@
       '<button class="rn-btn" id="rnNext" type="button" aria-label="الصفحة التالية">التالي ›</button>';
     document.body.appendChild(bar);
     document.body.classList.add('rn-has-nav');
+    lbl = $('rnLabel');
 
     /* الزرين القديمين العايمين يدخلوا جوه الشريط بدل ما يركبوا على حدود الصفحة */
     ['nsiBtn', 'noorKhatmaBtn'].forEach(function (id) {
@@ -40,11 +41,30 @@
 
     $('rnPrev').addEventListener('click', function () { goTo(curPage() - 1); });
     $('rnNext').addEventListener('click', function () { goTo(curPage() + 1); });
+    measureNav();
+    window.addEventListener('resize', measureNav);
+    var pb0 = $('pageBody');
+    if (pb0) { try { new MutationObserver(function(){ sync(); }).observe(pb0,{childList:true}); } catch(e){} }
     $('rnLabel').addEventListener('click', function () {
       var v = window.prompt('رقم الصفحة (١ - ٦٠٤)', String(curPage()));
       if (v) goTo(v);
     });
     sync();
+  }
+
+  function measureNav() {
+    try {
+      if (bar) {
+        bar.classList.remove('rn-tight', 'rn-tighter');
+        if (bar.scrollWidth > bar.clientWidth + 1) bar.classList.add('rn-tight');
+        if (bar.scrollWidth > bar.clientWidth + 1) bar.classList.add('rn-tighter');
+      }
+      var h = (bar && bar.offsetHeight) || 0;
+      document.documentElement.style.setProperty('--rn-nav-h', h + 'px');
+      var pb = $('pageBody'); if (pb) pb.style.marginBottom = (h + 6) + 'px';
+      var mp = document.querySelector('.mpage');
+      if (mp && window.NOOR_MUSHAF_FIT) window.NOOR_MUSHAF_FIT(mp);
+    } catch (e) {}
   }
 
   function arNum(n) { return String(n).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[+d]; }); }
@@ -62,6 +82,87 @@
     }
     var pe = mf && mf.querySelector('.mf-p');
     if (pe) pe.textContent = 'صفحة ' + arNum(p);
+  }
+
+
+  /* ---------- هيكل تحميل خفيف بدل الشاشة الفاضية ---------- */
+  function paintSkeleton() {
+    var pb = $('pageBody'); if (!pb) return;
+    if (pb.querySelector('.mpage') || pb.querySelector('.rn-skel')) return;
+    var d = document.createElement('div'); d.className = 'rn-skel';
+    var html = ''; for (var i = 0; i < 14; i++) html += '<i></i>';
+    d.innerHTML = html; pb.appendChild(d);
+  }
+  function watchPaint() {
+    var pb = $('pageBody'); if (!pb) return;
+    paintSkeleton();
+    if (pb.__rnWatch) return; pb.__rnWatch = 1;
+    try {
+      new MutationObserver(function () {
+        if (pb.querySelector('.mpage')) {
+          var s = pb.querySelector('.rn-skel'); if (s && s.parentNode) s.parentNode.removeChild(s);
+        } else { paintSkeleton(); }
+      }).observe(pb, { childList: true, subtree: true });
+    } catch (e) {}
+  }
+  /* السطر القصير: ما نمدّدش الكلمات بمسافات كبيرة — يفضل طبيعي من ناحية اليمين */
+  function justifyLines() {
+    var mp = document.querySelector('#pageBody .mpage'); if (!mp) return;
+    var els = [].slice.call(mp.querySelectorAll('.mline-in')), nats = [], max = 0;
+    els.forEach(function (el) {
+      var n = 0;
+      for (var i = 0; i < el.children.length; i++) n += (el.children[i].offsetWidth || 0);
+      nats.push(n); if (n > max) max = n;
+    });
+    if (!max) return;
+    els.forEach(function (el, i) {
+      if (nats[i] < max * 0.88) el.classList.add('rn-nat');
+      else el.classList.remove('rn-nat');
+    });
+  }
+  function justifySoon() {
+    try { justifyLines(); } catch (e) {}
+    if (window.requestAnimationFrame) requestAnimationFrame(function () { try { justifyLines(); } catch (e) {} });
+    setTimeout(function () { try { justifyLines(); } catch (e) {} }, 260);
+  }
+
+  /* حرس: لو الصفحة ما رسمتش خلال ٤ ثواني نعيد المحاولة، وبعدها رسالة واضحة بدل شاشة فاضية */
+  var tries = 0;
+  function rendered() {
+    var mp = document.querySelector('#pageBody .mpage');
+    return !!(mp && !mp.classList.contains('mp-skel') && mp.querySelector('.mline'));
+  }
+  function watchdog() {
+    setTimeout(function () {
+      if (rendered()) return;
+      tries++;
+      if (tries <= 2) {
+        try { if (window.NOOR_READER && NOOR_READER.go) NOOR_READER.go(curPage()); } catch (e) {}
+        watchdog(); return;
+      }
+      var pb = $('pageBody'); if (!pb) return;
+      var box = pb.querySelector('.rn-skel') || pb;
+      box.innerHTML = '<div style="padding:28px 16px;text-align:center;font-family:Cairo,sans-serif;font-size:14px;line-height:2;color:#5b4a22">' +
+        'الصفحة محتاجة اتصال بالإنترنت أول مرة<br>' +
+        '<button id="rnRetry" type="button" style="margin-top:10px;min-height:42px;padding:0 18px;border-radius:12px;border:1px solid #c09a53;background:#0d2a22;color:#f3e9cf;font:700 13px Cairo,sans-serif">إعادة المحاولة</button></div>';
+      var btn = $('rnRetry');
+      if (btn) btn.addEventListener('click', function () { location.reload(); });
+    }, 4000);
+  }
+
+  window.__rnTiming = {};
+  function markTiming() {
+    try {
+      var f = performance.getEntriesByType('resource').filter(function (r) { return /QCF_P\d+\.woff2/.test(r.name) && r.responseEnd > 0; });
+      if (f.length) {
+        var r = f[0];
+        window.__rnTiming.fontStart = Math.round(r.startTime);
+        window.__rnTiming.fontEnd = Math.round(r.responseEnd);
+        window.__rnTiming.fontKB = Math.round((r.encodedBodySize || 0) / 1024);
+      }
+      var mp = document.querySelector('#pageBody .mpage');
+      if (mp && !window.__rnTiming.textShown) window.__rnTiming.textShown = Math.round(performance.now());
+    } catch (e) {}
   }
 
   /* ---------- لمسة الآية ---------- */
@@ -101,7 +202,10 @@
     setInterval(sync, 800);
   }
 
-  function boot() { build(); wire(); sync(); }
+  function boot() { build(); wire(); sync(); watchPaint(); setTimeout(watchPaint,500); setInterval(markTiming,200); watchdog(); justifySoon();
+    var pbj = $('pageBody'); if (pbj) { try { new MutationObserver(function(){ justifySoon(); }).observe(pbj,{childList:true}); } catch(e){} }
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(justifySoon).catch(function(){});
+    window.addEventListener('resize', justifySoon); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
   setTimeout(boot, 1200);
 })();

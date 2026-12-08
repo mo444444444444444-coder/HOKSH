@@ -21,6 +21,19 @@
 <link rel="stylesheet" href="./resume-v676.css?v=676">
 <link rel="stylesheet" href="./mushaf-night-zoom-v677.css?v=690">
 <link rel="stylesheet" href="../noor-quran-ds.css?v=12">
+<script>/* v778: تحميل خط صفحة المصحف قبل أي حاجة عشان مفيش شاشة فاضية */
+(function(){try{
+ var p=1,m=/[?&]p=(\d+)/.exec(location.search); if(m)p=+m[1];
+ var pad=('00'+p).slice(-3);
+ var l=document.createElement('link');
+ l.rel='preload'; l.as='font'; l.type='font/woff2'; l.crossOrigin='anonymous';
+ l.href='../fonts/QCF_P'+pad+'.woff2';
+ document.head.appendChild(l);
+ var b=document.createElement('link');
+ b.rel='preload'; b.as='font'; b.type='font/woff2'; b.crossOrigin='anonymous';
+ b.href='../fonts/QCF_BSML.woff2';
+ document.head.appendChild(b);
+}catch(e){}})();</script>
 </head>
 <body>
 <header class="qtop">
