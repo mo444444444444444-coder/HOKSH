@@ -1,0 +1,116 @@
+/* نور الإسلام — هوية قسم السيرة النبوية (طبقة بصرية فوق الموجود، بلا أي تغيير في النص) */
+@font-face{
+  font-family:'NoorRuqaa'; font-style:normal; font-weight:700; font-display:swap;
+  src:url('./assets/fonts/aref-ruqaa-700-ar.woff2') format('woff2');
+  unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FEFF;
+}
+:root{
+  --sr-paper:#fbf7ee; --sr-paper2:#fffdf8; --sr-ink:#1a2136; --sr-muted:#6b7285;
+  --sr-gold:#c9a24a; --sr-gold2:#e6cd95; --sr-night:#141c33; --sr-night2:#22304f;
+  --sr-line:rgba(201,162,74,.34); --sr-r:18px;
+  --sr-display:'NoorRuqaa','Aref Ruqaa','Amiri',serif; --sr-body:'Amiri',system-ui,sans-serif;
+}
+html,body{ background:var(--sr-paper) !important; color:var(--sr-ink) !important; }
+body{ font-family:var(--sr-body) !important; }
+
+/* ---------- الشريط العلوي: ليل نيلي ---------- */
+.bar{ background:linear-gradient(180deg,#1b2542,#141c33) !important; border-bottom:1px solid var(--sr-line) !important; box-shadow:0 6px 22px rgba(20,28,51,.22) !important; }
+.bar .brand, .bar .brand span{ font-family:var(--sr-display) !important; color:var(--sr-gold2) !important; letter-spacing:.2px !important; }
+.bar .tools button, .bar button{ border:1px solid var(--sr-line) !important; border-radius:12px !important; background:rgba(255,255,255,.05) !important; color:var(--sr-gold2) !important; }
+
+/* ---------- المسار ---------- */
+.crumbs{ color:var(--sr-muted) !important; font-size:.82rem !important; }
+.crumbs a{ color:var(--sr-night2) !important; text-decoration:none !important; }
+.crumbs span{ color:var(--sr-gold) !important; }
+
+/* ---------- العنوان: قاعدة ذهبية بماسة ---------- */
+.wrap h1{ font-family:var(--sr-display) !important; color:var(--sr-night) !important; letter-spacing:0 !important; line-height:1.55 !important; position:relative; padding-bottom:18px !important; }
+.wrap h1::after{
+  content:""; position:absolute; inset-inline:0; bottom:0; height:2px; border-radius:2px;
+  background:linear-gradient(90deg,rgba(201,162,74,0),var(--sr-gold) 22%,var(--sr-gold) 78%,rgba(201,162,74,0));
+}
+.wrap h1::before{
+  content:""; position:absolute; inset-inline-start:50%; bottom:-4px; width:10px; height:10px; margin-inline-start:-5px;
+  transform:rotate(45deg); background:var(--sr-gold); border-radius:2px;
+}
+.wrap h2{ font-family:var(--sr-display) !important; color:var(--sr-night) !important; letter-spacing:0 !important;
+  position:relative; padding-inline-start:16px !important; }
+.wrap h2::before{
+  content:""; position:absolute; inset-inline-start:0; top:.42em; bottom:.42em; width:4px; border-radius:3px;
+  background:linear-gradient(180deg,var(--sr-gold2),var(--sr-gold));
+}
+.wrap h3{ font-family:var(--sr-display) !important; color:var(--sr-night2) !important; }
+
+/* ---------- المقدمة: رقعة بماسات الزوايا ---------- */
+.intro{ position:relative; background:linear-gradient(180deg,var(--sr-paper2),#f7f0df) !important;
+  border:1px solid var(--sr-line) !important; border-radius:var(--sr-r) !important;
+  box-shadow:0 12px 30px rgba(26,33,54,.07) !important; padding:18px 20px !important; }
+.intro::before, .intro::after{
+  content:""; position:absolute; width:9px; height:9px; transform:rotate(45deg);
+  background:var(--sr-gold); border-radius:2px; opacity:.85;
+}
+.intro::before{ top:-5px; inset-inline-start:18px; }
+.intro::after{ bottom:-5px; inset-inline-end:18px; }
+.intro p{ color:#26304a !important; line-height:2 !important; text-align:right !important; word-spacing:normal !important; }
+
+/* ---------- شبكة الموضوعات: خط زمني ذهبي ---------- */
+.grid{ gap:14px !important; }
+.grid > a, .grid > .card, .card{
+  position:relative; overflow:hidden;
+  background:linear-gradient(180deg,var(--sr-paper2),#f9f3e6) !important;
+  border:1px solid var(--sr-line) !important; border-radius:var(--sr-r) !important;
+  box-shadow:0 8px 20px rgba(26,33,54,.06) !important;
+  transition:transform .22s ease, box-shadow .22s ease, border-color .22s ease !important;
+}
+.grid > a::before{
+  content:""; position:absolute; inset-inline-start:0; top:0; bottom:0; width:3px;
+  background:linear-gradient(180deg,var(--sr-gold2),var(--sr-gold)); opacity:.9;
+}
+.grid > a::after{
+  content:""; position:absolute; inset-inline-start:8px; top:14px; width:7px; height:7px;
+  transform:rotate(45deg); background:var(--sr-gold); border-radius:1px; opacity:.8;
+}
+.grid > a:hover, .card:hover{ transform:translateY(-2px) !important; box-shadow:0 14px 30px rgba(26,33,54,.13) !important; border-color:var(--sr-gold) !important; }
+
+/* ---------- النص ---------- */
+.wrap p, .wrap li{ color:#1e2740 !important; line-height:2.05 !important; text-align:right !important; word-spacing:normal !important; letter-spacing:0 !important; }
+.wrap a{ color:var(--sr-night2) !important; }
+.wrap blockquote, .ayah{ background:linear-gradient(180deg,#f8f2e2,#f1e8d2) !important; border:1px solid var(--sr-line) !important;
+  border-inline-start:4px solid var(--sr-gold) !important; border-radius:14px !important; color:#243050 !important; }
+.wrap table{ border-collapse:separate !important; border-spacing:0 !important; border:1px solid var(--sr-line) !important; border-radius:14px !important; overflow:hidden !important; }
+.wrap th{ background:linear-gradient(180deg,#22304f,#1b2542) !important; color:var(--sr-gold2) !important; font-family:var(--sr-display) !important; }
+.wrap td{ border-top:1px solid rgba(201,162,74,.22) !important; }
+
+/* ---------- الفهرس والشرائح ---------- */
+.toc{ background:var(--sr-paper2) !important; border:1px dashed var(--sr-line) !important; border-radius:var(--sr-r) !important; }
+.toc a{ color:var(--sr-night2) !important; }
+.chip, .mt-badge{ background:rgba(201,162,74,.14) !important; color:#7a5c1f !important; border:1px solid var(--sr-line) !important; border-radius:999px !important; }
+.related{ background:var(--sr-paper2) !important; border:1px solid var(--sr-line) !important; border-radius:var(--sr-r) !important; }
+
+/* ---------- الفوتر ---------- */
+footer, .foot{ background:linear-gradient(180deg,#1b2542,#121a2e) !important; color:var(--sr-gold2) !important; border-top:1px solid var(--sr-line) !important; }
+footer a, .foot a{ color:var(--sr-gold2) !important; }
+
+/* ---------- أيقونات SVG ---------- */
+.ds-ico{ width:1.05em !important; height:1.05em !important; fill:none !important; stroke:currentColor !important; stroke-width:1.7 !important; stroke-linecap:round !important; stroke-linejoin:round !important; vertical-align:-.16em !important; }
+.ds-ico-wrap{ display:inline-flex !important; align-items:center !important; justify-content:center; width:1.05em !important; height:1.05em !important; }
+.bar .ds-ico-wrap{ color:var(--sr-gold2) !important; }
+
+/* ---------- الموبايل ---------- */
+@media (max-width:640px){
+  .wrap{ padding-inline:14px !important; }
+  .wrap h1{ font-size:1.62rem !important; }
+  .wrap .intro{ font-size:1rem !important; line-height:1.95 !important; padding:16px 16px !important; }
+  .grid > a{ padding:14px 14px !important; }
+  .bar{ padding-inline:10px !important; gap:8px !important; }
+  .bar .tools{ gap:6px !important; min-width:0 !important; flex-wrap:nowrap !important; }
+  .bar .tools button, .bar button{ padding:6px 7px !important; min-width:0 !important; }
+  .bar .brand span{ font-size:.95rem !important; }
+}
+
+/* ---------- أولوية الخط العرضي (يتغلب على ورقة الأدوات الخارجية) ---------- */
+html body .wrap h1, html body .wrap h1 *{ font-family:'NoorRuqaa','Aref Ruqaa','Amiri',serif !important; }
+html body .wrap h2, html body .wrap h2 *{ font-family:'NoorRuqaa','Aref Ruqaa','Amiri',serif !important; }
+html body .wrap h3, html body .wrap h3 *{ font-family:'NoorRuqaa','Aref Ruqaa','Amiri',serif !important; }
+html body .bar .brand, html body .bar .brand span{ font-family:'NoorRuqaa','Aref Ruqaa','Amiri',serif !important; }
+html body .wrap th{ font-family:'NoorRuqaa','Aref Ruqaa','Amiri',serif !important; }
