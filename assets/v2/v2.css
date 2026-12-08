@@ -384,3 +384,12 @@ html:not(.v2-js) .v2-in{opacity:1!important;transform:none!important}
 #home #dailyAyah{color:#0f5138!important;-webkit-text-fill-color:#0f5138!important}
 #home #dailyAyahRef{color:#7c6a48!important;-webkit-text-fill-color:#7c6a48!important}
 #homeCategories:empty{display:none}
+
+/* صف أزرار الهيرو: الأساسي بعرض كامل، والاتنين التانيين جنب بعض */
+#home .v2h-cta{display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important;justify-content:stretch!important}
+#home .v2h-cta .v2h-btn{justify-content:center!important;width:100%!important;text-align:center!important}
+#home .v2h-cta .v2h-btn-gold{grid-column:1/-1!important}
+@media (min-width:560px){
+ #home .v2h-cta{grid-template-columns:auto auto auto!important;justify-content:flex-start!important}
+ #home .v2h-cta .v2h-btn-gold{grid-column:auto!important}
+}

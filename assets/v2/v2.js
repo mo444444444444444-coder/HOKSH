@@ -77,7 +77,11 @@
     ['.v2h-stats span',{'color':'rgba(247,241,226,.74)','-webkit-text-fill-color':'rgba(247,241,226,.74)'}],
     ['.v2h-btn-gold',{'color':'#0d2a22','-webkit-text-fill-color':'#0d2a22','background':'linear-gradient(160deg,#e9d093,#d2ab5b)','border-color':'transparent'}],
     ['.v2h-btn-glass',{'color':'#f8f2e2','-webkit-text-fill-color':'#f8f2e2','background':'rgba(9,32,24,.45)','border-color':'rgba(247,241,226,.36)'}],
-    ['.v2h-btn-ghost',{'color':'#f8f2e2','-webkit-text-fill-color':'#f8f2e2','background':'transparent','border-color':'rgba(247,241,226,.3)'}]
+    ['.v2h-btn-ghost',{'color':'#f8f2e2','-webkit-text-fill-color':'#f8f2e2','background':'transparent','border-color':'rgba(247,241,226,.3)'}],
+    ['.v2h-bottom h2',{'color':'#fbf6e9','-webkit-text-fill-color':'#fbf6e9'}],
+    ['.v2h-bottom p',{'color':'rgba(246,240,226,.85)','-webkit-text-fill-color':'rgba(246,240,226,.85)'}],
+    ['.v2h-bottom .v2h-kicker',{'color':'#f2e2b4','-webkit-text-fill-color':'#f2e2b4','background':'rgba(9,32,24,.45)','border-color':'rgba(242,226,180,.36)'}],
+    ['.v2h-orn',{'color':'rgba(236,214,158,.88)','-webkit-text-fill-color':'rgba(236,214,158,.88)'}]
    ];
    for(var m=0;m<map.length;m++){
     var els=h.querySelectorAll(map[m][0]);
@@ -96,14 +100,19 @@
    var t=doc.getElementById('noorKnowledgeTitle');
    var show=function(){ h.style.removeProperty('display'); if(t)t.style.removeProperty('display') };
    var hide=function(){ if(!h.querySelector('.category-item')){ h.style.setProperty('display','none','important'); if(t)t.style.setProperty('display','none','important') } };
-   if(!h.querySelector('.category-item')){
+   var kick=function(){
     try{ if(typeof window.noorLoadPacks==='function') window.noorLoadPacks() }catch(e){}
     try{ doc.dispatchEvent(new Event('pointerover',{bubbles:true})) }catch(e){}
+   };
+   if(!h.querySelector('.category-item')){
+    /* الحزم تقيلة (حوالي ٢ ميجا) — مش بنحمّلها غير لما القسم يقرب يبان */
+    try{
+     if('IntersectionObserver' in window){
+      var io2=new IntersectionObserver(function(en){ for(var q=0;q<en.length;q++){ if(en[q].isIntersecting){ io2.disconnect(); kick(); } } },{rootMargin:'300px'});
+      io2.observe(h);
+     } else { kick(); }
+    }catch(e){ kick() }
    }
-   try{
-    var mo=new MutationObserver(function(){ if(h.querySelector('.category-item')){ show(); mo.disconnect() } });
-    mo.observe(h,{childList:true});
-   }catch(e){}
    setTimeout(hide,3500);setTimeout(hide,8000);
   }catch(e){}
  }
