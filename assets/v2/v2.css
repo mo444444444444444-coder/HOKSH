@@ -393,3 +393,14 @@ html:not(.v2-js) .v2-in{opacity:1!important;transform:none!important}
  #home .v2h-cta{grid-template-columns:auto auto auto!important;justify-content:flex-start!important}
  #home .v2h-cta .v2h-btn-gold{grid-column:auto!important}
 }
+
+/* P1: install badge text must not clip on 320 */
+@media (max-width:359px){
+ body #noorInstallCard .nic-tx b,body #noorInstallCard .nic-tx small{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.35!important}
+ body #noorInstallCard .nic-tx small{font-size:10px!important}
+ body #noorInstallCard .nic-tx{min-width:0!important}
+}
+
+/* P2: footer social icons — stronger contrast */
+html body #noorFooter .developer-social-link{color:#0d3d2e!important;-webkit-text-fill-color:#0d3d2e!important;border-color:#d5cbb2!important;background:#fbf8f0!important}
+html body #noorFooter .developer-social-link svg{width:18px!important;height:18px!important;fill:currentColor!important}

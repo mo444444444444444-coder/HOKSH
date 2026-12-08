@@ -83,7 +83,7 @@
     d.id = 'noorInstallCard';
     d.innerHTML =
       '<div class="nic-ic" aria-hidden="true">⤓</div>' +
-      '<div class="nic-tx"><b>ثبّت نور الإسلام</b><small>أسرع وبدون شريط متصفح</small></div>' +
+      '<div class="nic-tx"><b>ثبّت نور الإسلام</b><small>' + (matchMedia('(max-width:359px)').matches ? 'أسرع وبدون شريط' : 'أسرع وبدون شريط متصفح') + '</small></div>' +
       '<button class="nic-go" type="button">تثبيت</button>' +
       '<button class="nic-x" type="button" aria-label="إغلاق">×</button>' +
       '<div class="nic-hint" hidden>من قائمة المتصفح: ⋮ ثم «تثبيت التطبيق»</div>';
@@ -100,7 +100,7 @@
     imp(d.querySelector('.nic-ic'), { 'grid-column': '1', 'grid-row': '1', width: '36px', height: '36px', 'border-radius': '11px', 'font-size': '17px' });
     imp(d.querySelector('.nic-tx'), { 'grid-column': '2', 'grid-row': '1', 'min-width': '0' });
     imp(d.querySelector('.nic-tx b'), { 'color': '#fff8e8', '-webkit-text-fill-color': '#fff8e8', 'font-size': '13.5px', 'line-height': '1.4', 'display': 'block' });
-    imp(d.querySelector('.nic-tx small'), { 'color': '#d7e8df', '-webkit-text-fill-color': '#d7e8df', 'font-size': '10.5px', 'line-height': '1.5', 'display': 'block', 'margin-top': '1px', 'white-space': 'nowrap', overflow: 'hidden', 'text-overflow': 'ellipsis' });
+    imp(d.querySelector('.nic-tx small'), { 'color': '#d7e8df', '-webkit-text-fill-color': '#d7e8df', 'font-size': '10.5px', 'line-height': '1.35', 'display': 'block', 'margin-top': '1px', 'white-space': 'normal', overflow: 'visible', 'text-overflow': 'clip' });
     imp(d.querySelector('.nic-go'), { 'grid-column': '3', 'grid-row': '1', width: 'auto', color: '#123a2c', '-webkit-text-fill-color': '#123a2c', background: 'linear-gradient(180deg,#f7e3ae,#d9b263)', border: '0', padding: '8px 11px', 'font-size': '11.5px', 'border-radius': '10px', 'white-space': 'nowrap' });
     imp(d.querySelector('.nic-x'), { 'grid-column': '4', 'grid-row': '1', width: '26px', height: '26px', 'font-size': '14px', 'color': '#ffffff', '-webkit-text-fill-color': '#ffffff', 'background': '#ffffff26' });
     d.querySelector('.nic-x').addEventListener('click', () => d.remove());
