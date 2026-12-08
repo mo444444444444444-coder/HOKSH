@@ -47,14 +47,32 @@
     { t: 'أحكام الصلاة', b: 'الصلاة فريضة مؤقتة، ولها أحكام السفر والخوف والمرض، وقد بيّن القرآن أوقاتها.', r: 'النساء ١٠٣؛ الإسراء ٧٨؛ البقرة ٢٣٨–٢٣٩' },
     { t: 'أحكام الزكاة', b: 'الزكاة حق معلوم في المال، وبيّن القرآن أصنافها الثمانية ومصارفها.', r: 'التوبة ٦٠ و١٠٣؛ المعارج ٢٤–٢٥' }
   ];
+  var SEERAH = [
+    { t: 'أخلاق النبي ﷺ في القرآن', b: 'أثنى الله على نبيه ﷺ بخلقه العظيم، ووصفه بأنه رحمة للعالمين، وبأنه بالمؤمنين رءوف رحيم.', r: 'القلم ٤؛ الأنبياء ١٠٧؛ التوبة ١٢٨' },
+    { t: 'النبي ﷺ قدوة للمؤمنين', b: 'جعله الله أسوة حسنة لمن يرجو الله واليوم الآخر، وأمر باتباعه ومحبته.', r: 'الأحزاب ٢١؛ آل عمران ٣١' },
+    { t: 'الدعوة: أسلوبها ومراتبها', b: 'أُمر ﷺ بإنذار عشيرته الأقربين، وبالدعوة إلى سبيل الله بالحكمة والموعظة الحسنة والجدال بالأحسن.', r: 'الشعراء ٢١٤؛ النحل ١٢٥؛ آل عمران ١٥٩' }
+  ];
+  var OCCASIONS = [
+    { t: 'الأشهر الحرم', b: 'جعل الله عدة الشهور اثني عشر شهرًا، منها أربعة حرم، ولها حرمتها في القرآن.', r: 'التوبة ٣٦' },
+    { t: 'شهر رمضان', b: 'شهر نزل فيه القرآن هدى للناس، وفرض الله صيامه على المؤمنين، وله أحكام في القرآن.', r: 'البقرة ١٨٥؛ البقرة ١٨٧' },
+    { t: 'أشهر الحج ومواقيته', b: 'الحج في أشهر معلومات، وبيّن القرآن مواقيته وأحكامه ومنافعه.', r: 'البقرة ١٩٧؛ الحج ٢٧–٢٨' }
+  ];
+  var COMPANIONS = [
+    { t: 'فضل الصحابة في القرآن', b: 'أثنى الله على أصحاب نبيه ﷺ، ووعد السابقين الأولين من المهاجرين والأنصار بالرضوان والجنة.', r: 'التوبة ١٠٠؛ الفتح ٢٩' },
+    { t: 'المهاجرون والأنصار', b: 'جعل القرآن المهاجرين والأنصار مثالًا للتكافل والإيثار، وذكرهم في سياق الفلاح.', r: 'الحشر ٨–٩؛ الأنفال ٧٢ و٧٤' },
+    { t: 'التابعون بإحسان', b: 'مدح الله من اتبع السابقين بإحسان، وجعل سبيلهم سبيل المؤمنين الموعودين بالرحمة.', r: 'التوبة ١٠٠؛ النساء ١١٥' }
+  ];
   var PATH = {
     level: 'مسار المراجعة السريعة',
     desc: 'مراجعة مركزة لأساسيات الدين في ستة دروس قصيرة، لمن أنهى المستوى الأول أو يريد تثبيت الأساسيات قبل التعمق.',
     lessons: ['أركان الإسلام الخمسة', 'أركان الإيمان الستة', 'الطهارة والوضوء والغسل والتيمم', 'الصلاة: مكانتها وشروطها وأركانها', 'الصوم وآدابه ومبطلاته', 'التوبة النصوح والاستغفار']
   };
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c] }); }
-  function card(x, cls) {
-    return '<article class="' + esc(cls || 'content-card') + '" data-noor-more="1"><h3 style="overflow:visible!important;padding-bottom:0.16em!important">' + esc(x.t) + '</h3><p>' + esc(x.b) + '</p><small class="ref">' + esc(x.r) + '</small></article>';
+  function card(x, cls, iconHTML, smallCls) {
+    return '<article class="' + esc(cls || 'content-card') + '" data-noor-more="1">' +
+      (iconHTML || '') +
+      '<h3 style="overflow:visible!important;padding-bottom:0.16em!important">' + esc(x.t) + '</h3><p>' + esc(x.b) + '</p>' +
+      '<small class="' + esc(smallCls || 'ref') + '">' + esc(x.r) + '</small></article>';
   }
   function addCards(sectionId, list) {
     var sec = document.getElementById(sectionId);
@@ -65,7 +83,10 @@
     var holder = first.parentNode;
     if (!holder) return false;
     var cls = first.className || 'content-card';
-    list.forEach(function (x) { holder.insertAdjacentHTML('beforeend', card(x, cls)); });
+    var iconEl = first.querySelector('[class$="-icon"]');
+    var sm = first.querySelector('small');
+    var smallCls = sm ? (sm.className || '') : 'ref';
+    list.forEach(function (x) { holder.insertAdjacentHTML('beforeend', card(x, cls, iconEl ? iconEl.outerHTML : '', smallCls)); });
     return true;
   }
   function addPath() {
@@ -97,8 +118,11 @@
     var h = addCards('hijrah', HIJRAH);
     var j = addCards('history', HISTORY);
     var k2 = addCards('fiqh', FIQH);
+    var m1 = addCards('seerah', SEERAH);
+    var m2 = addCards('occasions', OCCASIONS);
+    var m3 = addCards('companions', COMPANIONS);
     var c = addPath();
-    if ((a && b && c && d && e && f && g && h && j && k2) || tries > 40) return;
+    if ((a && b && c && d && e && f && g && h && j && k2 && m1 && m2 && m3) || tries > 40) return;
     setTimeout(tick, 500);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', tick); else tick();
