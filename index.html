@@ -414,6 +414,8 @@ if(document.readyState==="loading") document.addEventListener("DOMContentLoaded"
     var nav=t.closest('[data-go]');
     if(nav && go(nav.getAttribute('data-go'))){ e.preventDefault(); }
   },false);
+  /* v781-hashboot: افتح القسم المطلوب من الرابط قبل أول رسم بدل ما الرئيسية ترسم الأول */
+  try{ var h0=(location.hash||"").replace("#",""); if(h0 && h0!=="home" && byId(h0) && !window.__noorPacksReady) go(h0); }catch(e){}
 })();</script>
 <script src="./noor-home-js-v697.js?v=748" defer></script>
 <style id="noorShineCSS">
