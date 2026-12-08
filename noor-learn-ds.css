@@ -1,18 +1,18 @@
 /* نور الإسلام — هوية قسم التعلّم/الأطفال (طبقة بصرية فوق الموجود، بلا أي تغيير في النص) */
-:root{--ln-paper:#f9f6f2;--ln-ink:#241f26;--ln-deep:#3a2a3f;--ln-deep2:#553f5b;--ln-a:#a9784e;--ln-a2:#e3c69a;--ln-line:rgba(169,120,78,.34);--ln-soft:rgba(169,120,78,.12)}
+:root{--ln-paper:#fbf7ee;--ln-ink:#10302c;--ln-deep:#0d2a22;--ln-deep2:#164b3f;--ln-a:#b18a43;--ln-a2:#f0d79a;--ln-line:rgba(177,138,67,.34);--ln-soft:rgba(177,138,67,.12)}
 html,body{background:var(--ln-paper) !important;color:var(--ln-ink) !important}
-header{background:linear-gradient(160deg,#43304a,#2b1f30) !important;color:#f4ece2 !important;position:relative;padding:34px 20px 40px !important}
+header{background:linear-gradient(160deg,#123c33,#0b2f2c) !important;color:#fff8e8 !important;position:relative;padding:34px 20px 40px !important}
 header::after{content:"";position:absolute;inset-inline:0;bottom:0;height:6px;background-image:radial-gradient(circle,var(--ln-a2) 2px,transparent 2px);background-size:12px 6px;background-repeat:repeat-x;opacity:.85}
 header a{color:var(--ln-a2) !important;text-decoration:none !important;font-weight:700 !important}
-header h1{font-family:'Aref Ruqaa',Amiri,serif !important;color:#f6e6c8 !important;letter-spacing:0 !important;position:relative;display:inline-block;padding-bottom:10px}
+header h1{font-family:'Aref Ruqaa',Amiri,serif !important;color:#f7e3ae !important;letter-spacing:0 !important;position:relative;display:inline-block;padding-bottom:10px}
 header h1::after{content:"";position:absolute;inset-inline:12%;bottom:0;height:2px;background:linear-gradient(90deg,transparent,var(--ln-a2),transparent)}
-header p{color:#e6d8cf !important;max-width:640px;margin:6px auto 0}
+header p{color:#e3d9c4 !important;max-width:640px;margin:6px auto 0}
 main{max-width:820px !important;padding:26px 18px !important}
-main p{color:#2a232d !important;line-height:2.05 !important;text-align:right !important}
+main p{color:#0d2a22 !important;line-height:2.05 !important;text-align:right !important}
 main h2{font-family:'Aref Ruqaa',Amiri,serif !important;color:var(--ln-deep) !important;position:relative;padding-inline-start:12px}
 main h2::before{content:"";position:absolute;inset-inline-start:0;top:.4em;bottom:.5em;width:4px;border-radius:2px;background:linear-gradient(180deg,var(--ln-a),var(--ln-soft))}
-main section{border-top:1px solid var(--ln-line) !important;background:linear-gradient(180deg,#fffdf9,#f7f1e8) !important;border:1px solid var(--ln-line) !important;border-radius:14px;padding:16px 16px !important;margin-top:24px !important;box-shadow:0 6px 18px rgba(58,42,63,.07)}
-.ref{color:#7c6f76 !important;opacity:1 !important;font-size:13.5px !important}
-.cta{display:inline-block;padding:12px 22px !important;border-radius:999px !important;background:linear-gradient(135deg,var(--ln-a),var(--ln-a2)) !important;color:#2a1d10 !important;font-weight:700 !important;box-shadow:0 8px 20px rgba(169,120,78,.28) !important;text-decoration:none !important}
+main section{border-top:1px solid var(--ln-line) !important;background:linear-gradient(180deg,#fffdf8,#f6f1e4) !important;border:1px solid var(--ln-line) !important;border-radius:14px;padding:16px 16px !important;margin-top:24px !important;box-shadow:0 6px 18px rgba(13,42,34,.06)}
+.ref{color:#5a6b62 !important;opacity:1 !important;font-size:13.5px !important}
+.cta{display:inline-block;padding:12px 22px !important;border-radius:999px !important;background:linear-gradient(135deg,var(--ln-a),var(--ln-a2)) !important;color:#2a1d05 !important;font-weight:700 !important;box-shadow:0 8px 20px rgba(177,138,67,.28) !important;text-decoration:none !important}
 a{color:var(--ln-deep2)}
 @media (max-width:640px){header{padding:26px 16px 32px !important}header h1{font-size:1.9rem !important}main{padding:20px 14px !important}}
