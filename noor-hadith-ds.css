@@ -94,3 +94,9 @@ html body .intro, html body .wrap .intro, html body .summary, html body .lead{ t
   .bar .brand span{ font-size:.95rem !important; }
 }
 .wrap .intro, .wrap .intro p, .wrap div.intro{ text-align:right !important; }
+
+/* المقدمة: حجم أنسب على الموبايل حتى لا تتفرج الكلمات */
+@media (max-width:640px){
+  .wrap .intro{ font-size:1rem !important; line-height:1.95 !important; }
+  .wrap .intro p, .wrap .intro{ word-spacing:normal !important; letter-spacing:0 !important; }
+}
