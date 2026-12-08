@@ -1,4 +1,4 @@
-const CACHE_NAME = 'noor-islam-v825';
+const CACHE_NAME = 'noor-islam-v826';
 const API_CACHE='noor-islam-api-v171';
 /* v777: precache للصفحات الأساسية فقط (الرئيسية، القرآن، فهرس السور، صفحة القراءة).
    أي حاجة تانية بتتحفظ أول ما الزائر يفتحها (cache-on-visit) — عشان أول زيارة ما تحمّلش ميجابايتات. */
@@ -20,8 +20,8 @@ const CORE=["./index.html",
 "./quran/data/meta.json",
 "./quran/read/index.html",
 "./quran/mushaf/index.html",
-"./quran/mushaf/app-v5.css",
-"./quran/mushaf/app-v5.js",
+"./quran/mushaf/app-v6.css",
+"./quran/mushaf/app-v6.js",
 "./quran/reader.js"];
 /* Offline-first: الصفحات الأساسية بس في الكاش المسبق. الباقي runtime cache.
    الصلاة تفضل نت فقط عشان ما تبقاش قديمة. */
