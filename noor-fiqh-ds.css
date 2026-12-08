@@ -19,7 +19,6 @@ html[data-theme="dark"]{
   --fq-text:#e9e4d6; --fq-text2:#e3ddcd; --fq-card:#1b2431; --fq-card2:#141b26; --fq-chip:#eccb9b;
 }
 html,body{ background:var(--fq-paper) !important; color:var(--fq-ink) !important; }
-body{ font-family:var(--fq-body) !important; }
 
 /* ---------- الشريط العلوي: نيلي داكن ---------- */
 .bar, header.site{ background:linear-gradient(180deg,#253052,#161d30) !important; border-bottom:1px solid var(--fq-line) !important; box-shadow:0 6px 22px rgba(18,24,38,.26) !important; }

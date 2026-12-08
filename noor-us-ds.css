@@ -4,7 +4,6 @@
  --us-display:'NoorRuqaa','Aref Ruqaa','Amiri',serif;--us-body:'Amiri',system-ui,sans-serif}
 html[data-theme="dark"]{--us-paper:#14150e;--us-paper2:#1a1c12;--us-ink:#e9e4d6;--us-muted:#a2a9b6;--us-deep:#efe7d4;--us-deep2:#dcc9a6;--us-text:#e9e4d6;--us-text2:#e3ddcd;--us-card:#20231a;--us-card2:#181a12;--us-chip:#ded3a6}
 html,body{background:var(--us-paper) !important;color:var(--us-ink) !important}
-body{font-family:var(--us-body) !important}
 .bar,header.site{background:linear-gradient(180deg,#3f431f,#262912) !important;border-bottom:1px solid var(--us-line) !important;box-shadow:0 6px 22px rgba(10,14,18,.26) !important}
 .bar .brand,.bar .brand span{font-family:var(--us-display) !important;color:var(--us-a2) !important}
 .bar nav a{color:#d3d8e0 !important}

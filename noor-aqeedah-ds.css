@@ -18,7 +18,6 @@ html[data-theme="dark"]{
   --aq-text:#e4eaed; --aq-text2:#dee6ea; --aq-card:#1a2226; --aq-card2:#141b1f; --aq-chip:#a9d0c2;
 }
 html,body{ background:var(--aq-paper) !important; color:var(--aq-ink) !important; }
-body{ font-family:var(--aq-body) !important; }
 
 /* ---------- الشريط العلوي: فحمي ---------- */
 .bar, header.site{ background:linear-gradient(180deg,#2b343a,#191f23) !important; border-bottom:1px solid var(--aq-line) !important; box-shadow:0 6px 22px rgba(15,20,23,.28) !important; }
