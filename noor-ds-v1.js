@@ -56,6 +56,33 @@
   };
   sk();
 
+  /* 5) سكيلتون فوري للحاويات اللي بتتملي بعدين */
+  var skelHosts = ['#homeCategories', '.category-grid', '#homeTopics'];
+  var paint = function (h) {
+    if (!h || h.children.length || h.getAttribute('data-sk-on') === '1') return;
+    h.setAttribute('data-sk-on', '1');
+    var n = 6;
+    for (var i = 0; i < n; i++) {
+      var d2 = document.createElement('div');
+      d2.className = 'sk ds-sk';
+      d2.style.height = '96px';
+      d2.style.borderRadius = '18px';
+      h.appendChild(d2);
+    }
+    var mo = new MutationObserver(function () {
+      var kids = h.children;
+      var real = 0;
+      for (var k = 0; k < kids.length; k++) if (!kids[k].classList.contains('sk')) real++;
+      if (real) { for (var k2 = kids.length - 1; k2 >= 0; k2--) if (kids[k2].classList.contains('sk')) kids[k2].remove(); mo.disconnect(); }
+    });
+    mo.observe(h, { childList: true });
+    setTimeout(function () {
+      for (var k3 = h.children.length - 1; k3 >= 0; k3--) if (h.children[k3].classList.contains('sk')) h.children[k3].remove();
+    }, 6000);
+  };
+  var runSkel = function () { skelHosts.forEach(function (sel) { var h = document.querySelector(sel); if (h) paint(h); }); };
+  if (document.readyState !== 'loading') runSkel(); else document.addEventListener('DOMContentLoaded', runSkel);
+
   /* 4) تثبيت الهوية على عناصر الموقع اللي ستايلاته مقفولة بـ !important */
   var lock = function () {
     var tb = document.querySelector('.topbar');
