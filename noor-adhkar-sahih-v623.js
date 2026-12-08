@@ -29,6 +29,21 @@ function style(){
   'body.dark #adPanel #adSearch{background:#111927;border-color:#293548;color:#eaf3ec!important;-webkit-text-fill-color:#eaf3ec!important}',
   '#adPanel .ad-count{font-size:11.5px;font-weight:700;color:#526258!important;-webkit-text-fill-color:#526258!important;white-space:nowrap}',
   'body.dark #adPanel .ad-count{color:#b6c4ba!important;-webkit-text-fill-color:#b6c4ba!important}',
+  '#adPanel .ad-groups{border:1px solid #e6d9b8;background:#fbf7ec;border-radius:16px;padding:12px;margin:10px 0 14px}',
+  'body.dark #adPanel .ad-groups{background:#0f1a26;border-color:#2d3f52}',
+  '#adPanel .ad-groups h4{margin:0 0 4px;font-family:Amiri,serif;font-size:17px;color:#0b5a40!important;-webkit-text-fill-color:#0b5a40!important}',
+  'body.dark #adPanel .ad-groups h4{color:#a8d2bd!important;-webkit-text-fill-color:#a8d2bd!important}',
+  '#adPanel .ad-groups .ad-gsub{font-size:11px;line-height:1.8;color:#6b6046!important;-webkit-text-fill-color:#6b6046!important;margin:0 0 8px}',
+  'body.dark #adPanel .ad-groups .ad-gsub{color:#a9b8ad!important;-webkit-text-fill-color:#a9b8ad!important}',
+  '#adPanel .ad-gchips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}',
+  '#adPanel .ad-gchip{border:1px solid #d9cba6;background:#fff;color:#6b5520!important;-webkit-text-fill-color:#6b5520!important;border-radius:999px;padding:6px 11px;font-size:12px;font-weight:700}',
+  '#adPanel .ad-gchip.on{background:#0b5a40!important;border-color:#0b5a40!important;color:#fff!important;-webkit-text-fill-color:#fff!important}',
+  'body.dark #adPanel .ad-gchip{background:#111927;border-color:#2d3f52;color:#c9b98a!important;-webkit-text-fill-color:#c9b98a!important}',
+  '#adPanel details{margin-top:8px}',
+  '#adPanel summary{cursor:pointer;font-size:11.5px;font-weight:700;color:#0b5a40!important;-webkit-text-fill-color:#0b5a40!important;padding:4px 0}',
+  'body.dark #adPanel summary{color:#a8d2bd!important;-webkit-text-fill-color:#a8d2bd!important}',
+  '#adPanel details .ad-snd{font-size:11.5px;line-height:1.9;color:#526258!important;-webkit-text-fill-color:#526258!important;margin-top:4px;border-inline-start:2px solid #e6d9b8;padding-inline-start:8px}',
+  'body.dark #adPanel details .ad-snd{color:#c5d2c8!important;-webkit-text-fill-color:#c5d2c8!important;border-color:#2d3f52}',
   '#adPanel .ad-more{width:100%;margin:4px 0 10px;border:1px solid #043927;background:#fff;color:#043927!important;-webkit-text-fill-color:#043927!important;border-radius:12px;padding:11px 16px;font-size:12.5px;font-weight:700}',
   'body.dark #adPanel .ad-more{background:#111927;border-color:#3a6b56;color:#a8d2bd!important;-webkit-text-fill-color:#a8d2bd!important}'
   ].join('');
@@ -77,21 +92,47 @@ function filtered(){
     return true;
   });
 }
+var gfilter='all';
+function groupBlock(){
+  var items=(data.items||[]).filter(function(x){return x.d&&x.d.length&&x.gq});
+  if(!items.length) return '';
+  var counts={all:items.length,morning:0,evening:0,sleep:0};
+  items.forEach(function(x){x.d.forEach(function(g){counts[g]=(counts[g]||0)+1})});
+  var LAB={all:'الكل',morning:'الصباح',evening:'المساء',sleep:'النوم'};
+  var chips=Object.keys(LAB).filter(function(g){return counts[g]}).map(function(g){
+    return '<button class="ad-gchip'+(gfilter===g?' on':'')+'" data-g="'+g+'">'+LAB[g]+' '+arNum(counts[g])+'</button>';
+  }).join('');
+  var list=gfilter==='all'?items:items.filter(function(x){return x.d.indexOf(gfilter)>=0});
+  var cards=list.map(function(x){
+    return '<article class="ad-card"><div class="ad-t">'+esc(x.c)+'</div>'+
+      '<div class="ad-x">'+esc(x.gq)+'</div>'+
+      '<div class="ad-s">المصدر: '+esc(x.bn)+' — حديث رقم '+esc(x.n)+(x.g?' · الحكم: '+esc(x.g):'')+'</div>'+
+      '<details><summary>الحديث كامل بالسند</summary><div class="ad-snd">'+esc(x.t)+'</div></details></article>';
+  }).join('');
+  return '<div class="ad-groups"><h4>أذكار الصباح والمساء والنوم</h4>'+
+    '<p class="ad-gsub">لفظ الدعاء منقول حرفيًا من متن الحديث، ومعه رقم الحديث واسم الكتاب. المجموعة من الصحيحين فقط.</p>'+
+    '<div class="ad-gchips">'+chips+'</div>'+cards+'</div>';
+}
 function render(){
   var b=document.getElementById('adBody');if(!b||!data)return;
   var list=filtered();
   var cnt=document.getElementById('adCount');
   if(cnt) cnt.textContent=arNum(list.length)+' من '+arNum(data.items.length);
   var head=list.slice(0,shown).map(function(x){
+    var body=x.matn||x.t, isnad=x.pre||'';
     return '<article class="ad-card"><div class="ad-t">'+esc(x.c)+'</div>'+
-      '<div class="ad-x">'+esc(x.t)+'</div>'+
+      '<div class="ad-x">'+esc(body)+'</div>'+
+      (isnad?'<details><summary>السند</summary><div class="ad-snd">'+esc(isnad)+'</div></details>':'')+
       '<div class="ad-s">'+metaLine(x)+'</div></article>';
   }).join('');
   var more=list.length>shown?'<button class="ad-more" id="adMore">عرض المزيد ('+arNum(list.length-shown)+')</button>':'';
   var empty=list.length?'':'<p class="ad-sub">مفيش نتيجة مطابقة — جرّب كلمة تانية.</p>';
-  b.innerHTML=head+more+empty+'<p class="ad-sub">'+arNum(data.items.length)+' ذكرًا موثّقًا. النص حرفي، والترقيم يتبع النسخة الرقمية لا الطبعة الورقية.</p>';
+  b.innerHTML=(q?'':groupBlock())+head+more+empty+'<p class="ad-sub">'+arNum(data.items.length)+' ذكرًا موثّقًا. النص حرفي، والترقيم يتبع النسخة الرقمية لا الطبعة الورقية.</p>';
   var m=document.getElementById('adMore');
   if(m) m.onclick=function(){shown+=30;render()};
+  Array.prototype.forEach.call(b.querySelectorAll('.ad-gchip'),function(c){
+    c.onclick=function(){gfilter=c.getAttribute('data-g');render()};
+  });
 }
 function arNum(n){return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d]})}
 function boot(){style();panel()}
