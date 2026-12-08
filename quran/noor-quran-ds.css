@@ -91,3 +91,4 @@ html.mf2[data-theme="night"] body::after{ background:#071811 !important; }
 /* شارة اسم السورة في الوضع الليلي */
 html.mf2[data-theme="night"] .msurah{ background:linear-gradient(180deg,#1a2a22,#131e18) !important; border-color:#8a6b34 !important; color:#e3c88a !important; }
 html.mf2[data-theme="night"] .msurah .msn{ color:#e3c88a !important; }
+html.mf2[data-theme="night"] .mpage.mp-grid .mline-surah .msurah{ background:linear-gradient(180deg,#1a2a22,#131e18) !important; border-color:#8a6b34 !important; }
