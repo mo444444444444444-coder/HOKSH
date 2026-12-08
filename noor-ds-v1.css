@@ -464,7 +464,7 @@ footer a, .site-footer a{ color:#e8d7a8 !important; }
 .desktop-nav{ flex:1 1 auto !important; min-width:0 !important; flex-wrap:wrap !important; justify-content:center !important; }
 @media (max-width:1024px){
   .topbar .account-top-btn{ padding:0 !important; width:44px !important; height:44px !important; }
-  .topbar .account-top-btn span:not([aria-hidden="true"]){ display:none !important; }
+  .topbar .account-top-btn span:not([aria-hidden="true"]):not(.ds-ico-wrap){ display:none !important; }
 }
 .btn, .hero a.btn, .hero button, .noor-home-search .btn, .welcome-start{
   max-width:100% !important;
@@ -496,3 +496,34 @@ footer a, .site-footer a{ color:#e8d7a8 !important; }
   }
   .hero-trust{ padding-bottom:4.25rem !important; }
 }
+
+/* ===== 20. SVG icon layer + mobile dock behaviour ===== */
+.ds-ico-wrap{ display:inline-flex !important; align-items:center !important; justify-content:center !important; flex:0 0 auto !important; line-height:0 !important; vertical-align:-.16em !important; }
+.ds-ico{ width:1.05em !important; height:1.05em !important; display:block !important; fill:none !important; stroke:currentColor !important; stroke-width:1.9 !important; stroke-linecap:round !important; stroke-linejoin:round !important; }
+.btn .ds-ico, .btn-gold .ds-ico, .btn-outline .ds-ico{ width:1.1em !important; height:1.1em !important; }
+.topbar .ds-ico, .icon-btn .ds-ico{ width:1.15em !important; height:1.15em !important; }
+.brand-mark .ds-ico, .brand-mark.ds-ico-wrap .ds-ico{ width:1em !important; height:1em !important; stroke-width:1.7 !important; }
+@media (max-width:640px){
+  .noor-help-dock{ will-change:transform,opacity; }
+}
+
+/* ===== 21. icon wrapper must not inherit chip/button skin ===== */
+.ds-ico-wrap{
+  border:0 !important; background:none !important; padding:0 !important;
+  box-shadow:none !important; border-radius:0 !important;
+  width:auto !important; height:auto !important;
+}
+.topbar .top-actions .ds-ico-wrap, .icon-btn .ds-ico-wrap, .menu-btn .ds-ico-wrap{ color:#f6ecd0 !important; }
+.topbar .top-actions .ds-ico, .icon-btn .ds-ico, .menu-btn .ds-ico{
+  stroke:#f6ecd0 !important; width:1.32em !important; height:1.32em !important; stroke-width:1.85 !important;
+}
+.topbar .account-top-btn .ds-ico{ width:1.3em !important; height:1.3em !important; }
+.hero-trust .ds-ico{ width:.95em !important; height:.95em !important; stroke-width:1.7 !important; }
+
+/* 22. icon wrapper inside chips keeps no chip skin */
+.hero-trust .ds-ico-wrap, .chips .ds-ico-wrap, .path-tag .ds-ico-wrap{
+  border:0 !important; background:none !important; padding:0 !important;
+  margin:0 .1em 0 0 !important; border-radius:0 !important; box-shadow:none !important;
+  width:auto !important; height:auto !important; display:inline-flex !important;
+}
+.hero-trust .ds-ico-wrap .ds-ico{ stroke:#e9cf8d !important; }

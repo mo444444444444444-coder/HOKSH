@@ -176,3 +176,96 @@
   if(document.readyState!=='loading') paint(); else document.addEventListener('DOMContentLoaded',paint);
   setTimeout(paint,900); setTimeout(paint,2000);
 })();
+
+/* 8. Unicode glyph icons -> inline SVG (Android renders many of these as letters/boxes) */
+(function(){
+  var S = {
+    '⌕': '<circle cx="11" cy="11" r="7"/><path d="M16.4 16.4 21 21"/>',
+    '☰': '<path d="M4 7h16M4 12h16M4 17h16"/>',
+    '✕': '<path d="M6 6l12 12M18 6L6 18"/>',
+    '×': '<path d="M6 6l12 12M18 6L6 18"/>',
+    '←': '<path d="M19 12H5"/><path d="M11 6 5 12l6 6"/>',
+    '→': '<path d="M5 12h14"/><path d="M13 6l6 6-6 6"/>',
+    '↑': '<path d="M12 19V5"/><path d="M6 11l6-6 6 6"/>',
+    '▶': '<path d="M8 5.5v13l11-6.5z"/>',
+    '◉': '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.6"/>',
+    '☾': '<path d="M20.5 13.2A8.6 8.6 0 1 1 10.8 3.5a6.8 6.8 0 0 0 9.7 9.7z"/>',
+    '♡': '<path d="M12 20.3s-7.4-4.7-7.4-9.7A4.3 4.3 0 0 1 12 7.4a4.3 4.3 0 0 1 7.4 3.2c0 5-7.4 9.7-7.4 9.7z"/>',
+    '⌂': '<path d="M4 11.2 12 4l8 7.2V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/>',
+    '☼': '<circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7"/>',
+    '◇': '<path d="M12 3.5 20.5 12 12 20.5 3.5 12z"/>',
+    '◈': '<path d="M12 3.5 20.5 12 12 20.5 3.5 12z"/><path d="M12 8.4 15.6 12 12 15.6 8.4 12z"/>',
+    '❖': '<path d="M12 3.5 20.5 12 12 20.5 3.5 12z"/><path d="M12 8.4 15.6 12 12 15.6 8.4 12z"/>',
+    '⌛': '<path d="M7 3h10M7 21h10M8 3c0 4.6 8 5.4 8 9s-8 4.4-8 9M16 3c0 4.6-8 5.4-8 9s8 4.4 8 9"/>',
+    '▤': '<rect x="4" y="5" width="16" height="14" rx="2.5"/><path d="M4 10h16M4 14.5h16"/>',
+    '⌁': '<path d="M3 13c2.6-5 5-5 7.6 0s5 5 7.6 0"/>',
+    '♧': '<circle cx="12" cy="8.6" r="3.4"/><circle cx="8" cy="14.4" r="3.4"/><circle cx="16" cy="14.4" r="3.4"/><path d="M12 15.5V21"/>',
+    '−': '<path d="M6 12h12"/>',
+    '↵': '<path d="M20 6v6a3 3 0 0 1-3 3H6"/><path d="M10 11 6 15l4 4"/>',
+    '↻': '<path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v4.6h-4.6"/>'
+  };
+  var RX = new RegExp('[' + Object.keys(S).join('') + ']', 'g');
+  var SKIP = /^(SCRIPT|STYLE|TEXTAREA|INPUT|NOSCRIPT|svg)$/i;
+  function svgFor(ch){
+    return '<svg class="ds-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + S[ch] + '</svg>';
+  }
+  function walk(root){
+    var it = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode: function(n){
+        if (!n.nodeValue || !RX.test(n.nodeValue)) return NodeFilter.FILTER_REJECT;
+        if (n.parentNode && SKIP.test(n.parentNode.nodeName)) return NodeFilter.FILTER_REJECT;
+        if (n.parentNode && n.parentNode.classList && n.parentNode.classList.contains('ds-keep')) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    var nodes = [], n;
+    while ((n = it.nextNode())) nodes.push(n);
+    nodes.forEach(function(node){
+      var txt = node.nodeValue, frag = document.createDocumentFragment(), last = 0, m;
+      RX.lastIndex = 0;
+      while ((m = RX.exec(txt))){
+        if (m.index > last) frag.appendChild(document.createTextNode(txt.slice(last, m.index)));
+        var wrap = document.createElement('span');
+        wrap.className = 'ds-ico-wrap';
+        wrap.innerHTML = svgFor(m[0]);
+        frag.appendChild(wrap);
+        last = m.index + m[0].length;
+      }
+      if (last < txt.length) frag.appendChild(document.createTextNode(txt.slice(last)));
+      if (node.parentNode) node.parentNode.replaceChild(frag, node);
+    });
+  }
+  function run(){ walk(document.body); }
+  if (document.readyState !== 'loading') run(); else document.addEventListener('DOMContentLoaded', run);
+  [400, 1200, 2400, 4000].forEach(function(t){ setTimeout(run, t); });
+  try {
+    new MutationObserver(function(){ clearTimeout(window.__dsIcoT); window.__dsIcoT = setTimeout(run, 250); })
+      .observe(document.body, { childList: true, subtree: true });
+  } catch(e){}
+})();
+
+/* 9. mobile: floating dock hides while scrolling down, returns when scrolling up */
+(function(){
+  function go(){
+    var dock = document.querySelector('.noor-help-dock');
+    if (!dock) return;
+    var last = window.scrollY, mobile = function(){ return window.innerWidth <= 640; };
+    function setHidden(h){
+      dock.style.setProperty('transition','transform .28s ease, opacity .28s ease','important');
+      dock.style.setProperty('transform', h ? 'translateY(150%)' : 'translateY(0)','important');
+      dock.style.setProperty('opacity', h ? '0' : '1','important');
+      dock.style.setProperty('pointer-events', h ? 'none' : 'auto','important');
+    }
+    if (mobile()) setHidden(true);
+    window.addEventListener('scroll', function(){
+      if (!mobile()){ setHidden(false); return; }
+      var y = window.scrollY;
+      if (y > last + 8) setHidden(true);
+      else if (y < last - 8) { setHidden(false); clearTimeout(window.__dsDockT); window.__dsDockT = setTimeout(function(){ if (window.scrollY > 40) setHidden(true); }, 2200); }
+      if (y < 40) setHidden(true);
+      last = y;
+    }, { passive: true });
+    window.addEventListener('resize', function(){ if (!mobile()) setHidden(false); }, { passive: true });
+  }
+  if (document.readyState !== 'loading') go(); else document.addEventListener('DOMContentLoaded', go);
+})();
