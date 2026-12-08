@@ -55,6 +55,9 @@
     var pb0 = $('pageBody');
     var syncSoon = function () { sync(); setTimeout(sync, 350); setTimeout(sync, 900); setTimeout(sync, 2000); };
     if (pb0) { try { new MutationObserver(syncSoon).observe(pb0,{childList:true}); } catch(e){} }
+    /* الهيدر بيتعاد بناؤه أكتر من مرة أثناء التحميل، فبنأكد الأرقام كل شوية */
+    var ticks = 0;
+    var iv = setInterval(function () { try { sync(); } catch (e) {} if (++ticks >= 14) clearInterval(iv); }, 1100);
     [700, 1600, 3000, 4500, 6000].forEach(function (ms) { setTimeout(sync, ms); });
     $('rnLabel').addEventListener('click', function () {
       var v = window.prompt('رقم الصفحة (١ - ٦٠٤)', String(curPage()));
