@@ -90,3 +90,10 @@ body:has(#r440Aya.open) #rnNav{display:none!important}
 
 /* 9) السطر القصير ما يتمدّدش */
 #pageBody .mline-in.rn-nat{justify-content:flex-start!important}
+
+/* v780 — أرقام هيدر المصحف تبان واضحة على ٣٦٠ (الرقم ٥ الصغير كان بيتقري ٠) */
+#mfBar{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:6px!important;flex-wrap:nowrap!important;overflow:hidden!important}
+#mfBar .mf-j{font-size:15px!important;font-weight:700!important;white-space:nowrap;font-family:Cairo,system-ui,sans-serif!important}
+#mfBar .mf-c{font-size:17px!important;font-weight:800!important;white-space:nowrap;font-family:Cairo,system-ui,sans-serif!important}
+#mfBar .mf-s{font-size:12.5px!important;font-weight:700!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+#mfBar .mf-p{font-size:19px!important;font-weight:800!important;color:#6b4f18!important;white-space:nowrap;letter-spacing:.5px;font-family:Cairo,system-ui,sans-serif!important}
