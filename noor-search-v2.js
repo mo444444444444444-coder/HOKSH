@@ -58,6 +58,11 @@
         }
       } else if (key === 'topics') {
         for (var t = 0; t < d.length; t++) rows.push({ k: 'topic', t: d[t].t || '', d: d[t].d || '', u: d[t].u || '', i: d[t].i || '', n: norm((d[t].t || '') + ' ' + (d[t].i || '')) });
+      } else if (d.books && d.items && d.items.length && Object.prototype.toString.call(d.items[0]) === '[object Array]') {
+        for (var q2 = 0; q2 < d.items.length; q2++) {
+          var it2 = d.items[q2], bn2 = (d.books && d.books[it2[0]]) || it2[0];
+          rows.push({ k: 'hadith', b: bn2, num: it2[1], c: it2[2] || '', t: it2[3] || '', dt: it2[4] || '', n: norm((it2[3] || '') + ' ' + (it2[2] || '')) });
+        }
       } else {
         var it = (d.items || []);
         for (var z = 0; z < it.length; z++) {
@@ -138,7 +143,7 @@
     var body = '';
     if (row.k === 'quran') body = '<span class="v2-k">' + KIND_LABEL.quran + '</span>';
     else if (row.k === 'topic') body = '<span class="v2-k">' + (row.d ? esc(row.d) : KIND_LABEL.topic) + '</span><p>' + esc(cut(row.i, 130)) + '</p>';
-    else body = '<span class="v2-k">' + KIND_LABEL[row.k] + '</span><p>' + esc(cut(row.t, 150)) + '</p>';
+    else body = '<span class="v2-k" style="color:#4a3510!important;-webkit-text-fill-color:#4a3510!important;background:#f4e9cf!important;border:1px solid #d9c48a;border-radius:7px;padding:2px 7px;font-weight:700">' + KIND_LABEL[row.k] + '</span><p>' + esc(cut(row.dt || row.t, 150)) + '</p>';
     a.innerHTML = '<b>' + esc(title(row)) + '</b>' + body + '<span class="v2-go">افتح ←</span>';
     return a;
   }
@@ -219,7 +224,7 @@
       input = t;
       var q = t.value.trim();
       clearTimeout(timer);
-      timer = setTimeout(function () { if (q !== lastQ) { lastQ = q; renderPage(q); } }, 140);
+      timer = setTimeout(function () { if (q !== lastQ) { lastQ = q; renderPage(q); } }, 90);
     }, true);
     document.addEventListener('click', function (e) {
       var b = e.target.closest && e.target.closest('[data-go="search"], #globalSearchBtn');
@@ -227,7 +232,40 @@
     }, true);
     patchHint();
     hookModal();
+    prefetch();
   }
+
+  /* ---------- تحميل مسبق ذكي: الفهرس والملفات تجهز قبل ما المستخدم يكتب ---------- */
+  var pre = { done: false, on: false };
+  function netOk() {
+    var c = navigator.connection || {};
+    if (c.saveData) return false;          /* نحترم وضع توفير البيانات */
+    return true;
+  }
+  function prefetch() {
+    if (pre.done) return; pre.done = true;
+    loadIndex(function () {
+      var order = ['hadith', 'adhkar', 'fiqh', 'topics'];
+      order.forEach(function (k, ix) {
+        setTimeout(function () { loadSrc(k, function () {}); }, 40 * ix);
+      });
+      setTimeout(function () { loadSrc('quran', function () {}); }, 600);
+    });
+  }
+  function warm() { if (pre.on) return; pre.on = true; prefetch(); }
+  /* أول لمسة أو تركيز على خانة البحث = نبدأ التحميل قبل الكتابة */
+  document.addEventListener('focusin', function (e) {
+    if (e.target && e.target.id === 'globalSearch') warm();
+  }, true);
+  document.addEventListener('pointerdown', function (e) {
+    var t = e.target;
+    if (t && t.closest && t.closest('#globalSearch,[data-go="search"],#globalSearchBtn')) warm();
+  }, true);
+  document.addEventListener('keydown', function (e) {
+    if ((e.ctrlKey || e.metaKey) && (e.key === 'k' || e.key === 'K')) warm();
+  }, true);
+  /* تحميل هادئ في وقت الفراغ لو الشبكة كويسة */
+  if (netOk()) setTimeout(prefetch, 250);
 
   /* ---------- تلميح نافذة Ctrl+K (تصحيح النص المضلّل) ---------- */
   function patchHint() {
