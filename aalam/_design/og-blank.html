@@ -1,0 +1,46 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Ruqaa;src:url("../../assets/fonts/aref-ruqaa-700-ar.woff2") format("woff2");font-weight:700;font-display:block}
+@font-face{font-family:Cairo;src:url("../../assets/fonts/cairo-400-ar.woff2") format("woff2");font-weight:400;font-display:block}
+html,body{margin:0;padding:0;width:1200px;height:630px;overflow:hidden;background:#111}
+.card{position:relative;width:1200px;height:630px;overflow:hidden;background:var(--deep);direction:rtl}
+.tile{position:absolute;inset:0;background-image:var(--tile);background-size:64px 64px;opacity:.28}
+.vig{position:absolute;inset:0;background:
+ radial-gradient(120% 85% at 50% -10%,rgba(255,255,255,.13),transparent 58%),
+ radial-gradient(110% 80% at 50% 130%,rgba(0,0,0,.5),transparent 62%),
+ linear-gradient(180deg,rgba(0,0,0,.12),rgba(0,0,0,.28))}
+.edge{position:absolute;inset:24px;border:1.5px solid var(--gold);opacity:.75}
+.edge2{position:absolute;inset:33px;border:1px solid var(--gold);opacity:.28}
+.art{position:absolute;inset:0;opacity:.95}
+.corner{position:absolute;width:66px;height:66px;background:var(--c) no-repeat center/contain;opacity:.9}
+.corner.tl{left:24px;top:24px;transform:scaleX(-1)}
+.corner.tr{right:24px;top:24px}
+.corner.bl{left:24px;bottom:24px;transform:scale(-1,-1)}
+.corner.br{right:24px;bottom:24px;transform:scaleY(-1)}
+.stack{position:relative;z-index:3;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 96px;text-align:center}
+.era{font-family:Cairo,sans-serif;font-size:25px;color:var(--gold2);opacity:.92;border:1px solid var(--gold);border-radius:999px;padding:5px 24px;margin-bottom:22px;letter-spacing:1px}
+.name{font-family:Ruqaa,serif;font-size:96px;line-height:1.42;max-width:1000px;padding:6px 0 10px;color:var(--gold2);
+ background:linear-gradient(180deg,var(--gold2) 0%,var(--gold) 48%,var(--gold2) 100%);
+ -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+ filter:drop-shadow(0 2px 0 rgba(0,0,0,.35))}
+.rule{width:560px;height:38px;margin:14px 0 20px;background:var(--div) no-repeat center/contain;opacity:.95}
+.foot{font-family:Cairo,sans-serif;font-size:22px;color:var(--gold2);opacity:.82;letter-spacing:.4px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:center}
+.dot{width:5px;height:5px;border-radius:50%;background:var(--gold2);opacity:.65;display:inline-block}
+.brand{position:absolute;left:0;right:0;bottom:46px;z-index:4;display:flex;align-items:center;justify-content:center;gap:16px;font-family:Cairo,sans-serif;font-size:20px;color:var(--gold2)}
+.bname{letter-spacing:.6px;opacity:.95}
+.bsec{opacity:.6;font-size:18px}
+.brand .sep{width:4px;height:4px;border-radius:50%;background:var(--gold);opacity:.8}
+</style></head><body>
+<script>
+window.renderCard = async function (html) {
+  document.body.innerHTML = html;
+  try { await document.fonts.ready; } catch (e) {}
+  var n = document.querySelector('.name');
+  var len = parseInt(n.getAttribute('data-len'), 10) || 10;
+  var fs = len <= 6 ? 128 : len <= 10 ? 112 : len <= 15 ? 94 : len <= 22 ? 78 : 66;
+  n.style.fontSize = fs + 'px';
+  var guard = 0;
+  while (n.scrollHeight > 236 && fs > 40 && guard++ < 40) { fs -= 3; n.style.fontSize = fs + 'px'; }
+  return { fs: fs, h: n.scrollHeight };
+};
+</script></body></html>
