@@ -71,19 +71,7 @@
         }
       }
       src[key] = rows; busy[key] = 0; cb();
-      /* فهارس الكتب الإضافية (السنن) بتتحمّل في الخلفية وبتتضاف لنفس المصدر */
-      var ex = (IDX.sources && IDX.sources[key] && IDX.sources[key].extra) || [];
-      ex.forEach(function (f) {
-        fetch(ROOT + f, { credentials: 'same-origin' }).then(function (r) { return r.json(); }).then(function (d2) {
-          if (!d2 || !d2.items) return;
-          var bx = d2.books || {};
-          for (var q3 = 0; q3 < d2.items.length; q3++) {
-            var i3 = d2.items[q3];
-            rows.push({ k: 'hadith', b: bx[i3[0]] || i3[0], num: i3[1], c: i3[2] || '', t: i3[3] || '', dt: i3[4] || '', n: norm((i3[3] || '') + ' ' + (i3[2] || '')) });
-          }
-          cb();
-        }).catch(function () {});
-      });
+      if (key === 'hadith' && wantExtras) loadExtras();
     }).catch(function () { busy[key] = 0; cb(); });
   }
 
@@ -181,7 +169,9 @@
   function renderPage(q) {
     var b = ensureBox(); if (!b) return;
     if (!q) { b.innerHTML = ''; return; }
+    wantExtras = true;
     loadIndex(function () {
+      if (wantExtras) loadExtras();
       var want = ['hadith', 'adhkar', 'fiqh', 'topics'];
       if (q.replace(/\s/g, '').length >= 3) want.push('quran');
       paint(b, q, collect(q, 80), want.length - want.filter(function (k) { return !!src[k]; }).length);
@@ -248,6 +238,25 @@
     prefetch();
   }
 
+  /* ---------- فهارس كتب السنن: بتتحمّل وقت الحاجة بس (حجمها كبير) ---------- */
+  var wantExtras = false, extrasStarted = false;
+  function loadExtras() {
+    if (extrasStarted || !IDX || !src.hadith) return;
+    extrasStarted = true;
+    var ex = (IDX.sources && IDX.sources.hadith && IDX.sources.hadith.extra) || [];
+    ex.forEach(function (f) {
+      fetch(ROOT + f, { credentials: 'same-origin' }).then(function (r) { return r.json(); }).then(function (d2) {
+        if (!d2 || !d2.items) return;
+        var bx = d2.books || {};
+        for (var q3 = 0; q3 < d2.items.length; q3++) {
+          var i3 = d2.items[q3];
+          src.hadith.push({ k: 'hadith', b: bx[i3[0]] || i3[0], num: i3[1], c: i3[2] || '', t: i3[3] || '', dt: i3[4] || '', n: norm((i3[3] || '') + ' ' + (i3[2] || '')) });
+        }
+        if (input && input.value.trim() === lastQ && lastQ) renderPage(lastQ);
+      }).catch(function () {});
+    });
+  }
+
   /* ---------- تحميل مسبق ذكي: الفهرس والملفات تجهز قبل ما المستخدم يكتب ---------- */
   var pre = { done: false, on: false };
   function netOk() {
@@ -265,7 +274,12 @@
       setTimeout(function () { loadSrc('quran', function () {}); }, 600);
     });
   }
-  function warm() { if (pre.on) return; pre.on = true; prefetch(); }
+  function warm() {
+    wantExtras = true;
+    if (pre.on) { loadExtras(); return; }
+    pre.on = true; prefetch();
+    setTimeout(function () { if (IDX && src.hadith) loadExtras(); }, 1200);
+  }
   /* أول لمسة أو تركيز على خانة البحث = نبدأ التحميل قبل الكتابة */
   document.addEventListener('focusin', function (e) {
     if (e.target && e.target.id === 'globalSearch') warm();
