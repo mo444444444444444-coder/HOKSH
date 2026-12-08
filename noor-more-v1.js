@@ -12,24 +12,40 @@
     { t: 'الملائكة في ليلة القدر', b: 'تتنزل الملائكة والروح في ليلة القدر بإذن ربهم.', r: 'القدر ٤' },
     { t: 'استغفار الملائكة للمؤمنين', b: 'تسبّح الملائكة بحمد ربها وتستغفر للمؤمنين.', r: 'غافر ٧؛ الشورى ٥' }
   ];
+  var ETHICS = [
+    { t: 'الأمانة', b: 'الأمانة من صفات المؤمن، وتشمل حفظ ما استُؤمن عليه من مال أو سر أو عمل؛ وأداؤها أمر قرآني، وجاء في السنن الحث عليها.', r: 'النساء ٥٨؛ سنن أبي داود ٣٢٥٣ — صحيح (الألباني)؛ سنن الترمذي ٢١٧٩ — صحيح (الألباني)' },
+    { t: 'حسن الخلق', b: 'حسن الخلق من أعظم ما يُثقل ميزان العبد، وقد أثنى الله على نبيه ﷺ بخلقه العظيم، وجاء في السنن الحث عليه.', r: 'القلم ٤؛ سنن أبي داود ٤٧٩٩ — صحيح (الألباني)؛ سنن الترمذي ٢٠٠٣ — صحيح (الألباني)' },
+    { t: 'الصدق', b: 'أمر الله المؤمنين بأن يكونوا مع الصادقين، والصدق خلق يتبعه البر.', r: 'التوبة ١١٩؛ الأحزاب ٧٠' }
+  ];
+  var FAMILY = [
+    { t: 'بر الوالدين', b: 'قرن الله الإحسان إلى الوالدين بعبادته، وجعل لهما حقًا عظيمًا في الطاعة والمعروف.', r: 'الإسراء ٢٣–٢٤؛ سنن الترمذي ١٧٣ — صحيح (الألباني)' },
+    { t: 'صلة الرحم', b: 'صلة الرحم من صفات أولي الألباب الذين يصلون ما أمر الله به أن يوصل.', r: 'الرعد ٢١؛ سنن الترمذي ١٩٧٩ — صحيح (الألباني)' },
+    { t: 'السكن والمودة بين الزوجين', b: 'جعل الله بين الزوجين مودة ورحمة، وجعل الزواج آية من آياته.', r: 'الروم ٢١؛ النساء ١' }
+  ];
+  var AFTERLIFE = [
+    { t: 'البرزخ', b: 'البرزخ هو ما بين الموت والبعث، وذكره القرآن في سياق حال المحتضرين.', r: 'المؤمنون ٩٩–١٠٠' },
+    { t: 'الحساب والميزان', b: 'تُوزن أعمال العباد يوم القيامة بميزان لا يظلم مثقال ذرة.', r: 'الأنبياء ٤٧؛ القارعة ٦–٩' },
+    { t: 'الجنة والنار', b: 'الجنة دار النعيم أعدها الله للمتقين، والنار دار العذاب، وقد ذُكرتا في القرآن في مواضع كثيرة.', r: 'آل عمران ١٣٣؛ التحريم ٦' }
+  ];
   var PATH = {
     level: 'مسار المراجعة السريعة',
     desc: 'مراجعة مركزة لأساسيات الدين في ستة دروس قصيرة، لمن أنهى المستوى الأول أو يريد تثبيت الأساسيات قبل التعمق.',
     lessons: ['أركان الإسلام الخمسة', 'أركان الإيمان الستة', 'الطهارة والوضوء والغسل والتيمم', 'الصلاة: مكانتها وشروطها وأركانها', 'الصوم وآدابه ومبطلاته', 'التوبة النصوح والاستغفار']
   };
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c] }); }
-  function card(x) {
-    return '<article class="content-card" data-noor-more="1"><h3 style="overflow:visible!important;padding-bottom:0.16em!important">' + esc(x.t) + '</h3><p>' + esc(x.b) + '</p><small class="ref">' + esc(x.r) + '</small></article>';
+  function card(x, cls) {
+    return '<article class="' + esc(cls || 'content-card') + '" data-noor-more="1"><h3 style="overflow:visible!important;padding-bottom:0.16em!important">' + esc(x.t) + '</h3><p>' + esc(x.b) + '</p><small class="ref">' + esc(x.r) + '</small></article>';
   }
   function addCards(sectionId, list) {
     var sec = document.getElementById(sectionId);
     if (!sec) return false;
-    var first = sec.querySelector('article.content-card');
+    var first = sec.querySelector('article.content-card') || sec.querySelector('article');
     if (!first) return false;
     var holder = first.parentNode;
     if (!holder || holder.getAttribute('data-noor-more-done') === '1') return true;
     holder.setAttribute('data-noor-more-done', '1');
-    list.forEach(function (x) { holder.insertAdjacentHTML('beforeend', card(x)); });
+    var cls = first.className || 'content-card';
+    list.forEach(function (x) { holder.insertAdjacentHTML('beforeend', card(x, cls)); });
     return true;
   }
   function addPath() {
@@ -54,8 +70,11 @@
     tries++;
     var a = addCards('ahlbayt', AHLBAYT);
     var b = addCards('angels', ANGELS);
+    var d = addCards('ethics', ETHICS);
+    var e = addCards('family', FAMILY);
+    var f = addCards('afterlife', AFTERLIFE);
     var c = addPath();
-    if ((a && b && c) || tries > 40) return;
+    if ((a && b && c && d && e && f) || tries > 40) return;
     setTimeout(tick, 500);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', tick); else tick();
