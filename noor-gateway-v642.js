@@ -105,7 +105,7 @@
       try { el.addEventListener('transitionend', function(ev){ if (!ev || ev.propertyName === 'opacity') rm(); }, { once: true }); } catch(e){}
       setTimeout(rm, 620);
     }
-    setTimeout(out, 1100);
+    setTimeout(out, 2950);
     setTimeout(function(){ if (el.parentNode) { try { if (getComputedStyle(el).visibility !== 'hidden') out(); } catch(e){ out(); } } }, 2600);
     setTimeout(function(){ if (el.parentNode) drop(); }, 3400);
     ['pointerdown','keydown','wheel','touchmove'].forEach(function(ev){
