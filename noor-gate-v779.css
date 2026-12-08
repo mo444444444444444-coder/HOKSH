@@ -31,3 +31,7 @@
   #noorWelcome.nw-show .welcome-card h1{font-size:27px!important}
 }
 #noorWelcome.nw-show .welcome-moon-stage{overflow:hidden!important;width:auto!important;max-width:100%!important;box-sizing:border-box!important}
+
+/* v783 — الهيرو على قد محتواه: شيل الفراغ الفاضي تحت شرائط الثقة */
+#home .hero-trust{padding-bottom:0!important;margin-bottom:0!important}
+#home .hero-copy{padding-bottom:0!important;margin-bottom:8px!important}
