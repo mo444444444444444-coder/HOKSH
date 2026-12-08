@@ -55,4 +55,45 @@
     }
   };
   sk();
+
+  /* 4) تثبيت الهوية على عناصر الموقع اللي ستايلاته مقفولة بـ !important */
+  var lock = function () {
+    var tb = document.querySelector('.topbar');
+    if (tb) {
+      tb.style.setProperty('background', 'linear-gradient(180deg,rgba(6,43,32,.97),rgba(6,43,32,.93))', 'important');
+      tb.style.setProperty('border', '0', 'important');
+      tb.style.setProperty('border-bottom', '1px solid rgba(184,137,43,.34)', 'important');
+      tb.style.setProperty('box-shadow', '0 1px 0 rgba(246,236,208,.10) inset,0 10px 30px rgba(4,23,15,.26)', 'important');
+      tb.style.setProperty('backdrop-filter', 'blur(16px) saturate(1.15)', 'important');
+      tb.style.setProperty('-webkit-backdrop-filter', 'blur(16px) saturate(1.15)', 'important');
+      var br = tb.querySelector('.brand b');
+      if (br) {
+        br.style.setProperty('font-family', 'var(--type-display)', 'important');
+        br.style.setProperty('background', 'var(--ds-grad-gold)', 'important');
+        br.style.setProperty('-webkit-background-clip', 'text', 'important');
+        br.style.setProperty('background-clip', 'text', 'important');
+        br.style.setProperty('color', 'transparent', 'important');
+        br.style.setProperty('-webkit-text-fill-color', 'transparent', 'important');
+      }
+      var sm = tb.querySelector('.brand small');
+      if (sm) sm.style.setProperty('color', 'rgba(246,236,208,.62)', 'important');
+      tb.querySelectorAll('.desktop-nav button,.desktop-nav a.text-link').forEach(function (x) {
+        x.style.setProperty('color', 'rgba(246,236,208,.84)', 'important');
+        x.style.setProperty('border-radius', '999px', 'important');
+      });
+      tb.querySelectorAll('.icon-btn,.account-top-btn,.menu-btn').forEach(function (x) {
+        x.style.setProperty('color', '#f6ecd0', 'important');
+        x.style.setProperty('fill', '#f6ecd0', 'important');
+        x.style.setProperty('background', 'rgba(246,236,208,.08)', 'important');
+        x.style.setProperty('border', '1px solid rgba(184,137,43,.34)', 'important');
+        x.style.setProperty('border-radius', '12px', 'important');
+      });
+    }
+    var hs = document.querySelectorAll('h1,h2,h3,h4');
+    for (var i = 0; i < hs.length; i++) {
+      hs[i].style.setProperty('font-family', 'var(--type-display)', 'important');
+      hs[i].style.setProperty('line-height', '1.85', 'important');
+    }
+  };
+  if (document.readyState !== 'loading') lock(); else document.addEventListener('DOMContentLoaded', lock);
 })();
