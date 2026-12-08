@@ -438,3 +438,61 @@ footer a, .site-footer a{ color:#e8d7a8 !important; }
 .noor-ask-head b{ font-family:'NoorRuqaa','Amiri',serif !important; color:#e9cf8d !important; }
 .noor-ask-panel input, .noor-ask-panel textarea{ background:rgba(0,0,0,.26) !important; color:#f6efdd !important; border:1px solid rgba(201,162,74,.32) !important; border-radius:14px !important; }
 .noor-ask-fab{ background:linear-gradient(180deg,#f4dfa6,#c9a24a) !important; color:#0b231a !important; border:1px solid rgba(255,255,255,.35) !important; box-shadow:0 10px 22px rgba(0,0,0,.35) !important; }
+
+/* ===== 18. Fit & finish: brand headroom, no clipped labels, hero chips, dock clearance ===== */
+.topbar, .topbar .brand, .drawer .brand, .drawer-head{
+  overflow:visible !important;
+}
+.topbar .brand, .drawer .brand{ height:auto !important; min-height:46px !important; padding-block:.34rem !important; align-items:center !important; }
+.topbar .brand > span:last-child, .drawer .brand > span:last-child{ display:flex !important; flex-direction:column !important; justify-content:center !important; overflow:visible !important; }
+.topbar .brand b, .drawer .brand b{
+  display:block !important;
+  line-height:1.85 !important;
+  padding-top:.16em !important;
+  overflow:visible !important;
+}
+.topbar .brand small, .drawer .brand small{ line-height:1.55 !important; display:block !important; }
+.topbar{ flex-wrap:wrap !important; row-gap:.3rem !important; }
+.topbar .top-actions{ min-width:0 !important; flex-shrink:0 !important; }
+.topbar .account-top-btn{
+  width:auto !important; max-width:none !important; min-width:0 !important;
+  padding:0 .85rem !important; gap:.45rem !important;
+  white-space:nowrap !important; overflow:visible !important;
+  display:inline-flex !important; align-items:center !important; justify-content:center !important;
+}
+.topbar .account-top-btn span[aria-hidden="true"]{ flex:0 0 auto !important; }
+.desktop-nav{ flex:1 1 auto !important; min-width:0 !important; flex-wrap:wrap !important; justify-content:center !important; }
+@media (max-width:1024px){
+  .topbar .account-top-btn{ padding:0 !important; width:44px !important; height:44px !important; }
+  .topbar .account-top-btn span:not([aria-hidden="true"]){ display:none !important; }
+}
+.btn, .hero a.btn, .hero button, .noor-home-search .btn, .welcome-start{
+  max-width:100% !important;
+  white-space:normal !important;
+  text-align:center !important;
+  line-height:1.65 !important;
+  min-height:46px !important;
+  display:inline-flex !important; align-items:center !important; justify-content:center !important;
+  overflow:visible !important;
+}
+.hero-trust{
+  display:flex !important; flex-wrap:wrap !important;
+  justify-content:flex-start !important; gap:.5rem !important;
+  max-width:100% !important; overflow:visible !important;
+}
+.hero-trust span{ max-width:100% !important; box-sizing:border-box !important; }
+@media (max-width:640px){
+  .hero-trust{ padding-bottom:5rem !important; }
+  .hero-trust span{ font-size:.72rem !important; padding:.3rem .7rem !important; }
+  .noor-help-dock{ bottom:calc(.6rem + env(safe-area-inset-bottom,0px)) !important; }
+}
+
+/* ===== 19. Floating dock clearance (never cover the last content) ===== */
+@media (max-width:640px){
+  body{ padding-bottom:6.5rem !important; }
+  .noor-help-dock{ gap:.5rem !important; }
+  .noor-help-dock .noor-ask-fab, .noor-help-dock > button, .noor-help-dock > a{
+    width:46px !important; height:46px !important; min-width:46px !important;
+  }
+  .hero-trust{ padding-bottom:4.25rem !important; }
+}

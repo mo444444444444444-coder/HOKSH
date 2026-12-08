@@ -152,3 +152,27 @@
   if(document.readyState!=='loading') paint(); else document.addEventListener('DOMContentLoaded',paint);
   setTimeout(paint,1200);
 })();
+
+/* 7. inline-!important lock for brand headroom and account label */
+(function(){
+  function paint(){
+    document.querySelectorAll('.topbar .brand, .drawer .brand').forEach(function(el){
+      el.style.setProperty('overflow','visible','important');
+      el.style.setProperty('height','auto','important');
+    });
+    document.querySelectorAll('.topbar .brand b, .drawer .brand b').forEach(function(el){
+      el.style.setProperty('line-height','1.85','important');
+      el.style.setProperty('padding-top','.16em','important');
+      el.style.setProperty('display','block','important');
+      el.style.setProperty('overflow','visible','important');
+    });
+    var acct=document.querySelector('.topbar .account-top-btn');
+    if(acct && window.innerWidth>1024){
+      acct.style.setProperty('width','auto','important');
+      acct.style.setProperty('padding','0 .85rem','important');
+      acct.style.setProperty('white-space','nowrap','important');
+    }
+  }
+  if(document.readyState!=='loading') paint(); else document.addEventListener('DOMContentLoaded',paint);
+  setTimeout(paint,900); setTimeout(paint,2000);
+})();
