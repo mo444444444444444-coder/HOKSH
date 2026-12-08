@@ -43,3 +43,51 @@ h1,h2,.qtop .brand span{ font-family:'NoorRuqaa','Amiri',serif !important; lette
 .mushaf-bar .navb button, .mushaf-bar button{ border-radius:999px !important; border:1px solid rgba(201,162,74,.38) !important; background:rgba(255,255,255,.06) !important; color:#f4ecd6 !important; }
 .mushaf-bar .navb button:active, .mushaf-bar button:active{ background:rgba(201,162,74,.22) !important; }
 .mushaf-bar input{ border-radius:12px !important; border:1px solid rgba(201,162,74,.34) !important; background:rgba(0,0,0,.25) !important; color:#f4ecd6 !important; }
+
+/* صف الفلاتر: الخمسة في سطر واحد على الموبايل */
+@media (max-width:480px){
+  .qfilters{ gap:.28rem !important; flex-wrap:nowrap !important; overflow-x:auto !important; scrollbar-width:none; justify-content:flex-start !important; padding-bottom:2px; }
+  .qfilters::-webkit-scrollbar{ display:none; }
+  .qfilters button{ padding:.3rem .6rem !important; font-size:.72rem !important; letter-spacing:0 !important; flex:0 0 auto !important; white-space:nowrap !important; }
+  .qtabs button{ padding:.42rem .85rem !important; font-size:.88rem !important; }
+}
+/* البحث في الوضع الليلي والزمردي */
+[data-theme="night"] .qsearch input, [data-theme="emerald"] .qsearch input{
+  background:rgba(255,255,255,.07) !important; color:#f4ecd6 !important; border-color:rgba(201,162,74,.42) !important;
+}
+[data-theme="night"] .qsearch input::placeholder, [data-theme="emerald"] .qsearch input::placeholder{ color:rgba(244,236,214,.62) !important; }
+
+/* المصحف المطبوع (mf2): الوضع الليلي يشمل خلفية الصفحة والشريط العلوي */
+html.mf2[data-theme="night"], html.mf2[data-theme="night"] body{ background:#071811 !important; }
+html.mf2[data-theme="night"] #mfBar{ background:#0b1a13 !important; border-bottom:1px solid rgba(201,162,74,.3) !important; color:#e3c88a !important; }
+html.mf2[data-theme="night"] #mfBar *{ color:#e3c88a !important; }
+html.mf2[data-theme="night"] #mfBar button, html.mf2[data-theme="night"] #mfBar .btn{ border-color:rgba(201,162,74,.4) !important; }
+html.mf2[data-theme="night"] .mline-head span{ background:linear-gradient(180deg,#1a2a22,#131e18) !important; border-color:#8a6b34 !important; color:#e3c88a !important; }
+
+/* بطاقة التلاوة: «افتح ←» في سطر واحد */
+a[href$="minshawi/"] > span:last-child{ white-space:nowrap !important; flex:0 0 auto !important; }
+
+/* بطاقة التلاوة: توزيع أضيق حتى لا يخرج «افتح» خارج البطاقة */
+a[href$="minshawi/"]{ gap:8px !important; padding:12px 12px !important; }
+a[href$="minshawi/"] > span:nth-child(2){ min-width:0 !important; }
+a[href$="minshawi/"] b{ font-size:.98rem !important; line-height:1.35 !important; }
+a[href$="minshawi/"] > span:last-child{ font-size:.8rem !important; letter-spacing:0 !important; }
+
+/* سهم «افتح» داخل حدود البطاقة */
+a[href$="minshawi/"]{ padding-inline-end:16px !important; }
+a[href$="minshawi/"] > span:last-child{ display:inline-flex !important; align-items:center !important; gap:3px !important; }
+a[href$="minshawi/"] > span:last-child svg{ width:14px !important; height:14px !important; }
+
+/* شريط أسفل صفحة المصحف في الوضع الليلي */
+html.mf2[data-theme="night"] #mfFoot{ background:#0b1a13 !important; border-top:1px solid rgba(201,162,74,.28) !important; color:#e3c88a !important; }
+html.mf2[data-theme="night"] #mfFoot *{ color:#e3c88a !important; }
+html.mf2[data-theme="night"] .qprogress{ background:#123024 !important; }
+/* محاذاة بطاقة التلاوة مع بقية العناصر */
+a[href$="minshawi/"]{ margin-inline:10px !important; }
+
+/* الوضع الليلي: إزالة طبقة الورق الفاتحة خلف صفحة المصحف */
+html.mf2[data-theme="night"] body::after{ background:#071811 !important; }
+
+/* شارة اسم السورة في الوضع الليلي */
+html.mf2[data-theme="night"] .msurah{ background:linear-gradient(180deg,#1a2a22,#131e18) !important; border-color:#8a6b34 !important; color:#e3c88a !important; }
+html.mf2[data-theme="night"] .msurah .msn{ color:#e3c88a !important; }

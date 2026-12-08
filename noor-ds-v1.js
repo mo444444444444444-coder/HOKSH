@@ -248,17 +248,18 @@
   } catch(e){}
 })();
 
-/* 9. mobile: floating dock hides while scrolling down, returns when scrolling up */
+/* 9. mobile: floating dock + tools fab hide while scrolling down, return when scrolling up */
 (function(){
-  function go(){
-    var dock = document.querySelector('.noor-help-dock');
-    if (!dock) return;
+  var SEL = '.noor-help-dock, .noor-dock, #noorToolsFab';
+  var bound = [];
+  function bind(el){
+    if (bound.indexOf(el) > -1) return; bound.push(el);
     var last = window.scrollY, mobile = function(){ return window.innerWidth <= 640; };
     function setHidden(h){
-      dock.style.setProperty('transition','transform .28s ease, opacity .28s ease','important');
-      dock.style.setProperty('transform', h ? 'translateY(150%)' : 'translateY(0)','important');
-      dock.style.setProperty('opacity', h ? '0' : '1','important');
-      dock.style.setProperty('pointer-events', h ? 'none' : 'auto','important');
+      el.style.setProperty('transition','transform .28s ease, opacity .28s ease','important');
+      el.style.setProperty('transform', h ? 'translateY(150%)' : 'translateY(0)','important');
+      el.style.setProperty('opacity', h ? '0' : '1','important');
+      el.style.setProperty('pointer-events', h ? 'none' : 'auto','important');
     }
     if (mobile()) setHidden(true);
     window.addEventListener('scroll', function(){
@@ -271,5 +272,10 @@
     }, { passive: true });
     window.addEventListener('resize', function(){ if (!mobile()) setHidden(false); }, { passive: true });
   }
-  if (document.readyState !== 'loading') go(); else document.addEventListener('DOMContentLoaded', go);
+  function go(tries){
+    var els = document.querySelectorAll(SEL);
+    for (var i = 0; i < els.length; i++) bind(els[i]);
+    if (els.length === 0 && (tries || 0) < 8) setTimeout(function(){ go((tries || 0) + 1); }, 600);
+  }
+  if (document.readyState !== 'loading') go(); else document.addEventListener('DOMContentLoaded', function(){ go(); });
 })();
