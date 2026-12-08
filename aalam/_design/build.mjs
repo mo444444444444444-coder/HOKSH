@@ -78,6 +78,11 @@ function rewriteHTML(d) {
     h = h.replace('</head>', ogTags + '\n</head>');
   }
   h = h.replace(/<meta name="twitter:image" content="[^"]*">/, '');
+  if (!h.includes('vposter')) {
+    const vs = `<script>(function(){var fs=document.querySelectorAll('.video .frame');for(var i=0;i<fs.length;i++){(function(f){var ifr=f.querySelector('iframe');if(!ifr)return;var b=document.createElement('button');b.type='button';b.className='vposter';var s1=document.createElement('span');s1.className='vpico';s1.textContent='\u25B6';var s2=document.createElement('span');s2.className='vptxt';s2.textContent=ifr.getAttribute('title')||'فيديو';b.appendChild(s1);b.appendChild(s2);f.appendChild(b);b.addEventListener('click',function(){var u=ifr.getAttribute('src')||'';ifr.setAttribute('src',u+(u.indexOf('?')>-1?'&':'?')+'autoplay=1');b.parentNode.removeChild(b);});})(fs[i]);}})();</script>`;
+    h = h.replace('</body>', vs + '</body>');
+  }
+
   h = h.replace(/<meta name="twitter:card" content="summary_large_image">/, `<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${og}"><meta name="twitter:image:alt" content="${alt}">`);
   return h;
 }

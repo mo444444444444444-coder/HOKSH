@@ -141,6 +141,20 @@ unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF,U+0020
   box-shadow:inset 0 0 0 1px var(--era-gold-14);
 }
 
+/* ---- بوستر الفيديو: يغطّي الإطار لحد ما المستخدم يشغّل ---- */
+.aalam-page .video .frame{background:linear-gradient(135deg,#0b1f1a,#1a3d33)}
+.aalam-page .video .frame iframe{position:absolute;inset:0;z-index:1;border:0}
+.aalam-page .video .vposter{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;border:0;padding:14px;text-align:center;font-family:inherit;cursor:pointer;color:var(--era-gold2);background:linear-gradient(135deg,#0b1f1a,#1a3d33)}
+.aalam-page .video .vpico{display:grid;place-items:center;width:46px;height:46px;border:1px solid var(--era-gold);border-radius:50%;font-size:15px;color:var(--era-gold);background:rgba(0,0,0,.25);padding-inline-start:3px}
+.aalam-page .video .vptxt{font-size:.8rem;line-height:1.65;opacity:.94}
+.aalam-page .video .vposter:hover .vpico{background:rgba(192,154,83,.28)}
+.aalam-page .video .cap{line-height:1.9}
+.aalam-page .video .cap a{text-decoration:none;border-bottom:1px solid var(--era-gold-45);padding-bottom:1px}
+.aalam-page .video .cap a:hover{border-bottom-color:var(--era-gold)}
+
+/* ---- عدّاد شرائح عصور الفهرس ---- */
+.aalam-index .chips button .n{opacity:.62;font-size:.88em;margin-inline-start:2px}
+
 /* ---- خلفية الصفحة: تدرّج لون العصر أعلى الورقة ---- */
 html:not([data-theme="dark"]) body.aalam-page{background:linear-gradient(180deg,var(--era-tint) 0,var(--paper) 380px) no-repeat}
 
