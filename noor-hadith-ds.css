@@ -84,3 +84,4 @@ footer a, .foot a{ color:var(--hd-gold2) !important; }
 /* إلغاء تمديد الكلمات في النصوص */
 .wrap p, .wrap li, .wrap td, .intro p, .intro div, .grid a, .grid a span, .mt-card p{ text-align:right !important; text-justify:auto !important; word-spacing:normal !important; letter-spacing:0 !important; }
 html body .wrap p, html body .wrap li, html body .intro p, html body .intro div, html body .grid a{ text-align:right !important; }
+html body .intro, html body .wrap .intro, html body .summary, html body .lead{ text-align:right !important; word-spacing:normal !important; }
