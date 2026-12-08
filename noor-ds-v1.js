@@ -180,6 +180,10 @@
 /* 8. Unicode glyph icons -> inline SVG (Android renders many of these as letters/boxes) */
 (function(){
   var S = {
+    '‹': '<path d="M15 5 8 12l7 7"/>',
+    '›': '<path d="M9 5l7 7-7 7"/>',
+    '☆': '<path d="M12 3.6l2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.9-5.2 2.9 1-5.9L3.5 9.8l5.9-.8z"/>',
+    '★': '<path d="M12 3.6l2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.9-5.2 2.9 1-5.9L3.5 9.8l5.9-.8z" fill="currentColor"/>',
     '⌕': '<circle cx="11" cy="11" r="7"/><path d="M16.4 16.4 21 21"/>',
     '☰': '<path d="M4 7h16M4 12h16M4 17h16"/>',
     '✕': '<path d="M6 6l12 12M18 6L6 18"/>',

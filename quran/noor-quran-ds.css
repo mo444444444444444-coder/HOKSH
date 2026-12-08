@@ -36,3 +36,10 @@ h1,h2,.qtop .brand span{ font-family:'NoorRuqaa','Amiri',serif !important; lette
 /* أيقونات: خطوط رفيعة مش أشكال ممتلئة */
 .ds-ico path, .ds-ico circle, .ds-ico rect, .ds-ico polygon, .ds-ico line, .ds-ico polyline{ fill:none !important; stroke:currentColor !important; }
 .ds-ico{ fill:none !important; }
+
+/* شريط المصحف وأزراره */
+.mushaf-bar{ background:linear-gradient(180deg,#0f3328,#0b261e) !important; border:1px solid rgba(201,162,74,.32) !important; border-radius:16px !important; box-shadow:0 10px 24px rgba(0,0,0,.22) !important; color:#f2ead6 !important; }
+.mushaf-bar .info{ color:#e9cf8d !important; font-family:'NoorRuqaa','Amiri',serif !important; }
+.mushaf-bar .navb button, .mushaf-bar button{ border-radius:999px !important; border:1px solid rgba(201,162,74,.38) !important; background:rgba(255,255,255,.06) !important; color:#f4ecd6 !important; }
+.mushaf-bar .navb button:active, .mushaf-bar button:active{ background:rgba(201,162,74,.22) !important; }
+.mushaf-bar input{ border-radius:12px !important; border:1px solid rgba(201,162,74,.34) !important; background:rgba(0,0,0,.25) !important; color:#f4ecd6 !important; }
