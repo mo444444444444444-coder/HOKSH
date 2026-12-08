@@ -1,0 +1,33 @@
+/* نور الإسلام — إيقاع المسافات (v1): توحيد المسافات بين البلوكات وشبكات الكروت على الموبايل */
+@media (max-width: 600px) {
+  /* المسافة بين البلوكات الكبيرة في الرئيسية: 28px بالضبط */
+  html body #home > section,
+  html body #home > div { margin-top: 0 !important; margin-bottom: 0 !important; }
+  html body #home > section ~ section,
+  html body #home > div ~ section,
+  html body #home > section ~ div,
+  html body #home > div ~ div { margin-top: 28px !important; }
+
+  /* عنوان القسم → الشبكة اللي تحته */
+  html body #home .section-heading { margin-bottom: 14px !important; }
+  html body #home .section-heading + .feature-grid,
+  html body #home .section-heading + .category-grid,
+  html body #home .section-heading + .content-grid { margin-top: 0 !important; }
+
+  /* البانر والشرح اللي تحته */
+  html body #home .noor-manasik-banner { margin-top: 28px !important; }
+  html body #home .noor-manasik-banner { margin-bottom: 12px !important; }
+  html body #home .noor-manasik-banner + p { margin-top: 0 !important; }
+
+  /* شبكات الكروت: مسافة واحدة 12px */
+  html body #home .feature-grid,
+  html body #home .noor-path-grid,
+  html body #home .noor-verse-grid,
+  html body #home .category-grid,
+  html body #home .nl-grid,
+  html body #home .content-grid,
+  html body #home .tajweed-grid,
+  html body #home .people-grid,
+  html body #home .qiraat-grid,
+  html body #home .book-grid { gap: 12px !important; }
+}
