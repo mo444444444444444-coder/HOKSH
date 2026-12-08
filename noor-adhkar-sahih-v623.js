@@ -98,7 +98,7 @@ function groupBlock(){
   if(!items.length) return '';
   var counts={all:items.length,morning:0,evening:0,sleep:0};
   items.forEach(function(x){x.d.forEach(function(g){counts[g]=(counts[g]||0)+1})});
-  var LAB={all:'الكل',morning:'الصباح',evening:'المساء',sleep:'النوم'};
+  var LAB={all:'الكل',morning:'الصباح',evening:'المساء',sleep:'النوم',wake:'الاستيقاظ',prayer:'بعد الصلاة',home:'دخول وخروج البيت',food:'الطعام',travel:'السفر'};
   var chips=Object.keys(LAB).filter(function(g){return counts[g]}).map(function(g){
     return '<button class="ad-gchip'+(gfilter===g?' on':'')+'" data-g="'+g+'">'+LAB[g]+' '+arNum(counts[g])+'</button>';
   }).join('');
@@ -112,8 +112,8 @@ function groupBlock(){
         (x.srcUrl?' · <a href="'+esc(x.srcUrl)+'" target="_blank" rel="noopener">صفحة الحديث</a>':'')+'</div>'+
       '<details><summary>متن الحديث وسنده</summary><div class="ad-snd">'+esc(x.t)+'</div></details></article>';
   }).join('');
-  return '<div class="ad-groups"><h4>أذكار الصباح والمساء والنوم</h4>'+
-    '<p class="ad-gsub">لفظ الدعاء منقول حرفيًا من متن الحديث، ومعه رقم الحديث واسم الكتاب ودرجته. المجموعة من الصحيحين والسنن، وبالصحيح والحسن فقط.</p>'+
+  return '<div class="ad-groups"><h4>أذكار اليوم والليلة</h4>'+
+    '<p class="ad-gsub">لفظ الدعاء منقول حرفيًا من متن الحديث، ومعه رقم الحديث واسم الكتاب ودرجته. أذكار الصباح والمساء والنوم، ثم بعد الصلاة ودخول وخروج البيت والطعام والسفر والاستيقاظ — من الصحيحين والسنن، وبالصحيح والحسن فقط.</p>'+
     '<div class="ad-gchips">'+chips+'</div>'+cards+'</div>';
 }
 function render(){
