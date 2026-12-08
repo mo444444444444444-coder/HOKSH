@@ -1,0 +1,141 @@
+/* نور الإسلام — هوية قسم العقيدة والإيمان (طبقة بصرية فوق الموجود، بلا أي تغيير في النص) */
+@font-face{
+  font-family:'NoorRuqaa'; font-style:normal; font-weight:700; font-display:swap;
+  src:url('./assets/fonts/aref-ruqaa-700-ar.woff2') format('woff2');
+  unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FEFF;
+}
+:root{
+  --aq-paper:#f1f4f5; --aq-paper2:#fcfdfd; --aq-ink:#1b2429; --aq-muted:#68767e;
+  --aq-sil:#93a1ab; --aq-sil2:#c9d3da; --aq-deep:#232b30; --aq-deep2:#38444c;
+  --aq-jade:#4f7f6d; --aq-line:rgba(147,161,171,.46); --aq-ink-line:rgba(35,43,48,.14); --aq-r:12px;
+  --aq-text:#1e282d; --aq-text2:#202b31; --aq-card:#fbfdfd; --aq-card2:#eef2f4; --aq-chip:#3d5a50;
+  --aq-display:'NoorRuqaa','Aref Ruqaa','Amiri',serif; --aq-body:'Amiri',system-ui,sans-serif;
+}
+html[data-theme="dark"]{
+  --aq-paper:#111619; --aq-paper2:#171e22; --aq-ink:#e6ebee; --aq-muted:#9aa7ae;
+  --aq-sil:#a9b6bf; --aq-sil2:#cdd7de; --aq-deep:#e6ebee; --aq-deep2:#c3ccd3;
+  --aq-jade:#7fb3a0; --aq-line:rgba(169,182,191,.34); --aq-ink-line:rgba(230,235,238,.14);
+  --aq-text:#e4eaed; --aq-text2:#dee6ea; --aq-card:#1a2226; --aq-card2:#141b1f; --aq-chip:#a9d0c2;
+}
+html,body{ background:var(--aq-paper) !important; color:var(--aq-ink) !important; }
+body{ font-family:var(--aq-body) !important; }
+
+/* ---------- الشريط العلوي: فحمي ---------- */
+.bar, header.site{ background:linear-gradient(180deg,#2b343a,#191f23) !important; border-bottom:1px solid var(--aq-line) !important; box-shadow:0 6px 22px rgba(15,20,23,.28) !important; }
+.bar .brand, .bar .brand span{ font-family:var(--aq-display) !important; color:var(--aq-sil2) !important; letter-spacing:.2px !important; }
+.bar nav a{ color:#c3ced4 !important; border-bottom-color:transparent !important; }
+.bar nav a:hover{ color:#fff !important; border-bottom-color:var(--aq-jade) !important; }
+.bar .tools button, .bar button{ border:1px solid var(--aq-line) !important; border-radius:8px !important; background:rgba(255,255,255,.05) !important; color:var(--aq-sil2) !important; }
+
+/* ---------- المسار ---------- */
+.crumbs{ color:var(--aq-muted) !important; font-size:.82rem !important; }
+.crumbs a{ color:var(--aq-deep2) !important; text-decoration:none !important; }
+.crumbs span{ color:var(--aq-jade) !important; }
+
+/* ---------- العناوين: حجر الأساس ---------- */
+.wrap h1{
+  font-family:var(--aq-display) !important; color:var(--aq-deep) !important; letter-spacing:0 !important;
+  line-height:1.55 !important; position:relative; padding:0 0 18px !important;
+}
+.wrap h1::after{
+  content:""; position:absolute; inset-inline-start:0; bottom:0; width:64px; height:4px;
+  background:linear-gradient(90deg,var(--aq-jade),var(--aq-sil));
+}
+.wrap h1::before{
+  content:""; position:absolute; inset-inline-start:70px; bottom:1px; width:calc(100% - 70px); height:1px;
+  background:linear-gradient(90deg,var(--aq-line),rgba(147,161,171,0));
+}
+.wrap h2{
+  font-family:var(--aq-display) !important; color:var(--aq-deep) !important; letter-spacing:0 !important;
+  position:relative; padding-inline-start:20px !important; padding-bottom:8px !important;
+}
+.wrap h2::before{
+  content:""; position:absolute; inset-inline-start:0; top:.55em; width:9px; height:9px;
+  background:var(--aq-jade); box-shadow:0 0 0 3px rgba(79,127,109,.16);
+}
+.wrap h2::after{
+  content:""; position:absolute; inset-inline-start:20px; bottom:0; width:calc(100% - 20px); height:2px;
+  background:linear-gradient(90deg,var(--aq-line),rgba(147,161,171,.06));
+}
+.wrap h3{ font-family:var(--aq-display) !important; color:var(--aq-deep2) !important; letter-spacing:0 !important; }
+
+/* ---------- المقدمة: لوح حجري بطرف مشطوف ---------- */
+.intro{
+  position:relative; background:var(--aq-paper2) !important;
+  background-image:linear-gradient(135deg,rgba(147,161,171,.055) 25%,transparent 25%,transparent 50%,rgba(147,161,171,.055) 50%,rgba(147,161,171,.055) 75%,transparent 75%) !important;
+  background-size:18px 18px !important;
+  border:1px solid var(--aq-line) !important; border-radius:0 var(--aq-r) var(--aq-r) var(--aq-r) !important;
+  box-shadow:inset 0 0 0 1px rgba(147,161,171,.22),0 10px 26px rgba(27,36,41,.08) !important; padding:18px 20px !important;
+  clip-path:polygon(26px 0,100% 0,100% 100%,0 100%,0 26px);
+}
+.intro::before{
+  content:""; position:absolute; inset-inline-start:0; top:0; width:26px; height:26px; pointer-events:none;
+  background:linear-gradient(45deg,transparent 48%,var(--aq-sil) 49%,var(--aq-sil) 51%,transparent 52%);
+}
+.intro p{ color:var(--aq-text2) !important; line-height:2 !important; text-align:right !important; word-spacing:normal !important; }
+
+/* ---------- الكروت: طرف مشطوف وشريط فضي على الحافة ---------- */
+.grid{ gap:14px !important; }
+.grid > a, .grid > .card, .card{
+  position:relative;
+  background:var(--aq-paper2) !important;
+  border:1px solid var(--aq-line) !important; border-radius:0 var(--aq-r) var(--aq-r) var(--aq-r) !important;
+  box-shadow:0 6px 18px rgba(27,36,41,.07) !important;
+  clip-path:polygon(16px 0,100% 0,100% 100%,0 100%,0 16px);
+  transition:transform .22s ease, box-shadow .22s ease, border-color .22s ease !important;
+}
+.grid > a::before{
+  content:""; position:absolute; inset-inline-start:0; top:16px; bottom:0; width:3px;
+  background:linear-gradient(180deg,var(--aq-jade),rgba(147,161,171,.25));
+}
+.grid > a::after{
+  content:""; position:absolute; inset-inline-start:16px; top:0; width:26px; height:3px;
+  background:var(--aq-sil); opacity:.55;
+}
+.grid > a:hover, .card:hover{ transform:translateY(-2px) !important; box-shadow:0 14px 30px rgba(27,36,41,.14) !important; border-color:var(--aq-jade) !important; }
+
+/* ---------- النص ---------- */
+.wrap p, .wrap li{ color:var(--aq-text) !important; line-height:2.05 !important; text-align:right !important; word-spacing:normal !important; letter-spacing:0 !important; }
+.wrap a{ color:var(--aq-deep2) !important; }
+.wrap blockquote, .wrap .ayah, .wrap .hadith, .ayah, .hadith{
+  background:linear-gradient(180deg,var(--aq-card),var(--aq-card2)) !important;
+  border:1px solid var(--aq-line) !important; border-inline-start:4px solid var(--aq-jade) !important;
+  border-radius:8px !important; color:var(--aq-text2) !important;
+  box-shadow:inset 0 0 0 1px rgba(147,161,171,.10) !important;
+}
+.wrap .ref{ color:var(--aq-jade) !important; }
+.wrap table{ border-collapse:separate !important; border-spacing:0 !important; border:1px solid var(--aq-line) !important; border-radius:8px !important; overflow:hidden !important; }
+.wrap th{ background:linear-gradient(180deg,#2b343a,#191f23) !important; color:var(--aq-sil2) !important; font-family:var(--aq-display) !important; }
+.wrap td{ border-top:1px solid rgba(147,161,171,.26) !important; }
+
+/* ---------- الفهرس والخلاصة والشرائح والفوتر ---------- */
+.toc{ background:var(--aq-paper2) !important; border:1px solid var(--aq-ink-line) !important; border-radius:var(--aq-r) !important; box-shadow:inset 3px 0 0 var(--aq-jade) !important; }
+.toc h2{ padding-inline-start:0 !important; }
+.toc h2::before, .toc h2::after{ display:none !important; }
+.toc a{ color:var(--aq-deep2) !important; }
+.points{ background:var(--aq-paper2) !important; border:1px solid var(--aq-line) !important; border-radius:var(--aq-r) !important; box-shadow:0 6px 18px rgba(27,36,41,.06) !important; }
+.points li::marker{ color:var(--aq-jade) !important; }
+.chip, .mt-badge{ background:rgba(79,127,109,.12) !important; color:var(--aq-chip) !important; border:1px solid rgba(79,127,109,.34) !important; border-radius:6px !important; }
+.related{ background:var(--aq-paper2) !important; border:1px solid var(--aq-line) !important; border-radius:var(--aq-r) !important; }
+.pager a{ border:1px solid var(--aq-line) !important; border-radius:8px !important; color:var(--aq-deep2) !important; }
+footer, .foot, footer.site{ background:linear-gradient(180deg,#2b343a,#141a1d) !important; color:var(--aq-sil2) !important; border-top:1px solid var(--aq-line) !important; }
+footer a, .foot a, footer.site a{ color:var(--aq-sil2) !important; }
+#progress{ background:linear-gradient(90deg,var(--aq-jade),var(--aq-sil)) !important; }
+
+/* ---------- أيقونات SVG ---------- */
+.ds-ico{ width:1.05em !important; height:1.05em !important; fill:none !important; stroke:currentColor !important; stroke-width:1.7 !important; stroke-linecap:round !important; stroke-linejoin:round !important; vertical-align:-.16em !important; }
+.ds-ico-wrap{ display:inline-flex !important; align-items:center !important; justify-content:center; width:1.05em !important; height:1.05em !important; }
+.bar .ds-ico-wrap{ color:var(--aq-sil2) !important; }
+
+/* ---------- الموبايل ---------- */
+@media (max-width:640px){
+  .wrap{ padding-inline:14px !important; }
+  .wrap h1{ font-size:1.55rem !important; padding-bottom:16px !important; }
+  .wrap h2{ font-size:1.2rem !important; padding-inline-start:18px !important; }
+  .wrap .intro{ font-size:1rem !important; line-height:1.95 !important; padding:16px !important; }
+  .grid > a{ padding:14px !important; }
+  .bar{ padding-inline:10px !important; gap:8px !important; }
+  .bar .tools{ gap:6px !important; min-width:0 !important; flex-wrap:nowrap !important; }
+  .bar .tools button, .bar button{ padding:6px 7px !important; min-width:0 !important; }
+  .bar .brand span{ font-size:.95rem !important; }
+}
