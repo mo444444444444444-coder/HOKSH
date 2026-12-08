@@ -4,6 +4,14 @@
    تُحمّل بعد كل أنماط الموقع، فترثها وتضبطها.
    ============================================================ */
 
+/* ---------- 0) الخطوط: محلية بالكامل، بلا أي طلب خارجي ---------- */
+@font-face{
+  font-family:'NoorRuqaa';
+  font-style:normal; font-weight:700; font-display:swap;
+  src:url('./assets/fonts/aref-ruqaa-700-ar.woff2') format('woff2');
+  unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FEFF;
+}
+
 /* ---------- 1) التوكنز ---------- */
 :root{
   /* لوحة موحّدة: زمرّدي عميق + ذهب عتيق + ورق عاجي */
@@ -20,7 +28,7 @@
   --radius:20px;
   --shadow:0 18px 50px rgba(8,38,28,.10);
   --type-ui:"Cairo",system-ui,sans-serif;
-  --type-display:"Aref Ruqaa","Amiri",serif;
+  --type-display:"NoorRuqaa","Aref Ruqaa","Amiri",serif;
   --type-quran:"Amiri",serif;
 
   /* توكنز النظام */
@@ -326,3 +334,59 @@ hr{border:0;height:1px;background:linear-gradient(90deg,transparent,var(--ds-gol
   .btn{ padding:10px 17px; font-size:.88rem; }
   .desktop-nav button,.desktop-nav a.text-link{ padding:7px 11px; font-size:.82rem; }
 }
+
+/* ---------- 13) السبلاش وشاشة الترحيب: أخف وأسرع ---------- */
+.noor-splash{
+  background:var(--ds-grad-deep);
+  transition:opacity .22s var(--ds-ease), visibility .22s var(--ds-ease);
+}
+.noor-splash .ns-title{ font-family:var(--type-display); color:var(--ds-gold-3); }
+.noor-splash .ns-author{ color:rgba(246,236,208,.66); letter-spacing:.3px; }
+.noor-splash .ns-logo img{ filter:drop-shadow(0 10px 24px rgba(0,0,0,.35)); }
+.ds-splash-out{ opacity:0 !important; visibility:hidden !important; pointer-events:none !important; }
+
+.welcome-card{
+  border-radius:var(--ds-r-xl);
+  border:1px solid var(--ds-gold-line);
+  background:linear-gradient(180deg,rgba(255,253,246,.97),rgba(247,242,230,.97));
+  box-shadow:0 24px 70px rgba(4,23,15,.22);
+  -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px);
+}
+.welcome-emblem,.portal-arch{ filter:saturate(1.05); }
+.welcome-start,.welcome-login{
+  font-family:var(--type-ui); font-weight:800;
+  border-radius:var(--ds-r-pill);
+  transition:transform var(--ds-fast) var(--ds-ease), box-shadow var(--ds-med) var(--ds-ease);
+}
+.welcome-start{
+  background:var(--ds-grad-gold); color:#3a2a06; border:0;
+  box-shadow:var(--ds-sh-gold);
+}
+.welcome-start:hover{ transform:translateY(-1px); box-shadow:0 16px 34px rgba(184,137,43,.34); }
+.welcome-start:active{ transform:scale(.985); }
+.welcome-login{
+  background:transparent; color:var(--ds-deep); border:1px solid var(--ds-gold-line);
+}
+.welcome-login:hover{ background:var(--ds-gold-soft); }
+.noor-welcome-lock,.noor-welcome{ -webkit-backdrop-filter:blur(4px); backdrop-filter:blur(4px); }
+
+/* ---------- 14) تثبيت الأولوية فوق أي ستايل يُحقن بعدنا ---------- */
+body .topbar{
+  background:linear-gradient(180deg,rgba(6,43,32,.97),rgba(6,43,32,.93));
+  border-bottom:1px solid var(--ds-gold-line);
+  box-shadow:0 10px 30px rgba(4,23,15,.26);
+}
+body .topbar .brand b{
+  font-family:var(--type-display);
+  background:var(--ds-grad-gold); -webkit-background-clip:text; background-clip:text; color:transparent;
+}
+body .topbar .brand small{ color:rgba(246,236,208,.62); }
+body .topbar .desktop-nav button,body .topbar .desktop-nav a.text-link{ color:rgba(246,236,208,.84); }
+body .topbar .desktop-nav button:hover,body .topbar .desktop-nav a.text-link:hover{ color:#fff8e6; background:rgba(246,236,208,.12); }
+body .btn-gold{ background:var(--ds-grad-gold); color:#3a2a06; border-color:transparent; box-shadow:var(--ds-sh-gold); }
+body .welcome-start{ background:var(--ds-grad-gold); color:#3a2a06; }
+body .noor-path-card,body .noor-prayer-card,body .noor-command-center,body .welcome-card{
+  border-radius:var(--ds-r-lg);
+  box-shadow:var(--ds-sh-2);
+}
+body h1,body h2,body .ds-display{ font-family:var(--type-display); }
