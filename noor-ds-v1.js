@@ -124,3 +124,31 @@
   };
   if (document.readyState !== 'loading') lock(); else document.addEventListener('DOMContentLoaded', lock);
 })();
+
+/* 6. inline-!important lock for the home search field and its button */
+(function(){
+  function paint(){
+    document.querySelectorAll('.noor-home-search input, .field.search-large input').forEach(function(i){
+      i.style.setProperty('background','rgba(0,0,0,.30)','important');
+      i.style.setProperty('color','#f6efdd','important');
+      i.style.setProperty('border','1px solid rgba(201,162,74,.34)','important');
+      i.style.setProperty('border-radius','14px','important');
+      i.style.setProperty('box-shadow','none','important');
+    });
+    document.querySelectorAll('.noor-home-search button, .noor-home-search .btn').forEach(function(b){
+      if(b.classList.contains('icon-btn')||b.classList.contains('search-action')) return;
+      b.style.setProperty('background','linear-gradient(180deg,#f4dfa6,#c9a24a)','important');
+      b.style.setProperty('color','#0b231a','important');
+      b.style.setProperty('border','1px solid rgba(255,255,255,.3)','important');
+      b.style.setProperty('border-radius','999px','important');
+      b.style.setProperty('font-weight','700','important');
+    });
+    document.querySelectorAll('.noor-home-search .search-action, .noor-home-search .icon-btn, .topbar .top-actions .search-action, .topbar .top-actions .account-top-btn span').forEach(function(g){
+      g.style.setProperty('color','#c9a24a','important');
+      g.style.setProperty('-webkit-text-fill-color','#c9a24a','important');
+      g.style.setProperty('opacity','1','important');
+    });
+  }
+  if(document.readyState!=='loading') paint(); else document.addEventListener('DOMContentLoaded',paint);
+  setTimeout(paint,1200);
+})();
