@@ -43,6 +43,15 @@
     $('rnNext').addEventListener('click', function () { goTo(curPage() + 1); });
     measureNav();
     window.addEventListener('resize', measureNav);
+    var mf0 = $('mfBar');
+    if (mf0) {
+      try {
+        new MutationObserver(function () {
+          if (writing) return;
+          setTimeout(function () { if (!writing) sync(); }, 60);
+        }).observe(mf0, { childList: true, subtree: true, characterData: true });
+      } catch (e) {}
+    }
     var pb0 = $('pageBody');
     var syncSoon = function () { sync(); setTimeout(sync, 350); setTimeout(sync, 900); setTimeout(sync, 2000); };
     if (pb0) { try { new MutationObserver(syncSoon).observe(pb0,{childList:true}); } catch(e){} }
@@ -83,7 +92,12 @@
 
   function arNum(n) { return String(n).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[+d]; }); }
 
+  var writing = 0;
   function sync() {
+    writing++;
+    try { syncInner(); } finally { setTimeout(function () { writing--; }, 0); }
+  }
+  function syncInner() {
     var p = curPage();
     if (lbl) lbl.textContent = 'صفحة ' + arNum(p);
     var pb = $('rnPrev'), nb = $('rnNext');
@@ -101,6 +115,15 @@
       var jz = mf.querySelector('.mf-j'), hz = mf.querySelector('.mf-c');
       if (jz && !/[١-٩]/.test(jz.textContent || '')) jz.textContent = 'الجزء ' + arNum(juzOf(p));
       if (hz && !/[١-٩]/.test(hz.textContent || '')) hz.textContent = 'الحزب ' + arNum(hizbOf(p));
+      var sn0 = mf.querySelector('.mf-s');
+      if (sn0 && !(sn0.textContent || '').trim()) {
+        var w0 = document.querySelector('#pageBody .mw');
+        var sx = w0 && parseInt(w0.dataset.s, 10);
+        var mm = [];
+        try { mm = (window.NOOR_READER && NOOR_READER.meta) ? NOOR_READER.meta() : []; } catch (e) { mm = []; }
+        var nm0 = sx && mm && mm[sx - 1] && (mm[sx - 1].name || mm[sx - 1].n);
+        if (nm0) sn0.textContent = nm0;
+      }
     }
   }
 
