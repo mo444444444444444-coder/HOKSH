@@ -105,6 +105,12 @@ def find(term, limit=12, books=None):
                 break
     return out
 
+def V(s, a, kw):
+    """تحقق من أن الآية (s:a) تحتوي الكلمة المميزة kw — حماية من خطأ رقم الآية."""
+    if norm(kw) not in norm(ayah(s, a)):
+        raise ValueError('AYAH CHECK FAILED %d:%d for %s' % (s, a, kw))
+    return True
+
 if __name__ == '__main__':
     import sys
     if len(sys.argv) > 1:
