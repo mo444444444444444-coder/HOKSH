@@ -283,7 +283,7 @@
   /* نسخة محلية بدون إنترنت + سطر مصدر مسمّى */
   var LOCAL_TAF = { 'ar-tafsir-muyassar': 'muyassar' };
   var TAF_SRC = {
-    'ar-tafsir-muyassar': 'التفسير الميسر — مركز تفسير للدراسات القرآنية (QUL #38)، عبر spa5k/tafsir_api',
+    'ar-tafsir-muyassar': 'التفسير الميسر — مركز تفسير للدراسات القرآنية · QUL #38 · spa5k/tafsir_api',
     'ar-tafsir-al-jalalayn': 'تفسير الجلالين — عبر spa5k/tafsir_api',
     'ar-tafsir-ibn-kathir': 'تفسير ابن كثير — عبر spa5k/tafsir_api'
   };
@@ -299,8 +299,8 @@
     if (!src) {
       src = document.createElement('div');
       src.className = 'nas-tafsrc';
-      src.style.cssText = 'margin-top:10px;padding-top:7px;border-top:1px solid rgba(150,120,60,.28);font-size:11.5px;line-height:1.7;color:var(--muted);opacity:.9';
-      if (body && body.parentNode) body.parentNode.insertBefore(src, body.nextSibling);
+      src.style.cssText = 'margin:0 0 8px;padding-bottom:7px;border-bottom:1px solid rgba(150,120,60,.28);font-size:11.5px;line-height:1.6;color:var(--muted);opacity:.92';
+      if (body && body.parentNode) body.parentNode.insertBefore(src, body);
     }
     return src;
   }
