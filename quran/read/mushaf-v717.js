@@ -145,7 +145,7 @@ function paint(p,d,glyph){
   }
   var inner=document.createElement('div');inner.className='mline-in';
   r.w.forEach(function(w){
-   var sp=document.createElement('span');sp.className='mw';
+   var sp=document.createElement('span');sp.className='mw';sp.dataset.a=cur.a;sp.dataset.s=cur.s;
    if(glyph){sp.innerHTML=w[0]}else{sp.textContent=w[1]}
    inner.appendChild(sp);
    if(w[2]===1){
@@ -190,11 +190,11 @@ function fitGrid(mp,grid){
    var over=false;
    mp.querySelectorAll('.mline-in').forEach(function(el){
     var t=0;for(var ci=0;ci<el.children.length;ci++){t+=(el.children[ci].offsetWidth||0)}
-    if(t>W*0.90)over=true;   /* هامش أمان لأن عرض الجليف الفعلي أكبر من القياس */
+    if(t>W*0.985)over=true;   /* هامش أمان لأن عرض الجليف الفعلي أكبر من القياس */
    });
    if(!over){best=mid;lo=mid}else{hi=mid}
   }
-  mp.style.setProperty('--mfs',(best*0.995).toFixed(2)+'px');
+  mp.style.setProperty('--mfs',best.toFixed(2)+'px');
  }catch(e){}
 }
 

@@ -1,0 +1,69 @@
+/* v778 — تجربة قراءة المصحف على الموبايل: سطور مسدودة، تنقّل واضح، شيت آية مظبوط */
+/* 1) السطور مسدودة من الطرفين زي المصحف المدني */
+#pageBody .mline-in{
+  display:flex!important;
+  justify-content:space-between!important;
+  align-items:baseline!important;
+  width:100%!important;
+  gap:0!important;
+}
+#pageBody .mline-in .mw,
+#pageBody .mline-in .aynum{flex:0 0 auto!important}
+/* 2) من غير أثر سكرول على جنب الصفحة */
+html,body{scrollbar-width:none!important;-ms-overflow-style:none!important}
+html::-webkit-scrollbar,body::-webkit-scrollbar,#frame::-webkit-scrollbar,#pageBody::-webkit-scrollbar{width:0!important;height:0!important;display:none!important}
+/* 3) استغلال الصفحة: هوامش أقل */
+#pageBody .mpage{padding-top:4px!important;padding-bottom:4px!important}
+#pageBody .mline{margin:0!important}
+
+/* 4) شريط التنقّل السفلي */
+#rnNav{
+  position:fixed;inset-inline:0;bottom:0;z-index:9995;
+  display:flex;align-items:center;gap:6px;
+  padding:7px 8px calc(7px + env(safe-area-inset-bottom,0px));
+  background:rgba(13,42,34,.97);
+  border-top:1px solid rgba(192,154,83,.45);
+  box-shadow:0 -6px 18px rgba(0,0,0,.22);
+  font-family:Cairo,system-ui,sans-serif;direction:rtl;
+}
+#rnNav .rn-btn{
+  flex:0 0 auto;padding:0 9px;font-size:12px!important;display:inline-flex;align-items:center;justify-content:center;gap:4px;
+  min-height:42px;padding:0 12px;border-radius:12px;border:1px solid rgba(192,154,83,.5);
+  background:rgba(255,255,255,.06);color:#f3e9cf;font:700 13px/1 Cairo,sans-serif;cursor:pointer;
+}
+#rnNav .rn-btn:disabled{opacity:.4}
+#rnNav .rn-page{
+  flex:1 1 auto;display:flex;align-items:center;justify-content:center;gap:6px;
+  color:#f3e9cf;font:700 13px/1.3 Cairo,sans-serif;white-space:nowrap;
+  min-height:42px;border-radius:12px;border:1px solid rgba(192,154,83,.35);
+  background:rgba(255,255,255,.05);cursor:pointer;
+}
+#rnNav .rn-page input{
+  width:52px;min-height:34px;border-radius:9px;border:1px solid rgba(192,154,83,.5);
+  background:#0b241d;color:#f7f1e3;text-align:center;font:700 13px Cairo,sans-serif;
+}
+#rnNav .rn-go{
+  min-height:34px;padding:0 8px;border-radius:9px;border:0;background:#d9b866;color:#1b2a22;font:800 12px Cairo,sans-serif;cursor:pointer;
+}
+#rnNav .rn-old{margin:0!important;position:static!important;width:auto!important;height:auto!important}
+#rnNav #nsiBtn,#rnNav #noorKhatmaBtn{
+  position:static!important;inset:auto!important;transform:none!important;
+  min-height:42px!important;padding:0 10px!important;border-radius:12px!important;font-size:12px!important;
+}
+body.rn-has-nav #frame{padding-bottom:0!important}
+body.rn-has-nav #pageBody{margin-bottom:64px!important}
+
+/* 5) شيت الآية: ما يتقطعش من تحت */
+#r440Aya .r440-panel{
+  max-height:calc(100dvh - 20px - env(safe-area-inset-bottom,0px))!important;
+  overflow-y:auto!important;-webkit-overflow-scrolling:touch;
+  padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))!important;
+}
+#r440Aya .r440-grid{display:grid!important;grid-template-columns:repeat(2,1fr)!important;gap:8px!important}
+#r440Aya .r440-grid button{min-height:46px!important}
+#r440Aya .r440-aya-txt{font-family:"Amiri Quran","Amiri",serif;font-size:19px;line-height:2;text-align:center;padding:6px 4px 12px}
+
+/* 6) شريط التنقّل يختفي وقت فتح شيت الآية عشان ما يغطّيش الصف الأخير */
+body:has(#r440Aya.open) #rnNav{display:none!important}
+#r440Aya{z-index:9999!important}
+#r440Aya.open .r440-panel{padding-bottom:calc(28px + env(safe-area-inset-bottom,0px))!important}
