@@ -44,7 +44,9 @@
     measureNav();
     window.addEventListener('resize', measureNav);
     var pb0 = $('pageBody');
-    if (pb0) { try { new MutationObserver(function(){ sync(); }).observe(pb0,{childList:true}); } catch(e){} }
+    var syncSoon = function () { sync(); setTimeout(sync, 350); setTimeout(sync, 900); setTimeout(sync, 2000); };
+    if (pb0) { try { new MutationObserver(syncSoon).observe(pb0,{childList:true}); } catch(e){} }
+    [700, 1600, 3000].forEach(function (ms) { setTimeout(sync, ms); });
     $('rnLabel').addEventListener('click', function () {
       var v = window.prompt('رقم الصفحة (١ - ٦٠٤)', String(curPage()));
       if (v) goTo(v);
@@ -67,6 +69,18 @@
     } catch (e) {}
   }
 
+  /* بدايات الأجزاء الـ٣٠ في مصحف المدينة (٦٠٤ صفحة) */
+  var JUZ = [1,22,42,62,82,102,121,142,162,182,201,222,242,262,282,302,322,342,362,382,402,422,442,462,482,502,522,542,562,582,605];
+  function juzOf(p) {
+    for (var i = 0; i < 30; i++) { if (p >= JUZ[i] && p < JUZ[i + 1]) return i + 1; }
+    return 1;
+  }
+  function hizbOf(p) {
+    var j = juzOf(p), start = JUZ[j - 1], end = JUZ[j];
+    var half = start + Math.round((end - start) / 2);
+    return (j - 1) * 2 + (p < half ? 1 : 2);
+  }
+
   function arNum(n) { return String(n).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[+d]; }); }
 
   function sync() {
@@ -82,6 +96,12 @@
     }
     var pe = mf && mf.querySelector('.mf-p');
     if (pe) pe.textContent = 'صفحة ' + arNum(p);
+    /* الهيدر: لو الجزء أو الحزب طالعين صفر نكتبهم من جدول بدايات الأجزاء */
+    if (mf) {
+      var jz = mf.querySelector('.mf-j'), hz = mf.querySelector('.mf-c');
+      if (jz && !/[١-٩]/.test(jz.textContent || '')) jz.textContent = 'الجزء ' + arNum(juzOf(p));
+      if (hz && !/[١-٩]/.test(hz.textContent || '')) hz.textContent = 'الحزب ' + arNum(hizbOf(p));
+    }
   }
 
 
