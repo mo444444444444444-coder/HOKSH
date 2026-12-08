@@ -1,0 +1,33 @@
+/* v779 — بوابة الدخول على ٣٦٠: الأزرار جوه الكارت، مفيش قص، مفيش خروج بره الشاشة */
+#noorWelcome.nw-show{
+  display:block!important;position:fixed!important;inset:0!important;z-index:99990!important;
+  overflow-y:auto!important;-webkit-overflow-scrolling:touch;background:#0e2b22!important;
+  padding:0 0 env(safe-area-inset-bottom,0px)!important;
+}
+#noorWelcome.nw-show .welcome-layout{display:block!important;padding:0!important;max-width:560px;margin:0 auto;width:100%!important;box-sizing:border-box}
+#noorWelcome.nw-show .welcome-card{
+  margin:10px 12px 0!important;padding:20px 16px!important;width:auto!important;max-width:100%!important;
+  box-sizing:border-box!important;background:#fffdf8!important;color:#173d30!important;border-radius:22px!important;
+  overflow:hidden!important;text-align:center;
+}
+#noorWelcome.nw-show .welcome-card h1{font-size:30px!important;line-height:1.5!important;white-space:normal!important;margin:4px 0 8px!important}
+#noorWelcome.nw-show .welcome-card p{font-size:13.5px!important;line-height:1.95!important;margin:0 0 12px!important}
+#noorWelcome.nw-show .welcome-actions{display:flex!important;flex-direction:column!important;gap:8px!important;margin:12px 0 6px!important;width:100%!important}
+#noorWelcome.nw-show .welcome-start,
+#noorWelcome.nw-show .welcome-login{
+  width:100%!important;max-width:100%!important;min-height:50px!important;box-sizing:border-box!important;
+  font-size:15px!important;flex:0 0 auto!important;white-space:normal!important;padding:10px 12px!important;
+}
+#noorWelcome.nw-show .welcome-note{
+  display:block!important;width:100%!important;margin:6px 0 0!important;font-size:11.5px!important;
+  line-height:1.7!important;text-align:center!important;white-space:normal!important;overflow-wrap:anywhere!important;
+}
+#noorWelcome.nw-show .welcome-moon-stage,
+#noorWelcome.nw-show .portal-photo-wrap{margin:10px 12px 0!important;max-width:100%!important;box-sizing:border-box!important}
+#noorWelcome.nw-show .welcome-portal-photo{max-height:170px!important;object-fit:cover!important;width:100%!important}
+#noorWelcome.nw-show .welcome-bottom{padding:12px 14px 16px!important;font-size:12px!important;text-align:center}
+@media(max-width:360px){
+  #noorWelcome.nw-show .welcome-card{padding:18px 14px!important}
+  #noorWelcome.nw-show .welcome-card h1{font-size:27px!important}
+}
+#noorWelcome.nw-show .welcome-moon-stage{overflow:hidden!important;width:auto!important;max-width:100%!important;box-sizing:border-box!important}
