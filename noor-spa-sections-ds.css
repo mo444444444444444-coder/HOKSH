@@ -94,3 +94,13 @@ html[data-theme="dark"] section.page h1,html[data-theme="dark"] section.page h2,
 #favorites .page-head::after{content:"";position:absolute;inset-inline:0;bottom:0;height:5px;border-top:2px solid var(--sx-a);border-bottom:1px solid var(--sx-line)}
 #prophets{--sx-a:#7a5cc4;--sx-a2:#bda6ea;--sx-deep:#2a2145;--sx-line:rgba(122,92,196,.34);--sx-soft:rgba(122,92,196,.12)}
 #prophets .page-head::after{content:"";position:absolute;inset-inline:0;bottom:0;height:5px;border-top:2px solid var(--sx-a);border-bottom:1px solid var(--sx-line)}
+
+/* ---------- v3: أسطح البطاقات داخل الأقسام — بدون أي تغيير في المقاسات ---------- */
+html body .page.active .content-card.content-card,
+html body .page.active .person-card.person-card,
+html body .page.active .question-card.question-card{
+  border-radius:20px !important;
+  border-color:rgba(184,137,43,.22) !important;
+  background-image:linear-gradient(180deg,#fffdf6 0%,#fbf7ec 100%) !important;
+  box-shadow:0 0 0 1px rgba(184,137,43,.30), 0 14px 34px rgba(8,38,28,.09), inset 0 3px 0 -1px rgba(184,137,43,.45) !important;
+}
