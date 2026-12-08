@@ -15,12 +15,24 @@
     try { var m = window.NOOR_READER.meta(); if (m && m[sn - 1] && m[sn - 1].name) return m[sn - 1].name; } catch (e) {}
     return sn ? 'سورة ' + sn : '';
   }
+  /* v779: الجزء من رقم الصفحة على جدول مصحف المدينة — ما يقفش على نص مش موجود */
+  var JUZP = [1,22,42,62,82,102,121,142,162,182,201,222,242,262,282,302,322,342,362,382,402,422,442,462,482,502,522,542,562,582,605];
+  function juzFromPage(p) {
+    p = parseInt(p, 10) || 0;
+    if (p < 1 || p > 604) return 0;
+    for (var i = 0; i < 30; i++) { if (p >= JUZP[i] && p < JUZP[i + 1]) return i + 1; }
+    return 0;
+  }
   function juzNow() {
     var el = document.getElementById('surahInfo');
-    if (!el) return 0;
-    var m = /الجزء\s*([0-9\u0660-\u0669]+)/.exec(el.textContent || '');
-    if (!m) return 0;
-    return parseInt(String(m[1]).replace(/[\u0660-\u0669]/g, function (c) { return String(c.charCodeAt(0) - 0x0660); }), 10) || 0;
+    if (el) {
+      var m = /الجزء\s*([0-9\u0660-\u0669]+)/.exec(el.textContent || '');
+      if (m) {
+        var v = parseInt(String(m[1]).replace(/[\u0660-\u0669]/g, function (c) { return String(c.charCodeAt(0) - 0x0660); }), 10) || 0;
+        if (v) return v;
+      }
+    }
+    return juzFromPage(pageNow());
   }
   function loadHizb() {
     if (hizbTable) return Promise.resolve(hizbTable);
@@ -38,6 +50,12 @@
     var sn = k ? parseInt(k.split(':')[0], 10) : 0;
     var juz = juzNow();
     bar.querySelector('.mf-j').textContent = juz ? ('الجزء ' + arNum(juz)) : '';
+    if (!sn) {
+      try {
+        var w0 = document.querySelector('#pageBody .mw');
+        if (w0 && w0.dataset && w0.dataset.s) sn = parseInt(w0.dataset.s, 10) || 0;
+      } catch (e) {}
+    }
     bar.querySelector('.mf-s').textContent = sn ? surahName(sn) : '';
     loadHizb().then(function (t) {
       var h = t[String(p)];
