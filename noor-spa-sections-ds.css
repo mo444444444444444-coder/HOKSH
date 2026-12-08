@@ -92,3 +92,5 @@ html[data-theme="dark"] section.page h1,html[data-theme="dark"] section.page h2,
 #search .page-head::after{content:"";position:absolute;inset-inline:0;bottom:0;height:4px;background-image:radial-gradient(circle,var(--sx-a) 1.3px,transparent 1.3px);background-size:7px 4px;background-repeat:repeat-x;opacity:.85}
 #favorites{--sx-a:#b82840;--sx-a2:#e07b8c;--sx-deep:#411b21;--sx-line:rgba(184,40,64,0.34);--sx-soft:rgba(184,40,64,0.12)}
 #favorites .page-head::after{content:"";position:absolute;inset-inline:0;bottom:0;height:5px;border-top:2px solid var(--sx-a);border-bottom:1px solid var(--sx-line)}
+#prophets{--sx-a:#7a5cc4;--sx-a2:#bda6ea;--sx-deep:#2a2145;--sx-line:rgba(122,92,196,.34);--sx-soft:rgba(122,92,196,.12)}
+#prophets .page-head::after{content:"";position:absolute;inset-inline:0;bottom:0;height:5px;border-top:2px solid var(--sx-a);border-bottom:1px solid var(--sx-line)}
