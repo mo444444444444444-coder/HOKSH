@@ -176,7 +176,6 @@ html.noor-welcome-lock,html.noor-welcome-lock body{overflow:auto!important;overs
 <link rel="stylesheet" href="./noor-search-v2.css?v=2">
 <link rel="stylesheet" id="noorRhythm" href="./noor-rhythm-v1.css?v=1">
 <link rel="stylesheet" href="./noor-gate-v779.css">
-<link rel="stylesheet" href="./assets/v2/v2.css?v=1">
 </head>
 <body><div id="noorSplash" class="noor-splash" role="presentation" aria-label="نور الإسلام"><div class="ns-stack"><div class="ns-logo"><img src="./assets/icon-192.png" alt="نور الإسلام" width="96" height="96" decoding="async"></div><div class="ns-title-wrap"><span class="ns-title">نور الإسلام</span><i class="ns-caret" aria-hidden="true"></i></div><div class="ns-author">محمد شعبان محارب</div></div></div><script>/* v644: اقفال السبلا�� مضمون بدون أي ملف خارجي */
 (function(){try{document.documentElement.classList.remove('noor-booting')}catch(e){}
@@ -207,6 +206,65 @@ setTimeout(function(){drop(document.getElementById('noorSplash'))},4300);
 <div class="drawer-foot">إعداد وتطوير<br><a class="dev-link" href="./developer/"><b>محمد شعبان محارب</b></a></div></aside><div class="scrim" id="scrim"></div>
 <main id="app">
 <section class="page active" id="home">
+ <div class="v2h-hero">
+  <div class="v2h-hero-in">
+   <span class="v2h-kicker">موسوعة إسلامية عربية</span>
+   <h1>نُورُ الإِسْلَام<span class="v2h-dot">.</span></h1>
+   <p class="v2h-lead">القرآن الكريم بمصحف كامل، والسنة والحديث، وقصص الأنبياء، والسيرة والتاريخ، والفقه والعقيدة والأذكار. نصٌّ موثّق، ومصادر ظاهرة، وتجربة قراءة مريحة على الموبايل.</p>
+   <div class="v2h-cta">
+    <button class="v2h-btn v2h-btn-gold" data-go="quran">ابدأ من القرآن ←</button>
+    <a class="v2h-btn v2h-btn-glass" href="./quran/mushaf/">افتح المصحف</a>
+    <button class="v2h-btn v2h-btn-ghost" data-go="library">المكتبة</button>
+   </div>
+   <div class="v2h-stats">
+    <div><b>١٦٣٢</b><span>موضوعًا ومقالة</span></div>
+    <div><b>١٠٤٥</b><span>ترجمة علم</span></div>
+    <div><b>٦٠٤</b><span>صفحة مصحف</span></div>
+    <div><b>١٢</b><span>قارئًا</span></div>
+   </div>
+  </div>
+ </div>
+
+ <section class="v2h-prayer noor-prayer-card" id="noorPrayerCard" aria-label="الصلاة القادمة" hidden>
+  <div class="v2h-prayer-l"><span class="v2h-lbl">الصلاة القادمة</span><b id="npcName">—</b><small id="npcCity"></small></div>
+  <div class="v2h-prayer-r"><span class="v2h-cd" id="npcCd">--:--:--</span><a href="./adhan/">مواقيت الأذان ←</a></div>
+ </section>
+
+ <div class="v2h-search">
+  <input id="homeSearchInput" type="search" placeholder="ابحث عن آية، حديث، نبي، غزوة، حكم أو موضوع..." aria-label="ابحث في الموسوعة">
+  <button id="homeSearchGo" type="button" aria-label="ابحث">⌕</button>
+ </div>
+ <div class="v2h-chips">
+  <button data-go="quran">القرآن</button><button data-go="hadith">الحديث</button><button data-go="seerah">السيرة</button><button data-go="fiqh">الفقه</button><button data-go="adhkar">الأذكار</button><button data-go="search">بحث متقدم</button>
+ </div>
+
+ <h2 class="v2h-h2">أبواب الموسوعة</h2>
+ <div class="v2h-paths">
+  <button class="v2h-path" data-go="quran"><i>☾</i><b>القرآن الكريم</b><small>المصحف والتفسير والتلاوة وعلوم القرآن</small></button>
+  <button class="v2h-path" data-go="hadith"><i>❖</i><b>السنة والحديث</b><small>الصحيح والضعيف، ومصطلح الحديث</small></button>
+  <button class="v2h-path" data-go="prophets"><i>◈</i><b>قصص الأنبياء</b><small>الخمسة والعشرون نبيًا بالترتيب</small></button>
+  <button class="v2h-path" data-go="seerah"><i>✦</i><b>السيرة النبوية</b><small>من المولد إلى الخلافة الراشدة</small></button>
+  <button class="v2h-path" data-go="history"><i>⌛</i><b>التاريخ الإسلامي</b><small>الفتوحات والدول والأعلام</small></button>
+  <button class="v2h-path" data-go="library"><i>▤</i><b>المكتبة</b><small>كتب ومراجع ومواد للتحميل</small></button>
+  <button class="v2h-path" data-go="adhkar"><i>✧</i><b>الأذكار والدعاء</b><small>أذكار الصباح والمساء والمناسبات</small></button>
+  <button class="v2h-path" data-go="media"><i>▶</i><b>المواد المرئية</b><small>مقاطع تعليمية مختارة</small></button>
+ </div>
+
+ <div class="v2h-ayah">
+  <span class="v2h-ayah-lbl">آية اليوم</span>
+  <p id="dailyAyah">﴿اللَّهُ نُورُ السَّمَاوَاتِ وَالْأَرْضِ﴾</p>
+  <small id="dailyAyahRef">النور: ٣٥</small>
+ </div>
+
+ <h2 class="v2h-h2" id="noorKnowledgeTitle">المزيد من أبواب الإسلام</h2>
+ <div class="v2h-cats" id="homeCategories"></div>
+
+ <div class="v2h-bottom">
+  <div><span class="v2h-kicker">مساحة قراءتك</span><h2>اجعل للعلم موعدًا كل يوم</h2><p>احفظ ما تقرأه، وارجع إلى موضعك، واجمع الآيات والمواد التي تريد مراجعتها.</p><button class="v2h-btn v2h-btn-gold" data-go="favorites">افتح محفوظاتي ←</button></div>
+  <div class="v2h-orn">ٱقْرَأْ بِٱسْمِ رَبِّكَ</div>
+ </div>
+</section>
+<section class="page" id="homeOld" aria-hidden="true">
  <div class="hero-grid">
   <div class="hero-copy"><div class="eyebrow"><i></i> بوابتك إلى المعرفة الإسلامية</div><h1>اكتشف <em>نور الإسلام</em><br>علمٌ يهدي، ومعرفةٌ تجمع</h1><p>من القرآن الكريم والسنة النبوية إلى قصص الأنبياء والسيرة والفقه والتاريخ؛ رحلة معرفية منظمة، بمصادر واضحة وتجربة قراءة تليق بالمحتوى.</p>
   <div class="hero-cta"><button class="btn btn-gold" data-go="quran">ابدأ من القرآن <span>←</span></button><button class="btn btn-glass" data-go="library">اكتشف المكتبة</button><button class="btn btn-outline hero-account-btn" data-go="community">تسجيل الدخول / حسابي</button></div>
@@ -561,6 +619,7 @@ if(document.readyState==="complete")setTimeout(start,1200);else window.addEventL
   }
   if(document.readyState==='complete') start(); else window.addEventListener('load',start);
 })();</script>
+<link rel="stylesheet" href="./assets/v2/v2.css?v=2">
 <script src="./assets/v2/v2.js?v=1" defer></script>
 </body></html>
     

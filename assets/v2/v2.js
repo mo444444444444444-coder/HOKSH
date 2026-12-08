@@ -2,6 +2,7 @@
 (function(){
  'use strict';
  var doc=document, root=doc.documentElement;
+ try{root.classList.add('v2-js')}catch(e){}
 
  /* ١) الدخلة: تظهر مرة واحدة بس، تقفل فورًا، ومتعطلش اللمس */
  try{
@@ -60,4 +61,28 @@
    navigator.serviceWorker.register('./sw.js').then(function(r){try{r.update()}catch(e){}}).catch(function(){});
   },{once:true});
  }
+
+ /* ٤) تباين الهيرو: بنثبّت الألوان inline عشان القديم بيلزق !important على العناصر */
+ function heroContrast(){
+  try{
+   var h=doc.getElementById('home'); if(!h)return;
+   var map=[
+    ['.v2h-kicker',{'color':'#f2e2b4','-webkit-text-fill-color':'#f2e2b4','background':'rgba(9,32,24,.42)','border-color':'rgba(242,226,180,.36)'}],
+    ['.v2h-hero h1',{'color':'#f8f2e2','-webkit-text-fill-color':'#f8f2e2'}],
+    ['.v2h-hero .v2h-dot',{'color':'#e9cd8c','-webkit-text-fill-color':'#e9cd8c'}],
+    ['.v2h-lead',{'color':'rgba(247,241,226,.92)','-webkit-text-fill-color':'rgba(247,241,226,.92)'}],
+    ['.v2h-stats b',{'color':'#f5e8c0','-webkit-text-fill-color':'#f5e8c0'}],
+    ['.v2h-stats span',{'color':'rgba(247,241,226,.74)','-webkit-text-fill-color':'rgba(247,241,226,.74)'}],
+    ['.v2h-btn-gold',{'color':'#0d2a22','-webkit-text-fill-color':'#0d2a22','background':'linear-gradient(160deg,#e9d093,#d2ab5b)','border-color':'transparent'}],
+    ['.v2h-btn-glass',{'color':'#f8f2e2','-webkit-text-fill-color':'#f8f2e2','background':'rgba(9,32,24,.45)','border-color':'rgba(247,241,226,.36)'}],
+    ['.v2h-btn-ghost',{'color':'#f8f2e2','-webkit-text-fill-color':'#f8f2e2','background':'transparent','border-color':'rgba(247,241,226,.3)'}]
+   ];
+   for(var m=0;m<map.length;m++){
+    var els=h.querySelectorAll(map[m][0]);
+    for(var i=0;i<els.length;i++){var st=els[i].style,o=map[m][1];for(var k in o){st.setProperty(k,o[k],'important')}}
+   }
+  }catch(e){}
+ }
+ if(doc.readyState==='loading')doc.addEventListener('DOMContentLoaded',function(){setTimeout(heroContrast,60);setTimeout(heroContrast,900)});
+ else{setTimeout(heroContrast,60);setTimeout(heroContrast,900)}
 })();
