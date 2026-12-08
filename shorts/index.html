@@ -168,26 +168,58 @@ var pb=document.createElement('button');pb.className='pbtn';pb.type='button';pb.
   function parseLive(html,meta){
     var doc=new DOMParser().parseFromString(html,'text/html'),out=[];
     Array.prototype.forEach.call(doc.querySelectorAll('.ep'),function(ep){
-      var h=ep.querySelector('h2'),num=ep.querySelector('.num'),v=ep.querySelector('figure.v video')||ep.querySelector('video[src*="vertical"]');
-      if(!h||!num||!v)return;
-      var n=parseInt((num.textContent.match(/\d+/)||[0])[0],10);
-      var title=h.textContent.replace(num.textContent,'').trim();
-      var src=new URL(v.getAttribute('src'),meta.url).href;
-      var po=v.getAttribute('poster');
-      out.push({num:n,title:title,poster:po?new URL(po,meta.url).href:src.replace(/\.mp4$/,'.jpg'),src:src,sec:meta.name,cls:meta.cls});
+      var srcs=[];
+      Array.prototype.forEach.call(ep.querySelectorAll('[data-src]'),function(n){
+        var u=n.getAttribute('data-src')||'';
+        if(/\.mp4($|\?)/i.test(u))srcs.push(u);
+      });
+      Array.prototype.forEach.call(ep.querySelectorAll('video'),function(v){
+        var u=v.getAttribute('src')||v.getAttribute('data-src')||'';
+        if(u)srcs.push(u);
+      });
+      if(!srcs.length)return;
+      var vert=srcs.filter(function(u){return /vertical/i.test(u);});
+      var src=new URL(vert[0]||srcs[0],meta.url).href;
+      var numEl=ep.querySelector('.num'),n=0;
+      if(numEl){var mm=numEl.textContent.match(/\d+/);if(mm)n=parseInt(mm[0],10);}
+      if(!n&&ep.id){var mi=ep.id.match(/\d+/);if(mi)n=parseInt(mi[0],10);}
+      var h=ep.querySelector('h2');
+      var title=h?h.textContent.replace(numEl?numEl.textContent:'','').trim():'';
+      var po=ep.querySelector('[data-poster]');
+      out.push({num:n,title:title,poster:po?new URL(po.getAttribute('data-poster'),meta.url).href:src.replace(/\.mp4$/,'.jpg'),src:src,sec:meta.name,cls:meta.cls});
     });
     out.sort(function(a,b){return b.num-a.num;});
     return out;
   }
   function fromCache(){try{return JSON.parse(localStorage.getItem(CACHE_KEY)||'[]');}catch(e){return[];}}
   var s0=SOURCES[0];
-  fetch(s0.url,{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.text();}).then(function(t){
-    var list=parseLive(t,s0);if(!list.length)throw 0;
-    try{localStorage.setItem(CACHE_KEY,JSON.stringify(list));}catch(e){}
-    return list;
-  }).catch(function(){var c=fromCache();if(!c.length)throw 0;return c;}).then(function(list){
-    items=PINNED.concat(APPENDED).concat(list.filter(function(x){return !x.badge;}));total=items.length;build();
+  function mergeLists(extra){
+    var seen={},out=[];
+    PINNED.concat(APPENDED).concat(extra||[]).forEach(function(x){
+      if(!x||!x.src||seen[x.src])return;
+      seen[x.src]=1;out.push(x);
+    });
+    return out;
+  }
+  function render(list){items=list;total=items.length;build();}
+  function fromManifest(){
+    return fetch('./shorts-manifest.json',{cache:'no-cache'}).then(function(r){
+      if(!r.ok)throw 0;return r.json();
+    }).then(function(m){return (m&&m.items)||[];});
+  }
+  fromManifest().catch(function(){
+    return fetch(s0.url,{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.text();}).then(function(t){
+      var list=parseLive(t,s0);if(!list.length)throw 0;
+      try{localStorage.setItem(CACHE_KEY,JSON.stringify(list));}catch(e){}
+      return list;
+    }).catch(function(){return fromCache();});
+  }).then(function(list){
+    var merged=mergeLists(list||[]);
+    if(!merged.length)throw 0;
+    render(merged);
   }).catch(function(){
+    var fallback=mergeLists([]);
+    if(fallback.length){render(fallback);return;}
     document.getElementById('state').innerHTML='<div><b>تعذّر تحميل الفيديوهات الآن</b>تحقّق من الاتصال ثم أعد المحاولة، أو تصفّح مكتبة الفيديو كاملة:<br><a href="https://mo444444444444444-coder.github.io/video-library/">فتح مكتبة الفيديو</a></div>';
   });
 })();
