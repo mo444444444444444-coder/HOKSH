@@ -107,15 +107,7 @@ footer.site a{color:#e2cf9f;text-decoration:none;margin:0 6px}
 <div class="intro">قسم جامع لتراجم أشهر من نفع الله بهم هذه الأمة: من الرسول ﷺ والصحابة والخلفاء، إلى الأئمة والعلماء في الفقه والحديث والتفسير والطب والرياضيات والفلك واللغة، وإلى القادة والفاتحين والرحالة والمصلحين والقراء والمشايخ المعاصرين، مع باب خاص لأعلام مصر. لكل علم صفحة كاملة فيها سيرته ومحطاته وأهم أعماله وأقواله وموقعه في التاريخ، ومصادره، وفيديو عنه لو توفّر.</div>
 <div class="chips" role="group" aria-label="تصفية بالعصر"><button type="button" data-era="all">الكل<span class="n"></span></button><button type="button" data-era="nubuwwa">العصر النبوي<span class="n"></span></button><button type="button" data-era="sahaba">عصر الصحابة<span class="n"></span></button><button type="button" data-era="tabiun">التابعون وتابعوهم<span class="n"></span></button><button type="button" data-era="umayyad">العصر الأموي<span class="n"></span></button><button type="button" data-era="abbasid">العصر العباسي<span class="n"></span></button><button type="button" data-era="mamluk">عصر المماليك والأيوبيين<span class="n"></span></button><button type="button" data-era="andalus">العصر الأندلسي<span class="n"></span></button><button type="button" data-era="ottoman">العصر العثماني<span class="n"></span></button><button type="button" data-era="later">العصور اللاحقة<span class="n"></span></button><button type="button" data-era="modern">العصر الحديث<span class="n"></span></button><button type="button" data-era="egypt">أعلام مصر<span class="n"></span></button><button type="button" data-era="imara">العمارة والفنون الإسلامية<span class="n"></span></button><button type="button" data-era="classic">أعلام الفقه والحديث<span class="n"></span></button></div>
 <input id="alSearch" class="al-search" type="search" placeholder="ابحث باسم العلم أو التخصص أو الكلمة…" aria-label="بحث في التراجم">
-<nav class="toc" aria-label="محتويات القسم"><h2>محتويات القسم</h2><ol>
-<li><a href="#nubuwwa">العصر النبوي</a></li>
-<li><a href="#sahaba">عصر الصحابة</a></li>
-<li><a href="#tabiun">التابعون وتابعوهم</a></li>
-<li><a href="#later">العصور اللاحقة</a></li>
-<li><a href="#modern">العصر الحديث</a></li>
-<li><a href="#egypt">أعلام مصر</a></li>
-<li><a href="#imara">العمارة والفنون الإسلامية</a></li>
-<li><a href="#fikh">الدفعة الأولى: الأئمة والمحدثون والمفسرون</a></li></ol></nav>
+<nav class="toc" aria-label="محتويات القسم"><h2>محتويات القسم</h2><ol><li><a href="#nubuwwa">العصر النبوي</a></li><li><a href="#sahaba">عصر الصحابة</a></li><li><a href="#tabiun">التابعون وتابعوهم</a></li><li><a href="#later" data-f="umayyad">العصر الأموي</a></li><li><a href="#later" data-f="abbasid">العصر العباسي</a></li><li><a href="#later" data-f="mamluk">عصر المماليك والأيوبيين</a></li><li><a href="#later" data-f="andalus">العصر الأندلسي</a></li><li><a href="#later" data-f="ottoman">العصر العثماني</a></li><li><a href="#later">العصور اللاحقة</a></li><li><a href="#modern">العصر الحديث</a></li><li><a href="#egypt">أعلام مصر</a></li><li><a href="#imara">العمارة والفنون الإسلامية</a></li><li><a href="#fikh">أعلام الفقه والحديث</a></li></ol></nav>
 <article>
 <section id="nubuwwa" data-sec="1"><div class="al-group">العصر النبوي</div><p style="color:var(--muted);font-size:.93rem;margin:0 0 10px">الرسول ﷺ</p><div class="al-grid">
 <div class="al-card" data-sub="nubuwwa" data-era="nubuwwa" data-s="النبي محمد ﷺ خاتم الأنبياء والمرسلين، أُرسل للناس كافة، نزل عليه القرآن الكريم، وأسّس في المدينة أول مجتمع إسلامي. سيرته هي الأصل الذي تُفهم به بقية التراجم في هذا القسم. الرسول ﷺ السيرة النبوية"><h3><a href="al-nabi-muhammad/">النبي محمد ﷺ</a></h3><div class="al-dates">نحو ٥٣ ق.هـ – ١١هـ / نحو ٥٧٠ – ٦٣٢م</div><p>خاتم الأنبياء والمرسلين، أُرسل للناس كافة، نزل عليه القرآن الكريم، وأسّس في المدينة أول مجتمع إسلامي. سيرته هي الأصل الذي تُفهم به بقية التراجم في هذا القسم.</p><a class="more" href="al-nabi-muhammad/">صفحة الترجمة الكاملة ←</a></div>
@@ -1245,5 +1237,6 @@ d.addEventListener('click',function(e){var t=e.target;while(t&&t!==d){if(t.class
 d.addEventListener('input',function(e){if(e.target&&e.target.id==='alSearch')revealAll()},true);
 if(location.hash){try{var t0=d.querySelector(location.hash);if(t0)revealAll()}catch(e){}}
 d.addEventListener('hashchange',function(){try{var t1=d.querySelector(location.hash);if(t1)revealAll()}catch(e){}});
+d.addEventListener('click',function(e){var t=e.target,a=null;while(t&&t!==d){if(t.tagName==='A'&&t.getAttribute('data-f')){a=t;break}t=t.parentNode}if(!a)return;var k=a.getAttribute('data-f');var bb=d.querySelector('.chips button[data-era="'+k+'"]');if(bb)bb.click();});
 sync();})();</script>
 </body></html>
