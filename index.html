@@ -515,20 +515,51 @@ if(document.readyState==="complete")setTimeout(start,1200);else window.addEventL
 <script src="./noor-asbab-nuzul-v1.js?v=2" defer></script>
 <link rel="stylesheet" href="noor-ds-v1.css?v=20"><link rel="stylesheet" href="noor-spa-sections-ds.css?v=3"><style>.boot-hash #home{display:none !important}</style><script>try{var NOOR_HERO={"quran":"assets/photos/blue-ceiling-s.webp","tafsir":"assets/photos/blue-ceiling-s.webp","hijrah":"assets/photos/blue-ceiling-s.webp","companions":"assets/photos/blue-ceiling-s.webp","ahlbayt":"assets/photos/blue-ceiling-s.webp","history":"assets/photos/blue-ceiling-s.webp","aqeedah":"assets/photos/blue-ceiling-s.webp","angels":"assets/photos/blue-ceiling-s.webp","fiqh":"assets/photos/blue-ceiling-s.webp","ethics":"assets/photos/blue-ceiling-s.webp","family":"assets/photos/blue-ceiling-s.webp","afterlife":"assets/photos/blue-ceiling-s.webp","adhkar":"assets/photos/blue-ceiling-s.webp","tools":"assets/photos/blue-ceiling-s.webp","ai-assistant":"assets/photos/blue-ceiling-s.webp","media":"assets/photos/blue-ceiling-s.webp","search":"assets/photos/blue-ceiling-s.webp","favorites":"assets/photos/blue-ceiling-s.webp","hadith":"assets/photos/quran-manuscript-s.webp","library":"assets/photos/quran-manuscript-s.webp","prophets":"assets/photos/kaaba-s.webp","seerah":"assets/photos/kaaba-s.webp"};var hb=(location.hash||"").replace("#","");if(hb&&hb!=="home"&&hb!=="tafsir"){var de=document.documentElement;de.className+=" boot-hash";if(NOOR_HERO[hb]){var pl=document.createElement("link");pl.rel="preload";pl.as="image";pl.href=NOOR_HERO[hb];pl.setAttribute("fetchpriority","high");document.head.appendChild(pl);}setTimeout(function(){de.className=de.className.replace(/\s*boot-hash/g,"")},2500);}}catch(e){}</script><link rel="stylesheet" href="noor-adhkar-ds.css?v=6">
 <script src="noor-ds-v1.js?v=23" defer></script>
-<script>/* v777: الترحيب يظهر مرة واحدة بس لكل زائر وبعد كده متخزن */
-window.addEventListener('load',function(){ setTimeout(function(){ try{
-  if(localStorage.getItem('noor_welcome_seen_v2')==='1') return;
-  var w=document.getElementById('noorWelcome'); if(!w) return;
-  localStorage.setItem('noor_welcome_seen_v2','1');
-  try{ w.style.removeProperty('display'); w.removeAttribute('hidden'); w.removeAttribute('aria-hidden'); }catch(e){}
-  w.classList.add('nw-show');
-  var shut=function(){ try{ w.classList.remove('nw-show'); document.documentElement.classList.add('nw-skip'); }catch(e){}
-    setTimeout(function(){ try{ if(w.parentNode) w.parentNode.removeChild(w) }catch(e){} },320); };
-  var s=document.getElementById('welcomeStart'), l=document.getElementById('welcomeLogin');
-  if(s) s.addEventListener('click',function(e){ e.preventDefault(); shut(); });
-  if(l) l.addEventListener('click',function(e){ e.preventDefault(); shut(); try{ location.hash='#community'; }catch(_){}
-    setTimeout(function(){ var b=document.querySelector('.account-top-btn'); if(b) b.click(); },320); });
-}catch(e){} }, 3000); });</script>
+<script>/* v801: الترحيب مرة واحدة — يقفل لوحده بعد ٢.٥ ثانية أو بأي لمسة أو Esc، وأي خطأ بيسيب الصفحة مفتوحة */
+(function(){
+  function hideWelcome(w){ try{ w.classList.remove('nw-show'); w.style.display='none'; w.setAttribute('aria-hidden','true'); document.documentElement.classList.add('nw-skip'); setTimeout(function(){ try{ if(w&&w.parentNode) w.parentNode.removeChild(w); }catch(e){} },260); }catch(e){} }
+  function dropSplash(){ try{ var sp=document.getElementById('noorSplash'); if(sp&&sp.parentNode){ sp.style.opacity='0'; sp.style.visibility='hidden'; sp.style.display='none'; sp.parentNode.removeChild(sp); } }catch(e){} }
+  function boot(){
+    var w=null;
+    try{
+      var seen=false; try{ seen = (localStorage.getItem('noor_welcome_seen_v2')==='1'); }catch(e){}
+      w=document.getElementById('noorWelcome');
+      if(!w){ return; }
+      if(seen){ try{ w.style.display='none'; w.setAttribute('aria-hidden','true'); }catch(e){} return; }
+      try{ localStorage.setItem('noor_welcome_seen_v2','1'); }catch(e){}
+      try{ w.style.removeProperty('display'); w.removeAttribute('hidden'); w.removeAttribute('aria-hidden'); w.classList.add('nw-show'); }
+      catch(e){ hideWelcome(w); return; }
+      var closed=false, timer=null;
+      var off=function(){
+        try{ document.removeEventListener('click',onAny,true); }catch(e){}
+        try{ document.removeEventListener('touchstart',onAny,true); }catch(e){}
+        try{ document.removeEventListener('scroll',onAny,true); }catch(e){}
+        try{ window.removeEventListener('keydown',onKey); }catch(e){}
+        try{ clearTimeout(timer); }catch(e){}
+      };
+      var shut=function(){ if(closed) return; closed=true; hideWelcome(w); off(); };
+      var onAny=function(ev){
+        try{ var t=ev.target; if(ev.type==='click'&&t&&t.closest&&t.closest('#welcomeLogin')) return; }catch(e){}
+        shut();
+      };
+      var onKey=function(ev){ try{ if(ev.key==='Escape'||ev.key==='Esc'||ev.keyCode===27) shut(); }catch(e){ shut(); } };
+      var st=document.getElementById('welcomeStart'), lg=document.getElementById('welcomeLogin');
+      if(st) st.addEventListener('click',function(e){ try{e.preventDefault();e.stopPropagation();}catch(_){} shut(); });
+      if(lg) lg.addEventListener('click',function(e){ try{e.preventDefault();e.stopPropagation();}catch(_){} shut(); try{ location.hash='#community'; }catch(_){}
+        setTimeout(function(){ try{ var b=document.querySelector('.account-top-btn'); if(b) b.click(); }catch(_){} },320); });
+      try{ document.addEventListener('click',onAny,true); }catch(e){}
+      try{ document.addEventListener('touchstart',onAny,{capture:true,passive:true}); }catch(e){}
+      try{ document.addEventListener('scroll',onAny,{capture:true,passive:true}); }catch(e){}
+      try{ window.addEventListener('keydown',onKey); }catch(e){}
+      timer=setTimeout(shut,2500);
+    }catch(e){ try{ if(w) hideWelcome(w); }catch(_){} }
+  }
+  function start(){ try{ setTimeout(boot,3000); }catch(e){ boot(); }
+    /* حماية: لو السبلاش لسه باين بعد ما المفروض يختفي (٤ ثواني + ٢.٥)، يتشال — وإلا يسيبه يكمل لوحده */
+    try{ setTimeout(function(){ try{ var sp=document.getElementById('noorSplash'); if(!sp) return; var c=getComputedStyle(sp); if(parseFloat(c.opacity)>0.02 && c.visibility!=='hidden'){ dropSplash(); } }catch(e){} },6500); }catch(e){}
+  }
+  if(document.readyState==='complete') start(); else window.addEventListener('load',start);
+})();</script>
 </body></html>
     
 

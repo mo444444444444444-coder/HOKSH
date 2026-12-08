@@ -707,8 +707,9 @@ window.noorLegibilitySweep=go;
 
 /* noor-apk-v634.js */
 try{
-/* noor-apk-v634.js — زر تحميل تطبيق الأندرويد المستقل (APK) بدل كارت التثبيت القديم */
+/* v801: كارت تحميل APK اتشال من الرئيسية بطلب محمد — صفحة /app/ نفسها لسه موجودة ومش متلمسة */
 (function(){
+  window.__noorApk = 1; return;
   if (window.__noorApk) return; window.__noorApk = 1;
 
   var BASE = './';
