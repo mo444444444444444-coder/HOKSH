@@ -77,10 +77,12 @@ function surahOfPage(p,d){
  return META[0]||{n:s};
 }
 function renderPage(d,p){
- var box=$('page'),html='',rows=0;
+ var box=$('page'),html='',filled=0;
  var L=d.lines.filter(function(l){return l&&l.length});
+ if(p===1){html+='<div class="ml"></div><div class="ml"></div>';filled=2} /* صفحة الفاتحة: سطرين فاضيين زي المصحف المدني */
  for(var i=0;i<L.length;i++){
   var line=L[i],t=line[0]&&line[0].type;
+  if(p===1&&t==='basmala')continue; /* البسملة هنا هي الآية الأولى نفسها، ما نكررهاش */
   if(t==='head'){
    var sn=line[0].surah,m=metaOf(sn);
    html+='<div class="ml shead-line"><div class="shead"><span>'+esc(m.name||('سورة '+sn))+'</span></div></div>';
@@ -88,15 +90,15 @@ function renderPage(d,p){
    html+='<div class="ml"><div class="mbas">بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ</div></div>';
   }else{
    var s='';
-   for(var j=0;j<line.length;j++){var tk=line[j];s+='<span class="tk" data-k="'+(tk.k||'')+'">'+tk.t+'</span>'}
+   for(var j2=0;j2<line.length;j2++){var tk=line[j2];s+='<span class="tk" data-k="'+(tk.k||'')+'">'+tk.t+'</span>'}
    html+='<div class="ml">'+s+'</div>';
   }
-  rows++;
+  filled++;
  }
  box.style.setProperty('--qfam',"'QCF"+p+"',serif");
- box.style.setProperty('--rows',String(Math.max(rows,1)));
+ box.classList.toggle('p1',p===1);
  box.innerHTML=html;
- fit(box,p,Math.max(rows,1));
+ fit(box,p,filled);
  box.classList.remove('loading');
 }
 function esc(s){return String(s).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
@@ -116,10 +118,11 @@ function fit(box,p,rows){
  }
  probe.remove();
  if(!max)return;
- var H=W*1.62, pitch=1.10, n=rows||15;
- var fsH=H/(n*pitch), fsW=(W*0.985)/(max/100);
+ var H=W*1.72, pitch=1.30;
+ var fsH=H/(15*pitch), fsW=(W*0.97)/(max/100);
  var fs=Math.min(fsH,fsW);
  box.style.setProperty('--fs',fs.toFixed(2)+'px');
+ box.style.setProperty('--rows',String(Math.max(rows||0,15)));
 }
 function paint(p,opts){
  var my=++token;

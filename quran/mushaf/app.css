@@ -37,10 +37,11 @@ main{padding:0 8px 14px;max-width:640px;margin:0 auto}
 .frame{padding:9px 9px 4px;background:var(--page);border:1px solid var(--edge);border-radius:14px;box-shadow:var(--shadow);position:relative}
 .frame:before{content:"";position:absolute;inset:5px;border:1px solid var(--gold-line);border-radius:10px;pointer-events:none;opacity:.55}
 
-.qpage{position:relative;display:grid;grid-template-rows:repeat(var(--rows,15),1fr);align-content:center;aspect-ratio:1/1.62;width:100%;
- font-family:var(--qfam,'NoorAmiri');font-size:var(--fs,22px);line-height:1;padding:6px 2px;direction:rtl;overflow:hidden}
+.qpage{position:relative;display:grid;grid-template-rows:repeat(15,1fr);align-content:start;align-items:center;aspect-ratio:1/1.72;width:100%;
+ font-family:var(--qfam,'NoorAmiri');font-size:var(--fs,22px);line-height:1;padding:10px 6px;direction:rtl;overflow:visible}
 .qpage.loading{opacity:.35;transition:opacity .12s}
-.ml{display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:visible}
+.qpage.p1{align-content:center}
+.ml{display:block;text-align:center;white-space:nowrap;overflow:visible}
 .tk{transition:background-color .12s}
 .tk.sel{background:color-mix(in srgb,var(--gold) 26%,transparent);border-radius:4px;box-shadow:0 0 0 1px color-mix(in srgb,var(--gold) 40%,transparent)}
 .shead{display:flex;align-items:center;justify-content:center;gap:10px;font-family:'NoorAmiri',serif;font-size:calc(var(--fs,22px)*.62);
