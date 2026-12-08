@@ -1,0 +1,31 @@
+/* نور — طبقة هوية قسم القرآن: نفس التوكنز والشخصية، بألوان القسم وزخرفته */
+@font-face{font-family:'NoorRuqaa';src:url('../assets/fonts/aref-ruqaa-700-ar.woff2') format('woff2');font-weight:700;font-display:swap}
+:root,[data-theme="paper"]{
+  --paper:#f8f3e7; --ink:#102a22; --line:rgba(23,61,48,.18); --gold:#b8893a; --muted:#5d7168;
+  --radius:16px; --ds-shadow:0 8px 22px rgba(16,42,34,.10);
+}
+[data-theme="night"]{ --paper:#071811; --ink:#f1f5ef; --line:rgba(201,162,74,.26); --gold:#d8b871; --muted:#9db4a8; }
+[data-theme="emerald"]{ --paper:#0c2a21; --ink:#eef6f0; --line:rgba(201,162,74,.30); --gold:#e0c07a; --muted:#a8c4b6; }
+body{ background:var(--paper); color:var(--ink); }
+h1,h2,.qtop .brand span{ font-family:'NoorRuqaa','Amiri',serif !important; letter-spacing:0 !important; }
+.qtop{ background:linear-gradient(180deg,#0f3328,#0a231b) !important; border-bottom:1px solid rgba(201,162,74,.35) !important; }
+.qtop .brand span{ color:#e9cf8d !important; font-size:1.12rem; }
+.qtop nav a{ color:#d9e6dd !important; }
+.qtop nav a.on{ color:#f0d99a !important; border-bottom-color:#c9a24a !important; }
+.qtop .qthemes button{ border-radius:999px !important; border:1px solid rgba(201,162,74,.35) !important; background:rgba(255,255,255,.05) !important; color:#e8dcc0 !important; }
+.qtop .qthemes button.on{ background:linear-gradient(180deg,#f4dfa6,#c9a24a) !important; color:#0b231a !important; border-color:#e6cf92 !important; }
+.qsearch input{ border-radius:14px !important; border:1px solid var(--line) !important; background:color-mix(in srgb,var(--paper) 88%,#fff 12%) !important; box-shadow:var(--ds-shadow) !important; }
+.qfilters button,.qtabs button{ border-radius:999px !important; border:1px solid var(--line) !important; background:transparent !important; color:var(--muted) !important; }
+.qfilters button.on,.qtabs button.on{ background:linear-gradient(180deg,#f4dfa6,#c9a24a) !important; color:#0b231a !important; border-color:#e6cf92 !important; font-weight:700 !important; }
+.qcount{ color:var(--muted) !important; }
+.sgrid > *,.jgrid > *{ border-radius:16px !important; box-shadow:var(--ds-shadow) !important; border:1px solid var(--line) !important; }
+.sgrid .name{ font-family:'NoorRuqaa','Amiri',serif !important; }
+.sgrid .num{ color:var(--gold) !important; }
+
+/* هيدر القسم: صفين منظمين بدل التراكب */
+.qtop{ flex-wrap:wrap !important; row-gap:.35rem !important; padding:.5rem .9rem .1rem !important; align-items:center !important; }
+.qtop .brand{ order:1; }
+.qtop .qthemes{ order:2; margin-inline-start:auto !important; }
+.qtop nav{ order:3; width:100% !important; display:flex !important; justify-content:center !important; gap:.2rem !important; padding-top:.15rem !important; }
+.qtop nav a{ padding:.35rem .55rem !important; border-radius:10px !important; }
+.qtop nav a.on{ background:rgba(201,162,74,.14) !important; border-radius:10px !important; border-bottom:0 !important; }
