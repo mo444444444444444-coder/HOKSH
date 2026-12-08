@@ -52,7 +52,7 @@
     var list = document.createElement('div');
     list.className = 'timeline';
     list.innerHTML = N.map(function (s, i) {
-      return '<article class="timeline-item"><small>الآية ' + (i + 1).toLocaleString('ar-EG') + '</small>' +
+      return '<article class="timeline-item"><small>الآية (' + (i + 1).toLocaleString('ar-EG') + ')' + '</small>' +
         '<h3>' + s.t + '</h3>' +
         '<p>' + s.a + '</p>' +
         '<div class="evidence">☾ المصدر: ' + s.r + '</div></article>';
