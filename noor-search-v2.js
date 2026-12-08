@@ -71,6 +71,19 @@
         }
       }
       src[key] = rows; busy[key] = 0; cb();
+      /* فهارس الكتب الإضافية (السنن) بتتحمّل في الخلفية وبتتضاف لنفس المصدر */
+      var ex = (IDX.sources && IDX.sources[key] && IDX.sources[key].extra) || [];
+      ex.forEach(function (f) {
+        fetch(ROOT + f, { credentials: 'same-origin' }).then(function (r) { return r.json(); }).then(function (d2) {
+          if (!d2 || !d2.items) return;
+          var bx = d2.books || {};
+          for (var q3 = 0; q3 < d2.items.length; q3++) {
+            var i3 = d2.items[q3];
+            rows.push({ k: 'hadith', b: bx[i3[0]] || i3[0], num: i3[1], c: i3[2] || '', t: i3[3] || '', dt: i3[4] || '', n: norm((i3[3] || '') + ' ' + (i3[2] || '')) });
+          }
+          cb();
+        }).catch(function () {});
+      });
     }).catch(function () { busy[key] = 0; cb(); });
   }
 
