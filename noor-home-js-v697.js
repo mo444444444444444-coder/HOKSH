@@ -713,7 +713,7 @@ try{
 
   var BASE = './';
   try { var _l = document.querySelector('link[href*="noor-home-css"]'); if (_l) { var _h = _l.getAttribute('href') || ''; BASE = _h.replace(/[^\/]*$/, ''); } } catch (e) {}
-  var APK = BASE + 'app/noor-islam-1.0.9.apk';
+  var APK = BASE + 'app/';
   var REL = 'https://github.com/mo444444444444444-coder/HOKSH/releases/latest';
 
   function ua(){ return navigator.userAgent || ''; }
@@ -793,7 +793,7 @@ try{
       btn.style.setProperty('background', 'linear-gradient(135deg,#e9c85c,#d4af37)', 'important');
     }
     if (btn) btn.addEventListener('click', function(){
-      try { if (window.noorToast) window.noorToast('بيبدأ التحميل… افتح الملف بعد ما ينزل واسمح بالتثبيت من هذا المصدر.'); } catch(e){}
+      try { if (window.noorToast) window.noorToast('هنفتحلك صفحة التثبيت: تثبيت مباشر من المتصفح، وملف APK لو احتجته.'); } catch(e){}
     });
   }
 
