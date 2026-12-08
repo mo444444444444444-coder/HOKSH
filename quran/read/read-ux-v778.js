@@ -27,7 +27,7 @@
     bar.setAttribute('aria-label', 'التنقل بين صفحات المصحف');
     bar.innerHTML =
       '<button class="rn-btn" id="rnPrev" type="button" aria-label="الصفحة السابقة">‹ السابق</button>' +
-      '<button class="rn-page" id="rnLabel" type="button" aria-label="اذهب إلى صفحة">صفحة ١</button>' +
+      '<button class="rn-page" id="rnLabel" type="button" aria-label="اذهب إلى صفحة">صفحة 1</button>' +
       '<button class="rn-btn" id="rnNext" type="button" aria-label="الصفحة التالية">التالي ›</button>';
     document.body.appendChild(bar);
     document.body.classList.add('rn-has-nav');
@@ -102,7 +102,7 @@
   }
   function syncInner() {
     var p = curPage();
-    if (lbl) lbl.textContent = 'صفحة ' + arNum(p);
+    if (lbl) lbl.textContent = 'صفحة ' + p;
     var pb = $('rnPrev'), nb = $('rnNext');
     if (pb) pb.disabled = p <= 1;
     if (nb) nb.disabled = p >= 604;
@@ -112,12 +112,12 @@
       var s = document.createElement('span'); s.className = 'mf-p'; mf.appendChild(s);
     }
     var pe = mf && mf.querySelector('.mf-p');
-    if (pe) pe.textContent = 'صفحة ' + arNum(p);
+    if (pe) pe.textContent = 'صفحة ' + p;
     /* الهيدر: لو الجزء أو الحزب طالعين صفر نكتبهم من جدول بدايات الأجزاء */
     if (mf) {
       var jz = mf.querySelector('.mf-j'), hz = mf.querySelector('.mf-c');
-      if (jz && !/[١-٩]/.test(jz.textContent || '')) jz.textContent = 'الجزء ' + arNum(juzOf(p));
-      if (hz && !/[١-٩]/.test(hz.textContent || '')) hz.textContent = 'الحزب ' + arNum(hizbOf(p));
+      if (jz && !/[0-9]/.test(jz.textContent || '')) jz.textContent = 'الجزء ' + juzOf(p);
+      if (hz && !/[0-9]/.test(hz.textContent || '')) hz.textContent = 'الحزب ' + hizbOf(p);
       var sn0 = mf.querySelector('.mf-s');
       if (sn0 && !(sn0.textContent || '').trim()) {
         var w0 = document.querySelector('#pageBody .mw');

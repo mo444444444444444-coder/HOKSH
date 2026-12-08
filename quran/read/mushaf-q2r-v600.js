@@ -49,7 +49,7 @@
     var k = firstKey();
     var sn = k ? parseInt(k.split(':')[0], 10) : 0;
     var juz = juzNow();
-    bar.querySelector('.mf-j').textContent = juz ? ('الجزء ' + arNum(juz)) : '';
+    bar.querySelector('.mf-j').textContent = juz ? ('الجزء ' + juz) : '';
     if (!sn) {
       try {
         var w0 = document.querySelector('#pageBody .mw');
@@ -59,7 +59,7 @@
     bar.querySelector('.mf-s').textContent = sn ? surahName(sn) : '';
     loadHizb().then(function (t) {
       var h = t[String(p)];
-      bar.querySelector('.mf-c').textContent = h ? ('الحزب ' + arNum(h)) : '';
+      bar.querySelector('.mf-c').textContent = h ? ('الحزب ' + h) : '';
     });
     var pn = parseInt(p, 10) || 0;
     if (foot && pn > 0) foot.textContent = 'الصفحة ' + arNum(pn);
