@@ -154,15 +154,18 @@
   /* السطر القصير: ما نمدّدش الكلمات بمسافات كبيرة — يفضل طبيعي من ناحية اليمين */
   function justifyLines() {
     var mp = document.querySelector('#pageBody .mpage'); if (!mp) return;
-    var els = [].slice.call(mp.querySelectorAll('.mline-in')), nats = [], max = 0;
+    var els = [].slice.call(mp.querySelectorAll('.mline-in'));
+    var fs = parseFloat(getComputedStyle(mp).getPropertyValue('--mfs')) || 20;
+    var maxGap = fs * 0.40;   /* أقصى مسافة مقبولة بين كلمتين = ١.٦ ضعف المسافة الطبيعية */
     els.forEach(function (el) {
-      var n = 0;
-      for (var i = 0; i < el.children.length; i++) n += (el.children[i].offsetWidth || 0);
-      nats.push(n); if (n > max) max = n;
-    });
-    if (!max) return;
-    els.forEach(function (el, i) {
-      el.classList.remove('rn-nat');   /* v781: كل السطور مسدودة من حد الإطار لحد الإطار */
+      var n = el.children.length;
+      if (n < 2) { el.classList.remove('rn-nat'); return; }
+      var nat = 0;
+      for (var i = 0; i < n; i++) nat += (el.children[i].offsetWidth || 0);
+      var cw = el.clientWidth || 0;
+      var gap = cw > nat ? (cw - nat) / (n - 1) : 0;
+      if (gap > maxGap) el.classList.add('rn-nat');   /* سطر قصير: يتوسّط بدل ما يتمدد */
+      else el.classList.remove('rn-nat');
     });
   }
   function justifySoon() {

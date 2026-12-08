@@ -89,7 +89,7 @@ body:has(#r440Aya.open) #rnNav{display:none!important}
 #rnNav.rn-tighter #nsiBtn,#rnNav.rn-tighter #noorKhatmaBtn{font-size:8.5px!important;padding:0 3px!important}
 
 /* 9) السطر القصير ما يتمدّدش */
-#pageBody .mline-in.rn-nat{justify-content:flex-start!important}
+#pageBody .mline-in.rn-nat{justify-content:center!important}
 
 /* v780 — أرقام هيدر المصحف تبان واضحة على ٣٦٠ (الرقم ٥ الصغير كان بيتقري ٠) */
 #mfBar{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:6px!important;flex-wrap:nowrap!important;overflow:hidden!important}
