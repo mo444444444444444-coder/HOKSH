@@ -27,6 +27,16 @@
     { t: 'الحساب والميزان', b: 'تُوزن أعمال العباد يوم القيامة بميزان لا يظلم مثقال ذرة.', r: 'الأنبياء ٤٧؛ القارعة ٦–٩' },
     { t: 'الجنة والنار', b: 'الجنة دار النعيم أعدها الله للمتقين، والنار دار العذاب، وقد ذُكرتا في القرآن في مواضع كثيرة.', r: 'آل عمران ١٣٣؛ التحريم ٦' }
   ];
+  var AQEEDAH = [
+    { t: 'توحيد الربوبية', b: 'إفراد الله بالخلق والملك والتدبير؛ فلا خالق ولا مالك ولا مدبّر لغيره سبحانه.', r: 'الأعراف ٥٤؛ الزمر ٦٢' },
+    { t: 'توحيد الألوهية', b: 'إفراد الله بالعبادة وحده، وهو معنى شهادة «لا إله إلا الله»، وما أرسل الله الرسل إلا به.', r: 'الذاريات ٥٦؛ الأنبياء ٢٥؛ النساء ٣٦' },
+    { t: 'أسماء الله وصفاته', b: 'يُثبت لله ما أثبته لنفسه من الأسماء والصفات، من غير تحريف ولا تعطيل ولا تمثيل ولا تكييف.', r: 'الأعراف ١٨٠؛ الشورى ١١' }
+  ];
+  var HIJRAH = [
+    { t: 'معنى الهجرة', b: 'المهاجر من هجر ما نهى الله عنه؛ فالهجرة ليست انتقالًا في الأرض فقط، بل ترك للمحرمات.', r: 'صحيح البخاري ١٠ — صحيح' },
+    { t: 'الهجرة في القرآن', b: 'ذكر القرآن الهجرة وأهلها، ووعد من يهاجر في سبيل الله بأن يجد في الأرض مراغمًا كثيرًا وسعة وأجرًا.', r: 'النساء ١٠٠؛ التوبة ٤٠؛ النحل ٤١' },
+    { t: 'لا هجرة بعد الفتح', b: 'انتهت الهجرة بمعنى الانتقال من دار الكفر بعد فتح مكة، وبقي الجهاد والنية.', r: 'سنن الترمذي ١٥٩٠ — صحيح (الألباني)' }
+  ];
   var PATH = {
     level: 'مسار المراجعة السريعة',
     desc: 'مراجعة مركزة لأساسيات الدين في ستة دروس قصيرة، لمن أنهى المستوى الأول أو يريد تثبيت الأساسيات قبل التعمق.',
@@ -39,11 +49,11 @@
   function addCards(sectionId, list) {
     var sec = document.getElementById(sectionId);
     if (!sec) return false;
+    if (sec.querySelector('[data-noor-more]')) return true;
     var first = sec.querySelector('article.content-card') || sec.querySelector('article');
     if (!first) return false;
     var holder = first.parentNode;
-    if (!holder || holder.getAttribute('data-noor-more-done') === '1') return true;
-    holder.setAttribute('data-noor-more-done', '1');
+    if (!holder) return false;
     var cls = first.className || 'content-card';
     list.forEach(function (x) { holder.insertAdjacentHTML('beforeend', card(x, cls)); });
     return true;
@@ -56,7 +66,7 @@
     if (wrap.getAttribute('data-noor-more-done') === '1') return true;
     var anchor = wrap.querySelector('article.pt-card');
     if (!anchor) return false;
-    wrap.setAttribute('data-noor-more-done', '1');
+    if (sec.querySelector('[data-noor-more]')) return true;
     var items = PATH.lessons.map(function (l) {
       return '<li><button class="rm-link" data-np-lesson="' + esc(l) + '" type="button">' + esc(l) + '</button></li>';
     }).join('');
@@ -73,8 +83,10 @@
     var d = addCards('ethics', ETHICS);
     var e = addCards('family', FAMILY);
     var f = addCards('afterlife', AFTERLIFE);
+    var g = addCards('aqeedah', AQEEDAH);
+    var h = addCards('hijrah', HIJRAH);
     var c = addPath();
-    if ((a && b && c && d && e && f) || tries > 40) return;
+    if ((a && b && c && d && e && f && g && h) || tries > 40) return;
     setTimeout(tick, 500);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', tick); else tick();
