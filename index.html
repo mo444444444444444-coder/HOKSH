@@ -415,7 +415,7 @@ if(document.readyState==="loading") document.addEventListener("DOMContentLoaded"
     if(nav && go(nav.getAttribute('data-go'))){ e.preventDefault(); }
   },false);
   /* v781-hashboot: افتح القسم المطلوب من الرابط قبل أول رسم بدل ما الرئيسية ترسم الأول */
-  try{ var h0=(location.hash||"").replace("#",""); if(h0 && h0!=="home" && byId(h0) && !window.__noorPacksReady) go(h0); }catch(e){}
+  try{ var h0=(location.hash||"").replace("#",""); if(h0 && h0!=="home" && byId(h0) && !window.__noorPacksReady) go(h0); try{document.documentElement.className=document.documentElement.className.replace(/\s*boot-hash/g,"")}catch(e){} }catch(e){}
 })();</script>
 <script src="./noor-home-js-v697.js?v=748" defer></script>
 <style id="noorShineCSS">
@@ -513,7 +513,7 @@ if(document.readyState==="complete")setTimeout(start,1200);else window.addEventL
 <script src="./noor-more-v1.js?v=8" defer></script>
 <script src="./noor-ahkam-quran-v1.js?v=2" defer></script>
 <script src="./noor-asbab-nuzul-v1.js?v=2" defer></script>
-<link rel="stylesheet" href="noor-ds-v1.css?v=20"><link rel="stylesheet" href="noor-spa-sections-ds.css?v=2"><link rel="stylesheet" href="noor-adhkar-ds.css?v=6">
+<link rel="stylesheet" href="noor-ds-v1.css?v=20"><link rel="stylesheet" href="noor-spa-sections-ds.css?v=2"><style>.boot-hash #home{display:none !important}</style><script>try{var NOOR_HERO={"quran":"assets/photos/blue-ceiling-s.webp","tafsir":"assets/photos/blue-ceiling-s.webp","hijrah":"assets/photos/blue-ceiling-s.webp","companions":"assets/photos/blue-ceiling-s.webp","ahlbayt":"assets/photos/blue-ceiling-s.webp","history":"assets/photos/blue-ceiling-s.webp","aqeedah":"assets/photos/blue-ceiling-s.webp","angels":"assets/photos/blue-ceiling-s.webp","fiqh":"assets/photos/blue-ceiling-s.webp","ethics":"assets/photos/blue-ceiling-s.webp","family":"assets/photos/blue-ceiling-s.webp","afterlife":"assets/photos/blue-ceiling-s.webp","adhkar":"assets/photos/blue-ceiling-s.webp","tools":"assets/photos/blue-ceiling-s.webp","ai-assistant":"assets/photos/blue-ceiling-s.webp","media":"assets/photos/blue-ceiling-s.webp","search":"assets/photos/blue-ceiling-s.webp","favorites":"assets/photos/blue-ceiling-s.webp","hadith":"assets/photos/quran-manuscript-s.webp","library":"assets/photos/quran-manuscript-s.webp","prophets":"assets/photos/kaaba-s.webp","seerah":"assets/photos/kaaba-s.webp"};var hb=(location.hash||"").replace("#","");if(hb&&hb!=="home"){var de=document.documentElement;de.className+=" boot-hash";if(NOOR_HERO[hb]){var pl=document.createElement("link");pl.rel="preload";pl.as="image";pl.href=NOOR_HERO[hb];pl.setAttribute("fetchpriority","high");document.head.appendChild(pl);}setTimeout(function(){de.className=de.className.replace(/\s*boot-hash/g,"")},2500);}}catch(e){}</script><link rel="stylesheet" href="noor-adhkar-ds.css?v=6">
 <script src="noor-ds-v1.js?v=23" defer></script>
 <script>/* v777: الترحيب يظهر مرة واحدة بس لكل زائر وبعد كده متخزن */
 window.addEventListener('load',function(){ setTimeout(function(){ try{
