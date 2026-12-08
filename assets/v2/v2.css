@@ -377,3 +377,6 @@ html:not(.v2-js) .v2-in{opacity:1!important;transform:none!important}
 #home .v2h-hero .v2h-kicker{background:rgba(9,32,24,.42)!important}
 #home .v2h-hero .v2h-btn-glass{background:rgba(9,32,24,.45)!important}
 #home .v2h-hero .v2h-stats div{background:transparent!important}
+/* الهيدر غامق (الجافاسكريبت القديم بيلزق خلفية غامقة inline) → النص الفاتح هو الصح */
+.topbar .brand small{color:rgba(247,241,226,.8)!important}
+.topbar .brand b{color:#f4e6bd!important}
