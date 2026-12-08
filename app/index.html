@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d2a22">
+<meta name="application-name" content="نور الإسلام">
+<title>تثبيت تطبيق نور الإسلام | خطوة بخطوة</title>
+<meta name="description" content="طريقتين لتثبيت تطبيق نور الإسلام على الأندرويد: تثبيت من المتصفح في ثانية، أو تحميل ملف APK مع الخطوات بالتفصيل.">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="نور الإسلام">
+<style>
+@font-face{font-family:"Cairo";src:url("../assets/fonts/cairo-400-ar.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Cairo";src:url("../assets/fonts/cairo-700-ar.woff2") format("woff2");font-weight:700;font-display:swap}
+:root{--bg:#FAF8F5;--paper:#fff;--ink:#172f2a;--muted:#71817a;--line:#e8e4dc;--green:#043927;--green2:#0b5a40;--gold:#C59B27;--gold2:#f1e4bd;--radius:22px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Cairo",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;line-height:1.75;-webkit-text-size-adjust:100%}
+.wrap{max-width:680px;margin:0 auto;padding:14px 16px 44px}
+header{display:flex;align-items:center;gap:12px;padding:4px 0 16px;border-bottom:1px solid var(--line);margin-bottom:18px}
+header img{width:46px;height:46px;border-radius:13px;border:1px solid var(--line);background:#fff}
+header b{display:block;font-size:16px;color:var(--green);line-height:1.3}
+header small{display:block;font-size:11.5px;color:var(--muted)}
+h1{font-size:clamp(21px,5.6vw,29px);line-height:1.4;margin:0 0 8px;color:var(--green)}
+.lead{color:#4d5f57;font-size:14.5px;margin:0 0 20px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:18px 16px;margin:0 0 16px;box-shadow:0 12px 32px rgba(24,59,43,.06)}
+.card h2{font-size:17.5px;margin:0 0 10px;color:var(--green);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.badge{background:var(--gold2);color:#5b4a12;font-size:11.5px;padding:2px 10px;border-radius:999px;font-weight:700}
+.badge.grey{background:#eef1ee;color:#4d5f57}
+.card p{font-size:14px;margin:0 0 14px;color:#3d4d46}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:58px;border-radius:16px;font-size:17.5px;font-weight:700;text-decoration:none;border:0;cursor:pointer;font-family:inherit;line-height:1.3;padding:10px 14px}
+.btn-primary{background:linear-gradient(135deg,#0b5a40,#043927);color:#fff;box-shadow:0 10px 22px rgba(4,57,39,.22)}
+.btn-gold{background:linear-gradient(135deg,#e9c85c,#C59B27);color:#1b2a22;box-shadow:0 10px 22px rgba(197,155,39,.28)}
+.btn[disabled]{opacity:.62;cursor:default;box-shadow:none}
+.btn:active{transform:translateY(1px)}
+.status{margin:10px 0 0;font-size:13px;color:var(--muted);min-height:20px;text-align:center}
+details{margin-top:14px;border-top:1px dashed var(--line);padding-top:12px}
+summary{cursor:pointer;font-size:14px;font-weight:700;color:var(--green2);outline:none}
+ol.steps{padding:0;margin:12px 0 0;list-style:none}
+ol.steps li{position:relative;padding:0 38px 12px 0;counter-increment:s;font-size:14px;color:#33443c}
+ol.steps{counter-reset:s}
+ol.steps li::before{content:counter(s);position:absolute;right:0;top:1px;width:25px;height:25px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-size:12.5px;font-weight:700}
+ol.steps li:last-child{padding-bottom:0}
+.note{background:#fdf7e6;border:1px solid #f0e2b8;border-radius:14px;padding:11px 13px;font-size:13px;color:#5b4a12;margin-top:14px;line-height:1.7}
+.note b{color:#4a3c0e}
+.mirrors{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.mirrors .lbl{font-size:12.5px;color:var(--muted);text-align:center}
+.mirrors a{display:flex;align-items:center;justify-content:center;gap:6px;font-size:13.5px;text-decoration:none;color:var(--green2);background:#eef3ef;border:1px solid #d9e3db;border-radius:14px;padding:10px 13px;font-weight:700}
+.hash{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10.5px;color:#7a8781;word-break:break-all;direction:ltr;text-align:left;background:#f6f3ee;border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin-top:12px;line-height:1.6}
+.qr{display:flex;gap:14px;align-items:center}
+.qr .svgbox{flex:0 0 auto;background:#fff;border:1px solid var(--line);border-radius:16px;padding:7px;line-height:0}
+.qr svg{width:132px;height:132px;display:block}
+.qr p{margin:0;font-size:13.5px;color:#3d4d46}
+footer{color:var(--muted);font-size:12px;text-align:center;padding-top:6px;line-height:1.9}
+footer a{color:var(--green2)}
+@media(max-width:400px){.qr{flex-direction:column;align-items:flex-start}.qr svg{width:150px;height:150px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <img src="../assets/icon-192.png" alt="شعار نور الإسلام" width="46" height="46">
+  <span><b>نور الإسلام</b><small>موسوعة القرآن والسنة والسيرة</small></span>
+</header>
+
+<h1>ثبّت تطبيق نور الإسلام</h1>
+<p class="lead">فيه طريقتين: الأولى تثبيت من المتصفح على طول (الأسهل والأأمن)، والتانية تحميل ملف APK لو الطريقة الأولى مش مظبوطة على جهازك.</p>
+
+<section class="card" id="card-pwa">
+  <h2><span class="badge">الطريقة الأولى · الأسهل</span> تثبيت التطبيق من المتصفح</h2>
+  <p>بيدخل معاك زي أي تطبيق: أيقونة على الشاشة الرئيسية، بيفتح بملء الشاشة من غير متصفح، وبيفضل شغّال من غير إنترنت في الصفحات الأساسية. مش محتاج أي إذن ولا تحميل ملف.</p>
+  <button class="btn btn-primary" id="pwaBtn" type="button">ثبّت التطبيق الآن</button>
+  <p class="status" id="pwaStatus">بنجهّز زرار التثبيت…</p>
+  <details id="manual" open>
+    <summary>لو الزرار مش ظاهر، اعملها بإيدك في ٣ خطوات</summary>
+    <ol class="steps">
+      <li>افتح الموقع في متصفح <b>Chrome</b> على الموبايل (مش متصفح فيسبوك أو واتساب).</li>
+      <li>اضغط النقط الثلاث <b>⋮</b> اللي فوق على اليمين.</li>
+      <li>اختار <b>«تثبيت التطبيق»</b> أو <b>«إضافة إلى الشاشة الرئيسية»</b>، وبعدين اضغط <b>«تثبيت»</b>.</li>
+    </ol>
+    <div class="note">على أجهزة Redmi: لو Chrome مش لاقي الخيار، افتح <b>الإعدادات ← التطبيقات ← Chrome ← الإعدادات الافتراضية</b> وتأكد إنه المتصفح الافتراضي، وبعدين افتح الرابط من جديد.</div>
+  </details>
+</section>
+
+<section class="card" id="card-apk">
+  <h2><span class="badge grey">الطريقة التانية · احتياطي</span> تحميل ملف APK</h2>
+  <p>نفس التطبيق كملف مستقل. الحجم <b>١٫١ ميجا</b> بس، الإصدار <b>1.0.9</b>، بيشتغل على أندرويد ٦ وأحدث، والملف <b>موقّع</b> بنفس توقيع النسخ اللي قبله (فلو عندك نسخة قديمة هتتثبت فوقها وتفضل بياناتك زي ما هي).</p>
+  <a class="btn btn-gold" id="apkBtn" href="noor-islam-1.0.9.apk" download="noor-islam-1.0.9.apk" rel="noopener">تحميل ملف APK (١٫١ ميجا)</a>
+  <div class="mirrors">
+    <span class="lbl">لو رابط التحميل مش بيفتح عندك، جرّب النسخة التانية</span>
+    <a href="https://cdn.jsdelivr.net/gh/mo444444444444444-coder/HOKSH@main/app/noor-islam-1.0.9.apk" rel="noopener">نسخة تانية على سيرفر تاني (jsDelivr)</a>
+    <a href="https://github.com/mo444444444444444-coder/HOKSH/releases/download/apk-v1.0.9/app-release.apk" rel="noopener">نسخة تالتة (GitHub Releases)</a>
+  </div>
+  <div class="note"><b>خد بالك:</b> بعض الموبايلات بتحمّل الملف باسم <b>noor-islam-1.0.9.bin</b> أو باسم غريب من غير امتداد. الحل: افتح <b>مدير الملفات ← التنزيلات</b>، اضغط مطوّل على الملف ← <b>إعادة تسمية</b> ← بدّل الامتداد لـ <b>.apk</b> ← افتحه.</div>
+  <details open>
+    <summary>خطوات التثبيت على Redmi / Xiaomi</summary>
+    <ol class="steps">
+      <li>اضغط زرار التحميل، واستنى شريط التنزيل يخلص (الميجا بتاخد ثواني).</li>
+      <li>لو ظهر «فتح باستخدام» اختار <b>حزمة التثبيت / Package installer</b>. لو الملف نزل باسم .bin رجّع للتنبيه اللي فوق وغيّر الامتداد الأول.</li>
+      <li>لو ظهر «لأمانك، التثبيت من هذا المصدر غير مسموح»: اضغط <b>«الإعدادات»</b> ← فعّل <b>«السماح من هذا المصدر»</b> ← ارجع للشاشة اللي قبلها واضغط تثبيت تاني.</li>
+      <li>لو ظهر تحذير <b>Play Protect</b> أو «التطبيق غير معروف»: اضغط <b>«مزيد من التفاصيل»</b> ← <b>«تثبيت على أي حال»</b>.</li>
+      <li>لو الجهاز رفض خالص: <b>الإعدادات ← الأمان والحماية ← الحماية المتقدمة</b> ← اقفل <b>«حماية الجهاز»</b> مؤقتًا ← ثبّت التطبيق ← رجّع الحماية تاني.</li>
+      <li>بعد ما يخلص، افتح <b>نور الإسلام</b> من الشاشة الرئيسية.</li>
+    </ol>
+  </details>
+  <div class="hash" id="hash">SHA-256: f6349882a567a16d28be3a5357000849bf23f7776467dbf23d246e950479330d</div>
+</section>
+
+<section class="card">
+  <h2><span class="badge">سريع</span> افتح الصفحة دي على الموبايل</h2>
+  <div class="qr">
+    <div class="svgbox"><svg viewBox="0 0 148 148" class="segno"><path transform="scale(4)" class="qrline" stroke="#043927" d="M2 2.5h7m1 0h1m1 0h1m1 0h5m3 0h5m1 0h7m-33 1h1m5 0h1m2 0h1m1 0h1m1 0h2m3 0h4m2 0h1m1 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m7 0h2m1 0h1m2 0h2m1 0h2m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h2m2 0h1m2 0h3m3 0h1m1 0h1m2 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m2 0h3m2 0h1m1 0h3m1 0h1m3 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m1 0h2m1 0h1m1 0h1m1 0h1m3 0h1m2 0h1m3 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-25 1h2m4 0h1m2 0h1m1 0h4m1 0h1m-25 1h1m3 0h1m1 0h5m4 0h1m1 0h2m2 0h1m1 0h1m1 0h5m2 0h1m-32 1h3m1 0h1m1 0h1m1 0h1m2 0h1m2 0h3m2 0h1m1 0h4m3 0h3m-31 1h2m3 0h5m1 0h4m2 0h1m3 0h2m1 0h2m2 0h1m1 0h1m-29 1h1m1 0h1m1 0h3m1 0h1m1 0h1m6 0h2m1 0h2m1 0h1m4 0h2m-33 1h4m2 0h6m1 0h1m1 0h2m2 0h2m1 0h1m1 0h1m1 0h1m1 0h2m2 0h1m-32 1h2m1 0h2m1 0h2m2 0h1m1 0h2m3 0h1m1 0h1m4 0h1m-26 1h2m1 0h2m1 0h1m1 0h1m1 0h2m1 0h3m1 0h2m2 0h1m1 0h1m1 0h3m3 0h1m-31 1h3m3 0h1m2 0h2m3 0h3m3 0h3m1 0h4m-29 1h2m4 0h1m3 0h1m1 0h1m4 0h3m1 0h1m1 0h1m2 0h1m1 0h2m1 0h1m-29 1h3m4 0h2m2 0h3m3 0h6m3 0h3m-31 1h1m4 0h3m1 0h4m1 0h1m1 0h1m3 0h3m2 0h2m1 0h1m1 0h1m-32 1h3m1 0h2m1 0h1m1 0h1m3 0h2m1 0h3m1 0h6m1 0h1m4 0h1m-33 1h2m1 0h2m1 0h2m3 0h2m1 0h1m3 0h2m1 0h1m2 0h1m1 0h1m1 0h2m-30 1h1m2 0h3m1 0h1m1 0h2m1 0h3m1 0h1m8 0h1m1 0h1m1 0h3m-27 1h2m2 0h1m1 0h2m3 0h3m2 0h1m1 0h4m1 0h2m1 0h1m-29 1h3m1 0h2m1 0h1m2 0h1m3 0h1m3 0h2m1 0h2m2 0h1m-29 1h5m1 0h4m1 0h2m2 0h1m1 0h3m1 0h1m1 0h6m3 0h1m-25 1h2m1 0h2m1 0h4m2 0h5m3 0h1m1 0h2m-32 1h7m1 0h2m5 0h1m2 0h1m5 0h1m1 0h1m1 0h2m-30 1h1m5 0h1m4 0h3m1 0h1m4 0h2m1 0h2m3 0h1m3 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h7m2 0h1m1 0h2m1 0h6m1 0h2m-33 1h1m1 0h3m1 0h1m7 0h1m3 0h1m4 0h1m2 0h3m-29 1h1m1 0h3m1 0h1m2 0h3m1 0h1m1 0h1m1 0h2m1 0h2m2 0h1m1 0h4m-30 1h1m5 0h1m2 0h2m1 0h1m1 0h4m3 0h6m-27 1h7m1 0h1m1 0h1m1 0h1m1 0h1m2 0h3m1 0h1m2 0h1m4 0h1m2 0h1"/></svg></div>
+    <p>صوّر الكود بكاميرا الموبايل، وهيفتحلك الصفحة دي على طول عشان تختار الطريقة اللي تناسبك.</p>
+  </div>
+</section>
+
+<footer>
+  نور الإسلام · مجاني بالكامل · <a href="../">الموقع الرئيسي</a><br>
+  التطبيق من غير إعلانات ولا تسجيل، وبيشتغل من غير إنترنت في الصفحات الأساسية.
+</footer>
+
+</div>
+<script>
+(function(){
+  var btn=document.getElementById('pwaBtn'), st=document.getElementById('pwaStatus'), dp=null;
+  function say(t){ if(st) st.textContent=t; }
+  var standalone=false;
+  try{ standalone = window.matchMedia('(display-mode: standalone)').matches || window.matchMedia('(display-mode: fullscreen)').matches || window.navigator.standalone===true; }catch(e){}
+  if(standalone){
+    btn.textContent='التطبيق مثبّت بالفعل ✓'; btn.disabled=true;
+    say('انت بتستخدم التطبيق دلوقتي. تقدر تفتحه من الأيقونة على الشاشة الرئيسية.');
+  }
+  window.addEventListener('beforeinstallprompt', function(e){
+    e.preventDefault(); dp=e; btn.disabled=false; btn.textContent='ثبّت التطبيق الآن';
+    say('الزرار جاهز: اضغط عليه وهيظهرلك «تثبيت».');
+  });
+  window.addEventListener('appinstalled', function(){
+    btn.textContent='التطبيق مثبّت ✓'; btn.disabled=true; dp=null;
+    say('تم التثبيت. افتح الأيقونة من الشاشة الرئيسية.');
+  });
+  btn.addEventListener('click', function(){
+    if(!dp){
+      var m=document.getElementById('manual'); if(m) m.open=true;
+      say('المتصفح ده مش بيدّي زرار تلقائي. اتبع الخطوات اللي تحت، أو افتح الصفحة في Chrome.');
+      return;
+    }
+    dp.prompt();
+    dp.userChoice.then(function(r){
+      if(r && r.outcome==='accepted') say('تم التثبيت. افتح الأيقونة من الشاشة الرئيسية.');
+      else say('التثبيت ما تمّش. جرّب تاني، أو اتبع الخطوات اللي تحت.');
+      dp=null;
+    }).catch(function(){ dp=null; });
+  });
+  if(!standalone){
+    setTimeout(function(){ if(!dp) say('لو الزرار مش شغال، اتبع الخطوات اليدوية اللي تحت (٣ خطوات بس).'); }, 2600);
+  }
+  if('serviceWorker' in navigator){
+    try{
+      navigator.serviceWorker.register('../sw.js',{scope:'../',updateViaCache:'none'}).catch(function(){});
+    }catch(e){}
+  }
+  var apk=document.getElementById('apkBtn');
+  if(apk) apk.addEventListener('click', function(){ say('بدأ التحميل… لو نزل باسم .bin غيّر الامتداد لـ .apk.'); });
+})();
+</script>
+</body>
+</html>
