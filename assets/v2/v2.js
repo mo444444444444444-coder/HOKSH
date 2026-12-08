@@ -2,6 +2,8 @@
 (function(){
  'use strict';
  var doc=document, root=doc.documentElement;
+ window.__noorErrors=[];
+ window.addEventListener('error',function(e){try{window.__noorErrors.push((e.message||'')+' @ '+(e.filename||'').split('/').pop()+':'+e.lineno)}catch(_){}} ,true);
  try{root.classList.add('v2-js')}catch(e){}
 
  /* ١) الدخلة: تظهر مرة واحدة بس، تقفل فورًا، ومتعطلش اللمس */
@@ -85,4 +87,26 @@
  }
  if(doc.readyState==='loading')doc.addEventListener('DOMContentLoaded',function(){setTimeout(heroContrast,60);setTimeout(heroContrast,900)});
  else{setTimeout(heroContrast,60);setTimeout(heroContrast,900)}
+
+ /* ٥) شبكة أبواب الموسوعة: الحزم بتتحمل عند أول لمسة — بنحفّزها بعد أول رسم، وبنخفي القسم لو فضي */
+ function fillCats(){
+  try{
+   window.__v2fill=1;
+   var h=doc.getElementById('homeCategories'); if(!h)return;
+   var t=doc.getElementById('noorKnowledgeTitle');
+   var show=function(){ h.style.removeProperty('display'); if(t)t.style.removeProperty('display') };
+   var hide=function(){ if(!h.querySelector('.category-item')){ h.style.setProperty('display','none','important'); if(t)t.style.setProperty('display','none','important') } };
+   if(!h.querySelector('.category-item')){
+    try{ if(typeof window.noorLoadPacks==='function') window.noorLoadPacks() }catch(e){}
+    try{ doc.dispatchEvent(new Event('pointerover',{bubbles:true})) }catch(e){}
+   }
+   try{
+    var mo=new MutationObserver(function(){ if(h.querySelector('.category-item')){ show(); mo.disconnect() } });
+    mo.observe(h,{childList:true});
+   }catch(e){}
+   setTimeout(hide,3500);setTimeout(hide,8000);
+  }catch(e){}
+ }
+ if(doc.readyState==='loading')doc.addEventListener('DOMContentLoaded',function(){setTimeout(fillCats,500)});
+ else setTimeout(fillCats,500);
 })();
