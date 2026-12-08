@@ -53,8 +53,8 @@ function panel(){
   if(document.getElementById('adPanel'))return true;
   var page=document.getElementById('adhkar');if(!page)return false;
   var box=document.createElement('div');box.id='adPanel';
-  box.innerHTML='<div class="ad-head"><b>أدعية وأذكار ثابتة في الصحيحين</b><button class="ad-btn" id="adLoad">تحميل الأذكار</button></div>'+
-  '<p class="ad-sub">نصوص دعاء وذكر ثابتة في الصحيحين (البخاري ومسلم)، منقولة حرفيًا، لكل ذكر: متنه، ورقم الحديث، وحكمه. تُحمَّل عند الطلب فقط.</p>'+
+  box.innerHTML='<div class="ad-head"><b>أدعية وأذكار ثابتة في الصحيحين والسنن</b><button class="ad-btn" id="adLoad">تحميل الأذكار</button></div>'+
+  '<p class="ad-sub">نصوص دعاء وذكر ثابتة في الصحيحين والسنن (أبو داود والترمذي والنسائي وابن ماجه)، منقولة حرفيًا، لكل ذكر: متنه، ورقم الحديث، ودرجته كما في المصدر. تُحمَّل عند الطلب فقط.</p>'+
   '<div class="ad-tools"><input id="adSearch" type="search" placeholder="ابحث في متن الذكر أو الكتاب…" aria-label="ابحث في الأذكار"><span id="adCount" class="ad-count"></span></div><div id="adBody"></div>';
   var first=page.querySelector('.panel')||page.querySelector('.page-head');
   if(first&&first.parentNode===page)page.insertBefore(box,first.nextSibling);else page.appendChild(box);
@@ -106,11 +106,14 @@ function groupBlock(){
   var cards=list.map(function(x){
     return '<article class="ad-card"><div class="ad-t">'+esc(x.c)+'</div>'+
       '<div class="ad-x">'+esc(x.gq)+'</div>'+
-      '<div class="ad-s">المصدر: '+esc(x.bn)+' — حديث رقم '+esc(x.n)+(x.g?' · الحكم: '+esc(x.g):'')+'</div>'+
-      '<details><summary>الحديث كامل بالسند</summary><div class="ad-snd">'+esc(x.t)+'</div></details></article>';
+      '<div class="ad-s">المصدر: '+esc(x.bn)+' — حديث رقم '+esc(x.n)+
+        (x.g?' · الدرجة كما في المصدر: '+esc(x.g):'')+
+        (x.gs?' — '+esc(x.gs):'')+
+        (x.srcUrl?' · <a href="'+esc(x.srcUrl)+'" target="_blank" rel="noopener">صفحة الحديث</a>':'')+'</div>'+
+      '<details><summary>متن الحديث وسنده</summary><div class="ad-snd">'+esc(x.t)+'</div></details></article>';
   }).join('');
   return '<div class="ad-groups"><h4>أذكار الصباح والمساء والنوم</h4>'+
-    '<p class="ad-gsub">لفظ الدعاء منقول حرفيًا من متن الحديث، ومعه رقم الحديث واسم الكتاب. المجموعة من الصحيحين فقط.</p>'+
+    '<p class="ad-gsub">لفظ الدعاء منقول حرفيًا من متن الحديث، ومعه رقم الحديث واسم الكتاب ودرجته. المجموعة من الصحيحين والسنن، وبالصحيح والحسن فقط.</p>'+
     '<div class="ad-gchips">'+chips+'</div>'+cards+'</div>';
 }
 function render(){
