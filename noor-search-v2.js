@@ -15,6 +15,7 @@
       .replace(/\u0649/g, '\u064A').replace(/\u0629/g, '\u0647').replace(/[\u0624\u0646]/g, '\u0621')
       .replace(/[^\u0621-\u064A0-9 ]/g, ' ').replace(/\s+/g, ' ').trim().toLowerCase();
   }
+  function skel(s) { return norm(s).replace(/\u0627/g, ''); }
   function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function cut(s, n) { s = String(s || '').replace(/\s+/g, ' ').trim(); return s.length > n ? s.slice(0, n) + '…' : s; }
@@ -53,7 +54,7 @@
       if (key === 'quran') {
         for (var q = 0; q < d.length; q++) {
           var pair = d[q], ref = pair[0], txt = pair[1] || '';
-          rows.push({ k: 'quran', ref: ref, n: norm(txt) });
+          rows.push({ k: 'quran', ref: ref, n: norm(txt), n2: skel(txt) });
         }
       } else if (key === 'topics') {
         for (var t = 0; t < d.length; t++) rows.push({ k: 'topic', t: d[t].t || '', d: d[t].d || '', u: d[t].u || '', i: d[t].i || '', n: norm((d[t].t || '') + ' ' + (d[t].i || '')) });
@@ -69,24 +70,35 @@
   }
 
   /* ---------- البحث ---------- */
-  function score(row, toks) {
-    var n = row.n || '', s = 0, all = 1;
-    for (var i2 = 0; i2 < toks.length; i2++) {
-      var p = n.indexOf(toks[i2]);
-      if (p < 0) { all = 0; break; }
+  function score(row, toks, toks2) {
+    var n = row.n || '', s = 0, i2, p;
+    for (i2 = 0; i2 < toks.length; i2++) {
+      p = n.indexOf(toks[i2]);
+      if (p < 0) { s = -1; break; }
       s += (p === 0 ? 6 : (n.charAt(p - 1) === ' ' ? 4 : 2));
     }
-    return all ? s : 0;
+    if (s >= 0) return s;
+    /* الرسم العثماني بيكتب بعض الكلمات بشكل مختلف (سبحٰن ← سبحن) */
+    var m = row.n2 || '';
+    if (!m) return 0;
+    s = 0;
+    for (i2 = 0; i2 < toks2.length; i2++) {
+      p = m.indexOf(toks2[i2]);
+      if (p < 0) return 0;
+      s += (p === 0 ? 4 : (m.charAt(p - 1) === ' ' ? 3 : 1));
+    }
+    return s;
   }
   function collect(q, limit) {
     var toks = norm(q).split(' ').filter(Boolean);
     if (!toks.length) return [];
+    var toks2 = toks.map(function (t) { return t.replace(/\u0627/g, ''); });
     var out = [], key;
     for (key in src) {
       if (!src[key]) continue;
       var arr = src[key], hits = 0;
       for (var r = 0; r < arr.length && hits < 60; r++) {
-        var sc = score(arr[r], toks);
+        var sc = score(arr[r], toks, toks2);
         if (sc) { out.push({ row: arr[r], sc: sc }); hits++; }
       }
     }
@@ -133,6 +145,8 @@
 
   /* ---------- واجهة صفحة البحث ---------- */
   var box = null, input = null, timer = null, lastQ = '';
+  var FILTERS = [['all', 'الكل'], ['quran', 'القرآن'], ['hadith', 'الحديث'], ['adhkar', 'الأذكار'], ['fiqh', 'الفقه'], ['topic', 'المواضيع']];
+  var activeFilter = 'all', lastHits = [], lastPending = 0;
   function ensureBox() {
     if (box && document.body.contains(box)) return box;
     var old = document.getElementById('globalResults');
@@ -152,29 +166,47 @@
     loadIndex(function () {
       var want = ['hadith', 'adhkar', 'fiqh', 'topics'];
       if (q.replace(/\s/g, '').length >= 3) want.push('quran');
-      paint(b, q, collect(q, 40), want.length - want.filter(function (k) { return !!src[k]; }).length);
+      paint(b, q, collect(q, 80), want.length - want.filter(function (k) { return !!src[k]; }).length);
       want.forEach(function (k) {
         loadSrc(k, function () {
           if (!input || input.value.trim() !== q) return;
           var left = want.filter(function (k2) { return !src[k2]; }).length;
-          paint(b, q, collect(q, 40), left);
+          paint(b, q, collect(q, 80), left);
         });
       });
     });
   }
   function paint(b, q, hits, pending) {
-    if (!hits.length) {
-      b.innerHTML = pending > 0
+    lastHits = hits || []; lastPending = pending || 0;
+    if (!lastHits.length) {
+      var keepBar = '';
+      b.innerHTML = keepBar + (lastPending > 0
         ? '<div class="v2-empty">جارٍ البحث في النصوص…</div>'
-        : '<div class="v2-empty">مفيش نتائج في النصوص لكلمة «' + esc(q) + '» — جرّب كلمة تانية أو افتح المواضيع فوق.</div>';
+        : '<div class="v2-empty">مفيش نتائج في النصوص لكلمة «' + esc(q) + '» — جرّب كلمة تانية أو افتح المواضيع فوق.</div>');
       return;
     }
-    var groups = { quran: [], hadith: [], adhkar: [], fiqh: [], topic: [] };
-    hits.forEach(function (h) { (groups[h.row.k] || groups.topic).push(h); });
-    var html = '<div class="v2-head">نتائج البحث في النصوص <span>' + arNum(hits.length) + '</span></div><div class="v2-grid"></div>';
-    b.innerHTML = html;
+    var counts = { all: lastHits.length, quran: 0, hadith: 0, adhkar: 0, fiqh: 0, topic: 0 };
+    lastHits.forEach(function (h) { counts[h.row.k] = (counts[h.row.k] || 0) + 1; });
+    if (activeFilter !== 'all' && !counts[activeFilter]) activeFilter = 'all';
+    var shown = activeFilter === 'all' ? lastHits : lastHits.filter(function (h) { return h.row.k === activeFilter; });
+
+    b.innerHTML = '<div class="v2-head">نتائج البحث في النصوص <span>' + arNum(lastHits.length) + '</span></div>' +
+      '<div class="v2-filters" role="tablist" aria-label="تصفية النتائج حسب النوع"></div>' +
+      '<div class="v2-grid"></div>';
+    var bar = b.querySelector('.v2-filters');
+    FILTERS.forEach(function (f) {
+      var n = counts[f[0]] || 0;
+      if (f[0] !== 'all' && !n) return;
+      var chip = el('button', 'v2-chip' + (activeFilter === f[0] ? ' on' : ''));
+      chip.type = 'button';
+      chip.setAttribute('role', 'tab');
+      chip.setAttribute('aria-selected', activeFilter === f[0] ? 'true' : 'false');
+      chip.innerHTML = esc(f[1]) + '<i>' + arNum(n) + '</i>';
+      chip.addEventListener('click', function () { activeFilter = f[0]; paint(b, q, lastHits, lastPending); });
+      bar.appendChild(chip);
+    });
     var grid = b.querySelector('.v2-grid');
-    hits.forEach(function (h) { grid.appendChild(card(h)); });
+    shown.slice(0, 40).forEach(function (h) { grid.appendChild(card(h)); });
   }
 
   function boot() {
