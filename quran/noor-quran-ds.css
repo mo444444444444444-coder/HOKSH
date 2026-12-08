@@ -29,3 +29,10 @@ h1,h2,.qtop .brand span{ font-family:'NoorRuqaa','Amiri',serif !important; lette
 .qtop nav{ order:3; width:100% !important; display:flex !important; justify-content:center !important; gap:.2rem !important; padding-top:.15rem !important; }
 .qtop nav a{ padding:.35rem .55rem !important; border-radius:10px !important; }
 .qtop nav a.on{ background:rgba(201,162,74,.14) !important; border-radius:10px !important; border-bottom:0 !important; }
+
+/* صفوف الفلاتر والسور السريعة: تلتف بدل ما تتقطع */
+.qfilters, .qquick{ display:flex !important; flex-wrap:wrap !important; overflow:visible !important; max-width:100% !important; }
+.qfilters button, .qquick button, .qquick a{ flex:0 0 auto !important; max-width:100% !important; }
+/* أيقونات: خطوط رفيعة مش أشكال ممتلئة */
+.ds-ico path, .ds-ico circle, .ds-ico rect, .ds-ico polygon, .ds-ico line, .ds-ico polyline{ fill:none !important; stroke:currentColor !important; }
+.ds-ico{ fill:none !important; }
