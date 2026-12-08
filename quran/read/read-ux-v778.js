@@ -162,8 +162,7 @@
     });
     if (!max) return;
     els.forEach(function (el, i) {
-      if (nats[i] < max * 0.88) el.classList.add('rn-nat');
-      else el.classList.remove('rn-nat');
+      el.classList.remove('rn-nat');   /* v781: كل السطور مسدودة من حد الإطار لحد الإطار */
     });
   }
   function justifySoon() {

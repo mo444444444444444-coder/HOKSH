@@ -146,11 +146,20 @@ function paint(p,d,glyph){
   }
   var inner=document.createElement('div');inner.className='mline-in';
   r.w.forEach(function(w){
+   var isNum=/^[\u0660-\u0669\u06F0-\u06F9]+$/.test(String(w[1]||'').trim());
+   /* v781: رقم الآية بيتلزق في آخر كلمة في الآية — ما ينزلش عنصر لوحده في السطر */
+   if(isNum){
+    var prev=inner.lastElementChild;
+    if(prev&&prev.classList.contains('mw')){
+     if(glyph){prev.innerHTML+=(w[0]||'')}else{prev.textContent+=' '+w[1]}
+     if(w[2]===1)cur.a++;
+     return;
+    }
+   }
    var sp=document.createElement('span');sp.className='mw';sp.dataset.a=cur.a;sp.dataset.s=cur.s;
    if(glyph){sp.innerHTML=w[0]}else{sp.textContent=w[1]}
    inner.appendChild(sp);
    if(w[2]===1){
-    var isNum=/^[\u0660-\u0669\u06F0-\u06F9]+$/.test(String(w[1]||'').trim());
     if(!isNum){var b=document.createElement('span');b.className='aynum';b.textContent=arNum(cur.a);inner.appendChild(b)}
     cur.a++;
    }
