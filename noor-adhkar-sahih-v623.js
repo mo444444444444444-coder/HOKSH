@@ -23,7 +23,14 @@ function style(){
   'body.dark .ad-card .ad-x{color:#f1ead8!important;-webkit-text-fill-color:#f1ead8!important}',
   '.ad-card .ad-s{font-size:10.5px;line-height:1.9;color:#526258!important;-webkit-text-fill-color:#526258!important;margin-top:10px;border-top:1px dashed #e2ddd2;padding-top:8px}',
   'body.dark .ad-card .ad-s{color:#c5d2c8!important;-webkit-text-fill-color:#c5d2c8!important}',
-  '.ad-card .ad-s a{color:#0b5a40!important;-webkit-text-fill-color:#0b5a40!important}'
+  '.ad-card .ad-s a{color:#0b5a40!important;-webkit-text-fill-color:#0b5a40!important}',
+  '#adPanel .ad-tools{display:flex;gap:8px;align-items:center;margin:12px 0 4px;flex-wrap:wrap}',
+  '#adPanel #adSearch{flex:1 1 200px;min-height:42px;padding:10px 13px;border:1px solid #e2ddd2;border-radius:12px;font:inherit;font-size:13px;background:#fff;color:#173c2e!important;-webkit-text-fill-color:#173c2e!important}',
+  'body.dark #adPanel #adSearch{background:#111927;border-color:#293548;color:#eaf3ec!important;-webkit-text-fill-color:#eaf3ec!important}',
+  '#adPanel .ad-count{font-size:11.5px;font-weight:700;color:#526258!important;-webkit-text-fill-color:#526258!important;white-space:nowrap}',
+  'body.dark #adPanel .ad-count{color:#b6c4ba!important;-webkit-text-fill-color:#b6c4ba!important}',
+  '#adPanel .ad-more{width:100%;margin:4px 0 10px;border:1px solid #043927;background:#fff;color:#043927!important;-webkit-text-fill-color:#043927!important;border-radius:12px;padding:11px 16px;font-size:12.5px;font-weight:700}',
+  'body.dark #adPanel .ad-more{background:#111927;border-color:#3a6b56;color:#a8d2bd!important;-webkit-text-fill-color:#a8d2bd!important}'
   ].join('');
   document.head.appendChild(s);
 }
@@ -32,10 +39,13 @@ function panel(){
   var page=document.getElementById('adhkar');if(!page)return false;
   var box=document.createElement('div');box.id='adPanel';
   box.innerHTML='<div class="ad-head"><b>أدعية وأذكار ثابتة في الصحيحين</b><button class="ad-btn" id="adLoad">تحميل الأذكار</button></div>'+
-  '<p class="ad-sub">نصوص دعاء وذكر ثابتة في الصحيحين (البخاري ومسلم)، منقولة حرفيًا، لكل ذكر: متنه، وراويه حيث يثبت في الإسناد، ورقم الحديث، وحكمه. تُحمَّل عند الطلب فقط.</p><div id="adBody"></div>';
+  '<p class="ad-sub">نصوص دعاء وذكر ثابتة في الصحيحين (البخاري ومسلم)، منقولة حرفيًا، لكل ذكر: متنه، ورقم الحديث، وحكمه. تُحمَّل عند الطلب فقط.</p>'+
+  '<div class="ad-tools"><input id="adSearch" type="search" placeholder="ابحث في متن الذكر أو الكتاب…" aria-label="ابحث في الأذكار"><span id="adCount" class="ad-count"></span></div><div id="adBody"></div>';
   var first=page.querySelector('.panel')||page.querySelector('.page-head');
   if(first&&first.parentNode===page)page.insertBefore(box,first.nextSibling);else page.appendChild(box);
   document.getElementById('adLoad').onclick=load;
+  var si=document.getElementById('adSearch');
+  if(si) si.addEventListener('input',function(){q=si.value.trim();shown=30;if(data)render()});
   return true;
 }
 function load(){
@@ -46,14 +56,44 @@ function load(){
     var r=document.getElementById('adRetry');if(r)r.onclick=load;console.warn('[seerah]',e&&e.message);
   });
 }
+var q='',shown=30;
+function norm(s){
+  return String(s||'').replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[\u0623\u0625\u0622\u0671]/g,'\u0627')
+    .replace(/\u0649/g,'\u064A').replace(/\u0629/g,'\u0647').replace(/[^\u0621-\u064A0-9 ]/g,' ')
+    .replace(/\s+/g,' ').trim().toLowerCase();
+}
+function metaLine(x){
+  var m='المصدر: '+esc(x.bn)+' — حديث رقم '+esc(x.n);
+  if(x.g) m+=' · الحكم: '+esc(x.g)+(x.gs?' ('+esc(x.gs)+')':'');
+  if(x.r) m=((x.rc?'الراوي: ':'أول الإسناد: ')+esc(x.r)+' · ')+m;
+  return m;
+}
+function filtered(){
+  if(!q) return data.items;
+  var toks=norm(q).split(' ').filter(Boolean);
+  return data.items.filter(function(x){
+    var n=norm((x.t||'')+' '+(x.c||'')+' '+(x.bn||''));
+    for(var i=0;i<toks.length;i++) if(n.indexOf(toks[i])<0) return false;
+    return true;
+  });
+}
 function render(){
   var b=document.getElementById('adBody');if(!b||!data)return;
-  b.innerHTML=data.items.map(function(x){
+  var list=filtered();
+  var cnt=document.getElementById('adCount');
+  if(cnt) cnt.textContent=arNum(list.length)+' من '+arNum(data.items.length);
+  var head=list.slice(0,shown).map(function(x){
     return '<article class="ad-card"><div class="ad-t">'+esc(x.c)+'</div>'+
       '<div class="ad-x">'+esc(x.t)+'</div>'+
-      '<div class="ad-s">'+(x.rc?'الراوي: ':'أول الإسناد: ')+esc(x.r)+' · المصدر: '+esc(x.bn)+' — حديث رقم '+esc(x.n)+' · الحكم: '+esc(x.g)+' ('+esc(x.gs)+')</div></article>';
-  }).join('')+'<p class="ad-sub">'+data.items.length+' ذكرًا موثّقًا. النص حرفي، والترقيم يتبع النسخة الرقمية لا الطبعة الورقية.</p>';
+      '<div class="ad-s">'+metaLine(x)+'</div></article>';
+  }).join('');
+  var more=list.length>shown?'<button class="ad-more" id="adMore">عرض المزيد ('+arNum(list.length-shown)+')</button>':'';
+  var empty=list.length?'':'<p class="ad-sub">مفيش نتيجة مطابقة — جرّب كلمة تانية.</p>';
+  b.innerHTML=head+more+empty+'<p class="ad-sub">'+arNum(data.items.length)+' ذكرًا موثّقًا. النص حرفي، والترقيم يتبع النسخة الرقمية لا الطبعة الورقية.</p>';
+  var m=document.getElementById('adMore');
+  if(m) m.onclick=function(){shown+=30;render()};
 }
+function arNum(n){return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d]})}
 function boot(){style();panel()}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 window.NoorAdhkarSahih={open:function(){panel();load()},count:function(){return data?data.items.length:0}};
