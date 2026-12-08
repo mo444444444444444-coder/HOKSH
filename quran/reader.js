@@ -6,7 +6,13 @@ var LS=window.localStorage;
 function get(k,d){try{var v=LS.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
 function set(k,v){try{LS.setItem(k,JSON.stringify(v))}catch(e){}}
 /* ---------- الحالة ---------- */
-var META=[],PAGES={},page=1;
+var META=[],PAGES={},page=1,pagesPromise=null;
+/* صفحات الآيات (٢ ميجا) مش بتحجب أول رسم — بتتحمّل في الخلفية أو عند الحاجة */
+function ensurePages(){
+ if(pagesPromise)return pagesPromise;
+ pagesPromise=fetch('../data/pages.json').then(function(r){return r.json()}).then(function(j){PAGES=j||{};return PAGES}).catch(function(){PAGES={};return PAGES});
+ return pagesPromise;
+}
 var settings=get('noor_quran_set',{reciter:'Alafasy_128kbps',repeat:1,speed:0,fsz:30});
 var theme=get('noor_quran_theme','paper');
 var bookmarks=get('noor_quran_bm',[]);
@@ -223,6 +229,11 @@ function openTafsir(key){
  tafKey=key;$('#tafsir').classList.remove('hidden');showTafsir();
 }
 function showTafsir(){
+ if(!Object.keys(PAGES).length){
+  $('#tBody').innerHTML='<div style="color:var(--muted)">جارٍ تحميل التفسير…</div>';
+  ensurePages().then(function(){try{showTafsir()}catch(e){}});
+  return;
+ }
  var parts=tafKey.split(':');var sn=+parts[0],an=+parts[1];
  var slug=ts.value;
  $('#tBody').innerHTML='<div style="color:var(--muted)">جارٍ تحميل التفسير…</div>';
@@ -248,16 +259,15 @@ $('#tPrev').addEventListener('click',function(){tafKey=nextKey(tafKey,-1);showTa
 $('#tNext').addEventListener('click',function(){tafKey=nextKey(tafKey,1);showTafsir()});
 /* ---------- بدء ---------- */
 var tq=new URLSearchParams(location.search).get('theme');applyTheme(tq||theme);
-Promise.all([
- fetch('../data/meta.json').then(function(r){return r.json()}),
- fetch('../data/pages.json').then(function(r){return r.json()})
-]).then(function(all){
- META=all[0];PAGES=all[1];
+fetch('../data/meta.json').then(function(r){return r.json()}).then(function(m){
+ META=m;
  loadBsml();
  var q=new URLSearchParams(location.search);
  var p=+q.get('p')||0;
  if(!p&&q.get('s')){var s=META[+q.get('s')-1];p=s?s.page:1}
  render(p||1);
-});
+ /* تحميل خفيف في الخلفية بعد أول رسم (مش بيحجب حاجة) */
+ setTimeout(function(){try{ensurePages()}catch(e){}},1800);
+}).catch(function(){try{render(1)}catch(e){}});
 window.NOOR_READER={go:go,page:function(){return page},meta:function(){return META},pages:function(){return PAGES}};
 })();
