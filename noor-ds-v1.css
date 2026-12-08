@@ -411,3 +411,30 @@ footer a, .site-footer a{ color:#e8d7a8 !important; }
   border-radius:12px !important;
   color:transparent !important;
 }
+
+/* ===== 17. Home search + ask panel into the identity ===== */
+.noor-home-search, .noor-ask-panel, .ask-guidance-band{
+  border-radius:20px !important;
+  border:1px solid rgba(201,162,74,.30) !important;
+  background:linear-gradient(160deg, rgba(12,42,32,.92), rgba(6,22,17,.97)) !important;
+  box-shadow:0 12px 30px rgba(0,0,0,.32) !important;
+  color:#f2ead6 !important;
+}
+.noor-home-search input, .noor-home-search .field input, .field.search-large input{
+  background:rgba(0,0,0,.28) !important;
+  border:1px solid rgba(201,162,74,.34) !important;
+  color:#f6efdd !important;
+  border-radius:14px !important;
+}
+.noor-home-search input::placeholder{ color:rgba(246,239,221,.55) !important; }
+.noor-home-search .btn, .noor-home-search button:not(.icon-btn):not(.search-action){
+  background:linear-gradient(180deg,#f4dfa6,#c9a24a) !important;
+  color:#0b231a !important;
+  border:1px solid rgba(255,255,255,.3) !important;
+  border-radius:999px !important;
+  font-weight:700 !important;
+  box-shadow:0 8px 18px rgba(201,162,74,.26) !important;
+}
+.noor-ask-head b{ font-family:'NoorRuqaa','Amiri',serif !important; color:#e9cf8d !important; }
+.noor-ask-panel input, .noor-ask-panel textarea{ background:rgba(0,0,0,.26) !important; color:#f6efdd !important; border:1px solid rgba(201,162,74,.32) !important; border-radius:14px !important; }
+.noor-ask-fab{ background:linear-gradient(180deg,#f4dfa6,#c9a24a) !important; color:#0b231a !important; border:1px solid rgba(255,255,255,.35) !important; box-shadow:0 10px 22px rgba(0,0,0,.35) !important; }
