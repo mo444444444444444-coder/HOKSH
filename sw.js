@@ -1,4 +1,4 @@
-const CACHE_NAME = 'noor-islam-v827';
+const CACHE_NAME = 'noor-islam-v826';
 const API_CACHE='noor-islam-api-v171';
 /* v777: precache للصفحات الأساسية فقط (الرئيسية، القرآن، فهرس السور، صفحة القراءة).
    أي حاجة تانية بتتحفظ أول ما الزائر يفتحها (cache-on-visit) — عشان أول زيارة ما تحمّلش ميجابايتات. */
@@ -52,14 +52,6 @@ self.addEventListener('fetch',e=>{
        const off=await caches.match('./offline.html',{ignoreSearch:true});
        if(off) return off;
        return new Response('',{status:504,statusText:'offline'});
-     }
-     const isAsset=/\.(css|js)$/i.test(u.pathname);
-     if(isAsset){
-       /* v827: الشبكة الأول للملفات — أسماء بلا تغيير (?v=) كانت بتخلي الكاش يرجع نسخة قديمة بعد أي تعديل */
-       try{ const r=await net; if(r&&(r.ok||r.type==='opaque')) return r; }catch(_){}
-       const hitAsset=await fromCache();
-       if(hitAsset) return hitAsset;
-       return new Response('/* offline */',{status:200,headers:{'Content-Type':/\.css$/i.test(u.pathname)?'text/css; charset=utf-8':'application/javascript; charset=utf-8'}});
      }
      const cached=await caches.match(e.request);
      if(cached){ net.catch(()=>{}); return cached; }
