@@ -1,4 +1,4 @@
-window.NOOR_HADITH_V=3;
+window.NOOR_HADITH_V=4;
 function hNorm(x){return String(x||'').replace(/[\u0617-\u061A\u064B-\u0652\u0670\u06D6-\u06ED\u0640]/g,'').replace(/[\u0623\u0625\u0622\u0671]/g,'\u0627').replace(/\u0649/g,'\u064A').replace(/\u0629/g,'\u0647').replace(/\u0624/g,'\u0648').replace(/\u0626/g,'\u064A').replace(/\s+/g,' ').toLowerCase()}
 function refText(h){var r=h&&h.reference;if(!r)return '';if(typeof r==='string'||typeof r==='number')return String(r);if(typeof r==='object'){return [r.book,r.chapter,r.hadith||r.number||r.hadithNumber].filter(Boolean).join(' · ')||Object.values(r).filter(function(v){return typeof v!=='object'}).join(' · ')}return String(r)}
 (()=>{
@@ -34,6 +34,6 @@ function renderResults(){const q=hNorm($('hadithSearch').value.trim());const fou
 $('hadithBooks').addEventListener('click',e=>{const b=e.target.closest('[data-book]');if(b)loadBook(b.dataset.book)});
 $('hadithSearchBtn').onclick=()=>{offset=0;renderResults()};$('hadithSearch').addEventListener('input',()=>{offset=0;renderResults()});$('hadithSearch').addEventListener('keydown',e=>{if(e.key==='Enter'){offset=0;renderResults()}});
 $('hadithResults').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;if(b.hasAttribute('data-hadith-more')){offset+=PAGE_SIZE;renderResults();return}const i=Number(b.dataset.hadithCopy??b.dataset.hadithSave),h=all[i];if(!h)return;const text=getText(h);if(b.dataset.hadithCopy!==undefined){try{await navigator.clipboard.writeText(text);notify('تم نسخ الحديث')}catch{notify('تعذر النسخ')}}if(b.dataset.hadithSave!==undefined){let a=[];try{a=JSON.parse(localStorage.getItem('noor.savedHadith')||'[]')}catch{};const item={book:books.find(x=>x.id===active)?.name,number:getNumber(h,i),text};a.unshift(item);localStorage.setItem('noor.savedHadith',JSON.stringify(a.slice(0,100)));notify('تم حفظ الحديث على هذا الجهاز')}});
-window.NoorHadith={init:renderBooks,loadBook,books};
+window.NoorHadith={init:function(){renderBooks();try{var box=$('hadithResults');if(box&&!box.querySelector('.hadith-card')&&!box.querySelector('.loading'))loadBook('bukhari')}catch(e){}},loadBook,books};
 document.addEventListener('DOMContentLoaded',renderBooks);
 })();
