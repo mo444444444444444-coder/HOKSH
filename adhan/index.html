@@ -203,6 +203,7 @@ html,body{max-width:100%;overflow-x:hidden}
   <div class="afull-hint">مفاتيح الصوت في الموبايل بتكتم الأذان · إيقاف يرجّعك للموقع</div>
  </div>
 </div>
+<script src="../supabase-config.js"></script>
 <script>
 (function(){
 var NAMES=[["Fajr","الفجر"],["Sunrise","الشروق"],["Dhuhr","الظهر"],["Asr","العصر"],["Maghrib","المغرب"],["Isha","العشاء"]];
@@ -384,11 +385,12 @@ function enablePush(){
    });
   }).then(function(sub){
    var c=sbCfg();
-   if(!c.anonKey)return {ok:true,local:true};
+   if(!c.anonKey)return {ok:false,noKey:true};
    var j=sub.toJSON();
    var body={p:{endpoint:j.endpoint,p256dh:j.keys.p256dh,auth:j.keys.auth,lat:S.lat,lon:S.lon,city:S.name,method:S.method,school:S.school,prayers:pickedPrayers(),lead:S.lead||0,tz:myTz()}};
    return fetch(c.url+"/rest/v1/rpc/adhan_subscribe",{method:"POST",headers:{apikey:c.anonKey,Authorization:"Bearer "+c.anonKey,"Content-Type":"application/json"},body:JSON.stringify(body)});
   }).then(function(r){
+   if(r&&r.noKey){pushStat("تعذّر تفعيل الإشعارات: إعدادات الخادم مش محمّلة. حدّث الصفحة وجرّب تاني.",true);return}
    if(r&&r.local){S.notif=true;S.pushOn=true;save();if(btn)btn.textContent="الإشعارات مفعّلة ✓";
     pushStat("الإشعارات مفعّلة على الجهاز ده: توصلك والصفحة مفتوحة أو في الخلفية. لما التطبيق يكون مقفول تمامًا محتاج تطبيق الموبايل (APK).","");return}
    if(r&&r.ok){S.pushOn=true;save();pushStat("تم تفعيل إشعارات الأذان على الجهاز ده.","");if(btn)btn.textContent="الإشعارات مفعّلة ✓";gatePush()}
