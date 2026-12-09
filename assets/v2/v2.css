@@ -272,3 +272,138 @@ html.noor-seen-splash #noorSplash{display:none!important}
  .hero-real-photo{height:100%!important;min-height:340px}
  .noor-path-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
 }
+
+/* ===== الرئيسية الجديدة v2h ===== */
+#home.page,#home.active{display:block}
+#home{font-family:var(--v2-ui)}
+.v2h-hero{
+ position:relative;overflow:hidden;margin:0 0 14px;border-radius:24px;
+ background:
+  radial-gradient(620px 300px at 88% -10%,rgba(201,162,74,.30),transparent 62%),
+  linear-gradient(168deg,#12402f 0%,#0c2b20 58%,#0a1f17 100%);
+ box-shadow:0 2px 8px rgba(14,33,27,.14),0 22px 48px rgba(14,33,27,.18);
+}
+.v2h-hero::after{content:"";position:absolute;inset:auto -40px -70px auto;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(201,162,74,.16),transparent 68%)}
+.v2h-hero-in{position:relative;z-index:2;padding:24px 18px 20px}
+.v2h-kicker{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.09);border:1px solid rgba(231,207,144,.24);color:#ecd9a6;font-size:11.5px;font-weight:700}
+.v2h-hero h1{margin:12px 0 8px!important;font-family:var(--v2-ruqaa)!important;font-size:clamp(30px,8.6vw,44px)!important;line-height:1.28!important;color:#fbf6e9!important;letter-spacing:0!important}
+.v2h-dot{color:var(--v2-gold)}
+.v2h-lead{margin:0 0 16px!important;color:rgba(246,240,226,.86)!important;font-size:14px!important;line-height:2!important;max-width:44ch}
+.v2h-cta{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.v2h-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:11px 16px;border-radius:999px;font-family:var(--v2-ui);font-size:13.5px;font-weight:700;text-decoration:none;border:1px solid transparent;cursor:pointer;line-height:1.4}
+.v2h-btn-gold{background:linear-gradient(160deg,#f0dca6,#c9a24a);color:#2a1d05;box-shadow:0 8px 18px rgba(201,162,74,.28)}
+.v2h-btn-glass{background:rgba(255,255,255,.12);color:#f7f1e2;border-color:rgba(255,255,255,.24)}
+.v2h-btn-ghost{background:transparent;color:#e9dfc7;border-color:rgba(231,207,144,.34)}
+.v2h-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding-top:14px;border-top:1px solid rgba(231,207,144,.16)}
+.v2h-stats div{text-align:center}
+.v2h-stats b{display:block;font-family:var(--v2-display);font-size:17px;color:#f3e2b4;line-height:1.3}
+.v2h-stats span{display:block;font-size:9.5px;color:rgba(246,240,226,.66);letter-spacing:.02em}
+
+.v2h-prayer{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px;padding:13px 15px;border-radius:18px;background:linear-gradient(160deg,#fffdf7,#f7f1e2);border:1px solid var(--v2-line);box-shadow:var(--v2-sh-1)}
+.v2h-prayer[hidden]{display:none!important}
+.v2h-prayer-l .v2h-lbl{display:block;font-size:10px;letter-spacing:.08em;color:var(--v2-muted);text-transform:uppercase}
+.v2h-prayer-l b{display:block;font-family:var(--v2-display);font-size:19px;color:var(--v2-emerald);line-height:1.3}
+.v2h-prayer-l small{font-size:11.5px;color:var(--v2-muted)}
+.v2h-prayer-r{display:flex;flex-direction:column;align-items:flex-end;gap:3px}
+.v2h-cd{font-size:18px;font-weight:700;color:var(--v2-ink);font-variant-numeric:tabular-nums}
+.v2h-prayer-r a{font-size:11.5px;font-weight:700;color:var(--v2-emerald-2);text-decoration:none}
+
+.v2h-search{display:flex;align-items:center;gap:8px;margin:0 0 10px;padding:5px 5px 5px 14px;background:#fff;border:1px solid var(--v2-line);border-radius:999px;box-shadow:0 2px 10px rgba(14,33,27,.06)}
+.v2h-search input{flex:1 1 auto;min-width:0;border:0;outline:none;background:transparent;font-family:var(--v2-ui);font-size:14px;color:var(--v2-ink);padding:10px 0}
+.v2h-search input::placeholder{color:#96a49c}
+.v2h-search button{flex:0 0 auto;width:40px;height:40px;border:0;border-radius:50%;background:linear-gradient(160deg,var(--v2-emerald-2),var(--v2-emerald));color:#f7f1e2;font-size:16px;cursor:pointer}
+.v2h-chips{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 12px;scrollbar-width:none}
+.v2h-chips::-webkit-scrollbar{display:none}
+.v2h-chips button{flex:0 0 auto;padding:8px 13px;border-radius:999px;border:1px solid var(--v2-line);background:#fffdf8;color:var(--v2-ink-2);font-family:var(--v2-ui);font-size:12.5px;font-weight:600;cursor:pointer}
+.v2h-h2{margin:16px 2px 10px!important;font-family:var(--v2-display)!important;font-size:20px!important;color:var(--v2-ink)!important;display:flex;align-items:center;gap:8px}
+.v2h-h2::after{content:"";flex:1 1 auto;height:1px;background:linear-gradient(90deg,var(--v2-line),transparent)}
+.v2h-paths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.v2h-path{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:start;padding:13px 12px;border-radius:16px;background:linear-gradient(168deg,#fffdf8,#f6f0e2);border:1px solid var(--v2-line);box-shadow:0 1px 2px rgba(14,33,27,.05);cursor:pointer;position:relative;overflow:hidden;min-height:112px;font-family:var(--v2-ui)}
+.v2h-path::before{content:"";position:absolute;inset-inline-start:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,var(--v2-gold-2),var(--v2-emerald))}
+.v2h-path i{font-style:normal;font-size:15px;color:var(--v2-gold);line-height:1}
+.v2h-path b{font-family:var(--v2-display);font-size:15.5px;color:var(--v2-ink);line-height:1.35}
+.v2h-path small{font-size:11px;line-height:1.6;color:var(--v2-muted)}
+.v2h-ayah{margin:14px 0;padding:16px;border-radius:18px;background:linear-gradient(168deg,#fffdf7,#f7f1e2);border:1px solid var(--v2-line);text-align:center}
+.v2h-ayah-lbl{display:inline-block;margin-bottom:6px;font-size:10px;letter-spacing:.1em;color:var(--v2-gold);font-weight:700}
+.v2h-ayah p{margin:0 0 6px!important;font-family:var(--v2-display)!important;font-size:19px!important;line-height:2!important;color:var(--v2-ink)!important}
+.v2h-ayah small{font-size:11.5px;color:var(--v2-muted)}
+.v2h-cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.v2h-cats a,.v2h-cats button{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px;border-radius:14px;background:#fffdf8;border:1px solid var(--v2-line);color:var(--v2-ink-2);font-family:var(--v2-ui);font-size:12.5px;font-weight:600;text-decoration:none}
+.v2h-bottom{margin:16px 0 0;padding:18px 16px;border-radius:20px;background:linear-gradient(168deg,#12352a,#0b2018);box-shadow:var(--v2-sh-2);text-align:center}
+.v2h-bottom h2{margin:8px 0 6px!important;color:#fbf6e9!important;font-size:20px!important}
+.v2h-bottom p{margin:0 0 12px!important;color:rgba(246,240,226,.8)!important;font-size:13px!important;line-height:1.9!important}
+.v2h-orn{margin-top:14px;padding-top:12px;border-top:1px solid rgba(231,207,144,.18);font-family:var(--v2-display);font-size:18px;color:rgba(231,207,144,.7)}
+@media (min-width:760px){
+ .v2h-paths{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .v2h-cats{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .v2h-hero-in{padding:34px 30px 26px}
+}
+
+/* تظبيط المحاذاة وشريط التنقل القديم */
+#home{text-align:start!important}
+.v2h-hero-in,.v2h-hero h1,.v2h-lead,.v2h-cta,.v2h-stats div{text-align:start}
+.v2h-ayah,.v2h-bottom{text-align:center}
+.v2h-ayah p{text-align:center!important}
+.v2h-hero h1{display:block}
+@media (max-width:899px){
+ .topbar .desktop-nav{display:none!important}
+}
+.topbar{min-height:56px}
+.topbar .brand small{opacity:.9}
+
+/* ===== إصلاحات v2 ===== */
+/* شريط التنقل القديم اللي بيتزرع بالجافاسكريبت على الموبايل */
+#noorTopNav{display:none!important}
+/* محاذاة الهيرو لليمين (القديم كان بيوسّط) */
+#home .v2h-hero-in{text-align:right!important}
+#home .v2h-hero-in h1,#home .v2h-hero-in p,#home .v2h-hero-in .v2h-eyebrow{text-align:right!important}
+#home .v2h-cta,#home .v2h-stats{justify-content:flex-start!important}
+/* لو الجافاسكريبت وقع، المحتوى يفضل ظاهر */
+html:not(.v2-js) .v2-in{opacity:1!important;transform:none!important}
+
+/* ===== تباين الهيرو: النص فاتح على الخلفية الغامقة ===== */
+#home .v2h-hero h1{color:#f8f2e2!important;text-shadow:0 2px 10px rgba(0,0,0,.18)}
+#home .v2h-hero .v2h-dot{color:#e9cd8c!important}
+#home .v2h-hero .v2h-lead{color:rgba(247,241,226,.92)!important}
+#home .v2h-hero .v2h-kicker{color:#f2e2b4!important;background:rgba(255,255,255,.08)!important;border-color:rgba(242,226,180,.36)!important}
+#home .v2h-hero .v2h-stats b{color:#f5e8c0!important}
+#home .v2h-hero .v2h-stats span{color:rgba(247,241,226,.74)!important}
+#home .v2h-hero .v2h-stats div{border-color:rgba(247,241,226,.16)!important}
+#home .v2h-hero .v2h-btn-gold{background:linear-gradient(160deg,#e9d093,#d2ab5b)!important;color:#0d2a22!important;border:0!important;font-weight:800!important;box-shadow:0 12px 26px rgba(0,0,0,.26)!important}
+#home .v2h-hero .v2h-btn-glass{background:rgba(255,255,255,.13)!important;color:#f8f2e2!important;border:1px solid rgba(247,241,226,.36)!important;font-weight:700!important}
+#home .v2h-hero .v2h-btn-ghost{background:transparent!important;color:#f8f2e2!important;border:1px solid rgba(247,241,226,.3)!important;font-weight:700!important}
+
+/* ===== خلفيات غامقة شفافة بدل البيضاء (سكربت التباين القديم بيقرا الأبيض الشفاف كأبيض صريح) ===== */
+#home .v2h-hero .v2h-kicker{background:rgba(9,32,24,.42)!important}
+#home .v2h-hero .v2h-btn-glass{background:rgba(9,32,24,.45)!important}
+#home .v2h-hero .v2h-stats div{background:transparent!important}
+/* الهيدر غامق (الجافاسكريبت القديم بيلزق خلفية غامقة inline) → النص الفاتح هو الصح */
+.topbar .brand small{color:rgba(247,241,226,.8)!important}
+.topbar .brand b{color:#f4e6bd!important}
+/* آية اليوم: النص القديم كان أبيض لكارت غامق — الكارت بقى فاتح */
+#home #dailyAyah{color:#0f5138!important;-webkit-text-fill-color:#0f5138!important}
+#home #dailyAyahRef{color:#7c6a48!important;-webkit-text-fill-color:#7c6a48!important}
+#homeCategories:empty{display:none}
+
+/* صف أزرار الهيرو: الأساسي بعرض كامل، والاتنين التانيين جنب بعض */
+#home .v2h-cta{display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important;justify-content:stretch!important}
+#home .v2h-cta .v2h-btn{justify-content:center!important;width:100%!important;text-align:center!important}
+#home .v2h-cta .v2h-btn-gold{grid-column:1/-1!important}
+@media (min-width:560px){
+ #home .v2h-cta{grid-template-columns:auto auto auto!important;justify-content:flex-start!important}
+ #home .v2h-cta .v2h-btn-gold{grid-column:auto!important}
+}
+
+/* P1: install badge text must not clip on 320 */
+@media (max-width:359px){
+ body #noorInstallCard .nic-tx b,body #noorInstallCard .nic-tx small{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.35!important}
+ body #noorInstallCard .nic-tx small{font-size:10px!important}
+ body #noorInstallCard .nic-tx{min-width:0!important}
+}
+
+/* P2: footer social icons — stronger contrast */
+html body #noorFooter .developer-social-link{color:#0d3d2e!important;-webkit-text-fill-color:#0d3d2e!important;border-color:#d5cbb2!important;background:#fbf8f0!important}
+html body #noorFooter .developer-social-link svg{width:18px!important;height:18px!important;fill:currentColor!important}
+
+/* P1: the inner <path> carried a near-white fill (#f7f0df) on cream */
+html body #noorFooter .developer-social-link path,html body #noorFooter .developer-social-link svg path{fill:#0d3d2e!important;stroke:none!important}

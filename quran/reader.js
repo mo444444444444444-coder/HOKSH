@@ -242,6 +242,7 @@ function openTafsir(key){
  tafKey=key;$('#tafsir').classList.remove('hidden');showTafsir();
 }
 function showTafsir(){
+ if(!tafKey){ try{$('#tBody').innerHTML='<div style="color:var(--muted)">اختر آية أولًا لعرض تفسيرها.</div>'}catch(e){} return; }
  if(!Object.keys(PAGES).length){
   $('#tBody').innerHTML='<div style="color:var(--muted)">جارٍ تحميل التفسير…</div>';
   ensurePages().then(function(){try{showTafsir()}catch(e){}});
