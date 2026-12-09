@@ -180,7 +180,7 @@ var pb=document.createElement('button');pb.className='pbtn';pb.type='button';pb.
       }
       if(!src)return;
       if(!po){var im=ep.querySelector('img');if(im&&im.getAttribute('src'))po=new URL(im.getAttribute('src'),meta.url).href;}
-      out.push({num:n,title:title,poster:po?new URL(po,meta.url).href:src.replace(/\.mp4$/,'.jpg'),src:src,sec:meta.name,cls:meta.cls});
+      out.push({num:n,title:title,poster:po?new URL(po,meta.url).href:'',src:src,sec:meta.name,cls:meta.cls});
     });
     out.sort(function(a,b){return b.num-a.num;});
     return out;
