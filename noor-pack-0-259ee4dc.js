@@ -3853,6 +3853,7 @@ window.NoorMushaf={load,show:()=>mode(true)};
 /* hadith-module.js */
 function refText(h){var r=h&&h.reference;if(!r)return '';if(typeof r==='string'||typeof r==='number')return String(r);if(typeof r==='object'){return [r.book,r.chapter,r.hadith||r.number||r.hadithNumber].filter(Boolean).join(' · ')||Object.values(r).filter(function(v){return typeof v!=='object'}).join(' · ')}return String(r)}
 (()=>{
+if(window.NOOR_HADITH_V>=3){return}/* duplicate hadith module retired: standalone hadith-module.js owns #hadithSearch */
 const BASE='https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/';const BASE_AHMED='https://cdn.jsdelivr.net/gh/AhmedBaset/hadith-json@v1.2.0/db/by_book/';
 const books=[
 {id:'bukhari',name:'صحيح البخاري',edition:'ara-bukhari',kind:'صحيح',note:'أصل من أصول الحديث الصحيح'},
