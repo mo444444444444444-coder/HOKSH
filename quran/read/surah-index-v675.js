@@ -1,3 +1,13 @@
+function normAr(x){
+ return String(x||'')
+  .replace(/[\u0617-\u061A\u064B-\u0652\u0670\u06D6-\u06ED\u0640]/g,'')
+  .replace(/[\u0623\u0625\u0622\u0671]/g,'\u0627')
+  .replace(/\u0649/g,'\u064A')
+  .replace(/\u0629/g,'\u0647')
+  .replace(/\u0624/g,'\u0648')
+  .replace(/\u0626/g,'\u064A')
+  .replace(/\s+/g,'');
+}
 /* v675: فهرس السور داخل صفحة المصحف — أسماء وأرقام، والضغط يفتح أول صفحة السورة */
 (function(){
   if(window.__noorSurahIndex) return; window.__noorSurahIndex=1;
@@ -28,9 +38,10 @@
   function render(filter){
     var list=document.getElementById('nsiList'); if(!list||!meta) return;
     var f=(filter||'').trim();
+    var nf=normAr(f);
     var items=meta.filter(function(s){
       if(!f) return true;
-      return s.name.indexOf(f)>-1 || String(s.n)===f || arNum(s.n)===f;
+      return (nf && normAr(s.name).indexOf(nf)>-1) || s.name.indexOf(f)>-1 || String(s.n)===f || arNum(s.n)===f;
     });
     if(!items.length){ list.innerHTML='<div class="nsi-load">لا سورة بهذا الاسم.</div>'; return; }
     list.innerHTML=items.map(function(s){
