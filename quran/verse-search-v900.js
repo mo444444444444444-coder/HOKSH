@@ -131,7 +131,7 @@
       var mark = (oStart >= from && oStart < to) ? '<mark>' + esc(text.slice(oStart, Math.min(oEnd, to))) + '</mark>' : '';
       var tail = (oStart >= from && oStart < to) ? esc(text.slice(Math.min(oEnd, to), to)) : esc(text.slice(Math.max(from, oStart), to));
       var marked = head + mark + tail + (to < text.length ? ' …' : '');
-      html += '<a class="vitem" href="mushaf/#p' + page + '"><span class="vref">' + esc(surahName(sN)) + ' · الآية ' + aN.toLocaleString('ar-EG') + ' · صفحة ' + page.toLocaleString('ar-EG') + '</span><span class="vtext">' + marked + '</span></a>';
+      html += '<a class="vitem" href="mushaf/?a=' + ref + '#p' + page + '"><span class="vref">' + esc(surahName(sN)) + ' · الآية ' + aN.toLocaleString('ar-EG') + ' · صفحة ' + page.toLocaleString('ar-EG') + '</span><span class="vtext">' + marked + '</span></a>';
     }
     html += '</div>';
     if (total > hits.length) html += '<p class="vmore">بيظهر أول ' + hits.length.toLocaleString('ar-EG') + ' آية من ' + total.toLocaleString('ar-EG') + ' — زوّد كلمة من الآية عشان تضيّق البحث.</p>';
