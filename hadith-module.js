@@ -1,4 +1,4 @@
-window.NOOR_HADITH_V=5;
+window.NOOR_HADITH_V=7;
 function hNorm(x){return String(x||'').replace(/[\u0617-\u061A\u064B-\u0652\u0670\u06D6-\u06ED\u0640]/g,'').replace(/[\u0623\u0625\u0622\u0671]/g,'\u0627').replace(/\u0649/g,'\u064A').replace(/\u0629/g,'\u0647').replace(/\u0624/g,'\u0648').replace(/\u0626/g,'\u064A').replace(/\s+/g,' ').toLowerCase()}
 function refText(h){var r=h&&h.reference;if(!r)return '';if(typeof r==='string'||typeof r==='number')return String(r);if(typeof r==='object'){return [r.book,r.chapter,r.hadith||r.number||r.hadithNumber].filter(Boolean).join(' · ')||Object.values(r).filter(function(v){return typeof v!=='object'}).join(' · ')}return String(r)}
 (()=>{
@@ -38,19 +38,42 @@ window.NoorHadith={init:function(){renderBooks();try{var box=$('hadithResults');
 document.addEventListener('DOMContentLoaded',renderBooks);
 /* v5: لو نسخة قديمة من الموديول اتحمّلت معانا (كاش الـSW أو باندل قديم) بتربط نفس العناصر بـ all فاضية،
    نسختنا بتاخد السيطرة بعد التحميل الكامل: تربط الأحداث من جديد وتصدّر الواجهة، فآخر رسم دايمًا من عندنا. */
+/* v7: ربط مفوَّض على مستوى الصفحة — القسم بيتعاد بناؤه لما تتنقل بين الصفحات، فأي ليسنر على العنصر نفسه بيموت.
+   التفويض ده بيفضل شغال مهما اتبدل الـDOM. */
+(function(){
+  if(window.__nhDelegated) return; window.__nhDelegated=1;
+  function closest(el,sel){while(el&&el!==document){if(el.matches&&el.matches(sel))return el;el=el.parentNode}return null}
+  document.addEventListener('input',function(e){
+    if(e.target&&e.target.id==='hadithSearch'){try{offset=0;renderResults()}catch(err){}}
+  },true);
+  document.addEventListener('keydown',function(e){
+    if(e.target&&e.target.id==='hadithSearch'&&(e.key==='Enter'||e.keyCode===13)){try{offset=0;renderResults()}catch(err){}}
+  },true);
+  document.addEventListener('click',function(e){
+    var t=e.target;
+    if(closest(t,'#hadithSearchBtn')){try{offset=0;renderResults()}catch(err){}return}
+    if(closest(t,'[data-hadith-more]')){try{offset+=PAGE_SIZE;renderResults()}catch(err){}}
+  },true);
+})();
+window.__nhDebug=function(){return {all:all.length, q:hNorm(($('hadithSearch')||{}).value||''), cards:$('hadithResults')?$('hadithResults').querySelectorAll('.hadith-card').length:-1}};
 function takeover(){
   try{
-    var inp=$('hadithSearch'), btn=$('hadithSearchBtn'), box=$('hadithResults');
-    if(!inp||!box) return;
+    var inp0=$('hadithSearch'), btn0=$('hadithSearchBtn'), box=$('hadithResults');
+    if(!inp0||!box) return;
+    /* نستبدل العنصرين بنسخة نضيفة: النسخة القديمة من الموديول (لو اتحمّلت من كاش/باندل)
+       بتفقد ليسنراتها، فما يفضلش غير ربطنا إحنا. */
+    var inp=inp0.cloneNode(true), btn=btn0?btn0.cloneNode(true):null;
+    inp0.parentNode.replaceChild(inp,inp0);
+    if(btn&&btn0) btn0.parentNode.replaceChild(btn,btn0);
     window.NoorHadith={init:function(){renderBooks();try{var b=$('hadithResults');if(b&&!b.querySelector('.hadith-card')&&!b.querySelector('.loading'))loadBook('bukhari')}catch(e){}},loadBook,books};
     renderBooks();
-    if(btn) btn.onclick=function(){offset=0;renderResults()};
-    inp.oninput=function(){offset=0;renderResults()};
-    inp.onkeydown=function(e){if(e.key==='Enter'){offset=0;renderResults()}};
+    if(btn) btn.addEventListener('click',function(){offset=0;renderResults()});
+    inp.addEventListener('input',function(){offset=0;renderResults()});
+    inp.addEventListener('keydown',function(e){if(e.key==='Enter'){offset=0;renderResults()}});
     if(!all.length) loadBook('bukhari');
     else renderResults();
   }catch(e){}
 }
-if(document.readyState==='complete'){setTimeout(takeover,0)} else {window.addEventListener('load',takeover)}
+if(document.readyState==='complete'){setTimeout(takeover,0)}else{window.addEventListener('load',takeover)}
 
 })();
