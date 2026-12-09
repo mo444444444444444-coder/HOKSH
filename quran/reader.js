@@ -2,6 +2,7 @@
 (function(){
 'use strict';
 var $=function(s){return document.querySelector(s)};
+var lastScrollPage=null;
 var LS=window.localStorage;
 function get(k,d){try{var v=LS.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
 function set(k,v){try{LS.setItem(k,JSON.stringify(v))}catch(e){}}
@@ -10,7 +11,10 @@ var META=[],PAGES={},page=1,pagesPromise=null;
 /* صفحات الآيات (٢ ميجا) مش بتحجب أول رسم — بتتحمّل في الخلفية أو عند الحاجة */
 function ensurePages(){
  if(pagesPromise)return pagesPromise;
- pagesPromise=fetch('../data/pages.json').then(function(r){return r.json()}).then(function(j){PAGES=j||{};return PAGES}).catch(function(){PAGES={};return PAGES});
+ pagesPromise=fetch('../data/pages.json').then(function(r){return r.json()}).then(function(j){PAGES=j||{};
+  /* الصفحة اترسمت قبل البيانات؟ نعيد رسمها مرة واحدة عشان data-s/الآية تطلع صح */
+  try{if(PAGES&&Object.keys(PAGES).length){var cp=page;setTimeout(function(){try{render(cp)}catch(e){}},0)}}catch(e){}
+  return PAGES}).catch(function(){PAGES={};return PAGES});
  return pagesPromise;
 }
 var settings=get('noor_quran_set',{reciter:'Alafasy_128kbps',repeat:1,speed:0,fsz:30});
@@ -83,7 +87,8 @@ function render(p){
  $('#memBtn').classList.toggle('on',hifzPages.indexOf(page)>-1);
  document.title=(m.name||'قراءة المصحف')+' · ص '+page+' | نور الإسلام';
  if(history.replaceState)history.replaceState(null,'','?p='+page);
- window.scrollTo(0,0);
+ /* v779: ما نرجّعش التمرير لأول الصفحة غير لما الصفحة نفسها تتغيّر */
+ if(lastScrollPage!==page){lastScrollPage=page;window.scrollTo(0,0);}
 }
 /* توزيع الأسطر رأسيًا لتملأ الصفحة دون قصّ أي عنصر */
 function fitLines(){
@@ -281,5 +286,5 @@ fetch('../data/meta.json').then(function(r){return r.json()}).then(function(m){
  /* تحميل خفيف في الخلفية بعد أول رسم (مش بيحجب حاجة) */
  setTimeout(function(){try{ensurePages()}catch(e){}},1800);
 }).catch(function(){try{render(1)}catch(e){}});
-window.NOOR_READER={go:go,page:function(){return page},meta:function(){return META},pages:function(){return PAGES}};
+window.NOOR_READER={go:go,page:function(){return page},meta:function(){return META},pages:function(){return PAGES},tafsir:openTafsir,ensurePages:ensurePages};
 })();

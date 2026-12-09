@@ -101,6 +101,17 @@ footer.site a{color:#e2cf9f;text-decoration:none;margin:0 6px}
 .al-card h3,.al-card .al-name{font-size:calc(var(--fs) * 1.05)}
 .al-works p,.al-group p{font-size:var(--fs)}
 </style>
+
+<style id="toastA">
+.al-toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,12px);background:#0d2a22;color:#f3e6c8;border:1px solid rgba(200,156,85,.45);
+ padding:10px 16px;border-radius:12px;font-size:13.5px;z-index:9999;opacity:0;transition:opacity .2s ease,transform .2s ease;pointer-events:none}
+.al-toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+<script>
+function toastA(msg){try{var el=document.querySelector('.al-toast');
+ if(!el){el=document.createElement('div');el.className='al-toast';document.body.appendChild(el)}
+ el.textContent=msg;el.classList.add('on');clearTimeout(window.__alT);window.__alT=setTimeout(function(){el.classList.remove('on')},1900)}catch(e){}}
+</script>
 </head><body class="aalam-index">
 <div id="progress"></div>
 <header class="site"><div class="bar">
@@ -1214,7 +1225,7 @@ fillCounts();
 var a=d.querySelectorAll('[data-act]');a.forEach(function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-act');
 if(t==='theme'){var cur=d.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';d.documentElement.setAttribute('data-theme',cur);localStorage.setItem('theme',cur);b.textContent=cur==='dark'?'☀':'☾'}
 if(t==='up'||t==='down'){var c=parseFloat(localStorage.getItem('fs')||'1');c=t==='up'?Math.min(1.45,c+0.06):Math.max(0.88,c-0.06);localStorage.setItem('fs',c);d.documentElement.style.setProperty('--fs',(1.12*c).toFixed(2)+'rem')}
-if(t==='share'){if(navigator.share){navigator.share({title:d.title,url:location.href}).catch(function(){})}else if(navigator.clipboard){navigator.clipboard.writeText(location.href)}}})});
+if(t==='share'){var done=function(){toastA('تم نسخ رابط الصفحة')};if(navigator.share){navigator.share({title:d.title,url:location.href}).catch(function(){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(location.href).then(done,done)}else{done()}})}else if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(location.href).then(done,done)}else{done()}}})});
 var th=localStorage.getItem('theme');if(th==='dark')d.documentElement.setAttribute('data-theme','dark');})();</script>
 <script src="../noor-search-v418.js?v=419" defer></script>
 <script src="https://mo444444444444444-coder.github.io/HOKSH/noor-mobile-tools-v421.js?v=473" defer></script>
@@ -1241,7 +1252,7 @@ if(btn)btn.addEventListener('click',more);
 var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){for(var i=0;i<es.length;i++){if(es[i].isIntersecting&&!all)more()}},{rootMargin:'700px 0px'}):null;
 if(io&&wrap)io.observe(wrap);
 d.addEventListener('click',function(e){var t=e.target;while(t&&t!==d){if(t.className&&(''+t.className).indexOf('chips')>-1){revealAll();return}t=t.parentNode}},true);
-function relazy(){cards.forEach(function(c,i){if(i>=STEP&&!/\blz\b/.test(c.className))c.className=(c.className+' lz').replace(/^\s+/,'')});all=false;if(wrap)wrap.style.display='';if(io)io.observe(wrap);apply();sync()}d.addEventListener('input',function(e){if(e.target&&e.target.id==='alSearch'){if(!e.target.value.trim())relazy();else revealAll()}},true);
+function relazy(){cards.forEach(function(c,i){if(i>=STEP){if(!/\blz\b/.test(c.className))c.className=(c.className+' lz').replace(/^\s+/,'')}});all=false;if(wrap)wrap.style.display='';if(io)io.observe(wrap);apply();sync()}d.addEventListener('input',function(e){if(e.target&&e.target.id==='alSearch'){if(!e.target.value.trim())relazy();else revealAll()}},true);
 if(location.hash){try{var t0=d.querySelector(location.hash);if(t0)revealAll()}catch(e){}}
 d.addEventListener('hashchange',function(){try{var t1=d.querySelector(location.hash);if(t1)revealAll()}catch(e){}});
 d.addEventListener('click',function(e){var t=e.target,a=null;while(t&&t!==d){if(t.tagName==='A'&&t.getAttribute('data-f')){a=t;break}t=t.parentNode}if(!a)return;var k=a.getAttribute('data-f');var bb=d.querySelector('.chips button[data-era="'+k+'"]');if(bb)bb.click();});

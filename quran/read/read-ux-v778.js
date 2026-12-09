@@ -221,29 +221,49 @@
     });
     return out.join(' ').replace(/\s+/g, ' ').trim();
   }
+  var AYA_TXT = {};
+  function ayahJson(s) {
+    s = String(s);
+    if (AYA_TXT[s]) return AYA_TXT[s];
+    AYA_TXT[s] = fetch('../data/text/' + ('00' + s).slice(-3) + '.json').then(function (r) {
+      return r.ok ? r.json() : null;
+    }).catch(function () { return null; });
+    return AYA_TXT[s];
+  }
+  var r440SY = 0;
   function openAyahSheet(s, a) {
     var sh = $('r440Aya');
     if (!sh) return false;
-    var txt = ayahTextOf(s, a);
     var box = sh.querySelector('.r440-aya-txt');
-    if (box) box.textContent = txt ? ('﴿' + txt + '﴾') : 'الآية ' + arNum(a);
+    var dom = ayahTextOf(s, a);
+    var node = null;
+    Array.prototype.forEach.call(document.querySelectorAll('#pageBody .mw'), function (w) {
+      if (!node && String(w.dataset.s) === String(s) && String(w.dataset.a) === String(a)) node = w;
+    });
+    window.__noorAyahNode = node;
+    if (box) box.textContent = 'الآية ' + arNum(a) + ' …';
+    ayahJson(s).then(function (arr) {
+      var t = (arr && arr[a - 1]) ? String(arr[a - 1]).trim() : '';
+      if (!box) return;
+      if (t) box.textContent = '﴿' + t + '﴾';
+      else box.textContent = dom ? ('﴿' + dom + '﴾') : ('الآية ' + arNum(a));
+    });
     sh.classList.add('open');
-    try { document.body.style.overflow = 'hidden'; } catch (e) {}
+    try { r440SY = window.pageYOffset || document.documentElement.scrollTop || 0; } catch (e) { r440SY = 0; }
     return true;
   }
 
   function wire() {
-    document.addEventListener('click', function (e) {
-      var w = e.target && e.target.closest && e.target.closest('#pageBody .mw');
-      if (!w) return;
-      e.stopPropagation(); e.preventDefault();
-      openAyahSheet(w.dataset.s, w.dataset.a);
-    }, true);
-
     /* إغلاق الشيت يرجّع التمرير */
     var sh = $('r440Aya');
     if (sh) sh.addEventListener('click', function (e) {
-      if (e.target.closest('.r440-veil')) { try { document.body.style.overflow = ''; } catch (er) {} }
+      if (e.target.closest('.r440-veil')) {
+        try {
+          var y2 = r440SY;
+          var go2 = function () { try { window.scrollTo(0, y2); } catch (er2) {} };
+          go2(); requestAnimationFrame(go2); setTimeout(go2, 60); setTimeout(go2, 200);
+        } catch (er3) {}
+      }
     });
 
     /* لو الصفحة اتغيّرت من السحب أو الفهرس */
