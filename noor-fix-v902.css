@@ -1,0 +1,4 @@
+/* v902: زرار واحد للرجوع لأعلى، ورفع زرار الأدوات جوه الشاشة */
+#backToTop{display:none!important;visibility:hidden!important;pointer-events:none!important}
+#noorToolsFab{position:fixed!important;top:auto!important;bottom:calc(16px + env(safe-area-inset-bottom,0px))!important;inset-inline-start:auto!important;inset-inline-end:14px!important;z-index:80!important;transform:none!important;opacity:1!important;visibility:visible!important}
+#noorTopBtn{position:fixed!important;top:auto!important;bottom:calc(76px + env(safe-area-inset-bottom,0px))!important;inset-inline-start:auto!important;inset-inline-end:14px!important;z-index:80!important;transform:none!important;opacity:1!important;visibility:visible!important;display:flex!important}
