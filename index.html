@@ -225,7 +225,7 @@ setTimeout(function(){drop(document.getElementById('noorSplash'))},4300);
  </section>
  <section class="noor-command-center" aria-label="مركز اكتشاف نور الإسلام">
   <div class="noor-command-head"><div><span class="eyebrow">ابدأ رحلتك من هنا</span><h2>ماذا تحب أن تكتشف اليوم؟</h2><p>اختر بابًا، اقرأ، استمع، اختبر معلوماتك، أو اسأل المساعد الذكي.</p></div><div class="noor-live-mark"><i></i> موسوعتك مفتوحة دائمًا</div></div>
-  <div class="noor-home-search"><span>⌕</span><input id="homeSearchInput2" type="search" placeholder="ابحث عن آية، حديث، نبي، غزوة، حكم شرعي أو موضوع..." aria-label="ابحث في الموسوعة"><button id="homeSearchGo2" type="button">ابحث الآن ←</button></div>
+  <div class="noor-home-search"><span>⌕</span><input id="homeSearchInput" type="search" placeholder="ابحث عن آية، حديث، نبي، غزوة، حكم شرعي أو موضوع..." aria-label="ابحث في الموسوعة"><button id="homeSearchGo" type="button">ابحث الآن ←</button></div>
   <div class="noor-path-grid">
    <button class="noor-path-card path-quran" data-go="quran"><span class="path-symbol">☾</span><span class="path-tag">الوحي والبيان</span><b>عِش مع القرآن</b><small>المصحف والتفسير والتلاوة وعلوم القرآن</small><i>افتح المصحف ←</i></button>
    <button class="noor-path-card path-prophets" data-go="prophets"><span class="path-symbol">☾</span><span class="path-tag">قصص وعِبر</span><b>رحلة الأنبياء</b><small>قصص الأنبياء والرسل ومحطات دعوتهم</small><i>ابدأ الرحلة ←</i></button>
@@ -519,7 +519,7 @@ if(document.readyState==="complete")setTimeout(start,1200);else window.addEventL
 <script src="./noor-ahkam-quran-v1.js?v=2" defer></script>
 <script src="./noor-asbab-nuzul-v1.js?v=2" defer></script>
 <link rel="stylesheet" href="noor-ds-v1.css?v=20"><link rel="stylesheet" href="noor-spa-sections-ds.css?v=3"><style>.boot-hash #home{display:none !important}</style><script>try{var NOOR_HERO={"quran":"assets/photos/blue-ceiling-s.webp","tafsir":"assets/photos/blue-ceiling-s.webp","hijrah":"assets/photos/blue-ceiling-s.webp","companions":"assets/photos/blue-ceiling-s.webp","ahlbayt":"assets/photos/blue-ceiling-s.webp","history":"assets/photos/blue-ceiling-s.webp","aqeedah":"assets/photos/blue-ceiling-s.webp","angels":"assets/photos/blue-ceiling-s.webp","fiqh":"assets/photos/blue-ceiling-s.webp","ethics":"assets/photos/blue-ceiling-s.webp","family":"assets/photos/blue-ceiling-s.webp","afterlife":"assets/photos/blue-ceiling-s.webp","adhkar":"assets/photos/blue-ceiling-s.webp","tools":"assets/photos/blue-ceiling-s.webp","ai-assistant":"assets/photos/blue-ceiling-s.webp","media":"assets/photos/blue-ceiling-s.webp","search":"assets/photos/blue-ceiling-s.webp","favorites":"assets/photos/blue-ceiling-s.webp","hadith":"assets/photos/quran-manuscript-s.webp","library":"assets/photos/quran-manuscript-s.webp","prophets":"assets/photos/kaaba-s.webp","seerah":"assets/photos/kaaba-s.webp"};var hb=(location.hash||"").replace("#","");if(hb&&hb!=="home"&&hb!=="tafsir"){var de=document.documentElement;de.className+=" boot-hash";if(NOOR_HERO[hb]){var pl=document.createElement("link");pl.rel="preload";pl.as="image";pl.href=NOOR_HERO[hb];pl.setAttribute("fetchpriority","high");document.head.appendChild(pl);}setTimeout(function(){de.className=de.className.replace(/\s*boot-hash/g,"")},2500);}}catch(e){}</script><link rel="stylesheet" href="noor-adhkar-ds.css?v=6">
-<script src="./hadith-module.js?v=4" defer></script>
+<script src="./hadith-module.js?v=5" defer></script>
 <script src="noor-ds-v1.js?v=23" defer></script>
 <script>/* v801: الترحيب مرة واحدة — يقفل لوحده بعد ٢.٥ ثانية أو بأي لمسة أو Esc، وأي خطأ بيسيب الصفحة مفتوحة */
 (function(){
@@ -566,13 +566,16 @@ if(document.readyState==="complete")setTimeout(start,1200);else window.addEventL
   }
   if(document.readyState==='complete') start(); else window.addEventListener('load',start);
 })();</script>
-<script>/* v-new: الصندوق التاني في الرئيسية بيشتغل على نفس بحث الصندوق الأول */
-(function(){var a=document.getElementById('homeSearchInput'),b=document.getElementById('homeSearchInput2');
-if(!a||!b)return;
-function run(){try{a.value=b.value;var g=document.getElementById('homeSearchGo');if(g){g.click();return}
-a.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',keyCode:13,bubbles:true}))}catch(e){}}
-b.addEventListener('keydown',function(e){if(e.key==='Enter'||e.keyCode===13){e.preventDefault();run()}});
-var g2=document.getElementById('homeSearchGo2');if(g2)g2.addEventListener('click',run);
+<script>/* v-new: صندوق بحث الرئيسية شغال بنفسه — يفتح صفحة البحث ويكتب فيها ويرسم النتائج */
+(function(){var input=document.getElementById('homeSearchInput'),go=document.getElementById('homeSearchGo');
+if(!input||!go)return;
+function search(){var q=(input.value||'').trim();if(!q){try{input.focus()}catch(e){}return}
+ var nav=document.querySelector('[data-go="search"]');if(nav){try{nav.click()}catch(e){}}
+ var t=document.getElementById('globalSearch');
+ if(t){t.value=q;t.dispatchEvent(new Event('input',{bubbles:true}));try{t.focus()}catch(e){}}
+ var f=document.getElementById('globalSearchForm');if(f&&!t){try{f.dispatchEvent(new Event('submit',{bubbles:true,cancelable:true}))}catch(e){}}}
+go.addEventListener('click',search);
+input.addEventListener('keydown',function(e){if(e.key==='Enter'||e.keyCode===13){e.preventDefault();search()}});
 })();</script>
 
 <script>/* v-new: زر العودة لأعلى — يظهر بعد التمرير ويشتغل */

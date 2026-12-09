@@ -1,4 +1,4 @@
-window.NOOR_HADITH_V=4;
+window.NOOR_HADITH_V=5;
 function hNorm(x){return String(x||'').replace(/[\u0617-\u061A\u064B-\u0652\u0670\u06D6-\u06ED\u0640]/g,'').replace(/[\u0623\u0625\u0622\u0671]/g,'\u0627').replace(/\u0649/g,'\u064A').replace(/\u0629/g,'\u0647').replace(/\u0624/g,'\u0648').replace(/\u0626/g,'\u064A').replace(/\s+/g,' ').toLowerCase()}
 function refText(h){var r=h&&h.reference;if(!r)return '';if(typeof r==='string'||typeof r==='number')return String(r);if(typeof r==='object'){return [r.book,r.chapter,r.hadith||r.number||r.hadithNumber].filter(Boolean).join(' · ')||Object.values(r).filter(function(v){return typeof v!=='object'}).join(' · ')}return String(r)}
 (()=>{
@@ -36,4 +36,21 @@ $('hadithSearchBtn').onclick=()=>{offset=0;renderResults()};$('hadithSearch').ad
 $('hadithResults').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;if(b.hasAttribute('data-hadith-more')){offset+=PAGE_SIZE;renderResults();return}const i=Number(b.dataset.hadithCopy??b.dataset.hadithSave),h=all[i];if(!h)return;const text=getText(h);if(b.dataset.hadithCopy!==undefined){try{await navigator.clipboard.writeText(text);notify('تم نسخ الحديث')}catch{notify('تعذر النسخ')}}if(b.dataset.hadithSave!==undefined){let a=[];try{a=JSON.parse(localStorage.getItem('noor.savedHadith')||'[]')}catch{};const item={book:books.find(x=>x.id===active)?.name,number:getNumber(h,i),text};a.unshift(item);localStorage.setItem('noor.savedHadith',JSON.stringify(a.slice(0,100)));notify('تم حفظ الحديث على هذا الجهاز')}});
 window.NoorHadith={init:function(){renderBooks();try{var box=$('hadithResults');if(box&&!box.querySelector('.hadith-card')&&!box.querySelector('.loading'))loadBook('bukhari')}catch(e){}},loadBook,books};
 document.addEventListener('DOMContentLoaded',renderBooks);
+/* v5: لو نسخة قديمة من الموديول اتحمّلت معانا (كاش الـSW أو باندل قديم) بتربط نفس العناصر بـ all فاضية،
+   نسختنا بتاخد السيطرة بعد التحميل الكامل: تربط الأحداث من جديد وتصدّر الواجهة، فآخر رسم دايمًا من عندنا. */
+function takeover(){
+  try{
+    var inp=$('hadithSearch'), btn=$('hadithSearchBtn'), box=$('hadithResults');
+    if(!inp||!box) return;
+    window.NoorHadith={init:function(){renderBooks();try{var b=$('hadithResults');if(b&&!b.querySelector('.hadith-card')&&!b.querySelector('.loading'))loadBook('bukhari')}catch(e){}},loadBook,books};
+    renderBooks();
+    if(btn) btn.onclick=function(){offset=0;renderResults()};
+    inp.oninput=function(){offset=0;renderResults()};
+    inp.onkeydown=function(e){if(e.key==='Enter'){offset=0;renderResults()}};
+    if(!all.length) loadBook('bukhari');
+    else renderResults();
+  }catch(e){}
+}
+if(document.readyState==='complete'){setTimeout(takeover,0)} else {window.addEventListener('load',takeover)}
+
 })();
