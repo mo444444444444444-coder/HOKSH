@@ -153,3 +153,12 @@ html.noor-r440 .player .now.is-hint.hide{display:none}
     outline-offset:-1px !important;
   }
 }
+
+/* v441: زر «الرئيسية» للموبايل — يفضل ظاهر حتى في وضع المصحف (html.mf2) */
+#r440Home{position:fixed;z-index:96;top:calc(env(safe-area-inset-top,0px) + 6px);inset-inline-end:6px;
+ display:inline-flex;align-items:center;gap:.25rem;height:28px;padding:0 .55rem;border-radius:999px;
+ background:rgba(10,35,27,.78);color:#f0d99a;border:1px solid rgba(201,162,74,.5);
+ font:600 .72rem/1 'Tajawal',system-ui,sans-serif;text-decoration:none;opacity:.92;
+ box-shadow:0 2px 8px rgba(0,0,0,.28);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+#r440Home:active{opacity:1;transform:scale(.97)}
+html.mf2 #r440Home{display:inline-flex !important}

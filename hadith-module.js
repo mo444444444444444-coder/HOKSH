@@ -1,3 +1,4 @@
+window.NOOR_HADITH_V=3;
 function hNorm(x){return String(x||'').replace(/[\u0617-\u061A\u064B-\u0652\u0670\u06D6-\u06ED\u0640]/g,'').replace(/[\u0623\u0625\u0622\u0671]/g,'\u0627').replace(/\u0649/g,'\u064A').replace(/\u0629/g,'\u0647').replace(/\u0624/g,'\u0648').replace(/\u0626/g,'\u064A').replace(/\s+/g,' ').toLowerCase()}
 function refText(h){var r=h&&h.reference;if(!r)return '';if(typeof r==='string'||typeof r==='number')return String(r);if(typeof r==='object'){return [r.book,r.chapter,r.hadith||r.number||r.hadithNumber].filter(Boolean).join(' · ')||Object.values(r).filter(function(v){return typeof v!=='object'}).join(' · ')}return String(r)}
 (()=>{
