@@ -329,7 +329,11 @@
 
   /* ---------- الربط مع الصفحة ---------- */
   function keyFrom(el) {
-    return el && el.dataset ? el.dataset.k : null;
+    if (!el || !el.dataset) return null;
+    if (el.dataset.k) return el.dataset.k;
+    var s = el.dataset.s, a = el.dataset.a;
+    if (s && a) return String(s) + ':' + String(a);
+    return null;
   }
   document.addEventListener('click', function (e) {
     var el = e.target.closest && e.target.closest('.aya,.mw');
