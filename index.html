@@ -647,7 +647,7 @@ function upd(){var y=window.pageYOffset||document.documentElement.scrollTop||0;v
  if(v!==on){on=v;if(v)b.classList.add('visible');else b.classList.remove('visible')}}
 window.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd);upd();})();</script>
 <script src="./hadith-module.js?v=4" defer></script>
-<script defer>window.addEventListener("load",function(){try{if(window.NoorHadith&&window.NoorHadith.init){window.NoorHadith.init();setTimeout(function(){try{if(window.NoorHadith.loadBook&&!document.querySelector("#hadithResults [data-hadith-more],#hadithResults article,#hadithResults .hcard"))window.NoorHadith.loadBook("bukhari")}catch(e){}},400)}}catch(e){}});</script>
+<script defer>/* v902: فهرس الحديث يتحمّل بس لما قسم الحديث يتفتح أو يُكتب في بحثه — مش مع تحميل الرئيسية */window.addEventListener("load",function(){try{if(window.NoorHadith&&window.NoorHadith.init)window.NoorHadith.init()}catch(e){}function ready(){return !!(document.querySelector("#hadithResults [data-hadith-more],#hadithResults article,#hadithResults .hcard"))}function ensure(){try{if(window.NoorHadith&&window.NoorHadith.loadBook&&!ready())window.NoorHadith.loadBook("bukhari")}catch(e){}}function on(){return (location.hash||"").indexOf("hadith")>-1||!!document.querySelector("#hadith.active")}document.addEventListener("click",function(e){var t=e.target&&e.target.closest&&e.target.closest('[data-go="hadith"]');if(t)setTimeout(ensure,60)},true);document.addEventListener("focusin",function(e){if(e.target&&e.target.id==="hadithSearch")ensure()},true);window.addEventListener("hashchange",function(){if(on())setTimeout(ensure,60)});if(on())setTimeout(ensure,300);});</script>
 </body></html>
     
 
