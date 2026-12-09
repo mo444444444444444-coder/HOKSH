@@ -174,6 +174,11 @@ html.noor-welcome-lock,html.noor-welcome-lock body{overflow:auto!important;overs
 <link rel="stylesheet" href="./noor-search-v2.css?v=2">
 <link rel="stylesheet" id="noorRhythm" href="./noor-rhythm-v1.css?v=1">
 <link rel="stylesheet" href="./noor-gate-v779.css">
+
+<style id="backTopFix">
+body #backToTop.noor-back-top.visible{display:grid!important;place-items:center;opacity:1!important;pointer-events:auto!important;transform:none!important}
+body #backToTop.noor-back-top{width:46px;height:46px;border-radius:50%;font-size:22px;line-height:1}
+</style>
 </head>
 <body><div id="noorSplash" aria-label="نور الإسلام"><svg class="ns-orn" viewBox="0 0 200 200" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.1"><circle cx="100" cy="100" r="78"/><circle cx="100" cy="100" r="58"/><circle cx="100" cy="100" r="26"/><path d="M100 22 118 74 170 100 118 126 100 178 82 126 30 100 82 74Z"/><path d="M100 46 112 88 154 100 112 112 100 154 88 112 46 100 88 88Z"/><g stroke-width=".8" opacity=".7"><path d="M100 42v116M42 100h116M59 59l82 82M141 59l-82 82"/></g></svg><div class="ns-stack"><h1 class="ns-title">نور الإسلام</h1><p class="ns-sub">معرفةٌ تُنير الطريق</p><div class="ns-bar" aria-hidden="true"><i></i></div></div></div><script>/* v644: اقفال السبلا�� مضمون بدون أي ملف خارجي */
 (function(){try{document.documentElement.classList.remove('noor-booting')}catch(e){}
@@ -279,7 +284,7 @@ else{window.addEventListener('load',function(){setTimeout(kill,60)},{once:true})
  </section>
  <section class="noor-command-center" aria-label="مركز اكتشاف نور الإسلام">
   <div class="noor-command-head"><div><span class="eyebrow">ابدأ رحلتك من هنا</span><h2>ماذا تحب أن تكتشف اليوم؟</h2><p>اختر بابًا، اقرأ، استمع، اختبر معلوماتك، أو اسأل المساعد الذكي.</p></div><div class="noor-live-mark"><i></i> موسوعتك مفتوحة دائمًا</div></div>
-  <div class="noor-home-search"><span>⌕</span><input id="homeSearchInput" type="search" placeholder="ابحث عن آية، حديث، نبي، غزوة، حكم شرعي أو موضوع..." aria-label="ابحث في الموسوعة"><button id="homeSearchGo" type="button">ابحث الآن ←</button></div>
+  <div class="noor-home-search"><span>⌕</span><input id="homeSearchInput2" type="search" placeholder="ابحث عن آية، حديث، نبي، غزوة، حكم شرعي أو موضوع..." aria-label="ابحث في الموسوعة"><button id="homeSearchGo2" type="button">ابحث الآن ←</button></div>
   <div class="noor-path-grid">
    <button class="noor-path-card path-quran" data-go="quran"><span class="path-symbol">☾</span><span class="path-tag">الوحي والبيان</span><b>عِش مع القرآن</b><small>المصحف والتفسير والتلاوة وعلوم القرآن</small><i>افتح المصحف ←</i></button>
    <button class="noor-path-card path-prophets" data-go="prophets"><span class="path-symbol">☾</span><span class="path-tag">قصص وعِبر</span><b>رحلة الأنبياء</b><small>قصص الأنبياء والرسل ومحطات دعوتهم</small><i>ابدأ الرحلة ←</i></button>
@@ -621,6 +626,22 @@ if(document.readyState==="complete")setTimeout(start,1200);else window.addEventL
 })();</script>
 <link rel="stylesheet" href="./assets/v2/v2.css?v=4">
 <script src="./assets/v2/v2.js?v=3" defer></script>
+
+<script>/* v-new: الصندوق التاني في الرئيسية بيشتغل على نفس بحث الصندوق الأول */
+(function(){var a=document.getElementById('homeSearchInput'),b=document.getElementById('homeSearchInput2');
+if(!a||!b)return;
+function run(){try{a.value=b.value;var g=document.getElementById('homeSearchGo');if(g){g.click();return}
+a.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',keyCode:13,bubbles:true}))}catch(e){}}
+b.addEventListener('keydown',function(e){if(e.key==='Enter'||e.keyCode===13){e.preventDefault();run()}});
+var g2=document.getElementById('homeSearchGo2');if(g2)g2.addEventListener('click',run);
+})();</script>
+
+<script>/* v-new: زر العودة لأعلى — يظهر بعد التمرير ويشتغل */
+(function(){var b=document.getElementById('backToTop');if(!b)return;var on=false;
+b.addEventListener('click',function(){try{window.scrollTo({top:0,behavior:'smooth'})}catch(e){window.scrollTo(0,0)}});
+function upd(){var y=window.pageYOffset||document.documentElement.scrollTop||0;var v=y>400;
+ if(v!==on){on=v;if(v)b.classList.add('visible');else b.classList.remove('visible')}}
+window.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd);upd();})();</script>
 </body></html>
     
 
