@@ -46,6 +46,9 @@ h1{margin:0;font-family:Amiri,"Noto Naskh Arabic","Traditional Arabic",serif;fon
 .num{display:block;font-family:Amiri,serif;font-weight:700;font-size:clamp(26px,7.6vw,34px);line-height:1.2;color:var(--green);letter-spacing:.5px}
 .lbl{display:block;margin-top:4px;font-size:12.5px;font-weight:800;color:var(--ink);line-height:1.6}
 .note{display:block;margin-top:3px;font-size:11px;color:var(--muted);line-height:1.6}
+.feat{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+.feat span{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;background:#fff;border:1px solid rgba(201,162,74,.45);color:#3d4f46;font-size:12.5px;font-weight:800}
+.feat span:before{content:"✓";color:var(--gold);font-weight:900}
 .card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;box-shadow:0 14px 34px rgba(20,40,30,.07)}
 .card p{margin:0;font-size:13.5px;color:#3d4f46;line-height:2}
 .actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0 0}
@@ -77,16 +80,16 @@ footer{padding:24px 16px 34px;text-align:center;color:var(--muted);font-size:12p
       <div class="tile"><span class="num">٦٠٤</span><span class="lbl">صفحة مصحف</span><span class="note">تنسيق ورقي كامل</span></div>
       <div class="tile"><span class="num">٥</span><span class="lbl">تنسيقات صفحة</span><span class="note">١١ و١٣ و١٥ و١٧ و١٩ سطرًا</span></div>
       <div class="tile"><span class="num">٢١٣</span><span class="lbl">تلاوة كاملة</span><span class="note">لـ١٧٤ قارئًا</span></div>
-      <div class="tile"><span class="num">١</span><span class="lbl">تفسير ميسّر</span><span class="note">لكل آية في المصحف</span></div>
     </div>
+    <div class="feat"><span>تفسير ميسّر لكل آية</span><span>تشغيل التلاوة داخل الصفحة</span><span>حفظ وعلامات وختمة</span></div>
   </section>
 
   <section class="group">
     <h2><i></i>السنة والحديث</h2>
     <div class="grid">
       <div class="tile"><span class="num">١٬٦٤٤</span><span class="lbl">حديثًا مُرقّمًا</span><span class="note">مع درجته ومصدره</span></div>
-      <div class="tile"><span class="num">١</span><span class="lbl">بحث في متون الأحاديث</span><span class="note">بالكلمة أو المعنى</span></div>
     </div>
+    <div class="feat"><span>بحث في متون الأحاديث</span><span>رقم الحديث ودرجته</span></div>
   </section>
 
   <section class="group">
@@ -103,8 +106,8 @@ footer{padding:24px 16px 34px;text-align:center;color:var(--muted);font-size:12p
     <h2><i></i>المكتبة والوسائط</h2>
     <div class="grid">
       <div class="tile"><span class="num">٢٩٣</span><span class="lbl">حلقة «شورتس»</span><span class="note">قصيرة ومرئية</span></div>
-      <div class="tile"><span class="num">١</span><span class="lbl">مكتبة فيديو</span><span class="note">حلقات متاحة تلقائيًا</span></div>
     </div>
+    <div class="feat"><span>مكتبة فيديو بحلقات متاحة</span><span>تشغيل مباشر بلا تحميل</span></div>
   </section>
 
   <section class="group">
