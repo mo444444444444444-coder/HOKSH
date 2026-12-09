@@ -250,7 +250,6 @@
     });
     sh.classList.add('open');
     try { r440SY = window.pageYOffset || document.documentElement.scrollTop || 0; } catch (e) { r440SY = 0; }
-    try { document.body.style.overflow = 'hidden'; } catch (e) {}
     return true;
   }
 
@@ -259,7 +258,6 @@
     var sh = $('r440Aya');
     if (sh) sh.addEventListener('click', function (e) {
       if (e.target.closest('.r440-veil')) {
-        try { document.body.style.overflow = ''; } catch (er) {}
         try {
           var y2 = r440SY;
           var go2 = function () { try { window.scrollTo(0, y2); } catch (er2) {} };

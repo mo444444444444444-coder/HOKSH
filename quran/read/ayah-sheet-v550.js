@@ -166,18 +166,35 @@
     });
   }
 
+  /* نتابع آخر موضع تمرير باستمرار — لأن الانهيار لـ٠ بيحصل قبل ما open() تشتغل */
+  var lastSY = 0;
+  try {
+    window.addEventListener('scroll', function () {
+      try {
+        var y = window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0;
+        if (y > 0) lastSY = y;
+      } catch (e) {}
+    }, { passive: true });
+  } catch (e) {}
+
   var savedSY = null;
   function saveScroll() {
     if (savedSY !== null) return;            /* متسجّلش تاني — النداء التاني كان بيسجّل ٠ */
     try { savedSY = window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0; } catch (e) { savedSY = 0; }
   }
   function restoreScroll() {
-    try {
-      var y = (savedSY === null ? 0 : savedSY);
-      var go = function () { try { window.scrollTo(0, y); document.documentElement.scrollTop = y; document.body.scrollTop = y; } catch (e) {} };
-      go(); requestAnimationFrame(go); setTimeout(go, 60); setTimeout(go, 200);
-    } catch (e) {}
+    var y = 0;
+    try { y = lastSY || (savedSY === null ? 0 : savedSY); } catch (e) { y = 0; }
     savedSY = null;
+    if (!y) return;
+    var tries = 0;
+    (function go() {
+      try { window.scrollTo(0, y); document.documentElement.scrollTop = y; document.body.scrollTop = y; } catch (e) {}
+      tries++;
+      var cur = 0;
+      try { cur = window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0; } catch (e) {}
+      if (Math.abs(cur - y) > 1 && tries < 20) setTimeout(go, 60);
+    })();
   }
   function open(key) {
     if (sheet && sheet.classList.contains('open') && state.key === key) return;   /* الدوسة الواحدة = نداء واحد */
@@ -185,12 +202,11 @@
     saveScroll();
     setKey(key);
     sheet.classList.add('open');
-    document.body.style.overflow = 'hidden';
+    /* مفيش قفل لتمرير body — الـveil/البانل بيمنعوا التمرير بالـCSS، والقفل كان بيصفّر الموضع */
     fillText();
   }
   function close() {
     sheet.classList.remove('open');
-    document.body.style.overflow = '';
     restoreScroll();
     stopAudio();
     elTaf.hidden = true; elRange.hidden = true; elList.hidden = true;
