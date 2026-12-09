@@ -118,6 +118,23 @@
       return name;
     }
     function ayaText(node){ return (node.textContent || '').trim(); }
+    var PLAIN = {};
+    function plainAyah(node, cb){
+      var k = (node.getAttribute('data-k') || '').split(':');
+      var s = parseInt(k[0] || node.dataset.s, 10);
+      var a = parseInt(k[1] || node.dataset.a, 10);
+      var dom = ayaText(node);
+      if (!s || !a) { cb(dom); return; }
+      if (!PLAIN[s]) {
+        PLAIN[s] = fetch('../data/text/' + ('00' + s).slice(-3) + '.json')
+          .then(function(r){ return r.ok ? r.json() : null; })
+          .catch(function(){ return null; });
+      }
+      PLAIN[s].then(function(arr){
+        var t = (arr && arr[a - 1]) ? String(arr[a - 1]).trim() : '';
+        cb(t || dom);
+      });
+    }
     function ayaRef(node){
       var k = (node.getAttribute('data-k') || '').split(':');
       var n = String(k[1] || '').replace(/[0-9]/g, function(c){ return '٠١٢٣٤٥٦٧٨٩'[+c]; });
@@ -125,29 +142,44 @@
     }
     aya.querySelectorAll('.r440-grid button').forEach(function(b){
       b.addEventListener('click', function(){
-        if (!curAya) return;
+        var cur = curAya || window.__noorAyahNode || null;
+        if (!cur) return;
         var act = b.getAttribute('data-a');
-        if (act === 'play') { var n = curAya; closeAya(); n.click(); markPlay(n); return; }
-        if (act === 'tafsir') { var m = curAya; closeAya(); m.dispatchEvent(new MouseEvent('dblclick', { bubbles: true })); return; }
+        if (act === 'play') { var n = cur; closeAya(); n.click(); markPlay(n); return; }
+        if (act === 'tafsir') {
+          var kp = (cur.getAttribute('data-k') || '').split(':');
+          var ts = kp[0] || cur.dataset.s, ta = kp[1] || cur.dataset.a;
+          closeAya();
+          var tfn = (typeof window.openTafsir === 'function') ? window.openTafsir : (window.NOOR_READER && window.NOOR_READER.tafsir);
+          if (typeof tfn === 'function' && ts && ta) { tfn(ts + ':' + ta); return; }
+          cur.dispatchEvent(new MouseEvent('dblclick', { bubbles: true }));
+          return;
+        }
         if (act === 'copy') {
-          var txt = '﴿' + ayaText(curAya) + '﴾\n[' + ayaRef(curAya) + ']';
-          copyText(txt, 'تم نسخ الآية'); closeAya(); return;
+          var cref = ayaRef(cur);
+          closeAya();
+          plainAyah(cur, function(txt){ copyText('﴿' + txt + '﴾\n[' + cref + ']', 'تم نسخ الآية'); });
+          return;
         }
         if (act === 'save') {
           try {
             var key = 'noor_quran_aya_bm';
             var list = JSON.parse(localStorage.getItem(key) || '[]');
-            var kk = curAya.getAttribute('data-k');
+            var kk = cur.getAttribute('data-k') || (cur.dataset.s + ':' + cur.dataset.a);
             if (list.indexOf(kk) < 0) list.push(kk);
             localStorage.setItem(key, JSON.stringify(list));
-            toast('تم حفظ الآية في المحفوظات'); curAya.style.outline = '2px solid rgba(201,164,86,.6)';
+            toast('تم حفظ الآية في المحفوظات'); cur.style.outline = '2px solid rgba(201,164,86,.6)';
           } catch(e){ toast('تعذر الحفظ'); }
           closeAya(); return;
         }
         if (act === 'share') {
-          var st = '﴿' + ayaText(curAya) + '﴾\n[' + ayaRef(curAya) + ']\nنور الإسلام';
-          if (navigator.share) { navigator.share({ text: st }).catch(function(){}); closeAya(); }
-          else { copyText(st, 'تم النسخ للمشاركة'); closeAya(); }
+          var sref = ayaRef(cur);
+          closeAya();
+          plainAyah(cur, function(txt){
+            var st = '﴿' + txt + '﴾\n[' + sref + ']\nنور الإسلام';
+            if (navigator.share) { navigator.share({ text: st }).catch(function(){}); }
+            else { copyText(st, 'تم النسخ للمشاركة'); }
+          });
           return;
         }
         if (act === 'full') { document.documentElement.classList.toggle('fullscreen'); closeAya(); return; }
@@ -174,13 +206,15 @@
     var pressTimer = null, longFired = false, startX = 0, startY = 0;
     var frame = document.getElementById('frame') || document.body;
     frame.addEventListener('touchstart', function(e){
-      var t = e.target.closest('.aya'); if (!t) return;
+      var t = e.target.closest('.aya, .mw'); if (!t) return;
       longFired = false;
       var p = e.touches[0]; startX = p.clientX; startY = p.clientY;
       pressTimer = setTimeout(function(){
         longFired = true;
-        curAya = t;
-        aya.querySelector('.r440-aya-txt').textContent = '﴿' + ayaText(t) + '﴾';
+        curAya = t; window.__noorAyahNode = t;
+        var boxTxt = aya.querySelector('.r440-aya-txt');
+        boxTxt.textContent = 'جارٍ تحميل نص الآية…';
+        plainAyah(t, function(txt){ boxTxt.textContent = '﴿' + txt + '﴾'; });
         aya.classList.add('open');
         if (navigator.vibrate) { try { navigator.vibrate(12); } catch(err){} }
       }, 520);

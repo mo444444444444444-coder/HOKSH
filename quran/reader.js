@@ -2,6 +2,7 @@
 (function(){
 'use strict';
 var $=function(s){return document.querySelector(s)};
+var lastScrollPage=null;
 var LS=window.localStorage;
 function get(k,d){try{var v=LS.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
 function set(k,v){try{LS.setItem(k,JSON.stringify(v))}catch(e){}}
@@ -83,7 +84,8 @@ function render(p){
  $('#memBtn').classList.toggle('on',hifzPages.indexOf(page)>-1);
  document.title=(m.name||'قراءة المصحف')+' · ص '+page+' | نور الإسلام';
  if(history.replaceState)history.replaceState(null,'','?p='+page);
- window.scrollTo(0,0);
+ /* v779: ما نرجّعش التمرير لأول الصفحة غير لما الصفحة نفسها تتغيّر */
+ if(lastScrollPage!==page){lastScrollPage=page;window.scrollTo(0,0);}
 }
 /* توزيع الأسطر رأسيًا لتملأ الصفحة دون قصّ أي عنصر */
 function fitLines(){
@@ -281,5 +283,5 @@ fetch('../data/meta.json').then(function(r){return r.json()}).then(function(m){
  /* تحميل خفيف في الخلفية بعد أول رسم (مش بيحجب حاجة) */
  setTimeout(function(){try{ensurePages()}catch(e){}},1800);
 }).catch(function(){try{render(1)}catch(e){}});
-window.NOOR_READER={go:go,page:function(){return page},meta:function(){return META},pages:function(){return PAGES}};
+window.NOOR_READER={go:go,page:function(){return page},meta:function(){return META},pages:function(){return PAGES},tafsir:openTafsir};
 })();
