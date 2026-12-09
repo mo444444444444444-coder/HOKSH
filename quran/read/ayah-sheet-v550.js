@@ -166,18 +166,21 @@
     });
   }
 
-  var savedSY = 0;
+  var savedSY = null;
   function saveScroll() {
+    if (savedSY !== null) return;            /* متسجّلش تاني — النداء التاني كان بيسجّل ٠ */
     try { savedSY = window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0; } catch (e) { savedSY = 0; }
   }
   function restoreScroll() {
     try {
-      var y = savedSY;
+      var y = (savedSY === null ? 0 : savedSY);
       var go = function () { try { window.scrollTo(0, y); document.documentElement.scrollTop = y; document.body.scrollTop = y; } catch (e) {} };
       go(); requestAnimationFrame(go); setTimeout(go, 60); setTimeout(go, 200);
     } catch (e) {}
+    savedSY = null;
   }
   function open(key) {
+    if (sheet && sheet.classList.contains('open') && state.key === key) return;   /* الدوسة الواحدة = نداء واحد */
     build();
     saveScroll();
     setKey(key);

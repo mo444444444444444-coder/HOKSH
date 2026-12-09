@@ -255,18 +255,6 @@
   }
 
   function wire() {
-    document.addEventListener('click', function (e) {
-      var w = e.target && e.target.closest && e.target.closest('#pageBody .mw');
-      if (!w) return;
-      e.stopPropagation(); e.preventDefault();
-      /* الشيت الرئيسي v550 هو الوحيد اللي يفتح — لا نفتح شيت r440Aya معاه */
-      if (window.NOOR_AYAH_SHEET && typeof window.NOOR_AYAH_SHEET.open === 'function') {
-        var k = w.dataset.k || ((w.dataset.s && w.dataset.a) ? (w.dataset.s + ':' + w.dataset.a) : null);
-        if (k) { try { window.NOOR_AYAH_SHEET.open(k); } catch (er) {} return; }
-      }
-      openAyahSheet(w.dataset.s, w.dataset.a);
-    }, true);
-
     /* إغلاق الشيت يرجّع التمرير */
     var sh = $('r440Aya');
     if (sh) sh.addEventListener('click', function (e) {
