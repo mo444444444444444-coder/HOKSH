@@ -29,6 +29,12 @@
     var gear = el('button', 'r440-btn', '☰'); gear.setAttribute('aria-label', 'الإعدادات');
     bar.appendChild(bmStar); bar.appendChild(gear);
     head.appendChild(bar);
+    /* v441: زر «الرئيسية» ظاهر على الموبايل — شريط القراءة (header.qtop/.r440-top) مخفي في وضع المصحف html.mf2 */
+    if (!document.getElementById('r440Home')) {
+      var hb = el('a', 'r440-home', '⌂ الرئيسية');
+      hb.id = 'r440Home'; hb.setAttribute('href', '../../'); hb.setAttribute('aria-label', 'الرئيسية');
+      document.body.appendChild(hb);
+    }
     /* زر «فوق» يتحول لعنصر في الهيدر بدل ما يغطي شريط التشغيل */
     function adoptTopBtn(){
       var tb = document.getElementById('noorTopBtn');
