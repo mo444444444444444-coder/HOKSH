@@ -1,6 +1,7 @@
-/* «انتقل للآية» في قارئ المصحف — نور الإسلام (v900)
-   يقرأ ?a=سورة:آية من الرابط، وبعد ما الصفحة ترسم بيلوّن الآية وينزل عليها.
-   إضافة فقط: مفيش أي تغيير في رسم الصفحة أو التنقل. */
+/* «انتقل للآية» في قارئ المصحف — نور الإسلام (v903)
+   يقرأ ?a=سورة:آية من الرابط، ويتأكد إن الصفحة اللي فيها الآية هي المعروضة
+   (حتى في التحميل البارد لما التطبيق يفتح صفحة ١ قبل ما يحمّل بيانات المصحف)،
+   ثم يلوّن الآية وينزل عليها ويظهر الشريط. إضافة فقط. */
 (function () {
   'use strict';
   var m = /[?&]a=(\d+):(\d+)/.exec(location.search || '');
@@ -34,19 +35,60 @@
     return true;
   }
 
-  var done = false, tries = 0;
+  var wantPage = 0, pageFixTries = 0, done = false, tries = 0;
+
+  function currentPage() {
+    var h = /^#p(\d+)$/.exec(location.hash || '');
+    return h ? +h[1] : 0;
+  }
+
+  // لو الصفحة المعروضة مش صفحة الآية، نطلب من التطبيق يفتح الصفحة الصح
+  function fixPage() {
+    if (!wantPage || pageFixTries > 2) return;
+    if (currentPage() === wantPage) return;
+    pageFixTries++;
+    tries = 0;
+    location.hash = '#p' + wantPage;
+    // بعض الحالات (نفس الهاش) مش بتولّد hashchange، فنجرّبه يدويًا مرة
+    if (currentPage() !== wantPage) {
+      try { window.dispatchEvent(new HashChangeEvent('hashchange')); } catch (e) { window.dispatchEvent(new Event('hashchange')); }
+    }
+  }
+
+  var doneObs = false;
+  var obs = null;
   function attempt() {
     if (done) return;
     if (hit()) { done = true; if (obs) obs.disconnect(); return; }
-    if (++tries > 80) { if (obs) obs.disconnect(); }
+    if (++tries === 12 || tries === 30) fixPage();
+    if (tries > 90) { if (obs) obs.disconnect(); }
   }
 
-  var obs = null;
   var page = document.getElementById('page');
   if (page && window.MutationObserver) {
     obs = new MutationObserver(function () { attempt(); });
     obs.observe(page, { childList: true, subtree: true });
   }
-  window.addEventListener('load', function () { setTimeout(attempt, 300); setTimeout(attempt, 1200); });
-  setTimeout(attempt, 400);
+
+  // صفحة الآية من خريطة الآيات (نفس بيانات الموقع، بدون أي مصدر خارجي)
+  function loadPage(cb) {
+    try {
+      fetch('../data/ayah-page.json', { cache: 'force-cache' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) { cb(d ? d[key] : 0); })
+        .catch(function () { cb(0); });
+    } catch (e) { cb(0); }
+  }
+
+  loadPage(function (p) {
+    wantPage = p || 0;
+    setTimeout(attempt, 300);
+    setTimeout(attempt, 1200);
+    setTimeout(fixPage, 1500);
+    setTimeout(attempt, 2200);
+    setTimeout(attempt, 3500);
+  });
+
+  window.addEventListener('load', function () { setTimeout(attempt, 300); setTimeout(attempt, 1200); setTimeout(attempt, 2500); });
+  window.addEventListener('hashchange', function () { setTimeout(attempt, 250); setTimeout(attempt, 900); });
 })();
