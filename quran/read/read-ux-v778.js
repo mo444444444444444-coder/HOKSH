@@ -230,6 +230,7 @@
     }).catch(function () { return null; });
     return AYA_TXT[s];
   }
+  var r440SY = 0;
   function openAyahSheet(s, a) {
     var sh = $('r440Aya');
     if (!sh) return false;
@@ -248,6 +249,7 @@
       else box.textContent = dom ? ('﴿' + dom + '﴾') : ('الآية ' + arNum(a));
     });
     sh.classList.add('open');
+    try { r440SY = window.pageYOffset || document.documentElement.scrollTop || 0; } catch (e) { r440SY = 0; }
     try { document.body.style.overflow = 'hidden'; } catch (e) {}
     return true;
   }
@@ -268,7 +270,14 @@
     /* إغلاق الشيت يرجّع التمرير */
     var sh = $('r440Aya');
     if (sh) sh.addEventListener('click', function (e) {
-      if (e.target.closest('.r440-veil')) { try { document.body.style.overflow = ''; } catch (er) {} }
+      if (e.target.closest('.r440-veil')) {
+        try { document.body.style.overflow = ''; } catch (er) {}
+        try {
+          var y2 = r440SY;
+          var go2 = function () { try { window.scrollTo(0, y2); } catch (er2) {} };
+          go2(); requestAnimationFrame(go2); setTimeout(go2, 60); setTimeout(go2, 200);
+        } catch (er3) {}
+      }
     });
 
     /* لو الصفحة اتغيّرت من السحب أو الفهرس */

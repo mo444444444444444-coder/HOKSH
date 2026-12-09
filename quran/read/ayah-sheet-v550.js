@@ -166,8 +166,20 @@
     });
   }
 
+  var savedSY = 0;
+  function saveScroll() {
+    try { savedSY = window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0; } catch (e) { savedSY = 0; }
+  }
+  function restoreScroll() {
+    try {
+      var y = savedSY;
+      var go = function () { try { window.scrollTo(0, y); document.documentElement.scrollTop = y; document.body.scrollTop = y; } catch (e) {} };
+      go(); requestAnimationFrame(go); setTimeout(go, 60); setTimeout(go, 200);
+    } catch (e) {}
+  }
   function open(key) {
     build();
+    saveScroll();
     setKey(key);
     sheet.classList.add('open');
     document.body.style.overflow = 'hidden';
@@ -176,6 +188,7 @@
   function close() {
     sheet.classList.remove('open');
     document.body.style.overflow = '';
+    restoreScroll();
     stopAudio();
     elTaf.hidden = true; elRange.hidden = true; elList.hidden = true;
   }
