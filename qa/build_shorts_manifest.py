@@ -52,7 +52,24 @@ def main():
         if not it.get('src') or key in seen: continue
         seen.add(key); merged.append(it)
     merged.sort(key=lambda x: x.get('num') or 0, reverse=True)
-    out = ROOT/'shorts-manifest.json'
+    # التحقق من البوسترات: أي بوستر مش موجود بنستبدله بسلسلة فاضية عشان الكارت يعرض تدرّج + عنوان بدل أخضر فاضي
+    import concurrent.futures, urllib.request as _u
+    def ok(u):
+        if not u: return ''
+        try:
+            r=_u.Request(u, headers={'User-Agent':'Mozilla/5.0','Range':'bytes=0-64'})
+            with _u.urlopen(r, timeout=20) as resp:
+                return u if 200 <= resp.status < 400 else ''
+        except Exception:
+            return ''
+    with concurrent.futures.ThreadPoolExecutor(max_workers=12) as ex:
+        fixed=list(ex.map(lambda it: ok(it.get('poster','')), merged))
+    blanked=0
+    for it,po in zip(merged,fixed):
+        if it.get('poster') and not po:
+            it['poster']=''; blanked+=1
+    print('posters blanked (missing):', blanked)
+    out = ROOT/'shorts'/'shorts-manifest.json'
     out.write_text(json.dumps({'updated': __import__('datetime').date.today().isoformat(),
                                'count': len(merged), 'items': merged}, ensure_ascii=False, separators=(',', ':')),
                    encoding='utf-8')
