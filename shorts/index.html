@@ -169,11 +169,17 @@ var pb=document.createElement('button');pb.className='pbtn';pb.type='button';pb.
     var doc=new DOMParser().parseFromString(html,'text/html'),out=[];
     Array.prototype.forEach.call(doc.querySelectorAll('.ep'),function(ep){
       var h=ep.querySelector('h2'),num=ep.querySelector('.num'),v=ep.querySelector('figure.v video')||ep.querySelector('video[src*="vertical"]');
-      if(!h||!num||!v)return;
+      if(!h||!num)return;
       var n=parseInt((num.textContent.match(/\d+/)||[0])[0],10);
       var title=h.textContent.replace(num.textContent,'').trim();
-      var src=new URL(v.getAttribute('src'),meta.url).href;
-      var po=v.getAttribute('poster');
+      var src=null,po=null;
+      if(v){src=new URL(v.getAttribute('src'),meta.url).href;po=v.getAttribute('poster');}
+      if(!src){
+        var a=ep.querySelector('a[href*="vertical.mp4"]')||ep.querySelector('a[href$=".mp4"]');
+        if(a)src=new URL(a.getAttribute('href'),meta.url).href;
+      }
+      if(!src)return;
+      if(!po){var im=ep.querySelector('img');if(im&&im.getAttribute('src'))po=new URL(im.getAttribute('src'),meta.url).href;}
       out.push({num:n,title:title,poster:po?new URL(po,meta.url).href:src.replace(/\.mp4$/,'.jpg'),src:src,sec:meta.name,cls:meta.cls});
     });
     out.sort(function(a,b){return b.num-a.num;});
@@ -181,12 +187,17 @@ var pb=document.createElement('button');pb.className='pbtn';pb.type='button';pb.
   }
   function fromCache(){try{return JSON.parse(localStorage.getItem(CACHE_KEY)||'[]');}catch(e){return[];}}
   var s0=SOURCES[0];
+  /* v2: الشورتس المدمجة تترسم فورًا — المصدر الخارجي إضافة اختيارية مش شرط للعرض */
+  items=PINNED.concat(APPENDED);total=items.length;build();
   fetch(s0.url,{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.text();}).then(function(t){
     var list=parseLive(t,s0);if(!list.length)throw 0;
     try{localStorage.setItem(CACHE_KEY,JSON.stringify(list));}catch(e){}
     return list;
-  }).catch(function(){var c=fromCache();if(!c.length)throw 0;return c;}).then(function(list){
-    items=PINNED.concat(APPENDED).concat(list.filter(function(x){return !x.badge;}));total=items.length;build();
+  }).catch(function(){return fromCache();}).then(function(list){
+    if(!list||!list.length)return;
+    var add=list.filter(function(x){return !x.badge;});
+    if(!add.length)return;
+    items=PINNED.concat(APPENDED).concat(add);total=items.length;build();
   }).catch(function(){
     document.getElementById('state').innerHTML='<div><b>تعذّر تحميل الفيديوهات الآن</b>تحقّق من الاتصال ثم أعد المحاولة، أو تصفّح مكتبة الفيديو كاملة:<br><a href="https://mo444444444444444-coder.github.io/video-library/">فتح مكتبة الفيديو</a></div>';
   });
