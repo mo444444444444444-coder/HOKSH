@@ -581,6 +581,7 @@ b.addEventListener('click',function(){try{window.scrollTo({top:0,behavior:'smoot
 function upd(){var y=window.pageYOffset||document.documentElement.scrollTop||0;var v=y>400;
  if(v!==on){on=v;if(v)b.classList.add('visible');else b.classList.remove('visible')}}
 window.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd);upd();})();</script>
+<script defer>window.addEventListener("load",function(){try{if(window.NoorHadith&&window.NoorHadith.init)window.NoorHadith.init()}catch(e){}});</script>
 </body></html>
     
 
