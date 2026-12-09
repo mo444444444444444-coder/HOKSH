@@ -332,7 +332,9 @@
     if (!el || !el.dataset) return null;
     if (el.dataset.k) return el.dataset.k;
     var s = el.dataset.s, a = el.dataset.a;
-    if (s && a) return String(s) + ':' + String(a);
+    if (s && a) return s + ':' + a;
+    var p = el.closest && el.closest('[data-s][data-a]');
+    if (p) return p.dataset.s + ':' + p.dataset.a;
     return null;
   }
   document.addEventListener('click', function (e) {

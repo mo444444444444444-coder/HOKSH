@@ -212,16 +212,12 @@
       pressTimer = setTimeout(function(){
         longFired = true;
         curAya = t; window.__noorAyahNode = t;
-        /* لو شيت v550 موجود، هو اللي يفتح بدل شيت r440Aya */
-        if (window.NOOR_AYAH_SHEET && typeof window.NOOR_AYAH_SHEET.open === 'function') {
-          var kk = t.dataset && (t.dataset.k || ((t.dataset.s && t.dataset.a) ? (t.dataset.s + ':' + t.dataset.a) : null));
-          if (kk) { try { window.NOOR_AYAH_SHEET.open(kk); } catch (er) {} if (navigator.vibrate) { try { navigator.vibrate(12); } catch (err) {} } return; }
+        /* الشيت الوحيد هو v550 — #r440Aya مبقاش يفتح من اللمس خالص */
+        var kk = t.dataset && (t.dataset.k || ((t.dataset.s && t.dataset.a) ? (t.dataset.s + ':' + t.dataset.a) : null));
+        if (kk && window.NOOR_AYAH_SHEET && typeof window.NOOR_AYAH_SHEET.open === 'function') {
+          try { window.NOOR_AYAH_SHEET.open(kk); } catch (er) {}
+          if (navigator.vibrate) { try { navigator.vibrate(12); } catch (err) {} }
         }
-        var boxTxt = aya.querySelector('.r440-aya-txt');
-        boxTxt.textContent = 'جارٍ تحميل نص الآية…';
-        plainAyah(t, function(txt){ boxTxt.textContent = '﴿' + txt + '﴾'; });
-        aya.classList.add('open');
-        if (navigator.vibrate) { try { navigator.vibrate(12); } catch(err){} }
       }, 520);
     }, { passive: true });
     frame.addEventListener('touchmove', function(e){
