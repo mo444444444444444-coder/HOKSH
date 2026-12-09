@@ -118,6 +118,20 @@ function paint(p,d,glyph){
  }
  var M=meta(),bs=basmalaText(page);
  var st=startAyah(p),cur={s:st?st.s:1,a:st?st.a:1};
+ if(!st){
+  /* pages.json لسه بيتحمّل: ننتظره ونعيد الرسم مرة واحدة عشان data-s تطلع صح */
+  if(!paint._ens){
+   paint._ens=1;
+   try{
+    if(window.NOOR_READER&&window.NOOR_READER.ensurePages){
+     window.NOOR_READER.ensurePages().then(function(){
+      paint._ens=0;
+      try{ if(startAyah(p)) paint(p,page,glyph); }catch(e){}
+     },function(){paint._ens=0});
+    } else { paint._ens=0; }
+   }catch(e){ paint._ens=0; }
+  }
+ }
  curGrid=page.grid||15;
  var mp=document.createElement('div');
  mp.className='mpage mp-grid'+(glyph?'':' mp-txt');
