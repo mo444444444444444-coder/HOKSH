@@ -83,6 +83,14 @@ img{max-width:100%}
 .dev-foot a{color:var(--green);font-weight:800}
 .dev-foot .mark{display:inline-block;color:var(--gold);font-size:14px;margin-left:4px}
 
+
+/* ===== الإنجازات ===== */
+.ach-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:6px 0 12px}
+@media(min-width:560px){.ach-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.ach{background:linear-gradient(180deg,#fffdf8,#f8f2e3);border:1px solid var(--line);border-radius:14px;padding:11px 8px;text-align:center}
+.ach b{display:block;font-family:Amiri,serif;font-weight:700;font-size:clamp(20px,6vw,26px);line-height:1.2;color:var(--green)}
+.ach span{display:block;margin-top:2px;font-size:11.5px;font-weight:800;color:#43574c;line-height:1.55}
+.ach-more{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;margin-top:6px;padding:0 16px;border-radius:12px;border:1px solid rgba(4,57,39,.18);background:#fff;color:var(--green);font-weight:900;font-size:13px}
 @media(max-width:359px){.btns{grid-template-columns:1fr}.dev-brand{font-size:13.5px;gap:7px}.dev-brand .mark{width:30px;height:30px;font-size:15px}.dev-back{padding:0 12px}.dev-back .lbl{display:none}.hero{padding-top:22px}}
 @media(min-width:520px){
   .wrap{padding:0 20px 48px}
@@ -132,6 +140,22 @@ img{max-width:100%}
     </div>
   </section>
 
+
+  <section class="card" aria-label="إنجازات نور الإسلام">
+    <h2>إنجازات نور الإسلام</h2>
+    <div class="ach-grid">
+      <div class="ach"><b>١١٤</b><span>سورة كاملة</span></div>
+      <div class="ach"><b>٦٬٢٣٦</b><span>آية مربوطة بصفحتها</span></div>
+      <div class="ach"><b>٦٠٤</b><span>صفحة مصحف</span></div>
+      <div class="ach"><b>٢١٣</b><span>تلاوة لـ١٧٤ قارئًا</span></div>
+      <div class="ach"><b>١٬٦٤٤</b><span>حديثًا مُرقّمًا</span></div>
+      <div class="ach"><b>١٬٦٣٩</b><span>موضوعًا في ١٢ بابًا</span></div>
+      <div class="ach"><b>١٬٠٤٦</b><span>شخصية في أعلام الأمة</span></div>
+      <div class="ach"><b>٢٩٣</b><span>حلقة شورتس</span></div>
+    </div>
+    <p class="end">كل رقم مقيس من بيانات الموقع نفسه، لا تقدير.</p>
+    <a class="ach-more" href="../achievements/">كل الإنجازات بالأرقام ←</a>
+  </section>
   <section class="card contact" aria-label="تواصل">
     <h2>تواصل مباشر</h2>
     <p>اقتراح، ملاحظة، أو كلمة طيبة — أنا موجود.</p>
