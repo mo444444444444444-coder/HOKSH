@@ -1,4 +1,4 @@
-const CACHE_NAME = 'noor-islam-v900';
+const CACHE_NAME = 'noor-islam-v901';
 const API_CACHE='noor-islam-api-v171';
 /* v777: precache للصفحات الأساسية فقط (الرئيسية، القرآن، فهرس السور، صفحة القراءة).
    أي حاجة تانية بتتحفظ أول ما الزائر يفتحها (cache-on-visit) — عشان أول زيارة ما تحمّلش ميجابايتات. */
