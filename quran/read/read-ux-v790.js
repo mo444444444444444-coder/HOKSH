@@ -160,6 +160,7 @@
     return { map: map, order: order };
   }
   function drawNumbers() {
+    if (true) return; /* الصفحة فيها أرقام الآيات في ورداتها */
     var L = ensureLayer();
     qa('.rn790-num', L).forEach(function (n) { n.remove(); });
     var d = wordsByAyah();
@@ -168,8 +169,8 @@
       var r = last.getBoundingClientRect(); if (!r.width) return;
       var b = document.createElement('span'); b.className = 'rn790-num';
       b.textContent = arNum(+k.split(':')[1]);
-      var x = (r.left + r.right) / 2, y = r.bottom - 2;
-      b.style.transform = 'translate(-50%,6%)';
+      var x = (r.left + r.right) / 2, y = (r.top + r.bottom) / 2;
+      b.style.transform = 'translate(-50%,-50%)';
       b.style.left = Math.round(x) + 'px'; b.style.top = Math.round(y) + 'px';
       L.appendChild(b);
     });
@@ -201,8 +202,9 @@
   function fixPageLabel() {
     var p = curPage();
     var want = 'الصفحة ' + arNum(p);
-    [].slice.call(document.querySelectorAll('#mfFoot,.mf-foot,.qfoot,#mfBar .mf-p')).forEach(function (el) {
-      if ((el.textContent || '').trim() !== want) el.textContent = want;
+    [].slice.call(document.querySelectorAll('#mfFoot,.mf-foot,.qfoot,#mfBar .mf-p,#mfBar > span')).forEach(function (el) {
+      var t = (el.textContent || '').trim();
+      if (/^الصفحة\s*[٠-٩0-9]*$/.test(t) && t !== want) el.textContent = want;
     });
     var pg = $('pgNum');
     if (pg && pg.textContent !== arNum(p)) pg.textContent = arNum(p);
