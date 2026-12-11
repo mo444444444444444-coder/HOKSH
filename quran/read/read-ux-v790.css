@@ -88,3 +88,6 @@ html.noor-r440 .player .pbtn{min-width:44px!important;min-height:44px!important;
 
 /* ١٠) لوحة الآية: تلات خيارات واضحة (استماع / قراءة / تفسير) */
 #rn790Aya .rn-actions{grid-template-columns:repeat(3,1fr)!important}
+
+/* v938: أزرار الشريط العلوي 34px على الأقل للمس */
+#mfBar .rn-ico,#mfBar button{min-height:34px!important;min-width:34px!important}
