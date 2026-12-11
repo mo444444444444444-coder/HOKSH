@@ -79,3 +79,9 @@ html.noor-r440 .qprogress{top:calc(34px + env(safe-area-inset-top,0px))!importan
 
 #mfFoot{display:none!important}
 html.mf2 #mfFoot{display:none!important}
+
+/* ٩) أهداف لمس مريحة: مفيش زرار تفاعلي أصغر من ٣٠px في القارئ */
+#mfBar .rn-ico,#mfBar button{min-height:30px!important}
+html.noor-r440 .player .pbtn{min-width:44px!important;min-height:44px!important;font-size:15px!important}
+#pset .row input[type=range]{height:34px}
+#r440Sheet button,#r440Sheet a{min-height:40px}
