@@ -368,6 +368,7 @@
   function boot() {
     var qtop = document.querySelector('header.qtop');
     if (qtop) qtop.style.display = 'none';
+    ['r440Home'].forEach(function (id) { var e = $(id); if (e) { e.style.display = 'none'; e.setAttribute('aria-hidden', 'true'); } });
     killNav(); rehomeIcons(); edgeZones(); ensureLayer(); wireTaps(); repaint();
     var mfb = $('mfBar');
     document.documentElement.style.setProperty('--rn-bar-h', ((mfb && mfb.offsetHeight) || 34) + 'px');
