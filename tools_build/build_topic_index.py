@@ -19,10 +19,13 @@ def arnum(n):
     return ''.join(ARN[int(d)] for d in str(n))
 
 
+HAMZA = {'أ': 'ا', 'إ': 'ا', 'آ': 'ا', 'ٱ': 'ا'}
+
+
 def first_letter(t):
     for ch in t.strip():
         if ch.isalpha():
-            return ch
+            return HAMZA.get(ch, ch)
     return '#'
 
 
@@ -36,8 +39,10 @@ def shell(title, desc):
     return head, s[j:]
 
 
-def page(title, desc, inner):
+def page(title, desc, inner, depth=2):
     head, tail = shell(title, desc)
+    if depth == 1:
+        head, tail = head.replace('"../../', '"../'), tail.replace('"../../', '"../')
     return head + '<main>' + inner + '</main>' + tail
 
 
@@ -80,7 +85,7 @@ def main():
         '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin:18px 0">%s</div>'
         '</div>' % (arnum(len(items)), chips))
     open('topic/index.html', 'w', encoding='utf-8').write(
-        page('فهرس كل المواضيع', 'فهرس أبجدي لكل مواضيع موسوعة نور الإسلام على حروف المعجم.', inner))
+        page('فهرس كل المواضيع', 'فهرس أبجدي لكل مواضيع موسوعة نور الإسلام على حروف المعجم.', inner, depth=1))
 
     # صفحة لكل حرف
     for l in letters:
