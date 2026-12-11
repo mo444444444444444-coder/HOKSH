@@ -1,0 +1,71 @@
+/* v790 — لمسة الحافة للتنقل، أرقام الآيات على الصفحة، تحديد متصل، ولوحة آية (استماع + تفسير + قرّاء) */
+/* ١) شريط الأسهم السفلي يتشال خالص */
+#rnNav{display:none!important}
+html{--rn-nav-h:0px!important}
+
+/* ٢) مناطق الحافة: شفافة تمامًا، مفيش زرار ظاهر */
+#rnEdgeN,#rnEdgeP{position:fixed;top:calc(var(--rn-bar-h,56px));bottom:0;width:13%;z-index:45;background:transparent;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+#rnEdgeN{right:0}
+#rnEdgeP{left:0}
+#rnEdgeN::after,#rnEdgeP::after{content:"";position:absolute;top:50%;width:3px;height:56px;margin-top:-28px;border-radius:3px;background:rgba(201,164,86,.35);opacity:0;transition:opacity .18s}
+#rnEdgeN::after{right:3px}
+#rnEdgeP::after{left:3px}
+#rnEdgeN.rn-hit::after,#rnEdgeP.rn-hit::after{opacity:1}
+
+/* ٣) طبقة التحديد وأرقام الآيات (فوق الصفحة، من غير ما تحرّك حرف) */
+#rn790Layer{position:fixed;inset:0;pointer-events:none;z-index:40}
+#rn790Layer .rn790-hl{position:absolute;background:rgba(201,164,86,.22);border-radius:3px;box-shadow:inset 0 0 0 1px rgba(176,138,62,.35)}
+#rn790Layer .rn790-num{position:absolute;font:700 10px/1 "Cairo",system-ui,sans-serif;color:#8a6b28;background:rgba(255,255,255,.72);border:1px solid rgba(176,138,62,.45);border-radius:999px;padding:2px 3px;white-space:nowrap;transform:translate(-50%,-50%)}
+
+/* ٤) لوحة الآية */
+#rn790Aya{position:fixed;inset:0;z-index:9998;display:none}
+#rn790Aya.open{display:block}
+#rn790Aya .rn-veil{position:absolute;inset:0;background:rgba(0,0,0,.5)}
+#rn790Aya .rn-panel{position:absolute;right:0;left:0;bottom:0;max-height:86dvh;overflow:auto;-webkit-overflow-scrolling:touch;
+  background:#0f2a20;color:#f2e7cc;border-radius:20px 20px 0 0;border-top:1px solid rgba(201,164,86,.5);
+  padding:12px 14px calc(18px + env(safe-area-inset-bottom,0px));direction:rtl;
+  font-family:"Cairo","Noto Naskh Arabic",system-ui,sans-serif;animation:rn790up .22s ease}
+@keyframes rn790up{from{transform:translateY(16px);opacity:.5}to{transform:translateY(0);opacity:1}}
+#rn790Aya .rn-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+#rn790Aya .rn-head b{font-size:14px}
+#rn790Aya .rn-x{width:36px;height:36px;border-radius:10px;border:1px solid rgba(201,164,86,.4);background:none;color:#f3e6c8;font-size:15px;cursor:pointer}
+#rn790Aya .rn-txt{font-family:"Amiri Quran","Amiri","Noto Naskh Arabic",serif;font-size:19px;line-height:2;text-align:center;
+  padding:8px 4px 12px;color:#fdf6e3;border-bottom:1px solid rgba(201,164,86,.22);margin-bottom:10px}
+#rn790Aya .rn-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+#rn790Aya .rn-actions button{min-height:48px;border-radius:12px;border:1px solid rgba(201,164,86,.45);background:rgba(255,255,255,.05);
+  color:#f6ecd2;font:700 13px/1.2 Cairo,sans-serif;display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer}
+#rn790Aya .rn-actions button.on{background:#d9b866;color:#14261f;border-color:#d9b866}
+#rn790Aya .rn-sec{border-top:1px solid rgba(201,164,86,.18);padding:10px 0 2px}
+#rn790Aya .rn-lbl{font-size:11.5px;color:#a9c2b5;margin-bottom:6px;display:block}
+#rn790Aya select{width:100%;min-height:44px;border-radius:11px;padding:0 10px;background:#0b211a;color:#f2e7cc;
+  border:1px solid rgba(201,164,86,.35);font:600 13px Cairo,sans-serif}
+#rn790Aya .rn-taf{font-family:"Noto Naskh Arabic","Cairo",serif;font-size:15px;line-height:2;color:#e9e0c8;padding:8px 2px}
+#rn790Aya .rn-src{font-size:10.5px;color:#94ab9f;margin-top:8px;line-height:1.7}
+#rn790Aya .rn-mini{display:flex;gap:8px;margin-top:10px}
+#rn790Aya .rn-mini button{flex:1 1 0;min-height:42px;border-radius:11px;border:1px solid rgba(201,164,86,.3);background:none;color:#f3e6c8;font:600 12px Cairo,sans-serif;cursor:pointer}
+#rn790Aya .rn-note{font-size:11px;color:#a9c2b5;line-height:1.8;margin-top:8px}
+
+/* ٥) الزراير المنقولة من الشريط القديم تبقى أيقونات صغيرة في الشريط العلوي */
+#mfBar .rn-ico{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:28px;padding:0 7px;
+  border-radius:9px;border:1px solid rgba(150,120,60,.35);background:rgba(255,255,255,.5);color:#5d5334;
+  font:700 12px Cairo,sans-serif;cursor:pointer;margin-inline-start:6px}
+
+/* ٦) الشريط العلوي: سطر واحد من غير تراكم، والمحتوى ما يتخبّاش تحت المشغل */
+html.noor-r440 .page-frame{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))!important}
+#pageBody{margin-bottom:0!important}
+#mfBar{gap:6px!important;font-size:11px!important;white-space:nowrap;overflow:hidden;align-items:center}
+#mfBar>*{flex:0 0 auto;min-width:0}
+#mfBar .mf-s{flex:1 1 auto!important;overflow:hidden;text-overflow:ellipsis;text-align:center}
+html.noor-r440 .r440-top .r440-back{display:none!important}
+html.noor-r440 .qprogress{top:calc(var(--rn-bar-h,56px))!important}
+
+/* ٧) شريط علوي واحد بس: مفيش تراكم ولا عناصر راكبة على بعض */
+html.noor-r440 header.qtop{display:none!important}
+#mfBar{display:flex!important;height:calc(34px + env(safe-area-inset-top,0px))!important;
+  padding-top:env(safe-area-inset-top,0px)!important;line-height:34px!important;
+  font-size:10.5px!important;padding-inline:8px!important;z-index:66!important}
+#mfBar .mf-c{display:none!important}
+#mfBar .rn-ico{min-width:auto!important;height:26px!important;font-size:10.5px!important;padding:0 6px!important;margin:0!important}
+html.noor-r440 .page-frame{padding-top:calc(38px + env(safe-area-inset-top,0px))!important}
+html.noor-r440 .qprogress{top:calc(34px + env(safe-area-inset-top,0px))!important}
+#rnEdgeN,#rnEdgeP{top:calc(34px + env(safe-area-inset-top,0px))!important}
