@@ -168,9 +168,8 @@
       var r = last.getBoundingClientRect(); if (!r.width) return;
       var b = document.createElement('span'); b.className = 'rn790-num';
       b.textContent = arNum(+k.split(':')[1]);
-      var x = r.left - 5, y = r.top + 2;
-      b.style.transform = 'translate(-100%,-50%)';
-      if (x < 34) { x = r.right + 5; b.style.transform = 'translate(0,-50%)'; }
+      var x = (r.left + r.right) / 2, y = r.bottom - 2;
+      b.style.transform = 'translate(-50%,6%)';
       b.style.left = Math.round(x) + 'px'; b.style.top = Math.round(y) + 'px';
       L.appendChild(b);
     });
@@ -201,8 +200,10 @@
   }
   function fixPageLabel() {
     var p = curPage();
-    var foot = $('mfFoot');
-    if (foot && foot.textContent !== 'الصفحة ' + arNum(p)) foot.textContent = 'الصفحة ' + arNum(p);
+    var want = 'الصفحة ' + arNum(p);
+    [].slice.call(document.querySelectorAll('#mfFoot,.mf-foot,.qfoot,#mfBar .mf-p')).forEach(function (el) {
+      if ((el.textContent || '').trim() !== want) el.textContent = want;
+    });
     var pg = $('pgNum');
     if (pg && pg.textContent !== arNum(p)) pg.textContent = arNum(p);
   }
