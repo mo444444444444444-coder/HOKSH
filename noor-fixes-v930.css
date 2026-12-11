@@ -16,7 +16,8 @@
 #noorQuickBtn,.noor-fab{bottom:calc(170px + env(safe-area-inset-bottom,0px))!important}
 
 /* ٣) مصحف واحد بس: قسم المصحف في الرئيسية يبقى لوحة توجيه للمصحف الحقيقي */
-#quran .quran-layout{display:none!important}
+/* القارئ المكرر جوه الرئيسية بيتشال، لكن فهرس السور والبحث بيفضلوا شغالين */
+#quran .quran-main{display:none!important}
 #quran .noor-one-mushaf{display:block;margin-top:14px}
 .noor-one-mushaf .om-card{background:linear-gradient(180deg,#fffdf6,#f7f0dc);border:1px solid rgba(176,138,62,.45);
   border-radius:18px;padding:18px 16px;text-align:center;box-shadow:0 10px 26px rgba(90,70,30,.10)}
