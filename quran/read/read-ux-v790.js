@@ -199,7 +199,14 @@
       L.appendChild(el);
     }
   }
-  function repaint() { try { drawNumbers(); } catch (e) {} }
+  function fixPageLabel() {
+    var p = curPage();
+    var foot = $('mfFoot');
+    if (foot && foot.textContent !== 'الصفحة ' + arNum(p)) foot.textContent = 'الصفحة ' + arNum(p);
+    var pg = $('pgNum');
+    if (pg && pg.textContent !== arNum(p)) pg.textContent = arNum(p);
+  }
+  function repaint() { try { drawNumbers(); } catch (e) {} try { fixPageLabel(); } catch (e) {} }
   var rp = 0;
   function repaintSoon() { if (rp) return; rp = 1; requestAnimationFrame(function () { rp = 0; repaint(); }); }
 
@@ -340,6 +347,9 @@
     });
   }
   function open(s, a) {
+    ['r440Aya', 'noorAyaSheet', 'r440Sheet'].forEach(function (id) {
+      var e = $(id); if (e) { e.classList.remove('open'); e.setAttribute('aria-hidden', 'true'); }
+    });
     buildPanel();
     curKey = s + ':' + a;
     var body = q('#rn790Aya .rn-taf'); body.textContent = ''; body.dataset.on = '0';
@@ -388,7 +398,12 @@
     if (mm) { document.documentElement.dataset.rn790hash = mm[1] + ':' + mm[2];
       try { open(mm[1], mm[2]); } catch (er) { document.documentElement.dataset.rn790err = (er && er.message) || 'err'; } }
     /* إعادة التثبيت لو الصفحة اتعاد بناؤها */
-    setInterval(function () { killNav(); wireTaps(); rehomeIcons(); }, 2500);
+    setInterval(function () {
+      killNav(); wireTaps(); rehomeIcons();
+      var rh = $('r440Home'); if (rh && rh.parentNode) rh.parentNode.removeChild(rh);
+      var qt = document.querySelector('header.qtop'); if (qt && qt.style.display !== 'none') qt.style.display = 'none';
+      fixPageLabel();
+    }, 1500);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
   setTimeout(boot, 900);

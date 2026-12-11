@@ -73,3 +73,4 @@ html.noor-r440 .qprogress{top:calc(34px + env(safe-area-inset-top,0px))!importan
 /* ٨) لوحة الآية القديمة (r440) تتشال — اللوحة الجديدة v790 هي الوحيدة */
 #r440Aya{display:none!important}
 #r440Home,.r440-home{display:none!important}
+#noorAyaSheet{display:none!important}
