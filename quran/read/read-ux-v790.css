@@ -68,4 +68,4 @@ html.noor-r440 header.qtop{display:none!important}
 #mfBar .rn-ico{min-width:auto!important;height:26px!important;font-size:10.5px!important;padding:0 6px!important;margin:0!important}
 html.noor-r440 .page-frame{padding-top:calc(38px + env(safe-area-inset-top,0px))!important}
 html.noor-r440 .qprogress{top:calc(34px + env(safe-area-inset-top,0px))!important}
-#rnEdgeN,#rnEdgeP{top:calc(34px + env(safe-area-inset-top,0px))!important}
+#rnEdgeN,#rnEdgeP{display:none!important}

@@ -2,6 +2,7 @@
 (function () {
   'use strict';
   if (window.__rn790) return; window.__rn790 = 1;
+  window.addEventListener('error', function (ev) { window.__rn790err = (ev.message || '') + ' @' + (ev.filename || '').split('/').pop() + ':' + ev.lineno; });
 
   function $(id) { return document.getElementById(id); }
   function q(s, r) { return (r || document).querySelector(s); }
@@ -108,22 +109,37 @@
     try { if (window.NOOR_READER && NOOR_READER.go) { NOOR_READER.go(n); return; } } catch (e) {}
     location.href = '?p=' + n;
   }
+  /* ضغطة الحافة: بنقرأ مكان الضغطة نفسها بدل طبقة فوق النص (الطبقة كانت بتمنع لمس الكلمات) */
+  var EDGE_PX = 26, navLock = 0;
+  function tapRouter(e) {
+    window.__tapCount = (window.__tapCount || 0) + 1;
+    var x = e.clientX;
+    var w = window.innerWidth || 360;
+    var now = Date.now();
+    if (typeof x === 'number' && x > 0 && x >= w - EDGE_PX) {
+      if (now - navLock < 400) return; navLock = now;
+      e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
+      go(curPage() + 1); return;
+    }
+    if (typeof x === 'number' && x > 0 && x <= EDGE_PX) {
+      if (now - navLock < 400) return; navLock = now;
+      e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
+      go(curPage() - 1); return;
+    }
+    var t = e.target.closest && e.target.closest('.mw');
+    if (!t || !t.dataset.s || !t.dataset.a) return;
+    e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
+    open(t.dataset.s, t.dataset.a);
+  }
+  var edgeBound = 0;
   function edgeZones() {
-    if ($('rnEdgeN')) return;
-    ['N', 'P'].forEach(function (k) {
-      var z = document.createElement('div');
-      z.id = 'rnEdge' + k;
-      z.setAttribute('role', 'button');
-      z.setAttribute('aria-label', k === 'N' ? 'الصفحة التالية' : 'الصفحة السابقة');
-      document.body.appendChild(z);
-      var last = 0;
-      z.addEventListener('click', function (e) {
-        e.preventDefault(); e.stopPropagation();
-        var now = Date.now(); if (now - last < 450) return; last = now;
-        z.classList.add('rn-hit'); setTimeout(function () { z.classList.remove('rn-hit'); }, 180);
-        go(curPage() + (k === 'N' ? 1 : -1));
-      }, true);
-    });
+    if (edgeBound) return; edgeBound = 1;
+    document.addEventListener('click', tapRouter, true);
+    document.addEventListener('touchend', function (e) {
+      var t = e.changedTouches && e.changedTouches[0];
+      if (!t || !e.target.closest || !e.target.closest('#pageBody')) return;
+      tapRouter({ clientX: t.clientX, target: e.target, preventDefault: function () {}, stopPropagation: function () {}, stopImmediatePropagation: function () {} });
+    }, { passive: true, capture: true });
   }
 
   /* ---------- ٣) أرقام الآيات + التحديد ---------- */
@@ -345,17 +361,8 @@
     if (playing) { au.pause(); playing = false; }
   }
 
-  /* لمسة على آية = لوحة الآية (بدل ما تفتح شريط القارئ بس) */
-  function wireTaps() {
-    var pb = $('pageBody'); if (!pb || pb.dataset.rn790) return;
-    pb.dataset.rn790 = 1;
-    pb.addEventListener('click', function (e) {
-      var w = e.target.closest && e.target.closest('.mw');
-      if (!w || !w.dataset.s || !w.dataset.a) return;
-      e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
-      open(w.dataset.s, w.dataset.a);
-    }, true);
-  }
+  /* اللوجيك في tapRouter فوق: ضغطة الحافة تنقّل، وضغطة الآية تفتح اللوحة */
+  function wireTaps() { edgeZones(); }
 
   /* ---------- تشغيل ---------- */
   function boot() {
