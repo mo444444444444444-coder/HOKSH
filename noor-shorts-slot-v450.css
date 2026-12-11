@@ -6,3 +6,12 @@
 .noor-shorts-link:hover{background:rgba(201,164,86,.26)}
 @media (max-width:820px){.noor-shorts-link{font-size:12.5px;padding:6px 10px}}
 #r440Sheet .r440-nav .noor-shorts-link{flex:1 1 30%;justify-content:center;min-height:40px}
+
+
+/* v930: الكارت مايتقطعش تحت الشريط السفلي، والصورة تبان كاملة */
+.noor-shorts, .noor-shorts-slot, [id*="shorts"]{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))!important}
+.noor-shorts .short-card, .noor-shorts-slot .short-card, [class*="short-card"]{
+  max-height:calc(100dvh - 210px)!important;overflow:hidden;border-radius:16px}
+.noor-shorts video, .noor-shorts img, .noor-shorts-slot video, .noor-shorts-slot img,
+[class*="short-card"] video, [class*="short-card"] img{
+  width:100%!important;height:100%!important;object-fit:cover!important;display:block}

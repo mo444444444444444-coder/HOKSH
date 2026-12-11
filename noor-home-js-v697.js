@@ -830,7 +830,7 @@ try{
    "المصحف" opens the Quran page at its heading instead of 600px of home content. */
 (function () {
   'use strict';
-  var busy = false;
+  var busy = false, lastActive = null;
   function activeId() {
     var p = document.querySelector('.page.active');
     return p ? p.id : 'home';
@@ -850,9 +850,11 @@ try{
         strip.setAttribute('data-nnt-hidden', '1');
       }
     }
-    if (id !== 'home' && (window.scrollY || 0) > 2) {
+    /* v930: نرجّع لأول الصفحة بس لما القسم يتغيّر فعلاً — مش مع أي تغيير كلاس (ده اللي كان بيرجّع القراءة لفوق) */
+    if (lastActive !== null && id !== lastActive && id !== 'home' && (window.scrollY || 0) > 2) {
       try { window.scrollTo(0, 0); } catch (e) {}
     }
+    lastActive = id;
   }
   function queue() {
     if (busy) return;
