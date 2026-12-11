@@ -15,7 +15,8 @@ def arnum(n):
 
 
 def main():
-    total = len([d for d in os.listdir('topic') if os.path.isdir(os.path.join('topic', d))])
+    total = len([d for d in os.listdir('topic')
+                 if os.path.isdir(os.path.join('topic', d)) and not d.startswith('letter-')])
     s = open('index.html', encoding='utf-8').read()
     m = re.search(r'<b>[٠-٩]+</b><span>موضوعًا ومقالة</span>', s)
     if not m:
