@@ -3,7 +3,7 @@
    "المصحف" opens the Quran page at its heading instead of 600px of home content. */
 (function () {
   'use strict';
-  var busy = false;
+  var busy = false, lastActive = null;
   function activeId() {
     var p = document.querySelector('.page.active');
     return p ? p.id : 'home';
@@ -23,9 +23,10 @@
         strip.setAttribute('data-nnt-hidden', '1');
       }
     }
-    if (id !== 'home' && (window.scrollY || 0) > 2) {
+    if (lastActive !== null && id !== lastActive && id !== 'home' && (window.scrollY || 0) > 2) {
       try { window.scrollTo(0, 0); } catch (e) {}
     }
+    lastActive = id;
   }
   function queue() {
     if (busy) return;

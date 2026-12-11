@@ -38,3 +38,7 @@
   bottom:calc(10px + env(safe-area-inset-bottom,0px))!important;z-index:9996!important;
   width:48px!important;height:48px!important;border-radius:50%!important}
 #noor-help-dock{display:none!important}
+
+/* ٥) أداء: الأجزاء اللي برة الشاشة ما تتكلفش رسم لحد ما تقرب */
+.home-ornament,.global-atlas-grid,.content-grid,#publishedAnswers,.latest-strip{content-visibility:auto;contain-intrinsic-size:600px}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.001ms!important;transition-duration:.001ms!important}}
