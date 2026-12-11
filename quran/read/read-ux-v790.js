@@ -131,10 +131,25 @@
     e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
     open(t.dataset.s, t.dataset.a);
   }
+  function dblRouter(e) {
+    var t = e.target.closest && e.target.closest('.mw');
+    if (!t || !t.dataset.s || !t.dataset.a) return;
+    e.preventDefault(); e.stopPropagation();
+    open(t.dataset.s, t.dataset.a);
+    var btn = q('#rn790Aya [data-rn="taf"]');
+    var body = q('#rn790Aya .rn-taf');
+    if (btn && body && body.dataset.on !== '1') { setTimeout(function () { try { btn.click(); } catch (er) {} }, 140); }
+  }
+  var dblBound = 0;
+  function bindDbl() {
+    if (dblBound) return; dblBound = 1;
+    document.addEventListener('dblclick', dblRouter, true);
+  }
   var edgeBound = 0;
   function edgeZones() {
     if (edgeBound) return; edgeBound = 1;
     document.addEventListener('click', tapRouter, true);
+    bindDbl();
     document.addEventListener('touchend', function (e) {
       var t = e.changedTouches && e.changedTouches[0];
       if (!t || !e.target.closest || !e.target.closest('#pageBody')) return;
@@ -267,6 +282,7 @@
       '<div class="rn-txt"></div>' +
       '<div class="rn-actions">' +
       '<button type="button" data-rn="play"><span>▶</span>استماع</button>' +
+      '<button type="button" data-rn="read"><span>☰</span>قراءة</button>' +
       '<button type="button" data-rn="taf"><span>📖</span>تفسير</button>' +
       '</div>' +
       '<div class="rn-sec"><label class="rn-lbl" for="rnRec">القارئ</label><select id="rnRec"></select>' +
@@ -305,6 +321,15 @@
         if (act === 'play') {
           if (playing) { au.pause(); playing = false; paintPlay(); }
           else playAyah(p[0], p[1]);
+          return;
+        }
+        if (act === 'read') {
+          var tb = q('#rn790Aya .rn-txt');
+          var on = tb.dataset.big === '1';
+          tb.dataset.big = on ? '0' : '1';
+          tb.style.fontSize = on ? '' : '26px';
+          tb.style.lineHeight = on ? '' : '2.15';
+          b.classList.toggle('on', !on);
           return;
         }
         if (act === 'taf') {

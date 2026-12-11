@@ -85,3 +85,6 @@ html.mf2 #mfFoot{display:none!important}
 html.noor-r440 .player .pbtn{min-width:44px!important;min-height:44px!important;font-size:15px!important}
 #pset .row input[type=range]{height:34px}
 #r440Sheet button,#r440Sheet a{min-height:40px}
+
+/* ١٠) لوحة الآية: تلات خيارات واضحة (استماع / قراءة / تفسير) */
+#rn790Aya .rn-actions{grid-template-columns:repeat(3,1fr)!important}
