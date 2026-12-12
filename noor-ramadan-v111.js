@@ -25,7 +25,9 @@ function build(){
  var sec=document.getElementById('ramadan');if(!sec)return;
  var t=today(),hh=hij(t),inRam=hh.m===9,nx=nextRamadan(t);
  var h='<div class="rm-wrap"><h2 class="oc-h"><i class=ni-moon></i> رفيق رمضان</h2>';
- h+='<p class="oc-sub">'+(inRam?'اليوم هو <b>'+hh.d+' رمضان '+hh.y+' هـ</b> تقريبًا، الموافق '+esc(gfmt(t))+'.':'اليوم '+hh.d+' '+HM[hh.m-1]+' '+hh.y+' هـ تقريبًا. رمضان القادم يبدأ '+(nx?'بحسب الحساب '+esc(gfmt(nx.g))+' (١ رمضان '+nx.h.y+' هـ)':'قريبًا')+'.')+' دخول الشهر يثبت بالرؤية، فاعتمد إعلان جهة الإفتاء في بلدك.</p>';
+ var ARD=function(s){return String(s).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})};
+ h+='<p class="oc-sub">'+(inRam?'النهارده <b>'+ARD(hh.d)+' رمضان '+ARD(hh.y)+'هـ</b> تقريبًا، الموافق '+esc(ARD(gfmt(t)))+'.'
+  :'النهارده <b>'+ARD(hh.d)+' '+HM[hh.m-1]+' '+ARD(hh.y)+'هـ</b> تقريبًا، ورمضان القادم يبدأ '+(nx?'حسب الحساب '+esc(ARD(gfmt(nx.g)))+' (١ رمضان '+ARD(nx.h.y)+'هـ)':'قريبًا')+'؛ ودخول الشهر يثبت بالرؤية حسب إعلان جهة الإفتاء في بلدك.')+'</p>';
  /* Khatm tracker */
  var done=load(KKEY,{});var dn=Object.keys(done).filter(function(k){return done[k]}).length;
  h+='<article class="oc-card rm-card"><h3><i class=ni-book></i> متابعة الختمة</h3><p class="rm-mut">علّم الأجزاء التي قرأتها. تُحفظ المتابعة على جهازك فقط. تقسيم الأجزاء تقليدي.</p><div class="rm-bar"><div id="rmBar"></div></div><p id="rmPct" class="rm-mut"></p>';
