@@ -113,10 +113,10 @@ html,body{max-width:100%;overflow-x:hidden}
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://mo444444444444444-coder.github.io/HOKSH/"}, {"@type": "ListItem", "position": 2, "name": "مواقيت الأذان", "item": "https://mo444444444444444-coder.github.io/HOKSH/adhan/"}]}</script>
 <link rel="stylesheet" href="../noor-polish-v1.css?v=964"><link rel="stylesheet" href="../noor-aura-v961.css?v=964"><script src="./../noor-icons-v962.js?v=962" defer></script><link rel="stylesheet" href="../noor-fontfix-v981.css?v=981"></head>
 <body class="app app-adhan">
-<div class="top"><a href="../">← نور الإسلام</a><b>مواقيت الأذان</b></div>
+<div class="top"><a href="../"><i class=ni-left></i> نور الإسلام</a><b>مواقيت الأذان</b></div>
 <main>
  <div class="env-banner" id="envBanner" hidden>
-  <div class="env-ico">↗</div>
+  <div class="env-ico"><i class=ni-ne></i></div>
   <div class="env-txt"><b>افتح الصفحة في المتصفح</b>
    <ol class="env-steps">
     <li>اضغط النقط التلاتة ⋮ فوق</li>
@@ -191,14 +191,14 @@ html,body{max-width:100%;overflow-x:hidden}
 </main>
 <div class="afull" id="afull" role="dialog" aria-modal="true" aria-label="الأذان">
  <div class="afull-in">
-  <div class="afull-ring"><span>☾</span></div>
+  <div class="afull-ring"><span><i class=ni-moon></i></span></div>
   <div class="afull-lbl">حان الآن موعد أذان</div>
   <div class="afull-name" id="afullName">الفجر</div>
   <div class="afull-city" id="afullCity">القاهرة</div>
   <div class="afull-time" id="afullTime">--:--</div>
   <div class="afull-btns">
    <button class="afull-btn" id="afullMute" type="button" aria-label="كتم">🔇<b>كتم</b></button>
-   <button class="afull-btn stop" id="afullStop" type="button" aria-label="إيقاف">✕<b>إيقاف</b></button>
+   <button class="afull-btn stop" id="afullStop" type="button" aria-label="إيقاف"><i class=ni-x></i><b>إيقاف</b></button>
   </div>
   <div class="afull-hint">مفاتيح الصوت في الموبايل بتكتم الأذان · إيقاف يرجّعك للموقع</div>
  </div>
@@ -239,7 +239,7 @@ if(!S.sound)S.sound="full";var snd=$("sound");if(snd){snd.value=S.sound;snd.onch
 var dg=$("digest");if(dg){dg.checked=S.digest!==false;dg.onchange=function(){S.digest=!!this.checked;save()}}
 var pb=$("pushBtn");if(pb){pb.addEventListener("click",enablePush);
  if("serviceWorker" in navigator&&"PushManager" in window&&"Notification" in window&&Notification.permission==="granted"){
-  navigator.serviceWorker.ready.then(function(reg){return reg.pushManager.getSubscription()}).then(function(s){if(s){S.pushOn=true;pb.textContent="الإشعارات مفعّلة ✓";pushStat("مفعّلة على الجهاز ده.","")}}).catch(function(){})}}
+  navigator.serviceWorker.ready.then(function(reg){return reg.pushManager.getSubscription()}).then(function(s){if(s){S.pushOn=true;pb.innerHTML="الإشعارات مفعّلة <i class=ni-check></i>";pushStat("مفعّلة على الجهاز ده.","")}}).catch(function(){})}}
 function two(n){return (n<10?"0":"")+n}
 function ddmmyyyy(d){return two(d.getDate())+"-"+two(d.getMonth()+1)+"-"+d.getFullYear()}
 function key(ds){return "adhan.t."+ds+"."+S.lat.toFixed(2)+"."+S.lon.toFixed(2)+"."+S.method+"."+S.school}
@@ -333,9 +333,9 @@ function gatePush(){
  else if(!("serviceWorker" in navigator)||!("PushManager" in window))blocked="المتصفح ده مش بيدعم إشعارات الويب. جرّب Safari أو Chrome.";
  if(blocked){pb.disabled=true;pb.textContent="فعّل إشعارات الأذان";if(why){why.hidden=false;why.textContent=blocked}pushStat("الإشعارات مش متاحة هنا.","",true);return}
  pb.disabled=false;
- if(perm==="denied"){if(why){why.hidden=false;why.textContent="الإشعارات مقفولة من إعدادات الجهاز: الإعدادات ← الإشعارات ← نور الإسلام ← اسمح بالإشعارات."}pushStat("الإشعارات مقفولة من إعدادات الجهاز.","",true);return}
+ if(perm==="denied"){if(why){why.hidden=false;why.innerHTML="الإشعارات مقفولة من إعدادات الجهاز: الإعدادات <i class=ni-left></i> الإشعارات <i class=ni-left></i> نور الإسلام <i class=ni-left></i> اسمح بالإشعارات."}pushStat("الإشعارات مقفولة من إعدادات الجهاز.","",true);return}
  if(why)why.hidden=true;
- if(perm==="granted"){pb.textContent="الإشعارات مفعّلة ✓";pushStat("مفعّلة على الجهاز ده.","")}
+ if(perm==="granted"){pb.innerHTML="الإشعارات مفعّلة <i class=ni-check></i>";pushStat("مفعّلة على الجهاز ده.","")}
  else{pb.textContent="فعّل إشعارات الأذان";pushStat("الإشعارات غير مفعّلة.","")}
 }
 function envApply(){
@@ -345,8 +345,8 @@ function envApply(){
  var cp=$("copyLink");
  if(cp)cp.addEventListener("click",function(){
   var link="https://mo444444444444444-coder.github.io/HOKSH/adhan/";
-  function fallback(){try{var i=document.createElement("input");i.value=link;document.body.appendChild(i);i.select();document.execCommand("copy");document.body.removeChild(i);done()}catch(e){cp.textContent="انسخ اللينك من فوق"}}
-  function done(){cp.textContent="تم النسخ ✓";setTimeout(function(){cp.textContent="انسخ اللينك"},2200)}
+  function fallback(){try{var i=document.createElement("input");i.value=link;document.body.appendChild(i);i.select();document.execCommand("copy");document.body.removeChild(i);done()}catch(e){cp.innerHTML="انسخ اللينك من فوق"}}
+  function done(){cp.innerHTML="تم النسخ <i class=ni-check></i>";setTimeout(function(){cp.textContent="انسخ اللينك"},2200)}
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(link).then(done).catch(fallback)}else{fallback()}
  });
  gatePush();
@@ -391,9 +391,9 @@ function enablePush(){
    return fetch(c.url+"/rest/v1/rpc/adhan_subscribe",{method:"POST",headers:{apikey:c.anonKey,Authorization:"Bearer "+c.anonKey,"Content-Type":"application/json"},body:JSON.stringify(body)});
   }).then(function(r){
    if(r&&r.noKey){pushStat("تعذّر تفعيل الإشعارات: إعدادات الخادم مش محمّلة. حدّث الصفحة وجرّب تاني.",true);return}
-   if(r&&r.local){S.notif=true;S.pushOn=true;save();if(btn)btn.textContent="الإشعارات مفعّلة ✓";
+   if(r&&r.local){S.notif=true;S.pushOn=true;save();if(btn)btn.innerHTML="الإشعارات مفعّلة <i class=ni-check></i>";
     pushStat("الإشعارات مفعّلة على الجهاز ده: توصلك والصفحة مفتوحة أو في الخلفية. لما التطبيق يكون مقفول تمامًا محتاج تطبيق الموبايل (APK).","");return}
-   if(r&&r.ok){S.pushOn=true;save();pushStat("تم تفعيل إشعارات الأذان على الجهاز ده.","");if(btn)btn.textContent="الإشعارات مفعّلة ✓";gatePush()}
+   if(r&&r.ok){S.pushOn=true;save();pushStat("تم تفعيل إشعارات الأذان على الجهاز ده.","");if(btn)btn.innerHTML="الإشعارات مفعّلة <i class=ni-check></i>";gatePush()}
    else pushStat("حصلت مشكلة في التسجيل. جرّب تاني.",true);
   });
  }).catch(function(e){pushStat("مش قادر أفعّل الإشعارات: "+(e&&e.message?e.message:"خطأ"),true)});

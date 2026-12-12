@@ -24,11 +24,11 @@ function build(){
   var vidHtml=vl.map(function(v){return '<div class="nv-wrap"><button type="button" class="nv-face" data-nv="'+esc(v.id)+'" aria-label="تشغيل الفيديو"><img src="https://i.ytimg.com/vi/'+esc(v.id)+'/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="nv-play" aria-hidden="true">▶</span></button><div class="nv-meta">'+esc(v.t)+' — '+esc(v.c)+' <small>(يوتيوب)</small></div></div>'}).join('');
   return '<article class="content-card nsx-card"><small class="ref">المحطة '+(i+1).toLocaleString('ar-EG')+' من '+ev.length.toLocaleString('ar-EG')+(pl?' — '+esc(pl):'')+'</small><h3>'+esc(x[0])+'</h3><p>'+esc(x[1])+'</p><div class="nsx-refs"><b>آيات وأحاديث ومصادر مرتبطة:</b> '+esc(x[2])+'</div>'
    +vidHtml
-   +'<div class="nsx-actions">'+(pl?'<button class="btn btn-outline" data-go="maps">اعرض على الخريطة ←</button>':'')+'<button class="btn btn-outline" data-go="seerah">الجدول الكامل ←</button></div></article>';
+   +'<div class="nsx-actions">'+(pl?'<button class="btn btn-outline" data-go="maps">اعرض على الخريطة <i class=ni-left></i></button>':'')+'<button class="btn btn-outline" data-go="seerah">الجدول الكامل <i class=ni-left></i></button></div></article>';
  }
  function render(){
   wrap.innerHTML='<h2 class="nsx-h">رحلة السيرة محطة محطة</h2>'+dots()+station()
-   +'<div class="nsx-nav"><button class="btn btn-outline" data-px="-1">المحطة السابقة ←</button><button class="btn btn-outline" data-px="1">المحطة التالية ←</button></div>'
+   +'<div class="nsx-nav"><button class="btn btn-outline" data-px="-1">المحطة السابقة <i class=ni-left></i></button><button class="btn btn-outline" data-px="1">المحطة التالية <i class=ni-left></i></button></div>'
    +'<h2 class="nsx-h">اختبر نفسك في السيرة</h2><div id="nsxQuiz"></div>';
   renderQuiz();
  }

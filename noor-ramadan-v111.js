@@ -24,28 +24,28 @@ function evHtml(e){
 function build(){
  var sec=document.getElementById('ramadan');if(!sec)return;
  var t=today(),hh=hij(t),inRam=hh.m===9,nx=nextRamadan(t);
- var h='<div class="rm-wrap"><h2 class="oc-h">🌙 رفيق رمضان</h2>';
+ var h='<div class="rm-wrap"><h2 class="oc-h"><i class=ni-moon></i> رفيق رمضان</h2>';
  h+='<p class="oc-sub">'+(inRam?'اليوم هو <b>'+hh.d+' رمضان '+hh.y+' هـ</b> تقريبًا، الموافق '+esc(gfmt(t))+'.':'اليوم '+hh.d+' '+HM[hh.m-1]+' '+hh.y+' هـ تقريبًا. رمضان القادم يبدأ '+(nx?'بحسب الحساب '+esc(gfmt(nx.g))+' (١ رمضان '+nx.h.y+' هـ)':'قريبًا')+'.')+' دخول الشهر يثبت بالرؤية، فاعتمد إعلان جهة الإفتاء في بلدك.</p>';
  /* Khatm tracker */
  var done=load(KKEY,{});var dn=Object.keys(done).filter(function(k){return done[k]}).length;
- h+='<article class="oc-card rm-card"><h3>📖 متابعة الختمة</h3><p class="rm-mut">علّم الأجزاء التي قرأتها. تُحفظ المتابعة على جهازك فقط. تقسيم الأجزاء تقليدي.</p><div class="rm-bar"><div id="rmBar"></div></div><p id="rmPct" class="rm-mut"></p>';
+ h+='<article class="oc-card rm-card"><h3><i class=ni-book></i> متابعة الختمة</h3><p class="rm-mut">علّم الأجزاء التي قرأتها. تُحفظ المتابعة على جهازك فقط. تقسيم الأجزاء تقليدي.</p><div class="rm-bar"><div id="rmBar"></div></div><p id="rmPct" class="rm-mut"></p>';
  if(inRam)h+='<p class="rm-mut">لختمة واحدة في الشهر: جزء اليوم هو الجزء رقم '+Math.min(hh.d,30)+'.</p>';
  h+='<div class="rm-juz">';
  R.JUZ.forEach(function(j){h+='<label class="rm-j'+(done[j[0]]?' on':'')+'"><input type="checkbox" data-rmj="'+j[0]+'"'+(done[j[0]]?' checked':'')+'><span><b>جزء '+j[0]+'</b> من '+esc(j[1])+' إلى '+esc(j[2])+'</span></label>'});
  h+='</div><button class="btn" id="rmReset" type="button">بدء متابعة جديدة</button></article>';
  /* Imsakiyya */
- h+='<article class="oc-card rm-card"><h3>🕒 إمساكية رمضان</h3><p class="rm-mut">أوقات الإمساك والإفطار لشهر رمضان، محسوبة بطريقة الهيئة المصرية العامة للمساحة عبر خدمة Aladhan المجانية. قد تختلف عن إعلان بلدك يومًا؛ اتبع التقويم الرسمي لبلدك.</p><div class="rm-imrow"><input class="field" id="rmCity" placeholder="المدينة، مثل: القاهرة"><input class="field" id="rmCountry" placeholder="الدولة، مثل: مصر"><button class="btn btn-gold" id="rmLoad" type="button">اعرض الإمساكية</button></div><div id="rmOut"></div></article>';
+ h+='<article class="oc-card rm-card"><h3><i class=ni-clock></i> إمساكية رمضان</h3><p class="rm-mut">أوقات الإمساك والإفطار لشهر رمضان، محسوبة بطريقة الهيئة المصرية العامة للمساحة عبر خدمة Aladhan المجانية. قد تختلف عن إعلان بلدك يومًا؛ اتبع التقويم الرسمي لبلدك.</p><div class="rm-imrow"><input class="field" id="rmCity" placeholder="المدينة، مثل: القاهرة"><input class="field" id="rmCountry" placeholder="الدولة، مثل: مصر"><button class="btn btn-gold" id="rmLoad" type="button">اعرض الإمساكية</button></div><div id="rmOut"></div></article>';
  /* Duas */
- h+='<article class="oc-card rm-card"><h3>🤲 أدعية الصائم</h3>';
+ h+='<article class="oc-card rm-card"><h3><i class=ni-hands></i> أدعية الصائم</h3>';
  R.DUAS.forEach(function(d){h+='<div class="rm-dua"><b>'+esc(d.t)+'</b>'+(d.txt?'<p class="rm-duatxt">'+esc(d.txt)+'</p>':'')+evHtml(d.h)+'</div>'});
  h+='<p class="rm-mut">أذكار الصباح والمساء والأدعية المأثورة موجودة في قسم <button class="rm-link" data-go="adhkar" type="button">الأذكار والدعاء</button>.</p></article>';
  /* Qiyam */
- h+='<article class="oc-card rm-card"><h3>🌌 القيام والتراويح</h3><p class="rm-mut">'+esc(R.QIYAM.intro)+'</p>';
+ h+='<article class="oc-card rm-card"><h3><i class=ni-stars></i> القيام والتراويح</h3><p class="rm-mut">'+esc(R.QIYAM.intro)+'</p>';
  R.QIYAM.plans.forEach(function(p){h+='<div class="rm-plan"><b>'+esc(p.t)+':</b> '+esc(p.b)+'</div>'});
  h+='<div class="oc-diff"><b>اختلاف أهل العلم:</b> '+esc(R.QIYAM.diff)+'</div>';
  R.QIYAM.ev.forEach(function(e){h+=evHtml(e)});h+='</article>';
  /* Zakat al-fitr */
- h+='<article class="oc-card rm-card"><h3>🎁 زكاة الفطر</h3><p class="rm-mut">'+esc(R.FITR.intro)+'</p><ul class="rm-list">'+R.FITR.points.map(function(p){return '<li>'+esc(p)+'</li>'}).join('')+'</ul>';
+ h+='<article class="oc-card rm-card"><h3><i class=ni-gift></i> زكاة الفطر</h3><p class="rm-mut">'+esc(R.FITR.intro)+'</p><ul class="rm-list">'+R.FITR.points.map(function(p){return '<li>'+esc(p)+'</li>'}).join('')+'</ul>';
  R.FITR.ev.concat(R.FITR.ev2).forEach(function(e){h+=evHtml(e)});h+='</article>';
  h+='<p class="oc-note">الأحاديث هنا بمعناها بالعربية مع الكتاب والرقم والدرجة كما في المصدر المذكور، وهي مجمّعة من مصادر موثقة وليست مراجعة من جهة علمية. للفتوى الخاصة ارجع إلى دار الإفتاء أو عالم موثوق.</p></div>';
  sec.innerHTML=h;

@@ -35,7 +35,7 @@
     }).join('') : '';
     panel.innerHTML =
       '<div class="rec-panel-in">' +
-      '<div class="rec-panel-head"><b>القارئ</b><button type="button" class="rec-x" id="recX">✕</button></div>' +
+      '<div class="rec-panel-head"><b>القارئ</b><button type="button" class="rec-x" id="recX"><i class=ni-x></i></button></div>' +
       '<div class="rec-list" id="recList">' + opts + '</div>' +
       (tafOpts ? '<div class="rec-panel-head"><b>التفسير</b></div><div class="rec-list" id="tafList">' + tafOpts + '</div>' : '') +
       '</div>';

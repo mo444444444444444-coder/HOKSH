@@ -154,7 +154,7 @@
       panel.setAttribute('aria-label', 'المعنى الإجمالي للسورة');
       panel.innerHTML =
         '<div class="sintro-head"><b id="sintroTitle">المعنى الإجمالي</b>' +
-        '<button class="sintro-x" type="button" aria-label="إغلاق">✕</button></div>' +
+        '<button class="sintro-x" type="button" aria-label="إغلاق"><i class=ni-x></i></button></div>' +
         '<div class="sintro-body" id="sintroBody"></div>';
       document.body.appendChild(panel);
       panel.querySelector('.sintro-x').addEventListener('click', close);

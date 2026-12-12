@@ -32,7 +32,7 @@
       '<div class="ni-body"><p class="ni-title">ثبّت نور الإسلام على شاشتك</p>'+
       '<p class="ni-sub">يفتح زي أي تطبيق، ويشتغل من غير نت في القراءة.</p></div>'+
       '<button class="ni-cta" type="button">تثبيت</button>'+
-      '<button class="ni-close" type="button" aria-label="إغلاق">✕</button>';
+      '<button class="ni-close" type="button" aria-label="إغلاق"><i class=ni-x></i></button>';
     document.body.appendChild(bar);
     bar.querySelector('.ni-close').addEventListener('click', function(){ setls(KEY_SKIP,'1'); hide(true); });
     bar.querySelector('.ni-cta').addEventListener('click', function(){

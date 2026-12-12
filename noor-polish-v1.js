@@ -7,7 +7,7 @@
     host=typeof host==='string'?document.querySelector(host):host; if(!host) return null;
     opt=opt||{}; host.innerHTML='';
     var box=el('div','noor-empty');
-    box.appendChild(el('div','ne-ic',opt.icon||'☾'));
+    box.appendChild(el('div','ne-ic',opt.icon||'<i class=ni-moon></i>'));
     box.appendChild(el('div','ne-t',opt.title||'لا يوجد شيء هنا بعد'));
     if(opt.hint) box.appendChild(el('div','ne-h',opt.hint));
     if(opt.action){var a=el('a','ne-a',opt.action.label||'رجوع');a.href=opt.action.href||'#';box.appendChild(a)}
@@ -17,7 +17,7 @@
     host=typeof host==='string'?document.querySelector(host):host; if(!host) return null;
     opt=opt||{}; host.innerHTML='';
     var box=el('div','noor-error');
-    box.appendChild(el('span','nx-ic','⚠'));
+    box.appendChild(el('span','nx-ic','<i class=ni-warn></i>'));
     var d=el('div'); d.appendChild(el('b',null,opt.title||'حصلت مشكلة'));
     d.appendChild(document.createTextNode(opt.hint||'جرّب تحديث الصفحة أو حاول تاني بعد شوية.'));
     box.appendChild(d); host.appendChild(box); return box;

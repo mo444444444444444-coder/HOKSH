@@ -8,7 +8,7 @@ function inject(){
  var x=(window.NOOR_LESSONS||{})[h.textContent.trim()];if(!x||!x.reviewer||!x.reviewer.name)return;
  if(r.querySelector('.np-reviewed'))return;
  var d=document.createElement('div');d.className='np-reviewed';
- d.innerHTML='✅ <b>راجعه '+esc(x.reviewer.name)+'</b>'+(x.reviewer.date?' <small>بتاريخ '+esc(x.reviewer.date)+'</small>':'');
+ d.innerHTML='<i class=ni-check></i> <b>راجعه '+esc(x.reviewer.name)+'</b>'+(x.reviewer.date?' <small>بتاريخ '+esc(x.reviewer.date)+'</small>':'');
  h.after(d);
 }
 function boot(){new MutationObserver(inject).observe(document.body,{childList:true,subtree:true});inject()}

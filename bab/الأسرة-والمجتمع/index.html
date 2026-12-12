@@ -74,13 +74,13 @@ footer.site a{color:#e2cf9f;text-decoration:none;margin:0 6px}
 </style><link rel="stylesheet" href="../../noor-us-ds.css?v=2"><link rel="stylesheet" href="../../noor-polish-v1.css?v=964"><link rel="stylesheet" href="../../noor-aura-v961.css?v=964"><script src="./../../noor-icons-v962.js?v=962" defer></script><link rel="stylesheet" href="../../noor-type-pass-v978.css?v=978"><link rel="stylesheet" href="../../noor-fontfix-v981.css?v=981"></head><body class="">
 <div id="progress"></div>
 <header class="site"><div class="bar">
-<a class="brand" href="../../">☪ نور الإسلام</a>
+<a class="brand" href="../../"><i class=ni-hilal></i> نور الإسلام</a>
 <nav><a href="../../">الرئيسية</a><a href="../../quran/">المصحف</a><a href="../../quran/read/">القارئ</a><a href="../../reciters/">القراء</a><a href="../../library/">المكتبة</a></nav>
 <div class="tools">
 <button type="button" data-noor-search aria-label="بحث" title="بحث (Ctrl+K)"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.6-3.6"></path></svg></button>
 <button type="button" data-act="down" aria-label="تصغير الخط" title="تصغير الخط">أ-</button>
 <button type="button" data-act="up" aria-label="تكبير الخط" title="تكبير الخط">أ+</button>
-<button type="button" data-act="theme" aria-label="الوضع الليلي" title="الوضع الليلي">☾</button>
+<button type="button" data-act="theme" aria-label="الوضع الليلي" title="الوضع الليلي"><i class=ni-moon></i></button>
 <button type="button" data-act="share" aria-label="مشاركة" title="مشاركة">⤴</button>
 </div></div></header>
 <main><div class="wrap">
@@ -100,9 +100,9 @@ function onScroll(){var h=el.scrollHeight-el.clientHeight;var y=window.scrollY||
 addEventListener('scroll',onScroll,{passive:true});onScroll();
 d.querySelectorAll('[data-act]').forEach(function(b){b.addEventListener('click',function(){
  var a=b.getAttribute('data-act');
- if(a==='theme'){var cur=el.getAttribute('data-theme')==='dark'?'light':'dark';el.setAttribute('data-theme',cur);store('theme',cur);b.textContent=cur==='dark'?'☀':'☾';b.setAttribute('aria-label',cur==='dark'?'الوضع النهاري':'الوضع الليلي')}
+ if(a==='theme'){var cur=el.getAttribute('data-theme')==='dark'?'light':'dark';el.setAttribute('data-theme',cur);store('theme',cur);b.innerHTML=cur==='dark'?'<i class=ni-sun></i>':'<i class=ni-moon></i>';b.setAttribute('aria-label',cur==='dark'?'الوضع النهاري':'الوضع الليلي')}
  if(a==='up'||a==='down'){var cur=parseFloat(read('fs')||'1');cur=a==='up'?Math.min(1.45,cur+0.06):Math.max(0.88,cur-0.06);store('fs',cur);el.style.setProperty('--fs',(1.12*cur).toFixed(2)+'rem')}
- if(a==='share'){var u=location.href,t=d.title;if(navigator.share){navigator.share({title:t,url:u}).catch(function(){})}else if(navigator.clipboard){navigator.clipboard.writeText(u).then(function(){b.textContent='✓';setTimeout(function(){b.textContent='⤴'},1400)})}}
+ if(a==='share'){var u=location.href,t=d.title;if(navigator.share){navigator.share({title:t,url:u}).catch(function(){})}else if(navigator.clipboard){navigator.clipboard.writeText(u).then(function(){b.innerHTML='<i class=ni-check></i>';setTimeout(function(){b.textContent='⤴'},1400)})}}
  if(a==='print'){print()}
 })});
 if('IntersectionObserver' in window){var links={};d.querySelectorAll('.toc a').forEach(function(a){var id=(a.getAttribute('href')||'').slice(1);if(id)links[id]=a});

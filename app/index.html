@@ -82,7 +82,7 @@ footer a{color:var(--green2)}
       <li>اضغط النقط الثلاث <b>⋮</b> اللي فوق على اليمين.</li>
       <li>اختار <b>«تثبيت التطبيق»</b> أو <b>«إضافة إلى الشاشة الرئيسية»</b>، وبعدين اضغط <b>«تثبيت»</b>.</li>
     </ol>
-    <div class="note">على أجهزة Redmi: لو Chrome مش لاقي الخيار، افتح <b>الإعدادات ← التطبيقات ← Chrome ← الإعدادات الافتراضية</b> وتأكد إنه المتصفح الافتراضي، وبعدين افتح الرابط من جديد.</div>
+    <div class="note">على أجهزة Redmi: لو Chrome مش لاقي الخيار، افتح <b>الإعدادات <i class=ni-left></i> التطبيقات <i class=ni-left></i> Chrome <i class=ni-left></i> الإعدادات الافتراضية</b> وتأكد إنه المتصفح الافتراضي، وبعدين افتح الرابط من جديد.</div>
   </details>
 </section>
 
@@ -95,15 +95,15 @@ footer a{color:var(--green2)}
     <a href="https://cdn.jsdelivr.net/gh/mo444444444444444-coder/HOKSH@main/app/noor-islam-1.0.9.apk" rel="noopener">نسخة تانية على سيرفر تاني (jsDelivr)</a>
     <a href="https://github.com/mo444444444444444-coder/HOKSH/releases/download/apk-v1.0.9/app-release.apk" rel="noopener">نسخة تالتة (GitHub Releases)</a>
   </div>
-  <div class="note"><b>خد بالك:</b> بعض الموبايلات بتحمّل الملف باسم <b>noor-islam-1.0.9.bin</b> أو باسم غريب من غير امتداد. الحل: افتح <b>مدير الملفات ← التنزيلات</b>، اضغط مطوّل على الملف ← <b>إعادة تسمية</b> ← بدّل الامتداد لـ <b>.apk</b> ← افتحه.</div>
+  <div class="note"><b>خد بالك:</b> بعض الموبايلات بتحمّل الملف باسم <b>noor-islam-1.0.9.bin</b> أو باسم غريب من غير امتداد. الحل: افتح <b>مدير الملفات <i class=ni-left></i> التنزيلات</b>، اضغط مطوّل على الملف <i class=ni-left></i> <b>إعادة تسمية</b> <i class=ni-left></i> بدّل الامتداد لـ <b>.apk</b> <i class=ni-left></i> افتحه.</div>
   <details open>
     <summary>خطوات التثبيت على Redmi / Xiaomi</summary>
     <ol class="steps">
       <li>اضغط زرار التحميل، واستنى شريط التنزيل يخلص (الميجا بتاخد ثواني).</li>
       <li>لو ظهر «فتح باستخدام» اختار <b>حزمة التثبيت / Package installer</b>. لو الملف نزل باسم .bin رجّع للتنبيه اللي فوق وغيّر الامتداد الأول.</li>
-      <li>لو ظهر «لأمانك، التثبيت من هذا المصدر غير مسموح»: اضغط <b>«الإعدادات»</b> ← فعّل <b>«السماح من هذا المصدر»</b> ← ارجع للشاشة اللي قبلها واضغط تثبيت تاني.</li>
-      <li>لو ظهر تحذير <b>Play Protect</b> أو «التطبيق غير معروف»: اضغط <b>«مزيد من التفاصيل»</b> ← <b>«تثبيت على أي حال»</b>.</li>
-      <li>لو الجهاز رفض خالص: <b>الإعدادات ← الأمان والحماية ← الحماية المتقدمة</b> ← اقفل <b>«حماية الجهاز»</b> مؤقتًا ← ثبّت التطبيق ← رجّع الحماية تاني.</li>
+      <li>لو ظهر «لأمانك، التثبيت من هذا المصدر غير مسموح»: اضغط <b>«الإعدادات»</b> <i class=ni-left></i> فعّل <b>«السماح من هذا المصدر»</b> <i class=ni-left></i> ارجع للشاشة اللي قبلها واضغط تثبيت تاني.</li>
+      <li>لو ظهر تحذير <b>Play Protect</b> أو «التطبيق غير معروف»: اضغط <b>«مزيد من التفاصيل»</b> <i class=ni-left></i> <b>«تثبيت على أي حال»</b>.</li>
+      <li>لو الجهاز رفض خالص: <b>الإعدادات <i class=ni-left></i> الأمان والحماية <i class=ni-left></i> الحماية المتقدمة</b> <i class=ni-left></i> اقفل <b>«حماية الجهاز»</b> مؤقتًا <i class=ni-left></i> ثبّت التطبيق <i class=ni-left></i> رجّع الحماية تاني.</li>
       <li>بعد ما يخلص، افتح <b>نور الإسلام</b> من الشاشة الرئيسية.</li>
     </ol>
   </details>
@@ -131,7 +131,7 @@ footer a{color:var(--green2)}
   var standalone=false;
   try{ standalone = window.matchMedia('(display-mode: standalone)').matches || window.matchMedia('(display-mode: fullscreen)').matches || window.navigator.standalone===true; }catch(e){}
   if(standalone){
-    btn.textContent='التطبيق مثبّت بالفعل ✓'; btn.disabled=true;
+    btn.innerHTML='التطبيق مثبّت بالفعل <i class=ni-check></i>'; btn.disabled=true;
     say('انت بتستخدم التطبيق دلوقتي. تقدر تفتحه من الأيقونة على الشاشة الرئيسية.');
   }
   window.addEventListener('beforeinstallprompt', function(e){
@@ -139,7 +139,7 @@ footer a{color:var(--green2)}
     say('الزرار جاهز: اضغط عليه وهيظهرلك «تثبيت».');
   });
   window.addEventListener('appinstalled', function(){
-    btn.textContent='التطبيق مثبّت ✓'; btn.disabled=true; dp=null;
+    btn.innerHTML='التطبيق مثبّت <i class=ni-check></i>'; btn.disabled=true; dp=null;
     say('تم التثبيت. افتح الأيقونة من الشاشة الرئيسية.');
   });
   btn.addEventListener('click', function(){

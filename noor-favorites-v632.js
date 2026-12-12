@@ -45,7 +45,7 @@
     if(reading.length) out+='<div class="fv-grp"><div class="fv-lbl">سور قيد الحفظ ('+ar(reading.length)+')</div><div class="fv-chips">'+surahChips(reading)+'</div></div>';
     if(pages.length) out+='<div class="fv-grp"><div class="fv-lbl">صفحات محفوظة ('+ar(pages.length)+')</div><div class="fv-chips">'+pages.map(function(p){return chip('quran/read/?p='+p,'صفحة '+ar(p))}).join('')+'</div></div>';
     if(ayahs.length) out+='<div class="fv-grp"><div class="fv-lbl">آيات محفوظة ('+ar(ayahs.length)+')</div><div class="fv-chips">'+ayahs.slice(0,40).map(function(k){var p=k.split(':')[0];var s=byNum[p];var href=s&&s.page?('quran/read/?p='+s.page):'quran/';return chip(href,String(k).replace(/[0-9]/g,function(c){return '٠١٢٣٤٥٦٧٨٩'[+c]}))}).join('')+'</div></div>';
-    if(!out) out='<p class="fv-empty">لسه مفيش حاجة محفوظة من المصحف على هذا الجهاز. اضغط النجمة ☆ جنب أي سورة في فهرس المصحف، أو احفظ الصفحة والآية من داخل المصحف، وهتلاقيها هنا.</p>';
+    if(!out) out='<p class="fv-empty">لسه مفيش حاجة محفوظة من المصحف على هذا الجهاز. اضغط النجمة <i class=ni-star></i> جنب أي سورة في فهرس المصحف، أو احفظ الصفحة والآية من داخل المصحف، وهتلاقيها هنا.</p>';
     return '<h3>محفوظاتك في المصحف</h3><p class="fv-sub">كل اللي حفظته على هذا الجهاز من فهرس المصحف وداخله: سور للحفظ، صفحات، وآيات. بيتحدّث تلقائيًا.</p>'+out;
   }
   function ensure(){

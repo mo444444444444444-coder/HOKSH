@@ -25,8 +25,8 @@
     var info = $('#surahInfo');
     if (info) { info.style.display = ''; title.appendChild(info); }
     bar.appendChild(title);
-    var bmStar = el('button', 'r440-btn', '☆'); bmStar.setAttribute('aria-label', 'علامة مرجعية');
-    var gear = el('button', 'r440-btn', '☰'); gear.setAttribute('aria-label', 'الإعدادات');
+    var bmStar = el('button', 'r440-btn', '<i class=ni-star></i>'); bmStar.setAttribute('aria-label', 'علامة مرجعية');
+    var gear = el('button', 'r440-btn', '<i class=ni-menu></i>'); gear.setAttribute('aria-label', 'الإعدادات');
     bar.appendChild(bmStar); bar.appendChild(gear);
     head.appendChild(bar);
     /* v441: زر «الرئيسية» ظاهر على الموبايل — شريط القراءة (header.qtop/.r440-top) مخفي في وضع المصحف html.mf2 */
@@ -49,7 +49,7 @@
 
     var sheet = el('div'); sheet.id = 'r440Sheet';
     sheet.innerHTML = '<div class="r440-veil"></div><div class="r440-panel">' +
-      '<div class="r440-head"><b>إعدادات القارئ</b><button class="r440-x" type="button" aria-label="إغلاق">✕</button></div>' +
+      '<div class="r440-head"><b>إعدادات القارئ</b><button class="r440-x" type="button" aria-label="إغلاق"><i class=ni-x></i></button></div>' +
       '<div class="r440-sec"><div class="r440-lbl">التنقل</div><div class="r440-nav"></div></div>' +
       '<div class="r440-sec"><div class="r440-lbl">المظهر</div><div class="r440-theme"></div></div>' +
       '<div class="r440-sec"><div class="r440-lbl">القارئ</div><div class="r440-rec"></div></div>' +
@@ -104,10 +104,10 @@
     aya.innerHTML = '<div class="r440-veil"></div><div class="r440-panel">' +
       '<div class="r440-aya-txt"></div><div class="r440-grid">' +
       '<button type="button" data-a="play"><span>▶</span>استماع</button>' +
-      '<button type="button" data-a="tafsir"><span>📖</span>التفسير</button>' +
+      '<button type="button" data-a="tafsir"><span><i class=ni-book></i></span>التفسير</button>' +
       '<button type="button" data-a="copy"><span>⧉</span>نسخ</button>' +
-      '<button type="button" data-a="save"><span>☆</span>حفظ</button>' +
-      '<button type="button" data-a="share"><span>↗</span>مشاركة</button>' +
+      '<button type="button" data-a="save"><span><i class=ni-star></i></span>حفظ</button>' +
+      '<button type="button" data-a="share"><span><i class=ni-ne></i></span>مشاركة</button>' +
       '<button type="button" data-a="full"><span>⛶</span>قراءة الصفحة كاملة</button>' +
       '</div></div>';
     document.body.appendChild(aya);

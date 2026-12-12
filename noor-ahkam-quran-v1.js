@@ -73,7 +73,7 @@
       return '<article class="timeline-item"><small>' + s.k + ' (' + (i + 1).toLocaleString('ar-EG') + ')' + '</small>' +
         '<h3>' + s.t + '</h3>' +
         '<p>' + s.a + '</p>' +
-        '<div class="evidence">☾ المصدر: ' + s.r + '</div></article>';
+        '<div class="evidence"><i class=ni-moon></i> المصدر: ' + s.r + '</div></article>';
     }).join('');
     wrap.appendChild(head);
     wrap.appendChild(list);

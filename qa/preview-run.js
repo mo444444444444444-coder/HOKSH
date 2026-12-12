@@ -146,7 +146,7 @@ window.__NOOR_PATCH={css:"/* noor-polish-v561 — تنفّس أفضل للكرو
             var chip = d.querySelector('.r440-chip');
             if (!chip) {
               var bs = d.querySelectorAll('.r440-top button,.r440-btn');
-              for (var bi = 0; bi < bs.length; bi++) { if ((bs[bi].textContent || '').indexOf('☰') > -1) { chip = bs[bi]; break; } }
+              for (var bi = 0; bi < bs.length; bi++) { if ((bs[bi].innerHTML || '').indexOf('<i class=ni-menu></i>') > -1) { chip = bs[bi]; break; } }
             }
             if (chip) {
               chip.click();

@@ -70,7 +70,7 @@ const html=`<!DOCTYPE html><html lang="ar" dir="rtl"><head>
 <link rel="icon" href="../icon.svg">
 <script type="application/ld+json">${JSON.stringify({"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"الرئيسية","item":B},{"@type":"ListItem","position":2,"name":"فهرس الموقع","item":B+"sitemap/"}]})}</script>
 <style>${css}</style></head><body>
-<header class="site"><a href="../">☪ نور الإسلام</a><nav><a href="../">الرئيسية</a><a href="../quran/">المصحف</a><a href="../manasik/">المناسك</a><a href="../mustalah/">مصطلح الحديث</a></nav></header>
+<header class="site"><a href="../"><i class=ni-hilal></i> نور الإسلام</a><nav><a href="../">الرئيسية</a><a href="../quran/">المصحف</a><a href="../manasik/">المناسك</a><a href="../mustalah/">مصطلح الحديث</a></nav></header>
 <div class="wrap">
 <h1>فهرس الموقع الكامل</h1>
 <p class="lead">كل أقسام نور الإسلام وكل مواضيعه في صفحة واحدة: ${topics.length} موضوعًا و${sections.length} قسمًا. استخدم البحث للوصول السريع.</p>

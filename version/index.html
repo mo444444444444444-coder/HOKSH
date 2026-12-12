@@ -31,7 +31,7 @@ a{color:var(--green)}
 </style>
 <link rel="stylesheet" href="../noor-polish-v1.css?v=964"><link rel="stylesheet" href="../noor-aura-v961.css?v=964"><script src="./../noor-icons-v962.js?v=962" defer></script><link rel="stylesheet" href="../noor-fontfix-v981.css?v=981"></head>
 <body>
-<header><a href="../">→ الرئيسية</a><h1>عن الموقع والإصدار</h1></header>
+<header><a href="../"><i class=ni-right></i> الرئيسية</a><h1>عن الموقع والإصدار</h1></header>
 <main class="wrap">
   <div class="card">
     <h2>الإصدار الحالي</h2>
@@ -94,7 +94,7 @@ a{color:var(--green)}
     navigator.serviceWorker.getRegistration().then(function(r){
       if(!r){st.textContent='مفيش Service Worker مسجّل على الصفحة دي';return}
       return r.update().then(function(){
-        st.textContent = r.waiting||r.installing ? 'فيه إصدار جديد بينزل… الصفحة هتتحدّث لوحدها بعد لحظات' : 'أنت على آخر إصدار ✅';
+        st.innerHTML = r.waiting||r.installing ? 'فيه إصدار جديد بينزل… الصفحة هتتحدّث لوحدها بعد لحظات' : 'أنت على آخر إصدار <i class=ni-check></i>';
         setTimeout(function(){ if(r.waiting||r.installing) location.reload(); }, 2500);
       });
     }).catch(function(e){ st.textContent='تعذّر التحقق: '+(e&&e.message||'') });

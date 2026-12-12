@@ -39,7 +39,7 @@ function html(x){
  var s='<section class="np-review" aria-label="بطاقات المراجعة"><h3>🃏 بطاقات المراجعة والاختبار</h3><p class="np-mut">البطاقات من نقاط هذا الدرس نفسها، وأسئلة الاختبار تسأل أي العبارات وردت فيه. تقدّمك يُحفظ على جهازك فقط.</p>';
  s+='<p class="np-mut">أتقنت '+kn+' من '+pts.length+' بطاقة.</p>';
  s+='<div class="np-card" id="npCard" role="button" tabindex="0"><div class="np-card-face" id="npCardFace"><b>بطاقة '+(i+1)+' من '+pts.length+'</b><p class="np-card-front">«'+esc(short(p,26))+'»</p><p class="np-mut">أكمل هذه النقطة من ذاكرتك، ثم اضغط لكشف البطاقة.</p></div></div>';
- s+='<div class="np-card-btns"><button class="btn" id="npPrev" type="button">السابقة</button><button class="btn btn-gold" id="npKnow" type="button">عرفتها ✓</button><button class="btn" id="npNext" type="button">التالية</button></div>';
+ s+='<div class="np-card-btns"><button class="btn" id="npPrev" type="button">السابقة</button><button class="btn btn-gold" id="npKnow" type="button">عرفتها <i class=ni-check></i></button><button class="btn" id="npNext" type="button">التالية</button></div>';
  if(!cur.qs)cur.qs=buildQuiz(cur.t,pts);
  if(cur.qs.length){
   s+='<div class="np-quiz"><h4>اختبر نفسك: أي هذه العبارات وردت في هذا الدرس؟</h4>';

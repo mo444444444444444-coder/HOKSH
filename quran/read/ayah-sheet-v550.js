@@ -93,20 +93,20 @@
       '<div class="nas-veil"></div>' +
       '<div class="nas-panel" role="dialog" aria-modal="true" aria-label="خيارات الآية">' +
       '  <div class="nas-grab"></div>' +
-      '  <div class="nas-head"><b class="nas-surah"></b><span class="nas-num"></span><button class="nas-x" aria-label="إغلاق">✕</button></div>' +
+      '  <div class="nas-head"><b class="nas-surah"></b><span class="nas-num"></span><button class="nas-x" aria-label="إغلاق"><i class=ni-x></i></button></div>' +
       '  <div class="nas-text"></div>' +
       '  <div class="nas-prog"><i></i></div>' +
       '  <div class="nas-acts">' +
       '    <button data-act="play"><span>▶</span>استماع</button>' +
       '    <button data-act="copy"><span>⧉</span>نسخ</button>' +
-      '    <button data-act="save"><span>☆</span>حفظ</button>' +
-      '    <button data-act="tafsir"><span>❖</span>تفسير</button>' +
-      '    <button data-act="share"><span>↗</span>مشاركة</button>' +
+      '    <button data-act="save"><span><i class=ni-star></i></span>حفظ</button>' +
+      '    <button data-act="tafsir"><span><i class=ni-star4></i></span>تفسير</button>' +
+      '    <button data-act="share"><span><i class=ni-ne></i></span>مشاركة</button>' +
       '    <button data-act="range"><span>⋯</span>نطاق</button>' +
       '  </div>' +
       '  <div class="nas-row nas-recrow"><label>القارئ</label><select class="nas-rec"></select></div>' +
       '  <div class="nas-range" hidden><label>من الآية</label><input type="number" class="nas-from" min="1"><label>إلى</label><input type="number" class="nas-to" min="1"><button class="nas-range-go">تشغيل</button></div>' +
-      '  <div class="nas-taf" hidden><div class="nas-tafhead"><select class="nas-tafsel"></select><button class="nas-tafclose">✕</button></div><div class="nas-tafbody"></div></div>' +
+      '  <div class="nas-taf" hidden><div class="nas-tafhead"><select class="nas-tafsel"></select><button class="nas-tafclose"><i class=ni-x></i></button></div><div class="nas-tafbody"></div></div>' +
       '  <div class="nas-list" hidden></div>' +
       '</div>';
     document.body.appendChild(sheet);
@@ -221,7 +221,7 @@
     elText.textContent = ayaText(key) || 'جارٍ تحميل نص الآية…';
     var sb = sheet.querySelector('[data-act="save"]');
     sb.classList.toggle('on', saved.indexOf(key) > -1);
-    sb.querySelector('span').textContent = saved.indexOf(key) > -1 ? '★' : '☆';
+    sb.querySelector('span').innerHTML = saved.indexOf(key) > -1 ? '<i class=ni-star></i>' : '<i class=ni-star></i>';
     highlight(key);
     fillText();
   }
@@ -273,7 +273,7 @@
   function doCopy(btn) {
     var text = ayaText(state.key) || '';
     var payload = '﴿' + text + '﴾\n' + cleanName(state.surah) + ' — الآية ' + arNum(state.ayah);
-    var done = function () { btn.classList.add('ok'); btn.querySelector('span').textContent = '✓'; toast('اتنسخت'); setTimeout(function () { btn.querySelector('span').textContent = '⧉'; }, 1800); };
+    var done = function () { btn.classList.add('ok'); btn.querySelector('span').innerHTML = '<i class=ni-check></i>'; toast('اتنسخت'); setTimeout(function () { btn.querySelector('span').textContent = '⧉'; }, 1800); };
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(payload).then(done).catch(fallback);
     else fallback();
     function fallback() {
@@ -289,7 +289,7 @@
     if (i > -1) saved.splice(i, 1); else saved.push(state.key);
     set('noor_quran_saved_ayat', saved);
     btn.classList.toggle('on', i < 0);
-    btn.querySelector('span').textContent = i < 0 ? '★' : '☆';
+    btn.querySelector('span').innerHTML = i < 0 ? '<i class=ni-star></i>' : '<i class=ni-star></i>';
     toast(i < 0 ? 'اتحفظت في المحفوظات' : 'اتشالت من المحفوظات');
   }
 

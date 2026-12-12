@@ -37,7 +37,7 @@ function qAyah(){
 var MAKE={topic:function(){return Promise.resolve(qTopic())},ayah:qAyah};
 function shell(){return '<div class="na-hud"><div><small>النقاط</small><b>'+ar(state.score)+'</b></div><div><small>المستوى</small><b>'+(state.score>=100?'خبير':state.score>=40?'متقدم':'مبتدئ')+'</b></div><div><small>الساحة</small><b>الموسوعة</b></div></div>'}
 function save(){localStorage.setItem('noor.oasis.score',state.score)}
-function menu(){root.innerHTML=shell()+'<div class="na-menu">'+GAMES.map(function(g){return '<button class="na-card" data-g="'+g.id+'"><span class="na-ic">'+g.icon+'</span><b>'+g.title+'</b><small>'+g.sub+'</small><i>ابدأ ←</i></button>'}).join('')+'</div>'}
+function menu(){root.innerHTML=shell()+'<div class="na-menu">'+GAMES.map(function(g){return '<button class="na-card" data-g="'+g.id+'"><span class="na-ic">'+g.icon+'</span><b>'+g.title+'</b><small>'+g.sub+'</small><i>ابدأ <i class=ni-left></i></i></button>'}).join('')+'</div>'}
 function next(id){
  state.done=0;state.id=id;root.innerHTML=shell()+'<p class="na-load">جارٍ تجهيز السؤال…</p>';
  MAKE[id]().then(function(q){
@@ -55,7 +55,7 @@ function click(e){
   root.querySelectorAll('.na-opt').forEach(function(x,j){x.disabled=true;if(j===state.q.ans)x.classList.add('right');else if(j===i)x.classList.add('wrong')});
   if(ok){state.score+=10;save()}
   var fb=root.querySelector('#noFb');fb.className='na-fb '+(ok?'ok':'bad');
-  fb.innerHTML=(ok?'✓ أحسنت! +'+ar(10)+' نقطة. ':'✗ ليست الإجابة الصحيحة. ')+esc(state.q.why||'')+'<br><button class="btn btn-gold" data-act="again">سؤال آخر ←</button>';
+  fb.innerHTML=(ok?'<i class=ni-check></i> أحسنت! +'+ar(10)+' نقطة. ':'<i class=ni-x></i> ليست الإجابة الصحيحة. ')+esc(state.q.why||'')+'<br><button class="btn btn-gold" data-act="again">سؤال آخر <i class=ni-left></i></button>';
  }
 }
 function mount(){

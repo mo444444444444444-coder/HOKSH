@@ -98,7 +98,7 @@
 <body>
 <div class="wrap">
   <header>
-    <div class="icon">📄✂️</div>
+    <div class="icon"><i class=ni-doc></i>✂</div>
     <h1>مقسّم أسئلة PDF</h1>
     <p>ارفع ملف أسئلة PDF ونزّل ملف جديد كل سؤال في صفحة لوحده<br>الأداة بتلتقط بدايات الأسئلة — راجع الناتج قبل الطباعة</p>
     <div class="badge">مجاني ١٠٠٪ · يعمل داخل متصفحك · ملفك لا يغادر جهازك</div>
@@ -106,13 +106,13 @@
 
   <div class="card">
     <div class="drop" id="drop">
-      <div class="big">⬆️</div>
+      <div class="big">⬆</div>
       <div class="t">اختار ملف الـ PDF</div>
       <div class="s">اضغط هنا لاختيار الملف من جهازك</div>
       <input type="file" id="file" accept="application/pdf,.pdf">
     </div>
     <div class="fileinfo" id="fileinfo">
-      <span style="font-size:22px">📄</span>
+      <span style="font-size:22px"><i class=ni-doc></i></span>
       <span class="name" id="fname"></span>
       <span class="sz" id="fsize"></span>
     </div>
@@ -160,7 +160,7 @@
         <input type="number" id="cropBottom" min="0" max="10" step="0.1" value="0">
       </div>
     </details>
-    <button class="go" id="go">✂️ قسّم الأسئلة الآن</button>
+    <button class="go" id="go">✂ قسّم الأسئلة الآن</button>
     <div class="prog" id="prog">
       <div class="bar"><div class="fill" id="fill"></div></div>
       <div class="txt" id="ptxt"></div>
@@ -176,7 +176,7 @@
       <span id="stTime"></span>
     </div>
     <div class="warn" id="warn"></div>
-    <a class="dl" id="dl" href="#">⬇️ نزّل الملف المقسّم</a>
+    <a class="dl" id="dl" href="#"><i class=ni-down></i> نزّل الملف المقسّم</a>
     <br><span class="again" id="again">تقسيم ملف آخر</span>
     <div class="kinds" id="kinds"></div>
   </div>
@@ -232,7 +232,7 @@ function cleanText(t) {
   }
   try { s = s.normalize('NFKC'); } catch (e) {}
   s = normDigits(s.replace(/\s+/g, ' ').trim());
-  /* أرقام اتقسمت لعناصر منفصلة في الـPDF: "1 0 ." → "10." و"( 1 )" → "(1)" */
+  /* أرقام اتقسمت لعناصر منفصلة في الـPDF: "1 0 ." <i class=ni-right></i> "10." و"( 1 )" <i class=ni-right></i> "(1)" */
   s = s.replace(/([\u0660-\u0669\u06f0-\u06f9\d])\s+(?=[\u0660-\u0669\u06f0-\u06f9\d])/g, '$1');
   s = s.replace(/([\u0660-\u0669\u06f0-\u06f9\d])\s+([.)\]:,،\-–—\/|])(?=\s+\S|\s*$)/g, '$1$2');
   s = s.replace(/([([{])\s+([\u0660-\u0669\u06f0-\u06f9\d])\s+([)\]}])/g, '$1$2$3');
@@ -466,7 +466,7 @@ function pageDir(lines) {
   }
   return ar >= la ? 'rtl' : 'ltr';
 }
-/* ترتيب قراءة: صفحة → عمود (حسب اتجاه اللغة) → من فوق لتحت */
+/* ترتيب قراءة: صفحة <i class=ni-right></i> عمود (حسب اتجاه اللغة) <i class=ni-right></i> من فوق لتحت */
 function sortReadingOrder(cands, dir) {
   cands.sort((a, b) => {
     if (a.page !== b.page) return a.page - b.page;
@@ -640,7 +640,7 @@ function headerImage(text){
 function renderWarn(items){
   const box=$('warn');
   if(!items.length){ box.style.display='none'; box.innerHTML=''; return; }
-  box.innerHTML='<b>⚠️ راجع الناتج قبل الطباعة</b><ul>'+
+  box.innerHTML='<b><i class=ni-warn></i> راجع الناتج قبل الطباعة</b><ul>'+
     items.map(t=>'<li>'+t+'</li>').join('')+'</ul>';
   box.style.display='block';
 }
@@ -882,7 +882,7 @@ go.addEventListener('click',async()=>{
     const url=URL.createObjectURL(blob);
     const dl=$('dl'); dl.href=url; dl.download=pdfName+' — مقسّم.pdf';
     $('qcount').textContent=arDigits(M);
-    $('stPages').textContent='📄 '+arDigits(outCount)+' صفحة';
+    $('stPages').innerHTML='<i class=ni-doc></i> '+arDigits(outCount)+' صفحة';
     $('stSize').textContent='💾 '+fmtMB(out.length);
     $('stTime').textContent='⏱ '+arDigits(Math.round((performance.now()-t0)/1000))+' ثانية';
     renderWarn(warnings);

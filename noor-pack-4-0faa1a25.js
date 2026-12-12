@@ -315,7 +315,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     const padBar = () => { try { const hh = Math.round(b.getBoundingClientRect().height) + 12; document.body.style.setProperty('padding-bottom', hh + 'px', 'important'); const ap = document.getElementById('app'); if (ap) ap.style.setProperty('padding-bottom', hh + 'px', 'important'); } catch (e) {} };
     padBar(); addEventListener('resize', padBar); setTimeout(padBar, 400); setTimeout(padBar, 1500);
     b.querySelector('.wv-copy').addEventListener('click', () => {
-      const done = () => { const c = b.querySelector('.wv-copy'); c.textContent = 'تم النسخ ✓'; setTimeout(() => c.textContent = 'انسخ اللينك', 2200); };
+      const done = () => { const c = b.querySelector('.wv-copy'); c.innerHTML = 'تم النسخ <i class=ni-check></i>'; setTimeout(() => c.textContent = 'انسخ اللينك', 2200); };
       const fb = () => { try { const i = document.createElement('input'); i.value = LINK; document.body.appendChild(i); i.select(); document.execCommand('copy'); document.body.removeChild(i); done(); } catch (e) {} };
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(LINK).then(done).catch(fb); else fb();
     });
@@ -328,7 +328,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     d.id = 'noorIosTip';
     d.innerHTML =
       '<div class="it-card">' +
-        '<div class="it-ic">☾</div>' +
+        '<div class="it-ic"><i class=ni-moon></i></div>' +
         '<b class="it-t">خلّي نور الإسلام تطبيق على شاشتك</b>' +
         '<small class="it-s">دقيقة واحدة وتفتحه من الشاشة الرئيسية زي أي تطبيق</small>' +
         '<ol class="it-steps">' +
@@ -597,7 +597,7 @@ function build(){
  var ls=lessons.length?lessons[doy%lessons.length]:null;
  var occ=window.NOOR_OCCASIONS?window.NOOR_OCCASIONS.filter(function(o){var w=o.when;if(w.weekly)return w.weekly.indexOf(t.getDay())>-1;if(w.monthly)return w.monthly.indexOf(hh.d)>-1;return hh.m===w.m&&[].concat(w.d).indexOf(hh.d)>-1}):[];
  var k=dayKey(t),done=load(k,{});
- var h='<div class="dy-wrap"><h1 class="oc-h">🗓️ مسارك اليوم</h1><p class="oc-sub">'+t.toLocaleDateString(AR,{weekday:'long',day:'numeric',month:'long',year:'numeric'})+' الموافق '+hh.d+' '+HM[hh.m-1]+' '+hh.y+' هـ تقريبًا.</p>';
+ var h='<div class="dy-wrap"><h1 class="oc-h"><i class=ni-cal></i> مسارك اليوم</h1><p class="oc-sub">'+t.toLocaleDateString(AR,{weekday:'long',day:'numeric',month:'long',year:'numeric'})+' الموافق '+hh.d+' '+HM[hh.m-1]+' '+hh.y+' هـ تقريبًا.</p>';
  if(occ.length)h+='<div class="dy-occ">مناسبة اليوم: '+occ.map(function(o){return '<button class="rm-link" data-go="occasions" type="button">'+esc(o.title)+'</button>'}).join('، ')+'</div>';
  h+='<div class="dy-grid"><article class="oc-card"><h3>﴿ آية اليوم ﴾</h3><p class="dy-ayah">'+esc(ay.t)+'</p><p class="rm-mut">'+esc(ay.ref)+' — المصدر: القرآن الكريم (AlQuran Cloud)</p></article>';
  h+='<article class="oc-card"><h3>حديث اليوم</h3><p class="dy-hd">'+esc(hd.t)+'</p><p class="rm-mut">بالمعنى. المصدر: <a href="'+S(hd.id)+'" target="_blank" rel="noopener">'+esc(hd.ref)+'</a> <span class="oc-grade">'+esc(hd.g)+'</span></p></article>';
@@ -659,7 +659,7 @@ function html(x){
  var s='<section class="np-review" aria-label="بطاقات المراجعة"><h3>🃏 بطاقات المراجعة والاختبار</h3><p class="np-mut">البطاقات من نقاط هذا الدرس نفسها، وأسئلة الاختبار تسأل أي العبارات وردت فيه. تقدّمك يُحفظ على جهازك فقط.</p>';
  s+='<p class="np-mut">أتقنت '+kn+' من '+pts.length+' بطاقة.</p>';
  s+='<div class="np-card" id="npCard" role="button" tabindex="0"><div class="np-card-face" id="npCardFace"><b>بطاقة '+(i+1)+' من '+pts.length+'</b><p class="np-card-front">«'+esc(short(p,26))+'»</p><p class="np-mut">أكمل هذه النقطة من ذاكرتك، ثم اضغط لكشف البطاقة.</p></div></div>';
- s+='<div class="np-card-btns"><button class="btn" id="npPrev" type="button">السابقة</button><button class="btn btn-gold" id="npKnow" type="button">عرفتها ✓</button><button class="btn" id="npNext" type="button">التالية</button></div>';
+ s+='<div class="np-card-btns"><button class="btn" id="npPrev" type="button">السابقة</button><button class="btn btn-gold" id="npKnow" type="button">عرفتها <i class=ni-check></i></button><button class="btn" id="npNext" type="button">التالية</button></div>';
  if(!cur.qs)cur.qs=buildQuiz(cur.t,pts);
  if(cur.qs.length){
   s+='<div class="np-quiz"><h4>اختبر نفسك: أي هذه العبارات وردت في هذا الدرس؟</h4>';
@@ -786,9 +786,9 @@ function build(){
   var nextNew=ch.find(function(c){return !st.items[c.id]});
   var dd=due(st,t);
   h+='<article class="oc-card hz-card"><h3>اليوم</h3>';
-  if(nextNew)h+='<div class="hz-new"><b>مقطع الحفظ الجديد:</b> '+esc(nextNew.label)+' <div class="hz-btns"><button class="btn" data-go="quran" type="button">اقرأه واستمع إليه في قسم القرآن</button><button class="btn btn-gold" data-hz-mem="'+esc(nextNew.id)+'" type="button">حفظته ✓</button></div></div>';
+  if(nextNew)h+='<div class="hz-new"><b>مقطع الحفظ الجديد:</b> '+esc(nextNew.label)+' <div class="hz-btns"><button class="btn" data-go="quran" type="button">اقرأه واستمع إليه في قسم القرآن</button><button class="btn btn-gold" data-hz-mem="'+esc(nextNew.id)+'" type="button">حفظته <i class=ni-check></i></button></div></div>';
   else h+='<p class="hz-mut">أتممت كل مقاطع النطاق. واصل المراجعات حتى تكتمل دوراتها.</p>';
-  if(dd.length){h+='<p class="hz-mut"><b>مراجعات مستحقة اليوم ('+dd.length+'):</b></p><ul class="hz-due">'+dd.map(function(d){var c=byId[d.id];return '<li>'+esc(c?c.label:d.id)+' — الدورة '+(d.stage+1)+' من '+INT.length+' <button class="btn hz-mini" data-hz-rev="'+esc(d.id)+'" type="button">راجعتها ✓</button></li>'}).join('')+'</ul>'}
+  if(dd.length){h+='<p class="hz-mut"><b>مراجعات مستحقة اليوم ('+dd.length+'):</b></p><ul class="hz-due">'+dd.map(function(d){var c=byId[d.id];return '<li>'+esc(c?c.label:d.id)+' — الدورة '+(d.stage+1)+' من '+INT.length+' <button class="btn hz-mini" data-hz-rev="'+esc(d.id)+'" type="button">راجعتها <i class=ni-check></i></button></li>'}).join('')+'</ul>'}
   else h+='<p class="hz-mut">لا مراجعات مستحقة اليوم.</p>';
   h+='</article><article class="oc-card hz-card"><h3>تقدمك</h3><p class="hz-mut">أتممت حفظ '+doneIds.length+' مقطعًا بكل دورات مراجعته، وبدأت '+Object.keys(st.items||{}).length+' من '+ch.length+' مقطعًا في نطاق «'+(st.scope==='amma'?'جزء عمّ':'المصحف كاملًا')+'».</p><button class="btn" id="hzReset" type="button">إعادة ضبط الخطة بالكامل</button></article>';
  }
@@ -854,7 +854,7 @@ var ISSUES=[
 ];
 function build(){
  var sec=document.getElementById('madhhab');if(!sec)return;
- var h='<div class="md-wrap"><h2 class="oc-h">⚖️ المذاهب الأربعة في مسائل مختارة</h2><p class="oc-sub">عرض محايد لأقوال المذاهب الأربعة المتبوعة في مسائل فقهية مشهورة، مع أدلة المسألة من الكتاب والسنة. المقصود تعلّم أصل الخلاف واحترامه، لا الترجيح ولا الفتوى. من أراد العمل بمسألة فليسأل عالمًا أو جهة الإفتاء في بلده.</p>';
+ var h='<div class="md-wrap"><h2 class="oc-h"><i class=ni-scale></i> المذاهب الأربعة في مسائل مختارة</h2><p class="oc-sub">عرض محايد لأقوال المذاهب الأربعة المتبوعة في مسائل فقهية مشهورة، مع أدلة المسألة من الكتاب والسنة. المقصود تعلّم أصل الخلاف واحترامه، لا الترجيح ولا الفتوى. من أراد العمل بمسألة فليسأل عالمًا أو جهة الإفتاء في بلده.</p>';
  ISSUES.forEach(function(m,n){
   h+='<article class="oc-card md-card"><h3>'+(n+1)+'. '+esc(m.t)+'</h3><dl class="md-pos">'+m.pos.map(function(p){return '<div><dt>'+esc(p[0])+'</dt><dd>'+esc(p[1])+'</dd></div>'}).join('')+'</dl><h4>أدلة المسألة</h4>';
   m.ev.forEach(function(e){
@@ -898,7 +898,7 @@ function loadLeaflet(cb){
 }
 function build(){
  var sec=document.getElementById('maps');if(!sec||loaded)return;loaded=true;
- var h='<div class="mp-wrap"><h2 class="oc-h">🗺️ خريطة المواقع</h2><p class="oc-sub">أماكن مفصلية في قصص الأنبياء والسيرة والحضارة الإسلامية على خريطة OpenStreetMap. اضغط أي علامة لتقرأ عن المكان وتفتح درسه. الخريطة تحتاج اتصالًا بالإنترنت لتحميل مربعاتها، وتنسب إلى مساهمي OpenStreetMap.</p><div id="mpMap" class="mp-map">جارٍ تحميل الخريطة…</div>';
+ var h='<div class="mp-wrap"><h2 class="oc-h">🗺 خريطة المواقع</h2><p class="oc-sub">أماكن مفصلية في قصص الأنبياء والسيرة والحضارة الإسلامية على خريطة OpenStreetMap. اضغط أي علامة لتقرأ عن المكان وتفتح درسه. الخريطة تحتاج اتصالًا بالإنترنت لتحميل مربعاتها، وتنسب إلى مساهمي OpenStreetMap.</p><div id="mpMap" class="mp-map">جارٍ تحميل الخريطة…</div>';
  h+='<div class="mp-legend">التصنيف: <span class="mp-c c1">أنبياء</span> <span class="mp-c c2">سيرة</span> <span class="mp-c c3">حضارة</span></div><ol class="mp-list">';
  PLACES.forEach(function(p,i){h+='<li><button class="rm-link" data-mp="'+i+'" type="button"><b>'+esc(p.n)+'</b> ('+esc(p.c)+')</button> — '+esc(p.d)+'</li>'});
  h+='</ol><p class="oc-note">مواقع القصص القديمة تُعرض بمواضعها المشهورة تاريخيًا، وبعضها تقليدي محتمل وليس قاطعًا. المصدر الكرتوغرافي: © OpenStreetMap contributors.</p></div>';
@@ -982,10 +982,10 @@ var A=null;
 function build(){
  var sec=document.getElementById('audiolib');if(!sec)return;
  var S=window.NOOR_SURAHS||[];
- var h='<div class="au-wrap"><h2 class="oc-h">🎧 المكتبة الصوتية</h2><p class="oc-sub">استمع إلى المصحف كاملًا بصوت مقرئين مشهورين، سورة كاملة أو آية بآية من صفحة القرآن. الصوت يُبثّ من خدمة AlQuran Cloud / Islamic Network المفتوحة، ويبقى ما استمعت إليه متاحًا دون اتصال بعد أول مرة. التشغيل يحتاج اتصالًا بالإنترنت في أول مرة.</p>';
+ var h='<div class="au-wrap"><h2 class="oc-h"><i class=ni-audio></i> المكتبة الصوتية</h2><p class="oc-sub">استمع إلى المصحف كاملًا بصوت مقرئين مشهورين، سورة كاملة أو آية بآية من صفحة القرآن. الصوت يُبثّ من خدمة AlQuran Cloud / Islamic Network المفتوحة، ويبقى ما استمعت إليه متاحًا دون اتصال بعد أول مرة. التشغيل يحتاج اتصالًا بالإنترنت في أول مرة.</p>';
  h+='<div class="au-ctl"><label>القارئ: <select id="auRec" class="field">'+RECITERS.map(function(r){return '<option value="'+r[0]+'">'+esc(r[1])+'</option>'}).join('')+'</select></label><label>السورة: <select id="auSurah" class="field">'+S.map(function(s,i){return '<option value="'+(i+1)+'">'+(i+1)+'. '+esc(s[0])+'</option>'}).join('')+'</select></label><button class="btn btn-gold" id="auPlay" type="button">▶ استمع</button></div>';
  h+='<div class="au-now" id="auNow" hidden><div class="au-meta" id="auMeta"></div><audio id="auAudio" controls preload="none" style="width:100%"></audio><div class="au-btns"><button class="btn" id="auPrev" type="button">السورة السابقة</button><button class="btn" id="auNext" type="button">السورة التالية</button></div></div>';
- h+='<p class="oc-note">للاستماع آية بآية مع النص، افتح <button class="rm-link" data-go="quran" type="button">قسم القرآن الكريم</button> واضغط زر الاستماع بجوار أي آية. مصدر الصوت: cdn.islamic.network (AlQuran Cloud). <a class="rm-link" href="reciters/" style="font-weight:700">كل القراء (213 مصحفًا كاملًا) ←</a></p></div>';
+ h+='<p class="oc-note">للاستماع آية بآية مع النص، افتح <button class="rm-link" data-go="quran" type="button">قسم القرآن الكريم</button> واضغط زر الاستماع بجوار أي آية. مصدر الصوت: cdn.islamic.network (AlQuran Cloud). <a class="rm-link" href="reciters/" style="font-weight:700">كل القراء (213 مصحفًا كاملًا) <i class=ni-left></i></a></p></div>';
  sec.innerHTML=h;
  var audio=sec.querySelector('#auAudio'),cur=0;
  function play(n){
@@ -1016,7 +1016,7 @@ function inject(){
  var x=(window.NOOR_LESSONS||{})[h.textContent.trim()];if(!x||!x.reviewer||!x.reviewer.name)return;
  if(r.querySelector('.np-reviewed'))return;
  var d=document.createElement('div');d.className='np-reviewed';
- d.innerHTML='✅ <b>راجعه '+esc(x.reviewer.name)+'</b>'+(x.reviewer.date?' <small>بتاريخ '+esc(x.reviewer.date)+'</small>':'');
+ d.innerHTML='<i class=ni-check></i> <b>راجعه '+esc(x.reviewer.name)+'</b>'+(x.reviewer.date?' <small>بتاريخ '+esc(x.reviewer.date)+'</small>':'');
  h.after(d);
 }
 function boot(){new MutationObserver(inject).observe(document.body,{childList:true,subtree:true});inject()}
@@ -1071,7 +1071,7 @@ function render(q){
  arr.forEach(function(x){(groups[x.g]=groups[x.g]||[]).push(x)});
  box.innerHTML=Object.keys(groups).map(function(g){
   return '<section class="ns-group"><h3 class="ns-gh">'+esc(g)+' <small>('+groups[g].length+')</small></h3>'+groups[g].map(function(x){
-   return '<article class="content-card"><h3>'+esc(x.title)+'</h3><p>'+esc(x.text).slice(0,300)+(x.text.length>300?'…':'')+'</p><small class="ref">المصدر: '+esc(x.src)+'</small> <button class="btn btn-outline" data-search-go="'+esc(x.go)+'"'+(x.lesson?' data-search-lesson="'+esc(x.lesson)+'"':'')+'>افتح النتيجة ←</button></article>'}).join('')+'</section>';
+   return '<article class="content-card"><h3>'+esc(x.title)+'</h3><p>'+esc(x.text).slice(0,300)+(x.text.length>300?'…':'')+'</p><small class="ref">المصدر: '+esc(x.src)+'</small> <button class="btn btn-outline" data-search-go="'+esc(x.go)+'"'+(x.lesson?' data-search-lesson="'+esc(x.lesson)+'"':'')+'>افتح النتيجة <i class=ni-left></i></button></article>'}).join('')+'</section>';
  }).join('');
 }
 function boot(){
@@ -1230,8 +1230,8 @@ function render(q){
    var snip=snippet(x,exps);
    if(hl.length){try{snip=snip.replace(new RegExp('('+hl.join('|')+')','g'),'<mark>$1</mark>')}catch(e){}}
    var openBtn=x.url
-    ?'<a class="btn btn-outline" href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer">شاهد الحلقة ←</a>'
-    :'<button class="btn btn-outline" data-search-go="'+esc(x.go)+'"'+(x.lesson?' data-search-lesson="'+esc(x.lesson)+'"':'')+'>افتح النتيجة ←</button>';
+    ?'<a class="btn btn-outline" href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer">شاهد الحلقة <i class=ni-left></i></a>'
+    :'<button class="btn btn-outline" data-search-go="'+esc(x.go)+'"'+(x.lesson?' data-search-lesson="'+esc(x.lesson)+'"':'')+'>افتح النتيجة <i class=ni-left></i></button>';
    return '<article class="content-card"><h3>'+esc(x.title)+'</h3><p>'+snip+'</p><small class="ref">المصدر: '+esc(x.src)+'</small> '+openBtn+'</article>'}).join('')+'</section>';
  }).join('');
 }
@@ -1439,11 +1439,11 @@ function build(){
   var vidHtml=vl.map(function(v){return '<div class="nv-wrap"><button type="button" class="nv-face" data-nv="'+esc(v.id)+'" aria-label="تشغيل الفيديو"><img src="https://i.ytimg.com/vi/'+esc(v.id)+'/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="nv-play" aria-hidden="true">▶</span></button><div class="nv-meta">'+esc(v.t)+' — '+esc(v.c)+' <small>(يوتيوب)</small></div></div>'}).join('');
   return '<article class="content-card nsx-card"><small class="ref">المحطة '+(i+1).toLocaleString('ar-EG')+' من '+ev.length.toLocaleString('ar-EG')+(pl?' — '+esc(pl):'')+'</small><h3>'+esc(x[0])+'</h3><p>'+esc(x[1])+'</p><div class="nsx-refs"><b>آيات وأحاديث ومصادر مرتبطة:</b> '+esc(x[2])+'</div>'
    +vidHtml
-   +'<div class="nsx-actions">'+(pl?'<button class="btn btn-outline" data-go="maps">اعرض على الخريطة ←</button>':'')+'<button class="btn btn-outline" data-go="seerah">الجدول الكامل ←</button></div></article>';
+   +'<div class="nsx-actions">'+(pl?'<button class="btn btn-outline" data-go="maps">اعرض على الخريطة <i class=ni-left></i></button>':'')+'<button class="btn btn-outline" data-go="seerah">الجدول الكامل <i class=ni-left></i></button></div></article>';
  }
  function render(){
   wrap.innerHTML='<h2 class="nsx-h">رحلة السيرة محطة محطة</h2>'+dots()+station()
-   +'<div class="nsx-nav"><button class="btn btn-outline" data-px="-1">المحطة السابقة ←</button><button class="btn btn-outline" data-px="1">المحطة التالية ←</button></div>'
+   +'<div class="nsx-nav"><button class="btn btn-outline" data-px="-1">المحطة السابقة <i class=ni-left></i></button><button class="btn btn-outline" data-px="1">المحطة التالية <i class=ni-left></i></button></div>'
    +'<h2 class="nsx-h">اختبر نفسك في السيرة</h2><div id="nsxQuiz"></div>';
   renderQuiz();
  }
@@ -1575,7 +1575,7 @@ function injectReader(title){
  var v=matchVideo(title);if(!v)return;
  if(r.querySelector('.nlv-reader'))return;
  var box=document.createElement('div');
- box.innerHTML='<h3>🎬 فيديو موثّق مرتبط بالمادة</h3>'+facade(v);
+ box.innerHTML='<h3><i class=ni-film></i> فيديو موثّق مرتبط بالمادة</h3>'+facade(v);
  var anchor=r.querySelector('#lessonEvidence');
  if(anchor){anchor.parentNode.insertBefore(box,anchor)}else{r.appendChild(box)}
 }
@@ -1586,7 +1586,7 @@ function chipCards(){
   var h=card.querySelector('h3');if(!h)return;
   if(card.querySelector('.nlv-chip'))return;
   if(matchVideo(h.textContent.trim())){
-   var d=document.createElement('div');d.className='nlv-chip';d.textContent='🎬 تتضمن فيديو موثّقًا';
+   var d=document.createElement('div');d.className='nlv-chip';d.innerHTML='<i class=ni-film></i> تتضمن فيديو موثّقًا';
    card.appendChild(d);n++;
   }
  });
@@ -1722,7 +1722,7 @@ function qAyah(){
 var MAKE={topic:function(){return Promise.resolve(qTopic())},ayah:qAyah};
 function shell(){return '<div class="na-hud"><div><small>النقاط</small><b>'+ar(state.score)+'</b></div><div><small>المستوى</small><b>'+(state.score>=100?'خبير':state.score>=40?'متقدم':'مبتدئ')+'</b></div><div><small>الساحة</small><b>الموسوعة</b></div></div>'}
 function save(){localStorage.setItem('noor.oasis.score',state.score)}
-function menu(){root.innerHTML=shell()+'<div class="na-menu">'+GAMES.map(function(g){return '<button class="na-card" data-g="'+g.id+'"><span class="na-ic">'+g.icon+'</span><b>'+g.title+'</b><small>'+g.sub+'</small><i>ابدأ ←</i></button>'}).join('')+'</div>'}
+function menu(){root.innerHTML=shell()+'<div class="na-menu">'+GAMES.map(function(g){return '<button class="na-card" data-g="'+g.id+'"><span class="na-ic">'+g.icon+'</span><b>'+g.title+'</b><small>'+g.sub+'</small><i>ابدأ <i class=ni-left></i></i></button>'}).join('')+'</div>'}
 function next(id){
  state.done=0;state.id=id;root.innerHTML=shell()+'<p class="na-load">جارٍ تجهيز السؤال…</p>';
  MAKE[id]().then(function(q){
@@ -1740,7 +1740,7 @@ function click(e){
   root.querySelectorAll('.na-opt').forEach(function(x,j){x.disabled=true;if(j===state.q.ans)x.classList.add('right');else if(j===i)x.classList.add('wrong')});
   if(ok){state.score+=10;save()}
   var fb=root.querySelector('#noFb');fb.className='na-fb '+(ok?'ok':'bad');
-  fb.innerHTML=(ok?'✓ أحسنت! +'+ar(10)+' نقطة. ':'✗ ليست الإجابة الصحيحة. ')+esc(state.q.why||'')+'<br><button class="btn btn-gold" data-act="again">سؤال آخر ←</button>';
+  fb.innerHTML=(ok?'<i class=ni-check></i> أحسنت! +'+ar(10)+' نقطة. ':'<i class=ni-x></i> ليست الإجابة الصحيحة. ')+esc(state.q.why||'')+'<br><button class="btn btn-gold" data-act="again">سؤال آخر <i class=ni-left></i></button>';
  }
 }
 function mount(){

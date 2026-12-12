@@ -155,7 +155,7 @@
     panel.setAttribute('aria-modal', 'true');
     panel.setAttribute('aria-label', 'خطة الختمة');
     panel.innerHTML =
-      '<div class="nk-head"><b>خطة الختمة</b><button class="nk-x" id="nkX" aria-label="إغلاق">✕</button></div>' +
+      '<div class="nk-head"><b>خطة الختمة</b><button class="nk-x" id="nkX" aria-label="إغلاق"><i class=ni-x></i></button></div>' +
       '<p class="nk-sub">حدّد عدد الأيام، والنور هيحسب لك وردًا ثابتًا كل يوم لحد ما تختم المصحف.</p>' +
       '<label class="nk-lbl" id="nkLblDays">في كام يوم تحب تختم؟</label>' +
       '<div class="nk-chips" id="nkDays"></div>' +
@@ -256,7 +256,7 @@
     var pct = Math.round(done / total * 100);
     var di = dayIndex(plan);
     var finish = new Date(plan.startedAt + (plan.days - 1) * 86400000);
-    elOut.innerHTML = '<span class="big">وردك النهارده: صفحة ' + ar(r.from) + ' → ' + ar(r.to) + '</span>' +
+    elOut.innerHTML = '<span class="big">وردك النهارده: صفحة ' + ar(r.from) + ' <i class=ni-right></i> ' + ar(r.to) + '</span>' +
       'اليوم <b>' + ar(di + 1) + '</b> من <b>' + ar(plan.days) + '</b> · <b>' + ar(pd2) + ' صفحة كل يوم</b>' +
       '<br>باقي <b>' + ar(Math.max(0, total - done)) + ' صفحة</b> و<b>' + ar(Math.max(0, plan.days - di - 1)) + ' يوم</b>' +
       '<br>آخر يوم في الخطة: <b>' + fmtDate(finish.getTime()) + '</b>';

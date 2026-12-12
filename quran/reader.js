@@ -83,7 +83,7 @@ function render(p){
  if(window.NOOR_MUSHAF_RENDER){try{window.NOOR_MUSHAF_RENDER(page)}catch(e){}}
  $('#pageIn').value=page;
  $('#prog').style.width=(page/604*100)+'%';
- $('#bmBtn').textContent=bookmarks.indexOf(page)>-1?'★':'☆';
+ $('#bmBtn').innerHTML=bookmarks.indexOf(page)>-1?'<i class=ni-star></i>':'<i class=ni-star></i>';
  $('#memBtn').classList.toggle('on',hifzPages.indexOf(page)>-1);
  document.title=(m.name||'قراءة المصحف')+' · ص '+page+' | نور الإسلام';
  if(history.replaceState)history.replaceState(null,'','?p='+page);
@@ -117,7 +117,7 @@ document.addEventListener('keydown',function(e){
 $('#bmBtn').addEventListener('click',function(){
  var i=bookmarks.indexOf(page);
  if(i>-1)bookmarks.splice(i,1);else bookmarks.push(page);
- set('noor_quran_bm',bookmarks);$('#bmBtn').textContent=i>-1?'☆':'★';
+ set('noor_quran_bm',bookmarks);$('#bmBtn').innerHTML=i>-1?'<i class=ni-star></i>':'<i class=ni-star></i>';
 });
 $('#bmList').addEventListener('click',function(){
  if(!bookmarks.length){alert('لا توجد علامات مرجعية بعد');return}

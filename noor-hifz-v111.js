@@ -31,9 +31,9 @@ function build(){
   var nextNew=ch.find(function(c){return !st.items[c.id]});
   var dd=due(st,t);
   h+='<article class="oc-card hz-card"><h3>اليوم</h3>';
-  if(nextNew)h+='<div class="hz-new"><b>مقطع الحفظ الجديد:</b> '+esc(nextNew.label)+' <div class="hz-btns"><button class="btn" data-go="quran" type="button">اقرأه واستمع إليه في قسم القرآن</button><button class="btn btn-gold" data-hz-mem="'+esc(nextNew.id)+'" type="button">حفظته ✓</button></div></div>';
+  if(nextNew)h+='<div class="hz-new"><b>مقطع الحفظ الجديد:</b> '+esc(nextNew.label)+' <div class="hz-btns"><button class="btn" data-go="quran" type="button">اقرأه واستمع إليه في قسم القرآن</button><button class="btn btn-gold" data-hz-mem="'+esc(nextNew.id)+'" type="button">حفظته <i class=ni-check></i></button></div></div>';
   else h+='<p class="hz-mut">أتممت كل مقاطع النطاق. واصل المراجعات حتى تكتمل دوراتها.</p>';
-  if(dd.length){h+='<p class="hz-mut"><b>مراجعات مستحقة اليوم ('+dd.length+'):</b></p><ul class="hz-due">'+dd.map(function(d){var c=byId[d.id];return '<li>'+esc(c?c.label:d.id)+' — الدورة '+(d.stage+1)+' من '+INT.length+' <button class="btn hz-mini" data-hz-rev="'+esc(d.id)+'" type="button">راجعتها ✓</button></li>'}).join('')+'</ul>'}
+  if(dd.length){h+='<p class="hz-mut"><b>مراجعات مستحقة اليوم ('+dd.length+'):</b></p><ul class="hz-due">'+dd.map(function(d){var c=byId[d.id];return '<li>'+esc(c?c.label:d.id)+' — الدورة '+(d.stage+1)+' من '+INT.length+' <button class="btn hz-mini" data-hz-rev="'+esc(d.id)+'" type="button">راجعتها <i class=ni-check></i></button></li>'}).join('')+'</ul>'}
   else h+='<p class="hz-mut">لا مراجعات مستحقة اليوم.</p>';
   h+='</article><article class="oc-card hz-card"><h3>تقدمك</h3><p class="hz-mut">أتممت حفظ '+doneIds.length+' مقطعًا بكل دورات مراجعته، وبدأت '+Object.keys(st.items||{}).length+' من '+ch.length+' مقطعًا في نطاق «'+(st.scope==='amma'?'جزء عمّ':'المصحف كاملًا')+'».</p><button class="btn" id="hzReset" type="button">إعادة ضبط الخطة بالكامل</button></article>';
  }

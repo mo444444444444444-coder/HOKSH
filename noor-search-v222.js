@@ -142,8 +142,8 @@ function render(q){
    var snip=snippet(x,exps);
    if(hl.length){try{snip=snip.replace(new RegExp('('+hl.join('|')+')','g'),'<mark>$1</mark>')}catch(e){}}
    var openBtn=x.url
-    ?'<a class="btn btn-outline" href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer">شاهد الحلقة ←</a>'
-    :'<button class="btn btn-outline" data-search-go="'+esc(x.go)+'"'+(x.lesson?' data-search-lesson="'+esc(x.lesson)+'"':'')+'>افتح النتيجة ←</button>';
+    ?'<a class="btn btn-outline" href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer">شاهد الحلقة <i class=ni-left></i></a>'
+    :'<button class="btn btn-outline" data-search-go="'+esc(x.go)+'"'+(x.lesson?' data-search-lesson="'+esc(x.lesson)+'"':'')+'>افتح النتيجة <i class=ni-left></i></button>';
    return '<article class="content-card"><h3>'+esc(x.title)+'</h3><p>'+snip+'</p><small class="ref">المصدر: '+esc(x.src)+'</small> '+openBtn+'</article>'}).join('')+'</section>';
  }).join('');
 }

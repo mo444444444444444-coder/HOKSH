@@ -84,7 +84,7 @@
       s += (p === 0 ? 6 : (n.charAt(p - 1) === ' ' ? 4 : 2));
     }
     if (s >= 0) return s;
-    /* الرسم العثماني بيكتب بعض الكلمات بشكل مختلف (سبحٰن ← سبحن) */
+    /* الرسم العثماني بيكتب بعض الكلمات بشكل مختلف (سبحٰن <i class=ni-left></i> سبحن) */
     var m = row.n2 || '';
     if (!m) return 0;
     s = 0;
@@ -145,7 +145,7 @@
     if (row.k === 'quran') body = '<span class="v2-k">' + KIND_LABEL.quran + '</span>';
     else if (row.k === 'topic') body = '<span class="v2-k">' + (row.d ? esc(row.d) : KIND_LABEL.topic) + '</span><p>' + esc(cut(row.i, 130)) + '</p>';
     else body = '<span class="v2-k" style="color:#4a3510!important;-webkit-text-fill-color:#4a3510!important;background:#f4e9cf!important;border:1px solid #d9c48a;border-radius:7px;padding:2px 7px;font-weight:700">' + KIND_LABEL[row.k] + '</span><p>' + esc(cut(row.dt || row.t, 150)) + '</p>';
-    a.innerHTML = '<b>' + esc(title(row)) + '</b>' + body + '<span class="v2-go">افتح ←</span>';
+    a.innerHTML = '<b>' + esc(title(row)) + '</b>' + body + '<span class="v2-go">افتح <i class=ni-left></i></span>';
     return a;
   }
 
@@ -238,6 +238,7 @@
   function boot() {
     input = document.getElementById('globalSearch');
     if (input) ensureBox();
+    try { renderPage(''); } catch (e) {}
     /* تفويض على مستوى الصفحة: القسم بيتعاد بناؤه أحيانًا فالعنصر نفسه بيتغيّر */
     document.addEventListener('input', function (e) {
       var t = e.target;

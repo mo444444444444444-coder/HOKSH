@@ -21,7 +21,7 @@
     if (chip) chip.remove();
     chip = document.createElement('div');
     chip.id = 'ayahJumpChip';
-    chip.innerHTML = '<span>' + text + '</span><button type="button" aria-label="إخفاء">✕</button>';
+    chip.innerHTML = '<span>' + text + '</span><button type="button" aria-label="إخفاء"><i class=ni-x></i></button>';
     chip.querySelector('button').addEventListener('click', function () { chip.remove(); chip = null; });
     document.body.appendChild(chip);
   }

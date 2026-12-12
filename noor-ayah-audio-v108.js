@@ -2,7 +2,7 @@
 (function(){
 var A=new Audio();A.preload='none';var cur=0,label='';
 var bar=document.createElement('div');bar.id='noorAyahBar';bar.setAttribute('role','status');bar.hidden=true;
-bar.innerHTML='<button type="button" data-a="pp" aria-label="إيقاف مؤقت">❚❚</button><span class="ab-t"></span><button type="button" data-a="next" aria-label="الآية التالية">⏭</button><button type="button" data-a="stop" aria-label="إغلاق المشغل">✕</button>';
+bar.innerHTML='<button type="button" data-a="pp" aria-label="إيقاف مؤقت"><i class=ni-bars></i><i class=ni-bars></i></button><span class="ab-t"></span><button type="button" data-a="next" aria-label="الآية التالية">⏭</button><button type="button" data-a="stop" aria-label="إغلاق المشغل"><i class=ni-x></i></button>';
 function mount(){if(!bar.isConnected)document.body.appendChild(bar)}
 function reciter(){var s=document.getElementById('quranReciter');return (s&&s.value)||'ar.alafasy'}
 function url(n){return 'https://cdn.islamic.network/quran/audio/128/'+encodeURIComponent(reciter())+'/'+n+'.mp3'}
@@ -13,7 +13,7 @@ function play(n,lab){
   var p=A.play();
   if(p&&p.catch)p.catch(function(e){show('تعذر تشغيل الصوت (تحقق من الاتصال أو اسمح بالصوت) · '+label)});
 }
-A.addEventListener('playing',function(){show('▶ '+label+' · '+(document.getElementById('quranReciter')?.selectedOptions?.[0]?.textContent||'مشاري العفاسي'));bar.querySelector('[data-a=pp]').textContent='❚❚'});
+A.addEventListener('playing',function(){show('▶ '+label+' · '+(document.getElementById('quranReciter')?.selectedOptions?.[0]?.textContent||'مشاري العفاسي'));bar.querySelector('[data-a=pp]').innerHTML='<i class=ni-bars></i><i class=ni-bars></i>'});
 A.addEventListener('pause',function(){bar.querySelector('[data-a=pp]').textContent='▶'});
 A.addEventListener('error',function(){show('تعذر تحميل صوت هذه الآية · '+label)});
 A.addEventListener('ended',function(){if(cur>0&&cur<6236)play(cur+1,'الآية التالية (رقم '+(cur+1)+')')});

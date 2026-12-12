@@ -55,7 +55,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 (()=>{let n=0;const fix=()=>{const s=document.getElementById('seerah');if(!s)return;['seerahDeepLibrary','seerahJourneyV94'].forEach(id=>{const e=document.getElementById(id);if(e&&e.parentElement&&e.parentElement.id==='app')s.appendChild(e)});if(++n<12)setTimeout(fix,500)};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fix);else fix()})();
 /* videos: always offer a direct YouTube fallback link under every embedded player */
-(()=>{const add=()=>{document.querySelectorAll('.video-frame iframe').forEach(f=>{const fr=f.closest('.video-frame');if(!fr||fr.dataset.npLink)return;const m=(f.src||'').match(/embed\/([\w-]{6,})/);if(!m)return;fr.dataset.npLink=1;const t=(f.src.match(/[?&]start=(\d+)/)||[])[1];const a=document.createElement('a');a.className='np-yt-fallback';a.target='_blank';a.rel='noopener noreferrer';a.href='https://www.youtube.com/watch?v='+m[1]+(t&&t!=='0'?'&t='+t+'s':'');a.textContent='لا يعمل الفيديو؟ افتحه على يوتيوب ←';fr.after(a)})};
+(()=>{const add=()=>{document.querySelectorAll('.video-frame iframe').forEach(f=>{const fr=f.closest('.video-frame');if(!fr||fr.dataset.npLink)return;const m=(f.src||'').match(/embed\/([\w-]{6,})/);if(!m)return;fr.dataset.npLink=1;const t=(f.src.match(/[?&]start=(\d+)/)||[])[1];const a=document.createElement('a');a.className='np-yt-fallback';a.target='_blank';a.rel='noopener noreferrer';a.href='https://www.youtube.com/watch?v='+m[1]+(t&&t!=='0'?'&t='+t+'s':'');a.innerHTML='لا يعمل الفيديو؟ افتحه على يوتيوب <i class=ni-left></i>';fr.after(a)})};
 const go=()=>{add();new MutationObserver(add).observe(document.body,{childList:true,subtree:true})};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()})();
 /* footer: developer info untouched; only add more phrases below it */
@@ -82,7 +82,7 @@ async function enrich(host){
   host.dataset.npDone=host.innerHTML.length+'';
   let box=host.querySelector('.np-enrich');if(box)box.remove();
   box=document.createElement('section');box.className='np-enrich';
-  box.innerHTML='<h3>☾ تعمّق أكثر</h3><div class="np-tafsir"><h4>التفسير الميسر للآيات</h4><p class="np-load">جارٍ التحميل…</p></div><div class="np-hadith"><h4>من الأحاديث النبوية عن الأنبياء</h4><p class="np-load">جارٍ التحميل…</p></div>';
+  box.innerHTML='<h3><i class=ni-moon></i> تعمّق أكثر</h3><div class="np-tafsir"><h4>التفسير الميسر للآيات</h4><p class="np-load">جارٍ التحميل…</p></div><div class="np-hadith"><h4>من الأحاديث النبوية عن الأنبياء</h4><p class="np-load">جارٍ التحميل…</p></div>';
   host.appendChild(box);
   host.dataset.npDone=host.innerHTML.length+'';
   const refs=(L[key].evidenceRefs||[]).map(parseRef).filter(Boolean).slice(0,10);
@@ -110,11 +110,11 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const HE='https://hadeethenc.com/api/v1/';const cache={};const J=u=>cache[u]||(cache[u]=fetch(u).then(r=>{if(!r.ok)throw Error();return r.json()}));
 const done={};
 async function load(id){const page=document.getElementById(id);if(!page||done[id]||!page.classList.contains('active'))return;done[id]=1;const [cat,label]=MAP[id];
- const box=document.createElement('section');box.className='np-enrich np-page-hadith';box.innerHTML='<h3>☾ أحاديث نبوية '+label+'</h3><p class="np-load">جارٍ التحميل…</p>';page.appendChild(box);
+ const box=document.createElement('section');box.className='np-enrich np-page-hadith';box.innerHTML='<h3><i class=ni-moon></i> أحاديث نبوية '+label+'</h3><p class="np-load">جارٍ التحميل…</p>';page.appendChild(box);
  try{const l=await J(HE+'hadeeths/list/?language=ar&category_id='+cat+'&page=1&per_page=10');const items=(l.data||[]).slice(0,6);
-  box.innerHTML='<h3>☾ أحاديث نبوية '+label+'</h3>'+items.map(x=>'<details class="np-had" data-id="'+esc(x.id)+'"><summary>'+esc(x.title)+'</summary><div class="np-had-body"><span class="np-load">جارٍ التحميل…</span></div></details>').join('')+'<small class="np-source">المصدر: موسوعة الأحاديث النبوية (HadeethEnc.com) · جمعية خدمة المحتوى الإسلامي باللغات</small>';
+  box.innerHTML='<h3><i class=ni-moon></i> أحاديث نبوية '+label+'</h3>'+items.map(x=>'<details class="np-had" data-id="'+esc(x.id)+'"><summary>'+esc(x.title)+'</summary><div class="np-had-body"><span class="np-load">جارٍ التحميل…</span></div></details>').join('')+'<small class="np-source">المصدر: موسوعة الأحاديث النبوية (HadeethEnc.com) · جمعية خدمة المحتوى الإسلامي باللغات</small>';
   box.querySelectorAll('details').forEach(d=>d.addEventListener('toggle',async()=>{if(!d.open||d.dataset.ok)return;d.dataset.ok=1;const b=d.querySelector('.np-had-body');try{const o=await J(HE+'hadeeths/one/?language=ar&id='+d.dataset.id);b.innerHTML='<p>'+esc(o.hadeeth)+'</p>'+(o.attribution?'<small>الراوي: '+esc(o.attribution)+'</small> ':'')+(o.grade?'<small>· الدرجة: '+esc(o.grade)+'</small>':'')+(o.explanation?'<details class="np-expl"><summary>الشرح</summary><p>'+esc(o.explanation)+'</p></details>':'')}catch(e){b.textContent='تعذر التحميل الآن.'}}));
- }catch(e){box.innerHTML='<h3>☾ أحاديث نبوية '+label+'</h3><p class="np-load">تتوفر الأحاديث عند الاتصال بالإنترنت.</p>'}}
+ }catch(e){box.innerHTML='<h3><i class=ni-moon></i> أحاديث نبوية '+label+'</h3><p class="np-load">تتوفر الأحاديث عند الاتصال بالإنترنت.</p>'}}
 function init(){Object.keys(MAP).forEach(id=>{const p=document.getElementById(id);if(!p)return;new MutationObserver(()=>load(id)).observe(p,{attributes:true,attributeFilter:['class']});load(id)})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();})();
 
@@ -132,7 +132,7 @@ let st=store.get();st.points=st.points||0;st.best=st.best||0;st.played=st.played
 const level=()=>['مبتدئ','متعلّم','مجتهد','متقن','عالِم'][Math.min(4,Math.floor(st.points/300))];
 const GAMES=[
  {id:'who',icon:'؟',title:'من أنا؟',sub:'تعرّف على النبي أو الصحابي من وصفه'},
- {id:'surah',icon:'☾',title:'أي سورة؟',sub:'آية من القرآن، اختر سورتها'},
+ {id:'surah',icon:'<i class=ni-moon></i>',title:'أي سورة؟',sub:'آية من القرآن، اختر سورتها'},
  {id:'seerah',icon:'١٢٣',title:'رتّب السيرة',sub:'رتّب مراحل السيرة النبوية زمنيًا'}];
 let root,state;
 function mask(text,name){const bare=name.replace(/\s*(عليه السلام|رضي الله عنه|رضي الله عنها|ﷺ)\s*/g,'').trim();return String(text).split(bare).join('«…»')}
@@ -147,20 +147,20 @@ async function qSeerah(){const s=K().seerah||[];const idx=pick(s.map((_,i)=>i),4
 const MAKE={who:qWho,surah:qSurah,seerah:qSeerah};
 const ROUNDS=8;
 function shell(){return '<div class="na-hud"><div><small>النقاط</small><b id="naPts">'+ar(st.points)+'</b></div><div><small>المستوى</small><b>'+level()+'</b></div><div><small>أفضل جولة</small><b>'+ar(st.best)+'</b></div></div>';}
-function menu(){root.innerHTML=shell()+'<div class="na-menu">'+GAMES.map(g=>'<button class="na-card" data-g="'+g.id+'"><span class="na-ic">'+g.icon+'</span><b>'+g.title+'</b><small>'+g.sub+'</small><i>ابدأ ←</i></button>').join('')+'</div>';}
+function menu(){root.innerHTML=shell()+'<div class="na-menu">'+GAMES.map(g=>'<button class="na-card" data-g="'+g.id+'"><span class="na-ic">'+g.icon+'</span><b>'+g.title+'</b><small>'+g.sub+'</small><i>ابدأ <i class=ni-left></i></i></button>').join('')+'</div>';}
 async function start(id){state={id,round:0,score:0,streak:0};await next();}
 async function next(){if(state.round>=ROUNDS)return end();root.innerHTML=shell()+'<p class="na-load">جارٍ تجهيز السؤال…</p>';let q;
  try{q=await MAKE[state.id]()}catch(e){root.innerHTML=shell()+'<p class="na-load">تحتاج هذه اللعبة اتصالًا بالإنترنت. <button class="btn btn-outline" data-act="menu">رجوع</button></p>';return}
  state.q=q;state.round++;state.t0=Date.now();state.picked=[];render();}
-function bar(){return '<div class="na-bar"><i style="width:'+(state.round/ROUNDS*100)+'%"></i></div><div class="na-meta"><span>السؤال '+ar(state.round)+' من '+ar(ROUNDS)+'</span><span>🔥 '+ar(state.streak)+'</span><span>⭐ '+ar(state.score)+'</span></div>';}
+function bar(){return '<div class="na-bar"><i style="width:'+(state.round/ROUNDS*100)+'%"></i></div><div class="na-meta"><span>السؤال '+ar(state.round)+' من '+ar(ROUNDS)+'</span><span><i class=ni-fire></i> '+ar(state.streak)+'</span><span><i class=ni-star></i> '+ar(state.score)+'</span></div>';}
 function render(){const q=state.q;let h=shell()+bar()+'<h3 class="na-q">'+q.q+'</h3>';
  if(q.kind==='choice'){h+='<blockquote class="na-clue'+(q.quran?' na-quran':'')+'">'+esc(q.clue)+'</blockquote><div class="na-opts">'+q.opts.map((o,i)=>'<button class="na-opt" data-i="'+i+'">'+esc(o)+'</button>').join('')+'</div>';}
  else{h+='<div class="na-opts na-order">'+q.items.map(x=>'<button class="na-opt" data-o="'+x.i+'">'+esc(x.t)+'</button>').join('')+'</div><div class="na-picked" id="naPicked"></div>';}
  h+='<div id="naFb" class="na-fb" role="status"></div><div class="na-foot"><button class="btn btn-outline" data-act="menu">إنهاء</button></div>';root.innerHTML=h;}
 function gain(ok,fast){if(ok){state.streak++;const p=10+Math.min(10,state.streak*2)+(fast?5:0);state.score+=p;return p}state.streak=0;return 0}
-function after(ok,msg,btn=true){const fb=$('#naFb');fb.className='na-fb '+(ok?'ok':'bad');fb.innerHTML=(ok?'✓ أحسنت! ':'✗ ليست الإجابة الصحيحة. ')+esc(msg||'')+(btn?'<br><button class="btn btn-gold" data-act="next">'+(state.round>=ROUNDS?'النتيجة':'السؤال التالي')+' ←</button>':'');}
+function after(ok,msg,btn=true){const fb=$('#naFb');fb.className='na-fb '+(ok?'ok':'bad');fb.innerHTML=(ok?'<i class=ni-check></i> أحسنت! ':'<i class=ni-x></i> ليست الإجابة الصحيحة. ')+esc(msg||'')+(btn?'<br><button class="btn btn-gold" data-act="next">'+(state.round>=ROUNDS?'النتيجة':'السؤال التالي')+' <i class=ni-left></i></button>':'');}
 function end(){st.points+=state.score;st.best=Math.max(st.best,state.score);st.played++;store.set(st);const g=GAMES.find(x=>x.id===state.id);
- root.innerHTML=shell()+'<div class="na-end"><div class="na-trophy">🏆</div><h3>أنهيت لعبة «'+g.title+'»</h3><p>جمعت <b>'+ar(state.score)+'</b> نقطة في هذه الجولة</p><div class="na-actions"><button class="btn btn-gold" data-g="'+state.id+'">العب مرة أخرى</button><button class="btn btn-outline" data-act="menu">كل الألعاب</button></div></div>';}
+ root.innerHTML=shell()+'<div class="na-end"><div class="na-trophy"><i class=ni-trophy></i></div><h3>أنهيت لعبة «'+g.title+'»</h3><p>جمعت <b>'+ar(state.score)+'</b> نقطة في هذه الجولة</p><div class="na-actions"><button class="btn btn-gold" data-g="'+state.id+'">العب مرة أخرى</button><button class="btn btn-outline" data-act="menu">كل الألعاب</button></div></div>';}
 function click(e){const b=e.target.closest('button');if(!b||!root.contains(b))return;
  if(b.dataset.g){start(b.dataset.g);return}
  if(b.dataset.act==='menu'){menu();return}
@@ -169,7 +169,7 @@ function click(e){const b=e.target.closest('button');if(!b||!root.contains(b))re
  if(b.dataset.i!==undefined&&q.kind==='choice'&&!state.done){state.done=1;const i=+b.dataset.i,ok=i===q.ans;const fast=Date.now()-state.t0<8000;const p=gain(ok,fast);
   root.querySelectorAll('.na-opt').forEach((x,j)=>{x.disabled=true;if(j===q.ans)x.classList.add('right');else if(j===i)x.classList.add('wrong')});after(ok,(ok?'+'+ar(p)+' نقطة. ':'')+(q.why||''));state.done=0;return}
  if(b.dataset.o!==undefined&&q.kind==='order'){b.disabled=true;state.picked.push(+b.dataset.o);$('#naPicked').innerHTML=state.picked.map((v,k)=>'<span>'+ar(k+1)+'. '+esc(K().seerah[v][0])+'</span>').join('');
-  if(state.picked.length===q.items.length){const sorted=state.picked.slice().sort((a,c)=>a-c);const ok=sorted.every((v,k)=>v===state.picked[k]);const p=gain(ok,false);const right=sorted.map(v=>K().seerah[v][0]).join(' ← ');after(ok,(ok?'+'+ar(p)+' نقطة. ':'الترتيب الصحيح: '+right))}}}
+  if(state.picked.length===q.items.length){const sorted=state.picked.slice().sort((a,c)=>a-c);const ok=sorted.every((v,k)=>v===state.picked[k]);const p=gain(ok,false);const right=sorted.map(v=>K().seerah[v][0]).join(' <i class=ni-left></i> ');after(ok,(ok?'+'+ar(p)+' نقطة. ':'الترتيب الصحيح: '+right))}}}
 function mount(){const page=document.getElementById('games');if(!page||page.querySelector('#nArena'))return;
  const sec=document.createElement('section');sec.id='nArena';sec.className='na-arena';sec.innerHTML='<div class="na-head"><span class="eyebrow">ساحة جديدة</span><h2>ساحة التحدّي</h2><p>أسئلة تُبنى من محتوى الموسوعة نفسها ومن نص القرآن الكريم مباشرة، فتتجدد في كل مرة.</p></div><div id="naRoot"></div><small class="na-credit">نصوص الآيات: AlQuran Cloud · الأنبياء والصحابة والسيرة: محتوى الموقع.</small>';
  const hero=page.querySelector('.games-hero');(hero||page.firstElementChild).after(sec);root=$('#naRoot');root.addEventListener('click',click);menu();

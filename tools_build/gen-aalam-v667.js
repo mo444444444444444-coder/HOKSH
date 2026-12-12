@@ -66,9 +66,9 @@ const html=`<!DOCTYPE html><html lang="ar" dir="rtl"><head>
 </head><body class="">
 <div id="progress"></div>
 <header class="site"><div class="bar">
-<a class="brand" href="../">☪ نور الإسلام</a>
+<a class="brand" href="../"><i class=ni-hilal></i> نور الإسلام</a>
 <nav><a href="../">الرئيسية</a><a href="../quran/">المصحف</a><a href="../hadith/">الحديث</a><a href="../mustalah/">مصطلح الحديث</a><a href="../manasik/">المناسك</a></nav>
-<div class="tools"><button type="button" data-act="down" aria-label="تصغير الخط">أ-</button><button type="button" data-act="up" aria-label="تكبير الخط">أ+</button><button type="button" data-act="theme" aria-label="الوضع الليلي">☾</button><button type="button" data-act="share" aria-label="مشاركة">⤴</button></div></div></header>
+<div class="tools"><button type="button" data-act="down" aria-label="تصغير الخط">أ-</button><button type="button" data-act="up" aria-label="تكبير الخط">أ+</button><button type="button" data-act="theme" aria-label="الوضع الليلي"><i class=ni-moon></i></button><button type="button" data-act="share" aria-label="مشاركة">⤴</button></div></div></header>
 <main><div class="wrap">
 <div class="crumbs"><a href="../">الرئيسية</a><span>›</span><a href="../mustalah/">علم مصطلح الحديث</a><span>›</span><span>أعلام الأمة</span></div>
 <h1>${esc(title)}</h1>
@@ -86,7 +86,7 @@ const html=`<!DOCTYPE html><html lang="ar" dir="rtl"><head>
 <script>(function(){var d=document,q=d.getElementById('alSearch'),cards=[].slice.call(d.querySelectorAll('.al-card'));
 if(q)q.addEventListener('input',function(){var v=(q.value||'').trim();cards.forEach(function(c){var m=!v||c.getAttribute('data-s').indexOf(v)>-1||c.textContent.indexOf(v)>-1;c.style.display=m?'':'none'})});
 var a=d.querySelectorAll('[data-act]');a.forEach(function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-act');
-if(t==='theme'){var cur=d.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';d.documentElement.setAttribute('data-theme',cur);localStorage.setItem('theme',cur);b.textContent=cur==='dark'?'☀':'☾'}
+if(t==='theme'){var cur=d.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';d.documentElement.setAttribute('data-theme',cur);localStorage.setItem('theme',cur);b.innerHTML=cur==='dark'?'<i class=ni-sun></i>':'<i class=ni-moon></i>'}
 if(t==='up'||t==='down'){var c=parseFloat(localStorage.getItem('fs')||'1');c=t==='up'?Math.min(1.45,c+0.06):Math.max(0.88,c-0.06);localStorage.setItem('fs',c);d.documentElement.style.setProperty('--fs',(1.12*c).toFixed(2)+'rem')}
 if(t==='share'){if(navigator.share){navigator.share({title:d.title,url:location.href}).catch(function(){})}else if(navigator.clipboard){navigator.clipboard.writeText(location.href)}}})});
 var th=localStorage.getItem('theme');if(th==='dark')d.documentElement.setAttribute('data-theme','dark');})();</script>

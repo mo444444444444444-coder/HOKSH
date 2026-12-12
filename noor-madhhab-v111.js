@@ -35,7 +35,7 @@ var ISSUES=[
 ];
 function build(){
  var sec=document.getElementById('madhhab');if(!sec)return;
- var h='<div class="md-wrap"><h2 class="oc-h">⚖️ المذاهب الأربعة في مسائل مختارة</h2><p class="oc-sub">عرض محايد لأقوال المذاهب الأربعة المتبوعة في مسائل فقهية مشهورة، مع أدلة المسألة من الكتاب والسنة. المقصود تعلّم أصل الخلاف واحترامه، لا الترجيح ولا الفتوى. من أراد العمل بمسألة فليسأل عالمًا أو جهة الإفتاء في بلده.</p>';
+ var h='<div class="md-wrap"><h2 class="oc-h"><i class=ni-scale></i> المذاهب الأربعة في مسائل مختارة</h2><p class="oc-sub">عرض محايد لأقوال المذاهب الأربعة المتبوعة في مسائل فقهية مشهورة، مع أدلة المسألة من الكتاب والسنة. المقصود تعلّم أصل الخلاف واحترامه، لا الترجيح ولا الفتوى. من أراد العمل بمسألة فليسأل عالمًا أو جهة الإفتاء في بلده.</p>';
  ISSUES.forEach(function(m,n){
   h+='<article class="oc-card md-card"><h3>'+(n+1)+'. '+esc(m.t)+'</h3><dl class="md-pos">'+m.pos.map(function(p){return '<div><dt>'+esc(p[0])+'</dt><dd>'+esc(p[1])+'</dd></div>'}).join('')+'</dl><h4>أدلة المسألة</h4>';
   m.ev.forEach(function(e){

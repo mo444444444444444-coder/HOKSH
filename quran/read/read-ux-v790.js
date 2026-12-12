@@ -286,12 +286,12 @@
     panel = document.createElement('div'); panel.id = 'rn790Aya';
     panel.innerHTML =
       '<div class="rn-veil"></div><div class="rn-panel">' +
-      '<div class="rn-head"><b>الآية</b><button class="rn-x" type="button" aria-label="إغلاق">✕</button></div>' +
+      '<div class="rn-head"><b>الآية</b><button class="rn-x" type="button" aria-label="إغلاق"><i class=ni-x></i></button></div>' +
       '<div class="rn-txt"></div>' +
       '<div class="rn-actions">' +
       '<button type="button" data-rn="play"><span>▶</span>استماع</button>' +
-      '<button type="button" data-rn="read"><span>☰</span>قراءة</button>' +
-      '<button type="button" data-rn="taf"><span>📖</span>تفسير</button>' +
+      '<button type="button" data-rn="read"><span><i class=ni-menu></i></span>قراءة</button>' +
+      '<button type="button" data-rn="taf"><span><i class=ni-book></i></span>تفسير</button>' +
       '</div>' +
       '<div class="rn-sec"><label class="rn-lbl" for="rnRec">القارئ</label><select id="rnRec"></select>' +
       '<div class="rn-state" style="font-size:11px;color:#a9c2b5;margin-top:6px"></div></div>' +

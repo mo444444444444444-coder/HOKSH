@@ -17,7 +17,7 @@ function normAr(x){
     if(document.getElementById('nsiBtn')) return;
     var btn=document.createElement('button');
     btn.id='nsiBtn'; btn.type='button'; btn.className='nsi-btn';
-    btn.innerHTML='<span aria-hidden="true">☰</span> فهرس السور';
+    btn.innerHTML='<span aria-hidden="true"><i class=ni-menu></i></span> فهرس السور';
     btn.setAttribute('aria-haspopup','dialog'); btn.setAttribute('aria-expanded','false');
     var wrap=document.createElement('div');
     wrap.id='nsiWrap'; wrap.className='nsi-wrap'; wrap.hidden=true;
@@ -48,7 +48,7 @@ function normAr(x){
       return '<button type="button" class="nsi-row" data-p="'+s.page+'" data-n="'+s.n+'">'
         +'<span class="nsi-n">'+arNum(s.n)+'</span>'
         +'<span class="nsi-t"><b>'+s.name+'</b><small>'+s.type+' · '+arNum(s.ayahs)+' آية · صفحة '+arNum(s.page)+'</small></span>'
-        +'<span class="nsi-go" aria-hidden="true">←</span></button>';
+        +'<span class="nsi-go" aria-hidden="true"><i class=ni-left></i></span></button>';
     }).join('');
   }
   function show(){

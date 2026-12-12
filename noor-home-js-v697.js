@@ -270,7 +270,7 @@ try{
       '<div class="ni-body"><p class="ni-title">ثبّت نور الإسلام على شاشتك</p>'+
       '<p class="ni-sub">يفتح زي أي تطبيق، ويشتغل من غير نت في القراءة.</p></div>'+
       '<button class="ni-cta" type="button">تثبيت</button>'+
-      '<button class="ni-close" type="button" aria-label="إغلاق">✕</button>';
+      '<button class="ni-close" type="button" aria-label="إغلاق"><i class=ni-x></i></button>';
     document.body.appendChild(bar);
     bar.querySelector('.ni-close').addEventListener('click', function(){ setls(KEY_SKIP,'1'); hide(true); });
     bar.querySelector('.ni-cta').addEventListener('click', function(){
@@ -989,7 +989,7 @@ try{
 
 /* noor-normalize-v658.js */
 try{
-/* v658: تطبيع الحروف الفارسية في النصوص الجاية من مصادر خارجية (ی→ي، ک→ك، ۀ→ة، ٩/٦ عربية)
+/* v658: تطبيع الحروف الفارسية في النصوص الجاية من مصادر خارجية (ی<i class=ni-right></i>ي، ک<i class=ni-right></i>ك، ۀ<i class=ni-right></i>ة، ٩/٦ عربية)
    بيشتغل على محتوى التفسير وأسماء الطبعات بس — النص القرآني العثماني مش بيتمس */
 (function(){
   if(window.__noorNorm) return; window.__noorNorm = 1;
@@ -1400,5 +1400,8 @@ try{
       document.body.appendChild(d);
     }catch(e){}
   }
-  try{fetch('sw.js',{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=/SW_BUILD\s*=\s*'([^']+)'/.exec(t);if(m)badge(m[1])}).catch(function(){})}catch(e){}
+  /* v985: النسخة محفورة في الملف نفسه — مفيش تأخير CDN */
+  var BUILD='v985';
+  badge(BUILD);
+  try{fetch('sw.js?b='+BUILD,{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=/SW_BUILD\s*=\s*'([^']+)'/.exec(t);if(m&&m[1]!==BUILD)badge(m[1])}).catch(function(){})}catch(e){}
 })();

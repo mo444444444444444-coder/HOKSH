@@ -43,7 +43,7 @@
     const padBar = () => { try { const hh = Math.round(b.getBoundingClientRect().height) + 12; document.body.style.setProperty('padding-bottom', hh + 'px', 'important'); const ap = document.getElementById('app'); if (ap) ap.style.setProperty('padding-bottom', hh + 'px', 'important'); } catch (e) {} };
     padBar(); addEventListener('resize', padBar); setTimeout(padBar, 400); setTimeout(padBar, 1500);
     b.querySelector('.wv-copy').addEventListener('click', () => {
-      const done = () => { const c = b.querySelector('.wv-copy'); c.textContent = 'تم النسخ ✓'; setTimeout(() => c.textContent = 'انسخ اللينك', 2200); };
+      const done = () => { const c = b.querySelector('.wv-copy'); c.innerHTML = 'تم النسخ <i class=ni-check></i>'; setTimeout(() => c.textContent = 'انسخ اللينك', 2200); };
       const fb = () => { try { const i = document.createElement('input'); i.value = LINK; document.body.appendChild(i); i.select(); document.execCommand('copy'); document.body.removeChild(i); done(); } catch (e) {} };
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(LINK).then(done).catch(fb); else fb();
     });
@@ -56,7 +56,7 @@
     d.id = 'noorIosTip';
     d.innerHTML =
       '<div class="it-card">' +
-        '<div class="it-ic">☾</div>' +
+        '<div class="it-ic"><i class=ni-moon></i></div>' +
         '<b class="it-t">خلّي نور الإسلام تطبيق على شاشتك</b>' +
         '<small class="it-s">دقيقة واحدة وتفتحه من الشاشة الرئيسية زي أي تطبيق</small>' +
         '<ol class="it-steps">' +

@@ -187,13 +187,13 @@ ${extraHead || ''}
 const header = `<body class="">
 <div id="progress"></div>
 <header class="site"><div class="bar">
-<a class="brand" href="../">☪ نور الإسلام</a>
+<a class="brand" href="../"><i class=ni-hilal></i> نور الإسلام</a>
 <nav><a href="../">الرئيسية</a><a href="../quran/">المصحف</a><a href="../quran/read/">القارئ</a><a href="../reciters/">القراء</a><a href="../library/">المكتبة</a></nav>
 <div class="tools">
 <button type="button" data-noor-search aria-label="بحث" title="بحث (Ctrl+K)"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.6-3.6"></path></svg></button>
 <button type="button" data-act="down" aria-label="تصغير الخط" title="تصغير الخط">أ-</button>
 <button type="button" data-act="up" aria-label="تكبير الخط" title="تكبير الخط">أ+</button>
-<button type="button" data-act="theme" aria-label="الوضع الليلي" title="الوضع الليلي">☾</button>
+<button type="button" data-act="theme" aria-label="الوضع الليلي" title="الوضع الليلي"><i class=ni-moon></i></button>
 <button type="button" data-act="share" aria-label="مشاركة" title="مشاركة">⤴</button>
 <button type="button" data-act="print" aria-label="طباعة" title="طباعة">⎙</button>
 </div></div></header>`;
@@ -213,7 +213,7 @@ var r=d.getElementById('mkReset');if(r)r.addEventListener('click',function(){box
 upd();
 var a=d.querySelectorAll('[data-act]');
 a.forEach(function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-act');
-if(t==='theme'){var cur=d.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';d.documentElement.setAttribute('data-theme',cur);localStorage.setItem('theme',cur);b.textContent=cur==='dark'?'☀':'☾'}
+if(t==='theme'){var cur=d.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';d.documentElement.setAttribute('data-theme',cur);localStorage.setItem('theme',cur);b.innerHTML=cur==='dark'?'<i class=ni-sun></i>':'<i class=ni-moon></i>'}
 if(t==='up'||t==='down'){var c=parseFloat(localStorage.getItem('fs')||'1');c=t==='up'?Math.min(1.45,c+0.06):Math.max(0.88,c-0.06);localStorage.setItem('fs',c);d.documentElement.style.setProperty('--fs',(1.12*c).toFixed(2)+'rem')}
 if(t==='share'){if(navigator.share){navigator.share({title:d.title,url:location.href}).catch(function(){})}else if(navigator.clipboard){navigator.clipboard.writeText(location.href)}}
 if(t==='print'){print()}

@@ -25,7 +25,7 @@ function loadLeaflet(cb){
 }
 function build(){
  var sec=document.getElementById('maps');if(!sec||loaded)return;loaded=true;
- var h='<div class="mp-wrap"><h2 class="oc-h">🗺️ خريطة المواقع</h2><p class="oc-sub">أماكن مفصلية في قصص الأنبياء والسيرة والحضارة الإسلامية على خريطة OpenStreetMap. اضغط أي علامة لتقرأ عن المكان وتفتح درسه. الخريطة تحتاج اتصالًا بالإنترنت لتحميل مربعاتها، وتنسب إلى مساهمي OpenStreetMap.</p><div id="mpMap" class="mp-map">جارٍ تحميل الخريطة…</div>';
+ var h='<div class="mp-wrap"><h2 class="oc-h">🗺 خريطة المواقع</h2><p class="oc-sub">أماكن مفصلية في قصص الأنبياء والسيرة والحضارة الإسلامية على خريطة OpenStreetMap. اضغط أي علامة لتقرأ عن المكان وتفتح درسه. الخريطة تحتاج اتصالًا بالإنترنت لتحميل مربعاتها، وتنسب إلى مساهمي OpenStreetMap.</p><div id="mpMap" class="mp-map">جارٍ تحميل الخريطة…</div>';
  h+='<div class="mp-legend">التصنيف: <span class="mp-c c1">أنبياء</span> <span class="mp-c c2">سيرة</span> <span class="mp-c c3">حضارة</span></div><ol class="mp-list">';
  PLACES.forEach(function(p,i){h+='<li><button class="rm-link" data-mp="'+i+'" type="button"><b>'+esc(p.n)+'</b> ('+esc(p.c)+')</button> — '+esc(p.d)+'</li>'});
  h+='</ol><p class="oc-note">مواقع القصص القديمة تُعرض بمواضعها المشهورة تاريخيًا، وبعضها تقليدي محتمل وليس قاطعًا. المصدر الكرتوغرافي: © OpenStreetMap contributors.</p></div>';

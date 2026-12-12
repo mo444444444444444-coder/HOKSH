@@ -185,7 +185,7 @@ function paint(p,opts){
    $('juzInfo').textContent=jz?('الجزء '+ar(Math.ceil(jz/2))):'';
    $('jump').value='';
    $('memoBtn').setAttribute('aria-pressed',memo.has(p)?'true':'false');
-   var h=document.querySelector('.memo');if(h)h.textContent=memo.has(p)?'محفوظة ✓':'علامة حفظ';
+   var h=document.querySelector('.memo');if(h)h.innerHTML=memo.has(p)?'محفوظة <i class=ni-check></i>':'علامة حفظ';
    if(location.hash!=='#p'+p)history.replaceState(null,'','#p'+p);
    box.classList.remove('loading');
   };
@@ -274,7 +274,7 @@ $('sheet').addEventListener('click',function(e){if(e.target===$('sheet'))closeSh
 })();
 $('shCopy').addEventListener('click',function(){
  var t=$('shText').textContent;
- if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t);$('shCopy').textContent='تم النسخ ✓';setTimeout(function(){$('shCopy').textContent='نسخ الآية'},1400)}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t);$('shCopy').innerHTML='تم النسخ <i class=ni-check></i>';setTimeout(function(){$('shCopy').textContent='نسخ الآية'},1400)}
 });
 $('shOpen')&&$('shOpen').addEventListener('click',function(){
  if(!selK)return;var s=+selK.split(':')[0];var m=metaOf(s);
@@ -364,7 +364,7 @@ $('memoBtn').addEventListener('click',function(){
  store(K.memo,JSON.stringify([].slice.call(memo)));
  var on=memo.has(st.page);
  this.setAttribute('aria-pressed',on?'true':'false');
- this.textContent=on?'محفوظة ✓':'علامة حفظ';
+ this.innerHTML=on?'محفوظة <i class=ni-check></i>':'علامة حفظ';
 });
 $('resume').addEventListener('click',function(){showReader(+read(K.last,1)||1)});
 $('q').addEventListener('input',function(){st.q=this.value;renderSurahs()});

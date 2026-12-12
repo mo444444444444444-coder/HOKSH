@@ -44,7 +44,7 @@ function render(q){
  arr.forEach(function(x){(groups[x.g]=groups[x.g]||[]).push(x)});
  box.innerHTML=Object.keys(groups).map(function(g){
   return '<section class="ns-group"><h3 class="ns-gh">'+esc(g)+' <small>('+groups[g].length+')</small></h3>'+groups[g].map(function(x){
-   return '<article class="content-card"><h3>'+esc(x.title)+'</h3><p>'+esc(x.text).slice(0,300)+(x.text.length>300?'…':'')+'</p><small class="ref">المصدر: '+esc(x.src)+'</small> <button class="btn btn-outline" data-search-go="'+esc(x.go)+'"'+(x.lesson?' data-search-lesson="'+esc(x.lesson)+'"':'')+'>افتح النتيجة ←</button></article>'}).join('')+'</section>';
+   return '<article class="content-card"><h3>'+esc(x.title)+'</h3><p>'+esc(x.text).slice(0,300)+(x.text.length>300?'…':'')+'</p><small class="ref">المصدر: '+esc(x.src)+'</small> <button class="btn btn-outline" data-search-go="'+esc(x.go)+'"'+(x.lesson?' data-search-lesson="'+esc(x.lesson)+'"':'')+'>افتح النتيجة <i class=ni-left></i></button></article>'}).join('')+'</section>';
  }).join('');
 }
 function boot(){

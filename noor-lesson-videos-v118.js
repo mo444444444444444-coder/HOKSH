@@ -94,7 +94,7 @@ function injectReader(title){
  var v=matchVideo(title);if(!v)return;
  if(r.querySelector('.nlv-reader'))return;
  var box=document.createElement('div');
- box.innerHTML='<h3>🎬 فيديو موثّق مرتبط بالمادة</h3>'+facade(v);
+ box.innerHTML='<h3><i class=ni-film></i> فيديو موثّق مرتبط بالمادة</h3>'+facade(v);
  var anchor=r.querySelector('#lessonEvidence');
  if(anchor){anchor.parentNode.insertBefore(box,anchor)}else{r.appendChild(box)}
 }
@@ -105,7 +105,7 @@ function chipCards(){
   var h=card.querySelector('h3');if(!h)return;
   if(card.querySelector('.nlv-chip'))return;
   if(matchVideo(h.textContent.trim())){
-   var d=document.createElement('div');d.className='nlv-chip';d.textContent='🎬 تتضمن فيديو موثّقًا';
+   var d=document.createElement('div');d.className='nlv-chip';d.innerHTML='<i class=ni-film></i> تتضمن فيديو موثّقًا';
    card.appendChild(d);n++;
   }
  });

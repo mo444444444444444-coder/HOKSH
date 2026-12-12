@@ -121,7 +121,7 @@ function card(x,i){
   '<div class="nh-m">'+(x.rc?'<div><b>الراوي:</b> '+esc(x.r||'—')+'</div>':'')+
   '<div><b>المصدر:</b> '+esc(x.bn)+' — '+esc(x.c||'')+' — حديث رقم '+esc(x.n)+'</div>'+
   '<div><b>الحكم:</b> <span class="nh-g">'+esc(x.g)+'</span>'+(x.gs?' — «'+esc(x.gs)+'»':'')+'</div></div>'+
-  '<div class="nh-act"><button data-nh-copy="'+esc(x.t)+'">نسخ المتن</button><button data-nh-save="'+i+'">♡ حفظ</button></div></article>';
+  '<div class="nh-act"><button data-nh-copy="'+esc(x.t)+'">نسخ المتن</button><button data-nh-save="'+i+'"><i class=ni-heart></i> حفظ</button></div></article>';
 }
 document.addEventListener('click',function(e){
   var c=e.target.closest&&e.target.closest('[data-nh-copy],[data-nh-save]');if(!c)return;
