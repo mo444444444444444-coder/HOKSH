@@ -1,0 +1,7 @@
+/* v981: خط العناوين NoorRuqaa كان بيرسم حروف غلط («البحث الشامل» كانت بتظهر «اجمع العامل»).
+   بنعيد تعريف نفس العائلة على Noto Kufi Bold (خط عربي سليم وعريض مناسب للعناوين). */
+@font-face{
+  font-family:'NoorRuqaa';
+  src:url('/HOKSH/assets/fonts/notokufi-700-ar.woff2') format('woff2');
+  font-weight:700;font-style:normal;font-display:swap;
+}
