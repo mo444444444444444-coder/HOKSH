@@ -22,6 +22,9 @@
  var pad=('00'+p).slice(-3);
  var l=document.createElement('link');l.rel='preload';l.as='font';l.type='font/woff2';l.crossOrigin='anonymous';
  l.href='../fonts/QCF_P'+pad+'.woff2';document.head.appendChild(l);
+ /* v980: حمّل بيانات الصفحة بالتوازي مع السكربت بدل ما تستناها بعده */
+ try{var d=document.createElement('link');d.rel='preload';d.as='fetch';d.crossOrigin='anonymous';
+  d.href='../data/mushaf/'+pad+'.json';document.head.appendChild(d);}catch(e){}
 }catch(e){}})();
 </script>
 <style id="pnavFix">.pnav{position:fixed;left:0;right:0;bottom:0;z-index:70;margin:0;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px))!important}body{padding-bottom:78px!important}</style>
