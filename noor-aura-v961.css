@@ -104,20 +104,28 @@ html body .category-item span svg{width:22px!important;height:22px!important;dis
 
 /* ١٥) البحث الحيّ: قايمة نتايج تحت خانة البحث */
 html body .nis-drop{position:fixed;top:var(--nis-y,0);left:var(--nis-x,8px);width:var(--nis-w,300px);
-  z-index:99999;background:#FFFDF7;border:1px solid rgba(197,155,39,.35);border-radius:16px;
-  box-shadow:0 2px 6px rgba(6,42,32,.08),0 18px 34px -14px rgba(6,42,32,.28);overflow:hidden;
-  direction:rtl;text-align:right;letter-spacing:normal!important;max-height:min(62vh,430px);overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch}
+  z-index:99999;background:#FFFDF7;border:1px solid rgba(197,155,39,.32);border-radius:16px;
+  box-shadow:0 4px 10px rgba(6,42,32,.10),0 24px 44px -18px rgba(6,42,32,.38);overflow:hidden;
+  direction:rtl;text-align:right;letter-spacing:normal!important}
 html body .nis-drop[hidden]{display:none!important}
 html body .nis-head{display:flex;align-items:center;justify-content:space-between;gap:8px;
   padding:9px 14px;font-size:11.5px;color:#3f4d47;background:rgba(197,155,39,.07);
   font-family:'NoorNaskh',system-ui,sans-serif;letter-spacing:normal!important}
-html body .nis-item{display:flex;flex-direction:column;justify-content:center;gap:3px;min-height:52px;
-  padding:9px 14px;text-decoration:none;border-top:1px solid rgba(197,155,39,.14);
+html body .nis-list{max-height:calc(56px * 5);overflow-y:auto;-webkit-overflow-scrolling:touch;
+  -webkit-mask-image:linear-gradient(#000 86%,rgba(0,0,0,.25));mask-image:linear-gradient(#000 86%,rgba(0,0,0,.25))}
+html body .nis-item{display:flex;flex-direction:column;justify-content:center;gap:2px;height:56px;
+  padding:0 14px;text-decoration:none;border-top:1px solid rgba(197,155,39,.13);box-sizing:border-box;
   font-family:'NoorNaskh',system-ui,sans-serif;transition:background-color 140ms ease,transform 120ms ease}
 html body .nis-item:active{transform:scale(.99)}
 html body .nis-item.nis-on{background:rgba(197,155,39,.12)}
-html body .nis-t{font-size:15.5px;font-weight:700;color:#0f2f27;line-height:1.4;letter-spacing:normal!important}
-html body .nis-d{font-size:12px;color:#3f4d47;opacity:.85;line-height:1.3;letter-spacing:normal!important}
+html body .nis-t{font-size:15px;font-weight:700;color:#0f2f27;line-height:1.35;letter-spacing:normal!important;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+html body .nis-d{font-size:11.5px;color:#3f4d47;opacity:.85;line-height:1.25;letter-spacing:normal!important;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+html body .nis-sep{padding:9px 14px 5px;font-size:11px;font-weight:700;color:#B8892B;
+  background:rgba(197,155,39,.05);border-top:1px solid rgba(197,155,39,.18);
+  font-family:'NoorNaskh',system-ui,sans-serif;letter-spacing:normal!important}
+html body .nis-aya .nis-t{font-weight:400;font-size:14.5px}
 @media (hover:hover){ html body .nis-item:hover{background:rgba(197,155,39,.10)} }
 /* ٧) احترام تقليل الحركة */
 @media (prefers-reduced-motion:reduce){
