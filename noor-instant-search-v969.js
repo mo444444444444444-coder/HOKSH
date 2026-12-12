@@ -133,7 +133,7 @@
     if(vs.length){
       h+='<div class="nis-sep">من القرآن</div>';
       for(var j=0;j<vs.length;j++){
-        h+='<a class="nis-item nis-aya" role="option" href="'+ROOT+'quran/read/#aya='+vs[j].s+':'+vs[j].a+'"><span class="nis-t">'+esc(cut(vs[j].t,64))+'</span><span class="nis-d">سورة '+(SURA[vs[j].s-1]||'')+' — الآية '+vs[j].a+'</span></a>';
+        h+='<a class="nis-item nis-aya" role="option" href="'+ROOT+'quran/mushaf/?a='+vs[j].s+':'+vs[j].a+'"><span class="nis-t">'+esc(cut(vs[j].t,64))+'</span><span class="nis-d">سورة '+(SURA[vs[j].s-1]||'')+' — الآية '+vs[j].a+'</span></a>';
       }
     }
     list.innerHTML=h; box.hidden=false; place();
