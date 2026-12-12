@@ -1237,7 +1237,11 @@ window.addEventListener('scroll',upd,{passive:true});window.addEventListener('re
     e.preventDefault();e.stopImmediatePropagation();
     location.href='./quran/read/';
   },true);
-}catch(e){}})();</script><script src="noor-polish-v1.js?v=964" defer></script></body></html>
+}catch(e){}})();</script><script src="noor-polish-v1.js?v=964" defer></script><script id="noorSearchBtnFix-v978">/* v978: زر البحث العلوي كان بلا handler (app.js مش محمّل) */
+(function(){function bind(){var s=document.getElementById('globalSearchBtn');if(!s||s.dataset.noorBound)return;s.dataset.noorBound='1';s.addEventListener('click',function(e){e.preventDefault();var t=document.querySelector('[data-go="search"]');if(t){t.click();}else{location.hash='search';}setTimeout(function(){var i=document.getElementById('globalSearch')||document.querySelector('#search input');if(i&&i.focus)i.focus();},300);});}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bind);else bind();})();
+</script>
+</body></html>
     
 
 
