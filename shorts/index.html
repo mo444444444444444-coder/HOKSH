@@ -97,7 +97,9 @@ body{background:#050f0c;color:#fff;font-family:"Cairo",sans-serif;overflow:hidde
     d.className='short';d.dataset.i=i;
     var v=document.createElement('video');
     v.setAttribute('playsinline','');v.setAttribute('preload','none');v.muted=muted;
-    if(it.poster)v.setAttribute('poster',it.poster);v.dataset.src=it.src;v.loop=true;v.controls=false;
+    /* v947: البوستر بيتحمّل لما الشورت يبقى قريب من الشاشة بس — مش ٢٠ صورة مع بعض على 3G */
+    if(it.poster){v.dataset.poster=it.poster;if(i<2)v.setAttribute('poster',it.poster);}
+    v.dataset.src=it.src;v.loop=true;v.controls=false;
     d.appendChild(v);
     var o=document.createElement('div');o.className='overlay';
     o.innerHTML='<span class="badge '+it.cls+'">'+(it.badge?it.sec+' · '+it.badge:it.sec+' · حلقة '+it.num+(it.dur?' · '+it.dur:''))+'</span><h2>'+it.title+'</h2>';
@@ -107,6 +109,7 @@ var pb=document.createElement('button');pb.className='pbtn';pb.type='button';pb.
     feed.appendChild(d);
     itemNodes.push(d);
     if(observer)observer.observe(d);
+    d.addEventListener('noor:activate',function(){ if(v.dataset.poster&&!v.getAttribute('poster')) v.setAttribute('poster',v.dataset.poster); });
   }
   function addHead(title,sub){
     var d=document.createElement('div');d.className='sechead';d.dataset.i='-1';d.setAttribute('role','heading');d.setAttribute('aria-level','2');
@@ -145,8 +148,12 @@ var pb=document.createElement('button');pb.className='pbtn';pb.type='button';pb.
 
   }
   function observe(){
+    function loadPoster(i){
+      var n=itemNodes[i]; if(!n) return; var v=n.querySelector('video'); if(!v) return;
+      if(v.dataset.poster&&!v.getAttribute('poster')) v.setAttribute('poster',v.dataset.poster);
+    }
     observer=new IntersectionObserver(function(es){
-      es.forEach(function(e){if(!(e.isIntersecting&&e.intersectionRatio>=0.6))return;var i=+e.target.dataset.i;if(i>=0){update(i);return;}itemNodes.forEach(function(n){var v=n.querySelector('video');if(v)v.pause();});});
+      es.forEach(function(e){if(!(e.isIntersecting&&e.intersectionRatio>=0.6))return;var i=+e.target.dataset.i;if(i>=0){loadPoster(i);loadPoster(i+1);update(i);return;}itemNodes.forEach(function(n){var v=n.querySelector('video');if(v)v.pause();});});
     },{root:feed,threshold:[0.6]});
     itemNodes.forEach(function(n){observer.observe(n);});
     Array.prototype.forEach.call(feed.querySelectorAll('.sechead'),function(n){observer.observe(n);});
