@@ -1,0 +1,10 @@
+/* noor-type-pass-v978 - contrast fix for gold text (light mode only).
+   before: #9c7734 on #faf7ee = 3.84:1 (below AA 4.5:1)
+   after:  #7d5a1f on #faf7ee = 5.84:1
+   dark mode untouched (dark gold2 = #e0c184). */
+body:not(.dark) .crumbs a,
+body:not(.dark) .crumbs a:visited,
+body:not(.dark) .ref,
+body:not(.dark) .hadith .ref,
+body:not(.dark) .ayah .ref { color: #7d5a1f !important; }
+body:not(.dark) .crumbs a:hover { color: #6f5019 !important; text-decoration: underline; }
