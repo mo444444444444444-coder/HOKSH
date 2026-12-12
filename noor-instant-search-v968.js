@@ -126,6 +126,11 @@
   }
   if(doc.readyState==='loading') doc.addEventListener('DOMContentLoaded',scan); else scan();
   setTimeout(scan,900); setTimeout(scan,2500);
+  /* تحميل الفهرس وقت الفراغ عشان أول حرف يبقى فوري */
+  function prefetch(){ load(function(){}); }
+  try{ if('requestIdleCallback' in window) requestIdleCallback(prefetch,{timeout:2500}); else setTimeout(prefetch,2000); }catch(e){ setTimeout(prefetch,2000); }
+  doc.addEventListener('touchstart',prefetch,{once:true,passive:true});
+  doc.addEventListener('pointerdown',prefetch,{once:true,passive:true});
   window.addEventListener('scroll',function(){ if(box&&!box.hidden) place(); },{passive:true});
   window.addEventListener('resize',function(){ if(box&&!box.hidden) place(); });
 })();
