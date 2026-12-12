@@ -10,7 +10,7 @@
 
   var style = document.createElement('style');
   style.textContent = [
-    '#page .tk.ayah-hit{background:color-mix(in srgb,var(--gold,#c89c55) 30%,transparent);border-radius:6px;box-shadow:0 0 0 1px color-mix(in srgb,var(--gold,#c89c55) 55%,transparent)}',
+    '#page .tk.sel{background:color-mix(in srgb,var(--gold,#c89c55) 30%,transparent);border-radius:6px;box-shadow:0 0 0 1px color-mix(in srgb,var(--gold,#c89c55) 55%,transparent)}',
     '#ayahJumpChip{position:fixed;inset-inline:auto;top:60px;right:10px;z-index:60;display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;background:color-mix(in srgb,var(--paper,#fff) 92%,#000 8%);border:1px solid var(--gold,#c89c55);color:var(--ink,#123);font-size:.82rem;box-shadow:0 8px 22px rgba(0,0,0,.14)}',
     '#ayahJumpChip button{border:0;background:transparent;color:inherit;font-size:1rem;cursor:pointer;line-height:1;padding:0 2px;opacity:.7}'
   ].join('\n');
@@ -29,7 +29,7 @@
   function hit() {
     var toks = document.querySelectorAll('#page .tk[data-k="' + key + '"]');
     if (!toks.length) return false;
-    for (var i = 0; i < toks.length; i++) toks[i].classList.add('ayah-hit');
+    for (var i = 0; i < toks.length; i++) {var o=document.querySelectorAll('#page .tk.sel');for(var q=0;q<o.length;q++)o[q].classList.remove('sel');toks[i].classList.add('sel')};
     try { toks[0].scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) { toks[0].scrollIntoView(); }
     showChip('الآية ' + Number(m[1]).toLocaleString('ar-EG') + ':' + Number(m[2]).toLocaleString('ar-EG') + ' · مظللة');
     return true;

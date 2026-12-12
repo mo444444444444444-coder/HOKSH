@@ -115,3 +115,11 @@ main{padding:0 8px 14px;max-width:640px;margin:0 auto}
 
 @media(min-width:560px){.qpage{font-size:var(--fs,26px)}}
 .ml,.ml *{overflow:visible!important}
+
+/* ── v979: تظليل آية واحدة موحّد + أرقام الآيات + ورقة الآية ── */
+.tk.sel{background:color-mix(in srgb,var(--gold) 20%,transparent);border-radius:1px;box-shadow:none}
+.anm{font-family:'NoorAmiri',serif;font-size:.58em;color:var(--gold);padding:0 2px;vertical-align:.08em;white-space:nowrap;user-select:none}
+.anm[data-ak]{cursor:pointer}
+body.sheet-open .pnav{display:none!important}
+.sh-acts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;position:relative;z-index:2}
+.sh-tafsir{margin:2px 0 12px;padding:10px 12px;border:1px solid var(--gold-line);border-radius:12px;background:color-mix(in srgb,var(--gold) 6%,transparent);font-family:'NoorAmiri',serif;font-size:15px;line-height:1.9;max-height:32vh;overflow:auto;color:var(--ink)}

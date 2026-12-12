@@ -90,7 +90,16 @@ function renderPage(d,p,glyph){
    html+='<div class="ml"><div class="mbas">بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ</div></div>';
   }else{
    var s='';
-   for(var j2=0;j2<line.length;j2++){var tk=line[j2];s+='<span class="tk" data-k="'+(tk.k||'')+'">'+tk.t+'</span>'}
+   for(var j2=0;j2<line.length;j2++){
+    var tk=line[j2];
+    s+='<span class="tk" data-k="'+(tk.k||'')+'">'+tk.t+'</span>';
+    /* v979: رقم الآية في آخرها — علامة منفصلة مش بتتظلل */
+    var nx=line[j2+1];
+    if(tk.k&&(!nx||nx.k!==tk.k)){
+     var nk=(!nx&&L[i+1]&&L[i+1][0])?L[i+1][0].k:null;
+     if(nk!==tk.k){var ak=String(tk.k).split(':');s+='<span class="anm" data-ak="'+tk.k+'">﴿'+ar(+ak[1])+'﴾</span>'}
+    }
+   }
    html+='<div class="ml">'+s+'</div>';
   }
   filled++;
@@ -234,12 +243,36 @@ document.addEventListener('click',function(e){
  var v=k.split(':'),s=+v[0],a=+v[1];
  $('shTitle').textContent='سورة '+((metaOf(s).name)||s)+' · الآية '+ar(a);
  $('shText').textContent='…';
- $('sheet').hidden=false;
+ $('sheet').hidden=false;document.body.classList.add('sheet-open');
  ayahText(s,a).then(function(t){if(selK===k)$('shText').textContent=t||'تعذّر تحميل نص الآية'});
 });
-function closeSheet(){if($('sheet'))$('sheet').hidden=true}
+function closeSheet(){if($('sheet')){$('sheet').hidden=true;document.body.classList.remove('sheet-open')}}
 $('shClose').addEventListener('click',closeSheet);
 $('sheet').addEventListener('click',function(e){if(e.target===$('sheet'))closeSheet()});
+/* v979: ورقة الآية — تشغيل تلاوة + تفسير + نسخ في صف واحد */
+(function(){
+ var acts=document.querySelector('#sheet .sh-acts');
+ if(!acts||document.getElementById('shPlay'))return;
+ acts.innerHTML='<button id="shPlay" type="button">▶ تشغيل</button><button id="shTaf" type="button">التفسير</button><button id="shCopy" type="button">نسخ</button>';
+ var box=document.createElement('div'); box.id='shTafBox'; box.className='sh-tafsir'; box.hidden=true;
+ acts.parentNode.insertBefore(box,acts);
+ var au=null;
+ document.getElementById('shPlay').addEventListener('click',function(){
+  var b=this; if(!selK)return;
+  var v=selK.split(':'),u='https://everyayah.com/data/Alafasy_128kbps/'+('00'+v[0]).slice(-3)+('00'+v[1]).slice(-3)+'.mp3';
+  if(au&&!au.paused){au.pause();b.textContent='▶ تشغيل';return}
+  if(!au||au.dataset.k!==selK){au=new Audio(u);au.dataset.k=selK;au.addEventListener('ended',function(){b.textContent='▶ تشغيل'});au.addEventListener('error',function(){b.textContent='تعذّر التشغيل';});}
+  b.textContent='… جارٍ';au.play().then(function(){b.textContent='⏸ إيقاف'}).catch(function(){b.textContent='تعذّر التشغيل'});
+ });
+ document.getElementById('shTaf').addEventListener('click',function(){
+  var b=this; if(!selK)return; var v=selK.split(':'),s=+v[0],a=+v[1];
+  if(!box.hidden){box.hidden=true;b.textContent='التفسير';return}
+  box.hidden=false; box.textContent='…'; b.textContent='إخفاء';
+  fetch('../data/tafsir/muyassar/'+('00'+s).slice(-3)+'.json',{cache:'force-cache'}).then(function(r){return r.json()})
+   .then(function(arr){var it=arr&&arr[a-1];box.textContent=(it&&(it.text||it))||'لا يوجد تفسير لهذه الآية في المصدر المحلي'})
+   .catch(function(){box.textContent='تعذّر تحميل التفسير'});
+ });
+})();
 $('shCopy').addEventListener('click',function(){
  var t=$('shText').textContent;
  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t);$('shCopy').textContent='تم النسخ ✓';setTimeout(function(){$('shCopy').textContent='نسخ الآية'},1400)}

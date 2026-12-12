@@ -762,7 +762,11 @@ html:not(.ne-entered) body{overflow:hidden!important;height:100%!important}
  #noorEntry .ne-rule{margin:12px 0 16px}#noorEntry .ne-start{padding:13px 46px!important;font-size:17px!important}}
 @media (prefers-reduced-motion:reduce){#noorEntry .ne-in{animation:none}}
 </style><script>/* v866: الزائر اللي دخل قبل كده ما يشوفش البوابة خالص — الكلاس بيتحط قبل ما الصفحة ترسم */
-try{var _se=sessionStorage.getItem('noor_entry_v2');if(_se==='1'){document.documentElement.classList.add('ne-entered')}}catch(e){}</script><link rel="stylesheet" href="./noor-fixes-v930.css?v=934"><link rel="stylesheet" href="noor-polish-v1.css?v=964"><link rel="stylesheet" href="./noor-aura-v961.css?v=976"><script src="./noor-icons-v962.js?v=962" defer></script><script src="./noor-instant-search-v969.js?v=976" defer></script><style id="noorEntryOff">#noorEntry{display:none!important;visibility:hidden!important;pointer-events:none!important}html:not(.ne-entered) body{overflow:auto!important;height:auto!important}</style></head>
+try{var _se=sessionStorage.getItem('noor_entry_v2');if(_se==='1'){document.documentElement.classList.add('ne-entered')}}catch(e){}</script><link rel="stylesheet" href="./noor-fixes-v930.css?v=934"><link rel="stylesheet" href="noor-polish-v1.css?v=964"><link rel="stylesheet" href="./noor-aura-v961.css?v=976"><script src="./noor-icons-v962.js?v=962" defer></script><script src="./noor-instant-search-v969.js?v=976" defer></script><style id="noorEntryOff">#noorEntry{display:none!important;visibility:hidden!important;pointer-events:none!important}html:not(.ne-entered) body{overflow:auto!important;height:auto!important}</style><style id="noorPageVisibility-v979">/* #home{display:block} beats .page{display:none}, so home stayed on top of every section */
+#home:not(.active){display:none!important}
+#home.active{display:block}
+</style>
+</head>
 <body><div id="noorEntry" role="dialog" aria-modal="true" aria-label="بوابة الدخول إلى نور الإسلام"><svg class="ne-orn" viewBox="0 0 200 200" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1"><circle cx="100" cy="100" r="78"/><circle cx="100" cy="100" r="58"/><circle cx="100" cy="100" r="26"/><path d="M100 22 118 74 170 100 118 126 100 178 82 126 30 100 82 74Z"/><path d="M100 46 112 88 154 100 112 112 100 154 88 112 46 100 88 88Z"/><g stroke-width=".8" opacity=".7"><path d="M100 42v116M42 100h116M59 59l82 82M141 59l-82 82"/></g></svg><div class="ne-in"><div class="ne-mark" aria-hidden="true">☾</div><div class="ne-title" role="heading" aria-level="1">نور الإسلام</div><div class="ne-owner">محمد شعبان محارب</div><div class="ne-rule" aria-hidden="true">✦</div><button class="ne-start" id="welcomeStart" type="button" onclick="window.__neTap=1">ابدأ الآن</button></div><div class="ne-ayah">﴿اللَّهُ نُورُ السَّمَاوَاتِ وَالْأَرْضِ﴾<span>·</span>النور: ٣٥</div></div><noscript><style>#noorEntry{display:none!important}html:not(.ne-entered) body{overflow:auto!important;height:auto!important}</style></noscript><script>/* v866: البوابة الوحيدة — الضغط على «ابدأ الآن» يفتح الموقع ويخزن الاختيار؛ مفيش أي دخلة تانية */
 (function(){try{
   var K='noor_entry_v2', root=document.documentElement;
@@ -1237,9 +1241,34 @@ window.addEventListener('scroll',upd,{passive:true});window.addEventListener('re
     e.preventDefault();e.stopImmediatePropagation();
     location.href='./quran/read/';
   },true);
-}catch(e){}})();</script><script src="noor-polish-v1.js?v=964" defer></script><script id="noorSearchBtnFix-v978">/* v978: زر البحث العلوي كان بلا handler (app.js مش محمّل) */
-(function(){function bind(){var s=document.getElementById('globalSearchBtn');if(!s||s.dataset.noorBound)return;s.dataset.noorBound='1';s.addEventListener('click',function(e){e.preventDefault();var t=document.querySelector('[data-go="search"]');if(t){t.click();}else{location.hash='search';}setTimeout(function(){var i=document.getElementById('globalSearch')||document.querySelector('#search input');if(i&&i.focus)i.focus();},300);});}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bind);else bind();})();
+}catch(e){}})();</script><script src="noor-polish-v1.js?v=964" defer></script><script id="noorSearchRouter-v979">/* v979: search button in header uses the same [data-go] router as the drawer */
+(function(){
+  function showSearch(){
+    var s=document.getElementById('search');
+    if(s&&s.classList.contains('active')) return;
+    document.querySelectorAll('.page').forEach(function(p){p.classList.toggle('active',p.id==='search');});
+    document.querySelectorAll('[data-go]').forEach(function(b){b.classList.toggle('active',b.getAttribute('data-go')==='search');});
+    var d=document.getElementById('drawer'),sc=document.getElementById('scrim');
+    if(d)d.classList.remove('open'); if(sc)sc.classList.remove('open');
+    try{ if(location.hash!=='#search') history.pushState({page:'search'},'','#search'); }catch(e){}
+    window.scrollTo(0,0);
+  }
+  function bind(){
+    var btn=document.getElementById('globalSearchBtn');
+    if(!btn||btn.dataset.noorRouter) return;
+    btn.dataset.noorRouter='1';
+    btn.addEventListener('click',function(e){
+      e.preventDefault();
+      var target=document.querySelector('#drawer [data-go="search"]')||document.querySelector('[data-go="search"]');
+      if(target){ target.click(); }
+      setTimeout(function(){
+        showSearch();
+        var f=document.getElementById('globalSearch'); if(f&&f.focus) f.focus();
+      },60);
+    });
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',bind); else bind();
+})();
 </script>
 </body></html>
     
