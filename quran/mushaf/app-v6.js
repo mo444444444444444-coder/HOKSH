@@ -1,3 +1,15 @@
+/* noorJuzCheck-v995 */
+var JZKEY='noor.juz.memo';
+function juzMemo(){try{var a=JSON.parse(localStorage.getItem(JZKEY)||'[]'),o={};for(var i=0;i<a.length;i++)o[a[i]]=1;return o}catch(e){return {}}}
+function juzSave(o){try{var a=[];for(var k in o)if(o[k])a.push(+k);localStorage.setItem(JZKEY,JSON.stringify(a))}catch(e){}}
+document.addEventListener('change',function(e){
+  var t=e.target;if(!t||!t.getAttribute||!t.getAttribute('data-jz'))return;
+  var o=juzMemo(),jz=+t.getAttribute('data-jz');
+  if(t.checked)o[jz]=1;else delete o[jz];
+  juzSave(o);
+  var card=t.closest?t.closest('.jzcard'):null; if(card)card.classList.toggle('done',!!t.checked);
+  e.stopPropagation();
+},true);
 /* مصحف نور الإسلام — محرّك جديد (فهرس + قارئ) */
 (function(){
 'use strict';
@@ -316,9 +328,14 @@ function surahDone(m){
  return true;
 }
 function renderJuz(){
+ /* noorJuzCheck-v995: كل جزء عليه checkbox حقيقي بيتحفظ في localStorage */
  var box=$('juzList'),seen={},html='';
+ var done=juzMemo();
  for(var p=1;p<=TOTAL;p++){var j=HIZB[String(p)];if(!j)continue;var jz=Math.ceil(j/2);if(seen[jz])continue;seen[jz]=1;
-  html+='<a href="#p'+p+'"><b>'+ar(jz)+'</b>الجزء</a>';
+  var on=done[jz]?' checked':'';
+  html+='<div class="jzcard'+(on?' done':'')+'">'
+    +'<a href="#p'+p+'"><b>'+ar(jz)+'</b>الجزء</a>'
+    +'<span class="jzck"><input type="checkbox" data-jz="'+jz+'" aria-label="الجزء '+ar(jz)+'"'+on+'><i></i></span></div>';
  }
  box.innerHTML='<div class="jrow">'+html+'</div>';
 }
