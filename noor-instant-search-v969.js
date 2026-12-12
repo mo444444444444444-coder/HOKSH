@@ -58,12 +58,25 @@
       if(a&&a.getAttribute('href')) location.href=a.getAttribute('href');
     });
   }
+  function vp(){
+    var v=window.visualViewport;
+    if(v&&v.height) return {top:v.offsetTop||0,h:v.height};
+    return {top:0,h:window.innerHeight||800};
+  }
   function place(){
     if(!box||!curInput) return;
-    var r=curInput.getBoundingClientRect();
-    box.style.setProperty('--nis-w',Math.max(240,Math.min(680,r.width))+'px');
-    box.style.setProperty('--nis-x',Math.round(r.left)+'px');
-    box.style.setProperty('--nis-y',Math.round(r.bottom+6)+'px');
+    box.hidden=false;
+    var r=curInput.getBoundingClientRect(), v=vp(), vBottom=v.top+v.h, vw=window.innerWidth||360;
+    var w=Math.round(Math.max(240,Math.min(680,r.width)));
+    var x=Math.round(r.left); if(x+w>vw-6) x=vw-6-w; if(x<6) x=6;
+    box.style.setProperty('--nis-w',w+'px');
+    box.style.setProperty('--nis-x',x+'px');
+    var gap=6, below=vBottom-(r.bottom+gap), above=(r.top-gap)-v.top, head=41;
+    var room=Math.max(below,above), rows=Math.min(5,Math.max(2,Math.floor((room-head-2)/56)));
+    box.style.setProperty('--nis-rows',String(rows));
+    box.style.setProperty('--nis-y',Math.round(r.bottom+gap)+'px');
+    var h=box.offsetHeight;
+    if(below<h&&above>below) box.style.setProperty('--nis-y',Math.round(r.top-gap-h)+'px');
   }
   function fullSearch(q){
     var nav=doc.querySelector('[data-go="search"]');
@@ -123,7 +136,7 @@
         h+='<a class="nis-item nis-aya" role="option" href="'+ROOT+'quran/read/#aya='+vs[j].s+':'+vs[j].a+'"><span class="nis-t">'+esc(cut(vs[j].t,64))+'</span><span class="nis-d">سورة '+(SURA[vs[j].s-1]||'')+' — الآية '+vs[j].a+'</span></a>';
       }
     }
-    list.innerHTML=h; box.hidden=false;
+    list.innerHTML=h; box.hidden=false; place();
     if(sel>-1){ sel=-1; }
   }
   function close(){ if(box) box.hidden=true; sel=-1; }
@@ -175,4 +188,8 @@
   doc.addEventListener('pointerdown',prefetch,{once:true,passive:true});
   window.addEventListener('scroll',function(){ if(box&&!box.hidden) place(); },{passive:true});
   window.addEventListener('resize',function(){ if(box&&!box.hidden) place(); });
+  if(window.visualViewport){
+    window.visualViewport.addEventListener('resize',function(){ if(box&&!box.hidden) place(); });
+    window.visualViewport.addEventListener('scroll',function(){ if(box&&!box.hidden) place(); });
+  }
 })();
