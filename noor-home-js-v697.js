@@ -1388,3 +1388,17 @@ try{
 })();
 }catch(e){try{console.warn("[noor] noor-ios-tip-bar-v619.js",e)}catch(_){}}
 
+
+/* v977: بصمة النسخة ظاهرة في الفوتر — تُقرأ من sw.js نفسه */
+(function(){
+  function badge(b){
+    try{
+      if(!b||document.getElementById('noorVerBadge'))return;
+      var d=document.createElement('div'); d.id='noorVerBadge'; d.textContent=b;
+      d.setAttribute('aria-label','إصدار الموقع '+b);
+      d.style.cssText='position:fixed;bottom:6px;left:8px;z-index:40;font:600 10.5px/1 system-ui,Tahoma,sans-serif;color:#5d5334;background:rgba(255,253,247,.85);border:1px solid rgba(150,120,60,.35);border-radius:999px;padding:4px 7px;opacity:.85;pointer-events:none;letter-spacing:0';
+      document.body.appendChild(d);
+    }catch(e){}
+  }
+  try{fetch('sw.js',{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=/SW_BUILD\s*=\s*'([^']+)'/.exec(t);if(m)badge(m[1])}).catch(function(){})}catch(e){}
+})();
