@@ -1,4 +1,4 @@
-const SW_BUILD='v957';
+const SW_BUILD='v958';
 const CACHE_NAME = 'noor-islam-'+SW_BUILD;
 const API_CACHE='noor-islam-api-v171';
 /* v777: precache للصفحات الأساسية فقط (الرئيسية، القرآن، فهرس السور، صفحة القراءة).
