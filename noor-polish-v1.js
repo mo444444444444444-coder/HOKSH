@@ -229,3 +229,24 @@
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',force); else force();
   window.addEventListener('load',force); setTimeout(force,600); setTimeout(force,2000);
 })();
+
+/* v954: إخفاء الأزرار العائمة مع النزول + مساحة أسفل الصفحة عشان ماتغطيش آخر كارت */
+(function(){
+  var SEL='#noorToolsFab,.noor-help-dock,.noor-dock';
+  var lastY=0,tick=false,pad=false;
+  function padOnce(){
+    if(pad) return; pad=true;
+    try{ if(document.querySelector('#noorToolsFab')) document.body.style.setProperty('padding-bottom','88px','important') }catch(e){}
+  }
+  function upd(){
+    tick=false; padOnce();
+    var y=window.pageYOffset||document.documentElement.scrollTop||0;
+    var els=document.querySelectorAll(SEL);
+    if(y>150 && y>lastY+8){ for(var i=0;i<els.length;i++) els[i].classList.add('noor-fab-hide') }
+    else if(y<lastY-8 || y<90){ for(var j=0;j<els.length;j++) els[j].classList.remove('noor-fab-hide') }
+    lastY=y;
+  }
+  window.addEventListener('scroll',function(){ if(!tick){ tick=true; requestAnimationFrame(upd) } },{passive:true});
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',padOnce); else padOnce();
+  window.addEventListener('load',padOnce); setTimeout(padOnce,1500);
+})();

@@ -121,3 +121,7 @@ html{scroll-padding-top:96px}
 .topbar,.site,header.site{transition:transform .22s ease}
 
 html body .v2h-hero h1 .v2h-dot{display:none!important}
+
+/* v954: الأزرار العائمة ماتغطيش المحتوى — تختفي مع النزول ومساحة أسفل الصفحة */
+#noorToolsFab,.noor-help-dock,.noor-dock{transition:opacity .2s ease,transform .2s ease!important}
+.noor-fab-hide{opacity:0!important;transform:translateY(160%)!important;pointer-events:none!important}
