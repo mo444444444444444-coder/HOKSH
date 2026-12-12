@@ -118,16 +118,24 @@
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 })();
 
-/* v951: توحيد الأرقام لاتينية في كل الموقع (بدون لمس نصوص القرآن) */
+/* v990: توحيد الأرقام عربية هندية في كل الموقع (بدون لمس النص القرآني) */
 (function(){
-  var AR='٠١٢٣٤٥٦٧٨٩', has=/[\u0660-\u0669]/, all=/[\u0660-\u0669]/g;
-  function conv(s){return s.replace(all,function(c){return String(AR.indexOf(c))})}
+  var AR='٠١٢٣٤٥٦٧٨٩', has=/[0-9]/, all=/[0-9]/g;
+  function conv(s){return s.replace(all,function(c){return AR[+c]})}
+  function skip(n){
+    if(!n)return true;
+    if(n.nodeType!==1)return false;
+    var t=n.tagName;
+    if(t==='SCRIPT'||t==='STYLE'||t==='NOSCRIPT'||t==='CODE'||t==='PRE'||t==='TEXTAREA'||t==='INPUT'||t==='SELECT'||t==='OPTION')return true;
+    if(n.hasAttribute&&(n.hasAttribute('data-latin')||n.getAttribute('dir')==='ltr'))return true;
+    if(n.classList&&(n.classList.contains('ayah-text')||n.classList.contains('quran-text')||n.classList.contains('keep-latin')||n.classList.contains('mk-ayah')))return true;
+    return false;
+  }
   function walk(n){
     if(!n) return;
     if(n.nodeType===3){ if(has.test(n.nodeValue)) n.nodeValue=conv(n.nodeValue); return }
     if(n.nodeType!==1) return;
-    var t=n.tagName;
-    if(t==='SCRIPT'||t==='STYLE'||t==='NOSCRIPT'||t==='CODE'||t==='PRE'||t==='TEXTAREA'||t==='INPUT') return;
+    if(skip(n)) return;
     for(var i=0;i<n.childNodes.length;i++) walk(n.childNodes[i]);
   }
   function run(){ try{ walk(document.body) }catch(e){} }
@@ -143,7 +151,7 @@
     });
     document.addEventListener('DOMContentLoaded',function(){ mo.observe(document.body,{childList:true,subtree:true,characterData:true}) });
   }catch(e){}
-})();
+})();;
 
 /* v951: أي نص صغير (أقل من 17px) بخط أميري/رقعة يتحول لخط نسخ واضح النقاط — بدون مساس بنص القرآن */
 (function(){

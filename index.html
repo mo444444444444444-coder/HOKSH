@@ -766,7 +766,16 @@ try{var _se=sessionStorage.getItem('noor_entry_v2');if(_se==='1'){document.docum
 #home:not(.active){display:none!important}
 #home.active{display:block}
 </style>
-<link rel="stylesheet" href="noor-fontfix-v981.css?v=981"><link rel="stylesheet" href="noor-searchfix-v982.css?v=982"><link rel="stylesheet" href="noor-fix-v986.css?v=989"></head>
+<link rel="stylesheet" href="noor-fontfix-v981.css?v=981"><link rel="stylesheet" href="noor-searchfix-v982.css?v=982"><link rel="stylesheet" href="noor-fix-v986.css?v=989"><style id="noorIconFallback-v989">/* v989: icons never render blank before the SVG layer is injected */
+i[class^="ni-"],i[class*=" ni-"]{display:inline-block;width:1.15em;height:1.15em;vertical-align:-0.18em;background-color:currentColor;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center;-webkit-mask-size:contain;mask-size:contain}
+i.ni-menu:empty{-webkit-mask-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M4 7h16M4 12h16M4 17h16'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M4 7h16M4 12h16M4 17h16'/%3E%3C/svg%3E")}
+i.ni-search:empty{-webkit-mask-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='6.5'/%3E%3Cpath d='M16 16l4.5 4.5'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='6.5'/%3E%3Cpath d='M16 16l4.5 4.5'/%3E%3C/svg%3E")}
+i.ni-home:empty{-webkit-mask-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 11.2 12 4l8.5 7.2'/%3E%3Cpath d='M6 9.8v10h12v-10'/%3E%3C/svg%3E");mask-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 11.2 12 4l8.5 7.2'/%3E%3Cpath d='M6 9.8v10h12v-10'/%3E%3C/svg%3E")}
+/* unified navigation chips */
+html body .page-quick-actions button.btn,html body .page-quick-actions .btn,html body .page-quick-actions button{background:#fffdf7!important;color:#173d30!important;border:1px solid #c8a86a!important;border-color:#c8a86a!important;border-radius:12px!important}
+body .page-quick-actions button:hover,body .page-quick-actions .btn:hover{background:#f6efdd!important;border-color:#a8843f!important}
+</style>
+</head>
 <body><div id="noorEntry" role="dialog" aria-modal="true" aria-label="بوابة الدخول إلى نور الإسلام"><svg class="ne-orn" viewBox="0 0 200 200" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1"><circle cx="100" cy="100" r="78"/><circle cx="100" cy="100" r="58"/><circle cx="100" cy="100" r="26"/><path d="M100 22 118 74 170 100 118 126 100 178 82 126 30 100 82 74Z"/><path d="M100 46 112 88 154 100 112 112 100 154 88 112 46 100 88 88Z"/><g stroke-width=".8" opacity=".7"><path d="M100 42v116M42 100h116M59 59l82 82M141 59l-82 82"/></g></svg><div class="ne-in"><div class="ne-mark" aria-hidden="true"><i class=ni-moon></i></div><div class="ne-title" role="heading" aria-level="1">نور الإسلام</div><div class="ne-owner">محمد شعبان محارب</div><div class="ne-rule" aria-hidden="true"><i class=ni-star4></i></div><button class="ne-start" id="welcomeStart" type="button" onclick="window.__neTap=1">ابدأ الآن</button></div><div class="ne-ayah">﴿اللَّهُ نُورُ السَّمَاوَاتِ وَالْأَرْضِ﴾<span>·</span>النور: ٣٥</div></div><noscript><style>#noorEntry{display:none!important}html:not(.ne-entered) body{overflow:auto!important;height:auto!important}</style></noscript><script>/* v866: البوابة الوحيدة — الضغط على «ابدأ الآن» يفتح الموقع ويخزن الاختيار؛ مفيش أي دخلة تانية */
 (function(){try{
   var K='noor_entry_v2', root=document.documentElement;
@@ -1081,7 +1090,7 @@ if(document.readyState==="loading") document.addEventListener("DOMContentLoaded"
   /* v781-hashboot: افتح القسم المطلوب من الرابط قبل أول رسم بدل ما الرئيسية ترسم الأول */
   try{ var h0=(location.hash||"").replace("#",""); if(h0 && h0!=="home" && byId(h0) && !window.__noorPacksReady) go(h0); try{document.documentElement.className=document.documentElement.className.replace(/\s*boot-hash/g,"")}catch(e){} }catch(e){}
 })();</script>
-<script src="./noor-home-js-v697.js?v=989" defer></script>
+<script src="./noor-home-js-v697.js?v=990" defer></script>
 <style id="noorShineCSS">
 @keyframes noorShine{0%{transform:translateX(-160%) skewX(-14deg);opacity:0}12%{opacity:1}70%{opacity:.9}100%{transform:translateX(160%) skewX(-14deg);opacity:0}}
 body #home .noor-has-shine{position:relative;overflow:hidden}
