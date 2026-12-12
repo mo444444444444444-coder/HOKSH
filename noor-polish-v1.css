@@ -81,3 +81,6 @@ img.noor-img-fallback{object-fit:contain;background:#eee9df}
 }
 .v2-empty::before{content:"☾";display:grid;place-items:center;width:42px;height:42px;border-radius:50%;
   background:rgba(197,155,39,.14);color:var(--noor-gold);font-size:20px;margin-bottom:2px}
+/* v950: المصحف — عدّاد صفحة واحد بس (نص لاتيني موحّد) وإخفاء تكرار رقم السورة فوق */
+#mfBar .msnum{display:none!important}
+#mfBar .mf-p{font-variant-numeric:tabular-nums;direction:ltr}

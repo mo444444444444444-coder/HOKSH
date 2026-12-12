@@ -68,6 +68,18 @@
     document.addEventListener('visibilitychange',function(){ if(!document.hidden) check() });
   }
 
+
+  /* v950: عدّاد صفحة واحد في المصحف بصيغة «1 / 604» */
+  function pageCounter(){
+    function upd(){
+      var m=(location.hash||'').match(/p(\d+)/);
+      var p=m?+m[1]:1;
+      var el=document.querySelector('#mfBar .mf-p');
+      if(el) el.textContent = p + ' / 604';
+    }
+    upd(); window.addEventListener('hashchange',upd); setTimeout(upd,1500); setTimeout(upd,3500);
+  }
+
   /* شريط تقدّم رفيع عند الانتقال بين الصفحات */
   function progress(){
     var bar=document.getElementById('noorProgress');
@@ -102,6 +114,6 @@
       });
     });
   }
-  function boot(){progress();images();setTimeout(autoSkeleton,900);try{versionWatch()}catch(e){}}
+  function boot(){progress();images();setTimeout(autoSkeleton,900);try{versionWatch()}catch(e){};try{pageCounter()}catch(e){}}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 })();

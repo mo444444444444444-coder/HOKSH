@@ -216,6 +216,14 @@
   }
   function fixPageLabel() {
     var p = curPage();
+    /* v950: عدّاد صفحة واحد بس — «1 / 604» لاتيني في الشريط العلوي، والباقي مخفي */
+    try{
+      var mfBar=document.getElementById('mfBar');
+      var one=mfBar&&mfBar.querySelector('.mf-p');
+      if(one){ one.textContent = p + ' / 604'; one.style.display=''; }
+      ['mfFoot','pgNum','mf-page','mfPage'].forEach(function(id){var el=document.getElementById(id); if(el) el.style.display='none';});
+      [].slice.call(document.querySelectorAll('.mf-foot,.qfoot,.mf-page-num')).forEach(function(el){ el.style.display='none'; });
+    }catch(e){}
     var want = 'الصفحة ' + arNum(p);
     [].slice.call(document.querySelectorAll('#mfFoot,.mf-foot,.qfoot,#mfBar .mf-p,#mfBar > span')).forEach(function (el) {
       var t = (el.textContent || '').trim();
