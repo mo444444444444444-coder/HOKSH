@@ -117,3 +117,55 @@
   function boot(){progress();images();setTimeout(autoSkeleton,900);try{versionWatch()}catch(e){};try{pageCounter()}catch(e){}}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 })();
+
+/* v951: توحيد الأرقام لاتينية في كل الموقع (بدون لمس نصوص القرآن) */
+(function(){
+  var AR='٠١٢٣٤٥٦٧٨٩', has=/[\u0660-\u0669]/, all=/[\u0660-\u0669]/g;
+  function conv(s){return s.replace(all,function(c){return String(AR.indexOf(c))})}
+  function walk(n){
+    if(!n) return;
+    if(n.nodeType===3){ if(has.test(n.nodeValue)) n.nodeValue=conv(n.nodeValue); return }
+    if(n.nodeType!==1) return;
+    var t=n.tagName;
+    if(t==='SCRIPT'||t==='STYLE'||t==='NOSCRIPT'||t==='CODE'||t==='PRE'||t==='TEXTAREA'||t==='INPUT') return;
+    for(var i=0;i<n.childNodes.length;i++) walk(n.childNodes[i]);
+  }
+  function run(){ try{ walk(document.body) }catch(e){} }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',run); else run();
+  window.addEventListener('load',run);
+  try{
+    var mo=new MutationObserver(function(muts){
+      for(var i=0;i<muts.length;i++){
+        var m=muts[i];
+        if(m.type==='characterData'){ if(has.test(m.target.nodeValue||'')) m.target.nodeValue=conv(m.target.nodeValue) }
+        else for(var j=0;j<m.addedNodes.length;j++) walk(m.addedNodes[j]);
+      }
+    });
+    document.addEventListener('DOMContentLoaded',function(){ mo.observe(document.body,{childList:true,subtree:true,characterData:true}) });
+  }catch(e){}
+})();
+
+/* v951: أي نص صغير (أقل من 17px) بخط أميري/رقعة يتحول لخط نسخ واضح النقاط — بدون مساس بنص القرآن */
+(function(){
+  var SKIP='[class*="quran"],[class*="ayah"],[class*="verse"],[class*="mushaf"],[class*="qcf"],[class*="msnum"],[class*="page-frame"],[data-ayah],[class*="qpage"]';
+  function fix(){
+    var els=document.querySelectorAll('body *'); var n=0;
+    for(var i=0;i<els.length;i++){
+      var e=els[i];
+      if(e.children.length) continue;
+      var t=e.textContent; if(!t||!t.trim()) continue;
+      var cs; try{cs=getComputedStyle(e)}catch(x){continue}
+      var fs=parseFloat(cs.fontSize)||16;
+      if(fs>=17) continue;
+      var ff=cs.fontFamily||'';
+      if(ff.indexOf('Amiri')<0&&ff.indexOf('Ruqaa')<0) continue;
+      if(e.closest&&e.closest(SKIP)) continue;
+      e.style.setProperty('font-family',"'NoorNaskh','Cairo',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif",'important');
+      n++;
+    }
+    return n;
+  }
+  function run(){ try{ fix() }catch(e){} }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',run); else run();
+  window.addEventListener('load',run);
+})();

@@ -84,3 +84,18 @@ img.noor-img-fallback{object-fit:contain;background:#eee9df}
 /* v950: المصحف — عدّاد صفحة واحد بس (نص لاتيني موحّد) وإخفاء تكرار رقم السورة فوق */
 #mfBar .msnum{display:none!important}
 #mfBar .mf-p{font-variant-numeric:tabular-nums;direction:ltr}
+
+/* ===== v951: وضوح الحروف + تباين مضمون + أرقام لاتينية ===== */
+@font-face{font-family:'NoorNaskh';font-style:normal;font-weight:400 700;font-display:swap;
+  src:url('./assets/fonts/noto-naskh-ar.woff2') format('woff2');}
+:where(h1,h2,h3,h4,h5,h6,.v2h-h2,.v2h-prayer-l,[class*="title"],[class*="head"],[class*="label"],[class*="chip"],[class*="pill"],[class*="tab"],[class*="btn"],button,.v2h-path b,[class*="card"] b,[class*="card"] small){
+  font-family:'NoorNaskh','Cairo',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif!important;
+}
+:root,html{color-scheme:light only}
+.v2h-prayer,.noor-prayer-card{color:#3f4d47!important}
+.v2h-prayer b,.v2h-prayer strong,.noor-prayer-card b{color:#043927!important}
+.v2h-path{color:#12302a}
+.v2h-path b{color:#043927!important}
+.v2h-path small,.v2h-path p{color:#3f4d47!important}
+
+[class*="afull"],[class*="lbl"],[class*="cap"],[class*="meta"],[class*="hint"],[class*="note"]{font-family:'NoorNaskh','Cairo',system-ui,sans-serif!important}
