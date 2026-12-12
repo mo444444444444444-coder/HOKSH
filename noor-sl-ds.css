@@ -1,5 +1,5 @@
 /* نور الإسلام — هوية قسم الصلاة والعبادات (طبقة بصرية فوق الموجود، بلا أي تغيير في النص) */
-@font-face{font-family:'NoorRuqaa';font-style:normal;font-weight:700;font-display:swap;src:url('./assets/fonts/aref-ruqaa-700-ar.woff2') format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'NoorRuqaa';font-style:normal;font-weight:700;font-display:swap;src:url('./assets/fonts/notokufi-700-ar.woff2?v=982') format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FEFF}
 :root{--sl-paper:#f5f6fa;--sl-paper2:#fdfdff;--sl-ink:#141a2e;--sl-muted:#5f6880;--sl-a:#3b56a8;--sl-a2:#a9bce8;--sl-deep:#1b2f63;--sl-deep2:#2a4585;--sl-line:rgba(59,86,168,.34);--sl-soft:rgba(59,86,168,.12);--sl-text:#171d31;--sl-text2:#1d2438;--sl-card:#fafbff;--sl-card2:#eef1fa;--sl-chip:#2f4685;
  --sl-display:'NoorRuqaa','Aref Ruqaa','Amiri',serif;--sl-body:'Amiri',system-ui,sans-serif}
 html[data-theme="dark"]{--sl-paper:#0e1119;--sl-paper2:#131824;--sl-ink:#e9e4d6;--sl-muted:#a2a9b6;--sl-deep:#efe7d4;--sl-deep2:#dcc9a6;--sl-text:#e9e4d6;--sl-text2:#e3ddcd;--sl-card:#1a2130;--sl-card2:#141a26;--sl-chip:#b6c6ee}

@@ -2,7 +2,7 @@
    ملف واحد: الألوان، الخطوط، المقاسات، الكروت، الأزرار، الهيدر، الرئيسية، الفوتر.
    يُحمّل بعد الملفات القديمة، فبيكسب بالـ !important في الأساسيات. */
 
-@font-face{font-family:"NoorRuqaa";src:url("../fonts/aref-ruqaa-700-ar.woff2") format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"NoorRuqaa";src:url("../fonts/notokufi-700-ar.woff2?v=982") format("woff2");font-weight:700;font-display:swap}
 
 :root{
  --v2-ink:#0e211b; --v2-ink-2:#173a2e; --v2-emerald:#0f5138; --v2-emerald-2:#14684a;

@@ -1,7 +1,7 @@
 /* نور الإسلام — هوية قسم السيرة النبوية (طبقة بصرية فوق الموجود، بلا أي تغيير في النص) */
 @font-face{
   font-family:'NoorRuqaa'; font-style:normal; font-weight:700; font-display:swap;
-  src:url('./assets/fonts/aref-ruqaa-700-ar.woff2') format('woff2');
+  src:url('./assets/fonts/notokufi-700-ar.woff2?v=982') format('woff2');
   unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FEFF;
 }
 :root{

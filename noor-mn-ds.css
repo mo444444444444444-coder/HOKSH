@@ -1,5 +1,5 @@
 /* نور الإسلام — هوية قسم المناسك والحج (طبقة بصرية فوق الموجود، بلا أي تغيير في النص) */
-@font-face{font-family:'NoorRuqaa';font-style:normal;font-weight:700;font-display:swap;src:url('./assets/fonts/aref-ruqaa-700-ar.woff2') format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'NoorRuqaa';font-style:normal;font-weight:700;font-display:swap;src:url('./assets/fonts/notokufi-700-ar.woff2?v=982') format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FEFF}
 :root{--mn-paper:#f8f6f1;--mn-paper2:#fefdf9;--mn-ink:#241f18;--mn-muted:#6f665a;--mn-a:#9c7a4e;--mn-a2:#d3b98f;--mn-deep:#2e2a24;--mn-deep2:#4a4238;--mn-line:rgba(156,122,78,.34);--mn-soft:rgba(156,122,78,.12);--mn-text:#26211a;--mn-text2:#2d2820;--mn-card:#fdfbf5;--mn-card2:#f4efe4;--mn-chip:#6e5535;
  --mn-display:'NoorRuqaa','Aref Ruqaa','Amiri',serif;--mn-body:'Amiri',system-ui,sans-serif}
 html[data-theme="dark"]{--mn-paper:#14120e;--mn-paper2:#1a1813;--mn-ink:#e9e4d6;--mn-muted:#a2a9b6;--mn-deep:#efe7d4;--mn-deep2:#dcc9a6;--mn-text:#e9e4d6;--mn-text2:#e3ddcd;--mn-card:#211d17;--mn-card2:#191612;--mn-chip:#dcc7a4}

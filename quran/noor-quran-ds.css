@@ -1,5 +1,5 @@
 /* نور — طبقة هوية قسم القرآن: نفس التوكنز والشخصية، بألوان القسم وزخرفته */
-@font-face{font-family:'NoorRuqaa';src:url('../assets/fonts/aref-ruqaa-700-ar.woff2') format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'NoorRuqaa';src:url('../assets/fonts/notokufi-700-ar.woff2?v=982') format('woff2');font-weight:700;font-display:swap}
 :root,[data-theme="paper"]{
   --paper:#f8f3e7; --ink:#102a22; --line:rgba(23,61,48,.18); --gold:#b8893a; --muted:#5d7168;
   --radius:16px; --ds-shadow:0 8px 22px rgba(16,42,34,.10);

@@ -1,5 +1,5 @@
 /* نور الإسلام — هوية قسم الأسرة والمجتمع (طبقة بصرية فوق الموجود، بلا أي تغيير في النص) */
-@font-face{font-family:'NoorRuqaa';font-style:normal;font-weight:700;font-display:swap;src:url('./assets/fonts/aref-ruqaa-700-ar.woff2') format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'NoorRuqaa';font-style:normal;font-weight:700;font-display:swap;src:url('./assets/fonts/notokufi-700-ar.woff2?v=982') format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FEFF}
 :root{--us-paper:#f7f6ee;--us-paper2:#fffdf6;--us-ink:#22240f;--us-muted:#6e7052;--us-a:#8a7a2e;--us-a2:#cfbf78;--us-deep:#3a3d1f;--us-deep2:#55582f;--us-line:rgba(138,122,46,.34);--us-soft:rgba(138,122,46,.12);--us-text:#23250f;--us-text2:#2a2c14;--us-card:#fdfbf0;--us-card2:#f5f1e0;--us-chip:#5f5420;
  --us-display:'NoorRuqaa','Aref Ruqaa','Amiri',serif;--us-body:'Amiri',system-ui,sans-serif}
 html[data-theme="dark"]{--us-paper:#14150e;--us-paper2:#1a1c12;--us-ink:#e9e4d6;--us-muted:#a2a9b6;--us-deep:#efe7d4;--us-deep2:#dcc9a6;--us-text:#e9e4d6;--us-text2:#e3ddcd;--us-card:#20231a;--us-card2:#181a12;--us-chip:#ded3a6}

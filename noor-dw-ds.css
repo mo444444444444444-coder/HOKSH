@@ -1,5 +1,5 @@
 /* نور الإسلام — هوية قسم الدعوة والتربية (طبقة بصرية فوق الموجود، بلا أي تغيير في النص) */
-@font-face{font-family:'NoorRuqaa';font-style:normal;font-weight:700;font-display:swap;src:url('./assets/fonts/aref-ruqaa-700-ar.woff2') format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:'NoorRuqaa';font-style:normal;font-weight:700;font-display:swap;src:url('./assets/fonts/notokufi-700-ar.woff2?v=982') format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FEFF}
 :root{--dw-paper:#f2f6f6;--dw-paper2:#fbfdfd;--dw-ink:#10262e;--dw-muted:#5d7379;--dw-a:#2f7f8f;--dw-a2:#9ccbd4;--dw-deep:#123a45;--dw-deep2:#1d5566;--dw-line:rgba(47,127,143,.34);--dw-soft:rgba(47,127,143,.12);--dw-text:#14272e;--dw-text2:#1a3038;--dw-card:#f7fbfc;--dw-card2:#eaf2f4;--dw-chip:#26656f;
  --dw-display:'NoorRuqaa','Aref Ruqaa','Amiri',serif;--dw-body:'Amiri',system-ui,sans-serif}
 html[data-theme="dark"]{--dw-paper:#0e1618;--dw-paper2:#131e21;--dw-ink:#e9e4d6;--dw-muted:#a2a9b6;--dw-deep:#efe7d4;--dw-deep2:#dcc9a6;--dw-text:#e9e4d6;--dw-text2:#e3ddcd;--dw-card:#1a2629;--dw-card2:#141d20;--dw-chip:#a8d6de}
