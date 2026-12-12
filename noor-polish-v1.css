@@ -133,3 +133,5 @@ html body .v2h-hero h1 .v2h-dot{display:none!important}
 html body .quran-calligraphy,html body #dailyAyah,html body [class*="quran-text"],html body .qayah{
   font-family:'NoorQuran','Amiri Quran','Noto Naskh Arabic',serif!important;
 }
+
+html body #dailyAyah,html body .quran-calligraphy{font-size:30px!important;line-height:1.9!important}
