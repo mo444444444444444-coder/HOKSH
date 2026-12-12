@@ -25,3 +25,8 @@
 | يس (٣٦) | ١٥.٨ د | لا (أكثر) — يُقسَّم لو مطلوب |
 
 الاستخدام: `python3 lf_prep.py <surah>` ثم `python3 lf_gen.py <surah>` ثم `node lf_render.mjs` ثم `python3 lf_build.py <surah> /path/out.mp4`
+
+## خط النص القرآني (مهم)
+لا تستخدم `assets/fonts/amiri-400-ar.woff2` لرسم نص قرآني: النسخة مُختصرة وناقصة جداول تموضع العلامات،
+فالحركات تُرسم كحروف مستقلة فوق السطر. استخدم نفس ستاك الموقع:
+`font-family:'Noto Naskh Arabic','Amiri Quran',serif` (وهو المستخدم في gen.py و lf_gen.py الآن).

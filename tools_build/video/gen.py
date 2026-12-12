@@ -85,12 +85,12 @@ def page(kind, sh, acc, verses, fsize, hook):
         body='<div class="verses">'+''.join(parts)+'</div>'
     return f'''<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <style>
-@font-face{{font-family:'AmiriQ';src:url('file:///home/sandbox/hoksh/assets/fonts/amiri-400-ar.woff2') format('woff2');font-display:block}}
+@font-face{{font-family:'Noto Naskh Arabic','Amiri Quran';src:url('file:///home/sandbox/hoksh/assets/fonts/amiri-400-ar.woff2') format('woff2');font-display:block}}
 @font-face{{font-family:'CairoQ';src:url('file:///home/sandbox/hoksh/assets/fonts/cairo-700-ar.woff2') format('woff2');font-weight:700;font-display:block}}
 @font-face{{font-family:'CairoQ';src:url('file:///home/sandbox/hoksh/assets/fonts/cairo-400-ar.woff2') format('woff2');font-weight:400;font-display:block}}
 *{{margin:0;padding:0;box-sizing:border-box}}
 html,body{{width:1080px;height:1920px;overflow:hidden}}
-body{{background:{bg};font-family:'AmiriQ',serif;position:relative}}
+body{{background:{bg};font-family:'Noto Naskh Arabic','Amiri Quran',serif;position:relative}}
 .bg{{position:absolute;inset:0;background:radial-gradient(circle at 50% 16%, {g1}26 0%, transparent 46%),radial-gradient(circle at 10% 90%, {g1}1f 0%, transparent 42%),linear-gradient(165deg,{bg} 0%,#03100a 58%,{bg} 100%)}}
 .pat{{position:absolute;inset:0;opacity:.09;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='170' height='170' viewBox='0 0 170 170'><g fill='none' stroke='%23{g1[1:]}' stroke-width='2'><path d='M85 6 L164 85 L85 164 L6 85 Z'/><path d='M85 42 L128 85 L85 128 L42 85 Z'/></g></svg>")}}
 .frame{{position:absolute;inset:40px;border:3px solid {g1}4d;border-radius:36px}}
