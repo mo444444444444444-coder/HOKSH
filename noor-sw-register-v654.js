@@ -9,8 +9,16 @@
   function reg(){
     if(tries++) return;
     try{
-      navigator.serviceWorker.register(url, {scope: base, updateViaCache: 'none'}).then(function(){
+      navigator.serviceWorker.register(url, {scope: base, updateViaCache: 'none'}).then(function(reg){
         try{ if(navigator.storage && navigator.storage.persist) navigator.storage.persist(); }catch(e){}
+        /* v942: بصّ على إصدار جديد كل شوية ومن غير ما المستخدم يعمل حاجة */
+        try{
+          var upd=function(){ try{ reg.update() }catch(e){} };
+          setTimeout(upd, 8000);
+          setInterval(upd, 15*60*1000);
+          document.addEventListener('visibilitychange', function(){ if(!document.hidden) upd() });
+          window.addEventListener('online', upd);
+        }catch(e){}
         setTimeout(function(){
           try{ navigator.serviceWorker.getRegistration(base).then(function(r){ if(r && r.waiting) r.waiting.postMessage({type:'skip-waiting'}); }); }catch(e){}
         }, 4000);

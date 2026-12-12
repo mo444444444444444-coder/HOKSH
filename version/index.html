@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta http-equiv="Cache-Control" content="no-cache"><meta http-equiv="Pragma" content="no-cache">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عن الموقع والإصدار | نور الإسلام</title>
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://mo444444444444444-coder.github.io/HOKSH/version/">
+<link rel="stylesheet" href="../noor-fonts-local-v645.css?v=645">
+<link rel="icon" href="../favicon.ico" sizes="any"><link rel="icon" href="../icon.svg" type="image/svg+xml">
+<style>
+:root{--green:#043927;--gold:#C59B27;--bg:#FAF8F5;--ink:#172f2a;--muted:#53655d;--line:#e7e2d8}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Cairo',system-ui,Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.9}
+header{position:sticky;top:0;z-index:9;background:#fffffff2;backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:12px 16px;display:flex;align-items:center;gap:10px}
+header a{color:var(--green);text-decoration:none;font-weight:700;font-size:15px}
+header h1{font-size:17px;font-weight:900;color:var(--green)}
+.wrap{max-width:760px;margin:0 auto;padding:24px 16px 70px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:16px;box-shadow:0 2px 10px #04392710}
+.card h2{font-size:17px;color:var(--green);margin-bottom:10px}
+.row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.row:last-child{border:0}
+.row b{font-weight:800;color:var(--green)}
+.badge{display:inline-block;background:var(--green);color:#fff;border-radius:999px;padding:4px 16px;font-weight:800;font-size:15px}
+.gold{color:#8a6a10}
+button.btn{background:var(--green);color:#fff;border:0;border-radius:12px;padding:12px 22px;font-family:inherit;font-size:15px;font-weight:800;cursor:pointer}
+button.btn.alt{background:#fff;color:var(--green);border:1.5px solid var(--green)}
+#st{margin-top:10px;font-size:14px;color:var(--muted);min-height:22px}
+p.note{font-size:13.5px;color:var(--muted)}
+a{color:var(--green)}
+</style>
+</head>
+<body>
+<header><a href="../">→ الرئيسية</a><h1>عن الموقع والإصدار</h1></header>
+<main class="wrap">
+  <div class="card">
+    <h2>الإصدار الحالي</h2>
+    <div class="row"><span>إصدار الموقع</span><b><span class="badge" id="ver">…</span></b></div>
+    <div class="row"><span>إصدار الكاش (Service Worker)</span><b id="swver">…</b></div>
+    <div class="row"><span>آخر تحديث للموقع</span><b id="built">…</b></div>
+    <div class="row"><span>عدد المواضيع والمقالات</span><b id="topics">…</b></div>
+    <div class="row"><span>حالة التحديث التلقائي</span><b id="swstate">…</b></div>
+    <p class="note" style="margin-top:12px">الموقع بيحدّث نفسه: لما ينزل إصدار جديد، النسخة القديمة بتتشال من الكاش والصفحة بتتحدّث لوحدها مرة واحدة.</p>
+  </div>
+
+  <div class="card">
+    <h2>تحقق من التحديث الآن</h2>
+    <p class="note">لو حاسس إن الصفحات عندك قديمة، اضغط الزرار ده: بيسأل السيرفر عن إصدار جديد، ولو فيه جديد بيمسح الكاش القديم ويعيد تحميل الصفحة.</p>
+    <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn" id="check" type="button">تحقق من التحديث</button>
+      <button class="btn alt" id="hard" type="button">مسح الكاش وإعادة التحميل</button>
+    </div>
+    <div id="st" role="status"></div>
+  </div>
+
+  <div class="card">
+    <h2>النسخة الرسمية الوحيدة</h2>
+    <p class="note">العنوان الرسمي: <a href="https://mo444444444444444-coder.github.io/HOKSH/">mo444444444444444-coder.github.io/HOKSH/</a> — أي لينك قديم بيحوّل تلقائيًا على العنوان ده.</p>
+    <div class="row"><span>مصادر المحتوى وتراخيصها</span><b><a href="../sources/">صفحة المصادر</a></b></div>
+    <div class="row"><span>المطور</span><b><a href="../developer/">محمد شعبان محارب</a></b></div>
+  </div>
+</main>
+<script>
+(function(){
+  var BUILD='v942', BUILT='2026-12-12';
+  var $=function(i){return document.getElementById(i)};
+  $('ver').textContent=BUILD;
+  $('built').textContent=BUILT;
+  try{
+    var c=document.querySelector('footer');
+  }catch(e){}
+  // عدد المواضيع من الرئيسية
+  fetch('../index.html',{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
+    var m=t.match(/<b>([٠-٩]{3,4})<\/b><span>موضوعًا/);
+    if(m)$('topics').textContent=m[1];
+  }).catch(function(){});
+  // إصدار الكاش الفعلي من sw.js
+  fetch('../sw.js',{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
+    var m=t.match(/SW_BUILD\s*=\s*'([^']+)'/)||t.match(/noor-islam-(v\d+)/);
+    if(m)$('swver').textContent=m[1];
+  }).catch(function(){ $('swver').textContent='غير متاح'; });
+  var st=$('st');
+  function state(){
+    if(!('serviceWorker' in navigator)){$('swstate').textContent='غير مدعوم في المتصفح ده';return}
+    navigator.serviceWorker.getRegistration().then(function(r){
+      if(!r){$('swstate').textContent='غير مسجّل';return}
+      $('swstate').textContent=(r.active?'مفعّل':'غير مفعّل')+(navigator.serviceWorker.controller?' · الصفحة محكومة بالكاش':'');
+    }).catch(function(){$('swstate').textContent='غير معروف'});
+  }
+  state();
+  $('check').addEventListener('click',function(){
+    st.textContent='جارٍ التحقق…';
+    if(!('serviceWorker' in navigator)){st.textContent='المتصفح مش بيدعم التحديث التلقائي';return}
+    navigator.serviceWorker.getRegistration().then(function(r){
+      if(!r){st.textContent='مفيش Service Worker مسجّل على الصفحة دي';return}
+      return r.update().then(function(){
+        st.textContent = r.waiting||r.installing ? 'فيه إصدار جديد بينزل… الصفحة هتتحدّث لوحدها بعد لحظات' : 'أنت على آخر إصدار ✅';
+        setTimeout(function(){ if(r.waiting||r.installing) location.reload(); }, 2500);
+      });
+    }).catch(function(e){ st.textContent='تعذّر التحقق: '+(e&&e.message||'') });
+  });
+  $('hard').addEventListener('click',function(){
+    st.textContent='بيمسح الكاش…';
+    var done=function(){ st.textContent='تم. جارٍ إعادة التحميل…'; location.reload(true); };
+    if(window.caches&&caches.keys){ caches.keys().then(function(ks){return Promise.all(ks.map(function(k){return caches.delete(k)}))}).then(done).catch(done) }
+    else done();
+  });
+})();
+</script>
+</body></html>

@@ -1,4 +1,5 @@
-const CACHE_NAME = 'noor-islam-v941';
+const SW_BUILD='v942';
+const CACHE_NAME = 'noor-islam-'+SW_BUILD;
 const API_CACHE='noor-islam-api-v171';
 /* v777: precache للصفحات الأساسية فقط (الرئيسية، القرآن، فهرس السور، صفحة القراءة).
    أي حاجة تانية بتتحفظ أول ما الزائر يفتحها (cache-on-visit) — عشان أول زيارة ما تحمّلش ميجابايتات. */
@@ -26,7 +27,22 @@ const CORE=["./index.html",
 /* Offline-first: الصفحات الأساسية بس في الكاش المسبق. الباقي runtime cache.
    الصلاة تفضل نت فقط عشان ما تبقاش قديمة. */
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE_NAME).then(c=>Promise.all(CORE.map(u=>c.add(u).then(()=>null).catch(err=>{console.warn('[SW] precache FAILED',u,err&&err.message);return u})))).then(res=>{const bad=res.filter(Boolean);console.log('[SW] precache',CORE.length-bad.length,'/',CORE.length,'ok');if(bad.length)console.warn('[SW] precache incomplete:',bad.length,bad.join(', '))}).then(()=>self.skipWaiting()))});
-self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE_NAME&&k!==API_CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
+/* v942: التحديث يوصّل نفسه — امسح الكاشات القديمة، خُد التحكم، وبعدين reload مرة واحدة
+   للصفحات القديمة اللي لسه مفتوحة (الصفحة القديمة مفيهاش كود جديد، فالسيرفس وركر هو اللي يعمل الريلود). */
+self.addEventListener('activate',e=>{e.waitUntil((async()=>{
+  const keys=await caches.keys();
+  const hadOld=keys.some(k=>k.indexOf('noor-islam-')===0&&k!==CACHE_NAME);
+  await Promise.all(keys.filter(k=>k!==CACHE_NAME&&k!==API_CACHE).map(k=>caches.delete(k)));
+  try{await self.clients.claim()}catch(_){}
+  try{await self.registration.update()}catch(_){}
+  let list=[];try{list=await self.clients.matchAll({type:'window',includeUncontrolled:true})}catch(_){list=[]}
+  for(const c of list){try{c.postMessage({type:'sw-activated',build:SW_BUILD})}catch(_){}}
+  if(hadOld&&list.length){
+    /* نستنى شوية لحد ما أي تحميل شغال يخلص، وبعدين reload مرة واحدة */
+    await new Promise(r=>setTimeout(r,1500));
+    for(const c of list){try{await c.navigate(c.url)}catch(_){}}
+  }
+})())});
 self.addEventListener('message',e=>{if(e.data&&e.data.type==='skip-waiting'){try{self.skipWaiting()}catch(_){}}});
 self.addEventListener('fetch',e=>{
  const u=new URL(e.request.url);
@@ -34,7 +50,10 @@ self.addEventListener('fetch',e=>{
  if(u.origin===location.origin){
    e.respondWith((async()=>{
      const cache=await caches.open(CACHE_NAME);
-     const net=fetch(e.request).then(r=>{if(r.ok){try{cache.put(e.request,r.clone())}catch(_){}}return r});
+     /* v942: صفحات HTML من الشبكة دايمًا بدون كاش المتصفح
+        (GitHub Pages بيدّي max-age=600، فالـHTML القديم كان بيفضل يظهر). */
+     const isHtml=(e.request.mode==='navigate')||e.request.destination==='document'||/\.html?$/i.test(u.pathname);
+     const net=fetch(e.request,isHtml?{cache:'no-store'}:undefined).then(r=>{if(r.ok){try{cache.put(e.request,r.clone())}catch(_){}}return r});
      const fromCache=async()=>{
        let hit=await caches.match(e.request,{ignoreSearch:true});
        if(hit)return hit;
