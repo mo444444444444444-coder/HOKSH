@@ -151,7 +151,7 @@ function boot(){
  if(document.querySelector('script[src*="noor-search-v2.js"]'))return; /* v982: v2 هو محرّك البحث الحالي */
  var old=document.getElementById('globalSearch');if(!old)return;
  var inp=old.cloneNode(true);old.parentNode.replaceChild(inp,old);
- inp.placeholder='ابحث في الموسوعة والفيديو بأي كلمة، فصحى أو عامية…';
+ inp.placeholder='ابحث بأي كلمة: فصحى أو عامية…';
  var tm=null;
  inp.addEventListener('input',function(){clearTimeout(tm);var q=inp.value.trim();tm=setTimeout(function(){render(q)},120)});
  inp.addEventListener('keydown',function(e){if(e.key==='Enter')render(inp.value.trim())});
