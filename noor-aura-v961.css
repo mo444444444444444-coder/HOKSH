@@ -114,8 +114,9 @@ html body .nis-head{display:flex;align-items:center;justify-content:space-betwee
   font-family:'NoorNaskh',system-ui,sans-serif;letter-spacing:normal!important}
 html body .nis-count{font-weight:700;color:#0f2f27}
 html body .nis-hint{opacity:.72;font-size:11px}
-html body .nis-list{max-height:calc(56px * var(--nis-rows,5));overflow-y:auto;-webkit-overflow-scrolling:touch;scroll-snap-type:y proximity;
-  -webkit-mask-image:linear-gradient(#000 86%,rgba(0,0,0,.25));mask-image:linear-gradient(#000 86%,rgba(0,0,0,.25))}
+html body .nis-list{max-height:calc(56px * var(--nis-rows,5));overflow-y:auto;-webkit-overflow-scrolling:touch;scroll-snap-type:y proximity}
+html body .nis-drop::after{content:'';position:absolute;left:0;right:0;bottom:0;height:26px;pointer-events:none;
+  background:linear-gradient(to top,#FFFDF7 18%,rgba(255,253,247,0));border-radius:0 0 15px 15px}
 html body .nis-item{display:flex;flex-direction:column;justify-content:center;gap:2px;height:56px;scroll-snap-align:start;
   padding:0 14px;text-decoration:none;border-top:1px solid rgba(197,155,39,.13);box-sizing:border-box;
   font-family:'NoorNaskh',system-ui,sans-serif;transition:background-color 140ms ease,transform 120ms ease}
