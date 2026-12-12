@@ -1,4 +1,4 @@
-const SW_BUILD='v975';
+const SW_BUILD='v976';
 const CACHE_NAME = 'noor-islam-'+SW_BUILD;
 const API_CACHE='noor-islam-api-v171';
 /* v777: precache للصفحات الأساسية فقط (الرئيسية، القرآن، فهرس السور، صفحة القراءة).
@@ -68,6 +68,14 @@ self.addEventListener('fetch',e=>{
        const off=await caches.match('./offline.html',{ignoreSearch:true});
        if(off) return off;
        return new Response('',{status:504,statusText:'offline'});
+     }
+     /* v976: network-first للكود (JS/CSS) — الكاش بديل عند الفشل بس.
+        cache-first للملفات الثابتة (خطوط/صور) عشان السرعة. */
+     const isCode=/\.(?:js|mjs|css|json|webmanifest)$/i.test(u.pathname);
+     if(isCode){
+       try{ const r=await net; if(r&&r.ok) return r; }catch(_){}
+       const hit=await fromCache(); if(hit) return hit;
+       return new Response('',{status:504,statusText:'code offline'});
      }
      const cached=await caches.match(e.request);
      if(cached){ net.catch(()=>{}); return cached; }

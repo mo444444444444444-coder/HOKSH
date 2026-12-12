@@ -14,7 +14,7 @@
         /* v942: بصّ على إصدار جديد كل شوية ومن غير ما المستخدم يعمل حاجة */
         try{
           var upd=function(){ try{ reg.update() }catch(e){} };
-          setTimeout(upd, 8000);
+          setTimeout(upd, 1200);
           setInterval(upd, 15*60*1000);
           document.addEventListener('visibilitychange', function(){ if(!document.hidden) upd() });
           window.addEventListener('online', upd);
@@ -34,6 +34,23 @@
       reloaded = true;
       location.reload();
     });
+  }catch(e){}
+
+  /* v976: بصمة النسخة ظاهرة في كل صفحة — تُقرأ من sw.js نفسه عشان ما تختلفش أبدًا */
+  function badge(build){
+    try{
+      if(!build||document.getElementById('noorVerBadge'))return;
+      var d=document.createElement('div');
+      d.id='noorVerBadge'; d.textContent=build;
+      d.setAttribute('aria-label','إصدار الموقع '+build);
+      d.style.cssText='position:fixed;bottom:6px;left:8px;z-index:40;font:600 10.5px/1 system-ui,Tahoma,sans-serif;color:#5d5334;background:rgba(255,253,247,.82);border:1px solid rgba(150,120,60,.35);border-radius:999px;padding:4px 7px;opacity:.85;pointer-events:none;letter-spacing:0';
+      document.body.appendChild(d);
+    }catch(e){}
+  }
+  try{
+    fetch(url,{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
+      var m=/SW_BUILD\s*=\s*'([^']+)'/.exec(t); if(m) badge(m[1]);
+    }).catch(function(){});
   }catch(e){}
   if(document.readyState === 'complete') reg();
   else window.addEventListener('load', reg);
