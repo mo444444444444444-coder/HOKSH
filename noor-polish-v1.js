@@ -169,3 +169,14 @@
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',run); else run();
   window.addEventListener('load',run);
 })();
+
+/* v952: إزالة الأزرار العائمة المكررة (كانت نسختين فوق بعض تغطي المحتوى) */
+(function(){
+  function dedupe(){
+    var fabs=document.querySelectorAll('#noorToolsFab');
+    for(var i=1;i<fabs.length;i++){ try{ fabs[i].parentNode.removeChild(fabs[i]) }catch(e){} }
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',dedupe); else dedupe();
+  window.addEventListener('load',dedupe);
+  setTimeout(dedupe,1200); setTimeout(dedupe,3000);
+})();
