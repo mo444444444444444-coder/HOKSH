@@ -87,7 +87,8 @@ img.noor-img-fallback{object-fit:contain;background:#eee9df}
 
 /* ===== v951: وضوح الحروف + تباين مضمون + أرقام لاتينية ===== */
 @font-face{font-family:'NoorNaskh';font-style:normal;font-weight:400 700;font-display:swap;
-  src:url('./assets/fonts/noto-naskh-ar.woff2') format('woff2');}
+  src:url('./assets/fonts/noto-naskh-ar.woff2') format('woff2');
+  unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFE;}
 :where(h1,h2,h3,h4,h5,h6,.v2h-h2,.v2h-prayer-l,[class*="title"],[class*="head"],[class*="label"],[class*="chip"],[class*="pill"],[class*="tab"],[class*="btn"],button,.v2h-path b,[class*="card"] b,[class*="card"] small){
   font-family:'NoorNaskh','Cairo',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif!important;
 }
@@ -99,3 +100,24 @@ img.noor-img-fallback{object-fit:contain;background:#eee9df}
 .v2h-path small,.v2h-path p{color:#3f4d47!important}
 
 [class*="afull"],[class*="lbl"],[class*="cap"],[class*="meta"],[class*="hint"],[class*="note"]{font-family:'NoorNaskh','Cairo',system-ui,sans-serif!important}
+
+/* ===== v953: عنوان فخم واضح + شيل الخط الجانبي + هيدر بيختفي مع النزول ===== */
+html body .v2h-hero h1{
+  font-family:'NoorNaskh','Cairo',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif!important;
+  font-weight:700!important;
+  font-size:clamp(34px,10.2vw,50px)!important;
+  line-height:1.42!important;
+  letter-spacing:0!important;
+  padding-top:.08em!important;
+}
+html body .topbar .brand b{
+  font-family:'NoorNaskh','Cairo',system-ui,sans-serif!important;
+  font-weight:700!important;font-size:20px!important;line-height:1.3!important;
+}
+html body .v2h-h2{font-family:'NoorNaskh','Cairo',system-ui,sans-serif!important;font-weight:700!important}
+html body .v2h-h2::after{display:none!important;content:none!important}
+html{scroll-padding-top:96px}
+.noor-hdr-hide{transform:translateY(-108%)!important;transition:transform .22s ease!important}
+.topbar,.site,header.site{transition:transform .22s ease}
+
+html body .v2h-hero h1 .v2h-dot{display:none!important}

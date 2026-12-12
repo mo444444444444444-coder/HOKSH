@@ -180,3 +180,52 @@
   window.addEventListener('load',dedupe);
   setTimeout(dedupe,1200); setTimeout(dedupe,3000);
 })();
+
+/* v953: الهيدر الثابت يختفي وهو نازل ويرجع وهو طالع، فمايغطيش أول عنصر */
+(function(){
+  var lastY=0,hdr=null,tick=false;
+  function pick(){
+    var c=[document.querySelector('.topbar'),document.querySelector('header.site'),document.querySelector('header')];
+    for(var i=0;i<c.length;i++){ var e=c[i]; if(!e) continue; var p=getComputedStyle(e).position;
+      if(p==='sticky'||p==='fixed'){ hdr=e; return hdr } }
+    hdr=null; return null;
+  }
+  function upd(){
+    tick=false;
+    if(!hdr) pick();
+    if(!hdr) return;
+    var y=window.pageYOffset||document.documentElement.scrollTop||0;
+    if(y>150 && y>lastY+8) hdr.classList.add('noor-hdr-hide');
+    else if(y<lastY-8 || y<90) hdr.classList.remove('noor-hdr-hide');
+    lastY=y;
+  }
+  window.addEventListener('scroll',function(){ if(!tick){ tick=true; requestAnimationFrame(upd) } },{passive:true});
+})();
+
+/* v953: فرض خط العنوان الرئيسي والهيدر inline (أولوية مضمونة فوق أي ملف CSS تاني) */
+(function(){
+  var FF="'NoorNaskh','Cairo',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif";
+  function force(){
+    var hero=document.querySelectorAll('.v2h-hero h1');
+    for(var i=0;i<hero.length;i++){
+      hero[i].style.setProperty('font-family',FF,'important');
+      hero[i].style.setProperty('font-weight','700','important');
+      hero[i].style.setProperty('font-size','clamp(34px,10.2vw,50px)','important');
+      hero[i].style.setProperty('line-height','1.42','important');
+      hero[i].style.setProperty('letter-spacing','0','important');
+      hero[i].style.setProperty('padding-top','.08em','important');
+    }
+    var br=document.querySelectorAll('.topbar .brand b');
+    for(var j=0;j<br.length;j++){
+      br[j].style.setProperty('font-family',FF,'important');
+      br[j].style.setProperty('font-weight','700','important');
+      br[j].style.setProperty('font-size','20px','important');
+    }
+    var dt=document.querySelectorAll('.v2h-hero h1 .v2h-dot');
+    for(var d=0;d<dt.length;d++) dt[d].style.setProperty('display','none','important');
+    var h2=document.querySelectorAll('.v2h-h2');
+    for(var k=0;k<h2.length;k++) h2[k].style.setProperty('font-family',FF,'important');
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',force); else force();
+  window.addEventListener('load',force); setTimeout(force,600); setTimeout(force,2000);
+})();
