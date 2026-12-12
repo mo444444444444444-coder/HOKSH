@@ -277,7 +277,7 @@ $('shCopy').addEventListener('click',function(){
  var t=$('shText').textContent;
  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t);$('shCopy').textContent='تم النسخ ✓';setTimeout(function(){$('shCopy').textContent='نسخ الآية'},1400)}
 });
-$('shOpen').addEventListener('click',function(){
+$('shOpen')&&$('shOpen').addEventListener('click',function(){
  if(!selK)return;var s=+selK.split(':')[0];var m=metaOf(s);
  closeSheet();if(m&&m.page)goTo(m.page);
 });
