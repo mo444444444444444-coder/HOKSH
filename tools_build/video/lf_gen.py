@@ -1,5 +1,9 @@
 import json,html,os,sys
-d=json.load(open('/home/sandbox/vwork/lf36.json',encoding='utf-8'))
+import sys
+S=int(sys.argv[1] if len(sys.argv)>1 else 36)
+NAMES={36:'يس',55:'الرحمن',56:'الواقعة',67:'الملك'}
+NAME=NAMES.get(S,'يس')
+d=json.load(open(f'/home/sandbox/vwork/lf{S}.json',encoding='utf-8'))
 AR='٠١٢٣٤٥٦٧٨٩'
 def ar(n): return ''.join(AR[int(c)] for c in str(n))
 os.makedirs('/tmp/lf/html',exist_ok=True); os.makedirs('/tmp/lf/img',exist_ok=True)
@@ -29,7 +33,7 @@ def ayah_page(i,txt,n,total):
     n_txt=len(txt)
     fs=66 if n_txt<=120 else 56 if n_txt<=200 else 48 if n_txt<=280 else 42
     pct=round(100*i/total,1)
-    body=f'''<div class="mark">نور الإسلام</div><div class="surah">سورة يس</div>
+    body=f'''<div class="mark">نور الإسلام</div><div class="surah">سورة {NAME}</div>
 <div class="body"><div class="v" style="font-size:{fs}px">{html.escape(txt)}<span class="num">{ar(n)}</span></div></div>
 <div class="bar"><i style="width:{pct}%"></i></div>
 <div class="foot"><span>تلاوة: الشيخ محمد صديق المنشاوي</span><span>الآية {ar(n)} من {ar(total)}</span></div>'''
@@ -39,7 +43,7 @@ vs=d['verses']; total=len(vs)
 for i,txt in enumerate(vs,1):
     f=f'/tmp/lf/html/a{i:03d}.html'; open(f,'w',encoding='utf-8').write(ayah_page(i,txt,i,total))
     man.append({'html':f,'png':f'/tmp/lf/img/a{i:03d}.png','d':d['d'][str(i)]})
-intro=page('<div class="mark">نور الإسلام</div><div class="body"><div><div class="t1">سورة يس</div><div class="t2">تلاوة الشيخ محمد صديق المنشاوي</div><div class="t3">﴿ يسٓ ۝ وَٱلْقُرْءَانِ ٱلْحَكِيمِ ﴾</div></div></div>')
+intro=page(f'<div class="mark">نور الإسلام</div><div class="body"><div><div class="t1">سورة {NAME}</div><div class="t2">تلاوة الشيخ محمد صديق المنشاوي</div><div class="t3">﴿ {html.escape(d["verses"][0])} ﴾</div></div></div>')
 outro=page('<div class="mark">نور الإسلام</div><div class="body"><div><div class="t1">تابعنا</div><div class="t2">الموسوعة الكاملة: القرآن والتفسير والحديث والسيرة</div><div class="t3">mo444444444444444-coder.github.io/HOKSH</div></div></div>')
 open('/tmp/lf/html/intro.html','w',encoding='utf-8').write(intro)
 open('/tmp/lf/html/outro.html','w',encoding='utf-8').write(outro)
