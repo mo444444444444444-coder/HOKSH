@@ -273,3 +273,35 @@
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',fix); else fix();
   window.addEventListener('load',fix); setTimeout(fix,800); setTimeout(fix,2500);
 })();
+
+/* v964: رقم الإصدار من مصدر واحد (version.json) */
+(function(){
+  function setV(){
+    var el=document.getElementById('noorBuildTag'); if(!el) return;
+    fetch('sw.js',{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
+      var m=/SW_BUILD\s*=\s*'([^']+)'/.exec(t||'');
+      if(m&&m[1]) el.textContent=m[1];
+    }).catch(function(){});
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',setV); else setV();
+})();
+
+/* v964: شريط «فيه تحديث جديد» ياخد مكانه تحت الهيدر بدل ما يغطي المحتوى */
+(function(){
+  function place(){
+    var b=document.getElementById('noorUpdateBanner'); if(!b||b.getAttribute('data-np')==='1') return;
+    var hdr=document.querySelector('.topbar')||document.querySelector('header');
+    if(!hdr||!hdr.parentNode) return;
+    b.setAttribute('data-np','1');
+    b.style.setProperty('position','static','important');
+    b.style.setProperty('inset','auto','important');
+    b.style.setProperty('transform','none','important');
+    b.style.setProperty('margin','10px auto','important');
+    b.style.setProperty('width','min(680px,calc(100% - 24px))','important');
+    b.style.setProperty('max-width','none','important');
+    hdr.parentNode.insertBefore(b,hdr.nextSibling);
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',place); else place();
+  setTimeout(place,900); setTimeout(place,2200); setTimeout(place,4000);
+  try{ new MutationObserver(place).observe(document.body,{childList:true}); }catch(e){}
+})();
