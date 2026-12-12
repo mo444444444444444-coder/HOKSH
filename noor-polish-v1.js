@@ -210,9 +210,9 @@
     for(var i=0;i<hero.length;i++){
       hero[i].style.setProperty('font-family',FF,'important');
       hero[i].style.setProperty('font-weight','700','important');
-      hero[i].style.setProperty('font-size','clamp(34px,10.2vw,50px)','important');
-      hero[i].style.setProperty('line-height','1.42','important');
-      hero[i].style.setProperty('letter-spacing','0','important');
+      hero[i].style.setProperty('font-size','clamp(40px,11.6vw,56px)','important');
+      hero[i].style.setProperty('line-height','1.28','important');
+      hero[i].style.setProperty('letter-spacing','-.015em','important');
       hero[i].style.setProperty('padding-top','.08em','important');
     }
     var br=document.querySelectorAll('.topbar .brand b');
@@ -224,7 +224,12 @@
     var dt=document.querySelectorAll('.v2h-hero h1 .v2h-dot');
     for(var d=0;d<dt.length;d++) dt[d].style.setProperty('display','none','important');
     var h2=document.querySelectorAll('.v2h-h2');
-    for(var k=0;k<h2.length;k++) h2[k].style.setProperty('font-family',FF,'important');
+    for(var k=0;k<h2.length;k++){
+      h2[k].style.setProperty('font-family',FF,'important');
+      h2[k].style.setProperty('font-size','clamp(26px,7.4vw,34px)','important');
+      h2[k].style.setProperty('font-weight','700','important');
+      h2[k].style.setProperty('letter-spacing','-.01em','important');
+    }
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',force); else force();
   window.addEventListener('load',force); setTimeout(force,600); setTimeout(force,2000);
