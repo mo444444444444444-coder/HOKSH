@@ -1,0 +1,20 @@
+/* v982: صفحة البحث — الهينت تحت الحقل بعرض كامل، مش عمود ضيق راكب على الحقل */
+#search #globalResults{display:block!important;grid-template-columns:none!important;contain:none!important}
+#search #globalSearch{direction:rtl;text-align:right;font-size:16px;line-height:1.9;padding:16px 18px;margin:0 0 14px;min-height:60px}
+#search #globalSearch::placeholder{font-size:15px;color:#7b8a82}
+#search .sq-empty{display:block;text-align:right;background:var(--paper,#fff);border:1px solid var(--line,#e8e4dc);border-radius:18px;padding:18px 20px;box-shadow:0 10px 30px #183b2b0f}
+#search .sq-empty b{display:block;font-family:"NoorRuqaa","Noto Kufi Arabic","Cairo",sans-serif;font-size:19px;color:var(--green,#043927);margin:0 0 8px}
+#search .sq-empty span{display:block;font-size:13.5px;line-height:2;color:#4d6157}
+#search .sq-empty em{display:block;font-style:normal;font-size:12.5px;color:#9a7a44;margin:16px 0 9px;font-weight:700}
+#search .sq-chips{display:flex;flex-wrap:wrap;gap:8px}
+#search .sq-chip{border:1px solid #cfdcd3;background:#f3f8f4;color:#0b4a36;border-radius:999px;padding:9px 15px;font-size:13px;font-weight:600;font-family:"Cairo","Segoe UI",sans-serif;cursor:pointer;transition:.15s}
+#search .sq-chip:hover,#search .sq-chip:active{background:#043927;color:#f6e7c2;border-color:#043927}
+
+#search #globalResults{display:none!important}
+#v2Results .v2-empty-card{display:block;text-align:right;background:var(--paper,#fff);border:1px solid var(--line,#e8e4dc);border-radius:18px;padding:18px 20px;box-shadow:0 10px 30px #183b2b0f;margin:2px 0 16px}
+#v2Results .v2-empty-card b{display:block;font-family:"NoorRuqaa","Noto Kufi Arabic","Cairo",sans-serif;font-size:19px;color:#043927;margin:0 0 8px}
+#v2Results .v2-empty-card span{display:block;font-size:13.5px;line-height:2;color:#4d6157}
+#v2Results .v2-empty-card em{display:block;font-style:normal;font-size:12.5px;color:#9a7a44;margin:16px 0 9px;font-weight:700}
+#v2Results .v2-chips{display:flex;flex-wrap:wrap;gap:8px}
+#v2Results .v2-chip{border:1px solid #cfdcd3;background:#f3f8f4;color:#0b4a36;border-radius:999px;padding:9px 15px;font-size:13px;font-weight:600;font-family:"Cairo","Segoe UI",sans-serif;cursor:pointer;transition:.15s}
+#v2Results .v2-chip:hover,#v2Results .v2-chip:active{background:#043927;color:#f6e7c2;border-color:#043927}

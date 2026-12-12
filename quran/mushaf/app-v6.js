@@ -189,14 +189,13 @@ function paint(p,opts){
    if(location.hash!=='#p'+p)history.replaceState(null,'','#p'+p);
    box.classList.remove('loading');
   };
-  var timer=setTimeout(function(){show(false)},800);
+  /* v983: ارسم النص فورًا بخط النظام، وبعدين ارفع لخط الصفحة لما يوصل — مفيش انتظار ولا شاشة فاضية */
+  show(false);
   font(p).then(function(ok){
-   clearTimeout(timer);
    if(my!==token)return;
-   if(!done){show(ok);return}
-   if(ok&&!usedGlyph){renderPage(d,p,true);refit(box,p);} /* ارفع للخط الحقيقي من غير ما الشاشة تفضل فاضية */
+   if(ok&&!usedGlyph){renderPage(d,p,true);refit(box,p);}
    idlePrefetch(p);
-  }).catch(function(){clearTimeout(timer);show(false)});
+  }).catch(function(){});
  }).catch(function(){});
 }
 function prefetch(p){

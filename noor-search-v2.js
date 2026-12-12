@@ -168,7 +168,25 @@
   }
   function renderPage(q) {
     var b = ensureBox(); if (!b) return;
-    if (!q) { b.innerHTML = ''; return; }
+    if (!q) {
+      var SUG = ['الصلاة','الوضوء','الزكاة','الصيام','الحج','بر الوالدين','السيرة النبوية','التفسير','الأذكار','الرقائق','يوم القيامة','آية الكرسي'];
+      b.innerHTML = '<div class="v2-empty-card"><b>ابحث في الموسوعة والقرآن والحديث</b>'
+        + '<span>اكتب أي كلمة، فصحى أو عامية. البحث يتجاوز الهمزات والتشكيل والتاء المربوطة وصور الكتابة المختلفة.</span>'
+        + '<em>اقتراحات جاهزة — اضغط للبحث:</em><div class="v2-chips">'
+        + SUG.map(function (x) { return '<button type="button" class="v2-chip" data-sq="' + esc(x) + '">' + esc(x) + '</button>'; }).join('')
+        + '</div></div>';
+      if (!b.dataset.sqBound) {
+        b.dataset.sqBound = '1';
+        b.addEventListener('click', function (e) {
+          var t2 = e.target && e.target.closest ? e.target.closest('[data-sq]') : null;
+          if (!t2) return;
+          var qq = t2.getAttribute('data-sq');
+          if (input) { input.value = qq; try { input.focus(); } catch (_) {} }
+          lastQ = qq; renderPage(qq);
+        });
+      }
+      return;
+    }
     wantExtras = true;
     loadIndex(function () {
       if (wantExtras) loadExtras();

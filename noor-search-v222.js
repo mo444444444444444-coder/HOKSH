@@ -118,7 +118,13 @@ function snippet(it,exps){
 }
 function render(q){
  var box=document.getElementById('globalResults');if(!box)return;
- if(!q){box.innerHTML='<div class="empty-state">ابحث في كل الموسوعة ومكتبة الفيديو بأي كلمة، فصحى أو عامية. البحث يتجاوز الهمزات والتشكيل والتاء المربوطة وصور الكتابة المختلفة.</div>';return}
+ if(!q){
+  var SUG=['الصلاة','الوضوء','الزكاة','الصيام','الحج','بر الوالدين','السيرة النبوية','التفسير','الأذكار','الرقائق','يوم القيامة','تفسير آية'];
+  box.innerHTML='<div class="empty-state sq-empty"><b>ابحث في الموسوعة ومكتبة الفيديو</b>'
+   +'<span>اكتب أي كلمة، فصحى أو عامية. البحث يتجاوز الهمزات والتشكيل والتاء المربوطة وصور الكتابة المختلفة.</span>'
+   +'<em>اقتراحات جاهزة — اضغط للبحث:</em>'
+   +'<div class="sq-chips">'+SUG.map(function(x){return '<button type="button" class="sq-chip" data-sq="'+esc(x)+'">'+esc(x)+'</button>'}).join('')+'</div></div>';
+  return}
  if(!IDX)IDX=buildIdx();
  var qwords=norm(q).split(' ').filter(Boolean);
  var exps=qwords.map(expand);
@@ -142,12 +148,17 @@ function render(q){
  }).join('');
 }
 function boot(){
+ if(document.querySelector('script[src*="noor-search-v2.js"]'))return; /* v982: v2 هو محرّك البحث الحالي */
  var old=document.getElementById('globalSearch');if(!old)return;
  var inp=old.cloneNode(true);old.parentNode.replaceChild(inp,old);
  inp.placeholder='ابحث في الموسوعة والفيديو بأي كلمة، فصحى أو عامية…';
  var tm=null;
  inp.addEventListener('input',function(){clearTimeout(tm);var q=inp.value.trim();tm=setTimeout(function(){render(q)},120)});
  inp.addEventListener('keydown',function(e){if(e.key==='Enter')render(inp.value.trim())});
+ var rb=document.getElementById('globalResults');
+ if(rb&&!rb.dataset.sqBound){rb.dataset.sqBound='1';rb.addEventListener('click',function(e){
+  var b=e.target&&e.target.closest?e.target.closest('[data-sq]'):null;if(!b)return;
+  inp.value=b.getAttribute('data-sq');render(inp.value.trim());try{inp.focus()}catch(_){}})}
  render(inp.value.trim());
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
