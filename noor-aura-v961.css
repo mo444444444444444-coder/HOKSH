@@ -75,6 +75,32 @@ html body .v2h-stats{padding-top:16px!important;gap:4px!important}
 /* ٩) مسار التنقل: مانكررش عنوان الصفحة مرتين */
 html body .crumbs>span:last-child{display:none!important}
 html body .crumbs{font-size:14px!important;opacity:.9}
+
+/* ١٠) تتبّع الحروف: صفر على العربي كله (كان بيقطّع اتصال الحروف) */
+html body *{letter-spacing:normal!important;font-kerning:normal!important}
+/* ١١) اسم الموقع في الفوتر: خط متصل بدون تقطيع */
+html body #noorFooter>b{font-family:'NoorNaskh','Cairo',system-ui,sans-serif!important;font-weight:700!important;font-size:23px!important;letter-spacing:normal!important;display:inline-block;margin:6px 0 2px}
+html body #noorFooter .footer-mark{font-size:26px!important;line-height:1!important}
+/* ١٢) آية اليوم: منع التسمين الصناعي (كان بيباعد التشكيل عن الحروف) */
+html body #dailyAyah,html body .quran-calligraphy{
+  font-family:'NoorNaskh','Noto Naskh Arabic',serif!important;
+  font-weight:400!important;font-synthesis:none!important;-webkit-font-smoothing:antialiased;
+  letter-spacing:normal!important;word-spacing:normal!important;
+  line-height:1.95!important;font-size:30px!important;
+}
+/* ١٣) أيقونات الأبواب SVG */
+html body .category-item span,html body .v2h-cats .category-item span{
+  display:inline-flex!important;align-items:center;justify-content:center!important;
+  width:26px!important;height:26px!important;color:#B8892B!important;font-size:0!important;line-height:1!important;
+}
+html body .category-item span svg{width:22px!important;height:22px!important;display:block}
+/* ١٤) صف الأرقام: 2×2 على الموبايل عشان كل رقم فوق تسميته بوضوح */
+@media (max-width:430px){
+  html body .v2h-stats{grid-template-columns:repeat(2,1fr)!important;gap:14px 6px!important;padding-top:18px!important}
+  html body .v2h-stats div{text-align:center!important}
+  html body .v2h-stats b{font-size:20px!important}
+  html body .v2h-stats span{font-size:11.5px!important;white-space:nowrap!important;opacity:.85}
+}
 /* ٧) احترام تقليل الحركة */
 @media (prefers-reduced-motion:reduce){
   html body .v2h-hero::after{animation:none!important}

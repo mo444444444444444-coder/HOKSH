@@ -258,10 +258,17 @@
 
 /* v955: فرض خط القرآن على نص الآيات inline */
 (function(){
-  var FF="'NoorQuran','Amiri Quran','Noto Naskh Arabic',serif";
+  var FF="'NoorNaskh','Noto Naskh Arabic',serif";
   function fix(){
     var els=document.querySelectorAll('#dailyAyah,.quran-calligraphy,[class*="quran-text"],.qayah');
-    for(var i=0;i<els.length;i++){ els[i].style.setProperty('font-family',FF,'important'); els[i].style.setProperty('font-size','32px','important'); els[i].style.setProperty('line-height','1.95','important'); }
+    for(var i=0;i<els.length;i++){
+      els[i].style.setProperty('font-family',FF,'important');
+      els[i].style.setProperty('font-size','30px','important');
+      els[i].style.setProperty('line-height','1.95','important');
+      els[i].style.setProperty('font-weight','400','important');
+      els[i].style.setProperty('font-synthesis','none','important');
+      els[i].style.setProperty('letter-spacing','normal','important');
+    }
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',fix); else fix();
   window.addEventListener('load',fix); setTimeout(fix,800); setTimeout(fix,2500);
