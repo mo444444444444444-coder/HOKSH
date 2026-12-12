@@ -131,9 +131,10 @@
     if(n.classList&&(n.classList.contains('ayah-text')||n.classList.contains('quran-text')||n.classList.contains('keep-latin')||n.classList.contains('mk-ayah')))return true;
     return false;
   }
+  function guarded(el){ var d=0; while(el&&el.nodeType===1&&d<40){ if(skip(el)) return true; el=el.parentNode; d++; } return false }
   function walk(n){
     if(!n) return;
-    if(n.nodeType===3){ if(has.test(n.nodeValue)) n.nodeValue=conv(n.nodeValue); return }
+    if(n.nodeType===3){ if(!guarded(n.parentNode)&&has.test(n.nodeValue)) n.nodeValue=conv(n.nodeValue); return }
     if(n.nodeType!==1) return;
     if(skip(n)) return;
     for(var i=0;i<n.childNodes.length;i++) walk(n.childNodes[i]);
@@ -145,7 +146,7 @@
     var mo=new MutationObserver(function(muts){
       for(var i=0;i<muts.length;i++){
         var m=muts[i];
-        if(m.type==='characterData'){ if(has.test(m.target.nodeValue||'')) m.target.nodeValue=conv(m.target.nodeValue) }
+        if(m.type==='characterData'){ if(!guarded(m.target.parentNode)&&has.test(m.target.nodeValue||'')) m.target.nodeValue=conv(m.target.nodeValue) }
         else for(var j=0;j<m.addedNodes.length;j++) walk(m.addedNodes[j]);
       }
     });
