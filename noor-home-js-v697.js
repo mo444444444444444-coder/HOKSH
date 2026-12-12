@@ -1394,14 +1394,14 @@ try{
   function badge(b){
     try{
       if(!b||document.getElementById('noorVerBadge'))return;
-      var d=document.createElement('div'); d.id='noorVerBadge'; d.textContent=b;
+      var d=document.createElement('div'); d.id='noorVerBadge'; d.setAttribute('data-latin',''); d.textContent=b;
       d.setAttribute('aria-label','إصدار الموقع '+b);
       d.style.cssText='position:fixed;bottom:6px;left:8px;z-index:40;font:600 10.5px/1 system-ui,Tahoma,sans-serif;color:#5d5334;background:rgba(255,253,247,.85);border:1px solid rgba(150,120,60,.35);border-radius:999px;padding:4px 7px;opacity:.85;pointer-events:none;letter-spacing:0';
       document.body.appendChild(d);
     }catch(e){}
   }
   /* v985: النسخة محفورة في الملف نفسه — مفيش تأخير CDN */
-  var BUILD='v990';
+  var BUILD='v991';
   badge(BUILD);
   try{fetch('sw.js?b='+BUILD,{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=/SW_BUILD\s*=\s*'([^']+)'/.exec(t);if(m&&m[1]!==BUILD)badge(m[1])}).catch(function(){})}catch(e){}
 })();
