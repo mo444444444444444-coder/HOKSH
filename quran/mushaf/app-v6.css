@@ -136,4 +136,5 @@ body.sheet-open .pnav{display:none!important}
 .jzck input:checked+i{background:#0e3b2e;border-color:#0e3b2e}
 .jzck input:checked+i:after{content:"";position:absolute;left:5px;top:1px;width:5px;height:10px;border:solid #f3e2b4;border-width:0 2px 2px 0;transform:rotate(45deg)}
 .jrow .jzcard.done b{color:#0e3b2e}
-.jrow .jzcard.done{background:rgba(14,59,46,.06);border-radius:12px}
+.jrow .jzcard.done{background:#f7ecc9;border-radius:12px}
+.jrow .jzcard.done>a{border-color:#c8a86a;background:transparent}
