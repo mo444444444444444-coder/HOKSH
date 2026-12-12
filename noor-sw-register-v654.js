@@ -25,6 +25,16 @@
       }).catch(function(e){ console.warn('[noor] sw register failed:', e && e.message); });
     }catch(e){}
   }
+  /* v943: لو الإصدار اتغيّر والـSW الجديد خد التحكم، الصفحة تعمل reload مرة واحدة بس. */
+  try{
+    var hadController = !!navigator.serviceWorker.controller, reloaded = false;
+    navigator.serviceWorker.addEventListener('controllerchange', function(){
+      if(!hadController || reloaded) return;
+      try{ if(sessionStorage.getItem('noor_sw_reload')==='1') return; sessionStorage.setItem('noor_sw_reload','1'); }catch(e){}
+      reloaded = true;
+      location.reload();
+    });
+  }catch(e){}
   if(document.readyState === 'complete') reg();
   else window.addEventListener('load', reg);
   setTimeout(reg, 1500);

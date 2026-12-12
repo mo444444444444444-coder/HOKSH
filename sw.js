@@ -1,4 +1,4 @@
-const SW_BUILD='v942';
+const SW_BUILD='v943';
 const CACHE_NAME = 'noor-islam-'+SW_BUILD;
 const API_CACHE='noor-islam-api-v171';
 /* v777: precache للصفحات الأساسية فقط (الرئيسية، القرآن، فهرس السور، صفحة القراءة).
@@ -37,11 +37,8 @@ self.addEventListener('activate',e=>{e.waitUntil((async()=>{
   try{await self.registration.update()}catch(_){}
   let list=[];try{list=await self.clients.matchAll({type:'window',includeUncontrolled:true})}catch(_){list=[]}
   for(const c of list){try{c.postMessage({type:'sw-activated',build:SW_BUILD})}catch(_){}}
-  if(hadOld&&list.length){
-    /* نستنى شوية لحد ما أي تحميل شغال يخلص، وبعدين reload مرة واحدة */
-    await new Promise(r=>setTimeout(r,1500));
-    for(const c of list){try{await c.navigate(c.url)}catch(_){}}
-  }
+  /* ممنوع نعمل navigate من جوّه activate: التنقل بيستنى الـactivate يخلص، فبيحصل تعليق.
+     بدلها بنبعت رسالة للصفحات، والصفحة نفسها بتعمل reload مرة واحدة (controllerchange). */
 })())});
 self.addEventListener('message',e=>{if(e.data&&e.data.type==='skip-waiting'){try{self.skipWaiting()}catch(_){}}});
 self.addEventListener('fetch',e=>{
