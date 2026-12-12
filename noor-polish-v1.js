@@ -37,6 +37,37 @@
   };
   window.NoorUI=UI;
 
+
+  /* v946: فحص إصدار كل دقيقة — الصفحة تتحدّث لوحدها من غير ما المستخدم يعمل حاجة */
+  function versionWatch(){
+    var s=document.currentScript, root='';
+    try{ root=new URL('.',(s&&s.src)?s.src:location.href).href }catch(e){ root=location.href.replace(/[^\/]*$/,'') }
+    var cur=null, bar=null;
+    function showBar(){
+      if(bar) return;
+      bar=document.createElement('div'); bar.id='noorUpdBar';
+      bar.style.cssText='position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:99998;display:flex;align-items:center;justify-content:space-between;gap:10px;background:#043927;color:#f7f0df;border:1px solid #c59b2766;border-radius:14px;padding:10px 14px;font:700 14px Cairo,system-ui;box-shadow:0 10px 30px #0006';
+      bar.innerHTML='<span>فيه تحديث جديد للموقع</span><button type="button" style="background:#c59b27;color:#172f2a;border:0;border-radius:10px;padding:8px 16px;font:700 14px Cairo,system-ui">تحديث</button>';
+      bar.querySelector('button').addEventListener('click',function(){ location.reload() });
+      document.body.appendChild(bar);
+    }
+    function busy(){
+      var a=document.activeElement;
+      return !!(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) || document.hidden===false&&window.__noorTyping===true;
+    }
+    function check(){
+      fetch(root+'version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
+        if(!j||!j.build) return;
+        if(cur===null){ cur=j.build; return }
+        if(j.build!==cur){
+          if(busy()){ showBar(); } else { location.reload(); }
+        }
+      }).catch(function(){});
+    }
+    setTimeout(check,4000); setInterval(check,60000);
+    document.addEventListener('visibilitychange',function(){ if(!document.hidden) check() });
+  }
+
   /* شريط تقدّم رفيع عند الانتقال بين الصفحات */
   function progress(){
     var bar=document.getElementById('noorProgress');
@@ -71,6 +102,6 @@
       });
     });
   }
-  function boot(){progress();images();setTimeout(autoSkeleton,900)}
+  function boot(){progress();images();setTimeout(autoSkeleton,900);try{versionWatch()}catch(e){}}
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 })();
