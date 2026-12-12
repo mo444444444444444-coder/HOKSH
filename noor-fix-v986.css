@@ -22,3 +22,6 @@ html body #ramadan #rmPct span{color:#7b8a82}
 /* «؟» العايم: يتشال، القمر بيفضل لوحده */
 html body .noor-help-dock button:not(.noor-moon-fab),html body .noor-help-dock .noor-help-btn{display:none!important}
 html body .noor-help-dock{gap:0!important}
+/* v989: منع تمدد مربع الجزء مع flex */
+html body #ramadan .rm-j{align-items:center!important}
+html body #ramadan .rm-j input[type=checkbox]{align-self:center!important;height:28px!important;min-height:28px!important;max-height:28px!important;flex:0 0 28px!important}
