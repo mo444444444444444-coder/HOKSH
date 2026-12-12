@@ -31,7 +31,7 @@
     head.appendChild(bar);
     /* v441: زر «الرئيسية» ظاهر على الموبايل — شريط القراءة (header.qtop/.r440-top) مخفي في وضع المصحف html.mf2 */
     if (!document.getElementById('r440Home')) {
-      var hb = el('a', 'r440-home', '⌂ الرئيسية');
+      var hb = el('a', 'r440-home', '<i class=ni-home></i> الرئيسية');
       hb.id = 'r440Home'; hb.setAttribute('href', '../../'); hb.setAttribute('aria-label', 'الرئيسية');
       document.body.appendChild(hb);
     }

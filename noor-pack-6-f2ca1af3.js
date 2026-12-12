@@ -192,7 +192,7 @@ function build(){
  h+='<article class="oc-card rm-card"><h3><i class=ni-book></i> متابعة الختمة</h3><p class="rm-mut">علّم الأجزاء التي قرأتها. تُحفظ المتابعة على جهازك فقط. تقسيم الأجزاء تقليدي.</p><div class="rm-bar"><div id="rmBar"></div></div><p id="rmPct" class="rm-mut"></p>';
  if(inRam)h+='<p class="rm-mut">لختمة واحدة في الشهر: جزء اليوم هو الجزء رقم '+Math.min(hh.d,30)+'.</p>';
  h+='<div class="rm-juz">';
- R.JUZ.forEach(function(j){h+='<label class="rm-j'+(done[j[0]]?' on':'')+'"><input type="checkbox" data-rmj="'+j[0]+'"'+(done[j[0]]?' checked':'')+'><span><b>جزء '+j[0]+'</b> من '+esc(j[1])+' إلى '+esc(j[2])+'</span></label>'});
+ R.JUZ.forEach(function(j){h+='<label class="rm-j'+(done[j[0]]?' on':'')+'"><input type="checkbox" data-rmj="'+j[0]+'"'+(done[j[0]]?' checked':'')+'><span><b>جزء '+ARD(j[0])+'</b> من '+esc(ARD(j[1]))+' إلى '+esc(ARD(j[2]))+'</span></label>'});
  h+='</div><button class="btn" id="rmReset" type="button">بدء متابعة جديدة</button></article>';
  /* Imsakiyya */
  h+='<article class="oc-card rm-card"><h3><i class=ni-clock></i> إمساكية رمضان</h3><p class="rm-mut">أوقات الإمساك والإفطار لشهر رمضان، محسوبة بطريقة الهيئة المصرية العامة للمساحة عبر خدمة Aladhan المجانية. قد تختلف عن إعلان بلدك يومًا؛ اتبع التقويم الرسمي لبلدك.</p><div class="rm-imrow"><input class="field" id="rmCity" placeholder="المدينة، مثل: القاهرة"><input class="field" id="rmCountry" placeholder="الدولة، مثل: مصر"><button class="btn btn-gold" id="rmLoad" type="button">اعرض الإمساكية</button></div><div id="rmOut"></div></article>';
@@ -210,7 +210,7 @@ function build(){
  R.FITR.ev.concat(R.FITR.ev2).forEach(function(e){h+=evHtml(e)});h+='</article>';
  h+='<p class="oc-note">الأحاديث هنا بمعناها بالعربية مع الكتاب والرقم والدرجة كما في المصدر المذكور، وهي مجمّعة من مصادر موثقة وليست مراجعة من جهة علمية. للفتوى الخاصة ارجع إلى دار الإفتاء أو عالم موثوق.</p></div>';
  sec.innerHTML=h;
- function upd(){var n=sec.querySelectorAll('[data-rmj]:checked').length;var pct=Math.round(n/30*100);sec.querySelector('#rmBar').style.width=pct+'%';sec.querySelector('#rmPct').textContent='أنجزت '+n+' من ٣٠ جزءًا ('+pct+'٪)'+(n===30?' — تقبّل الله! ختمت المصحف كاملًا.':'. بقي '+(30-n)+'.')}
+ function upd(){var n=sec.querySelectorAll('[data-rmj]:checked').length;var pct=Math.round(n/30*100);sec.querySelector('#rmBar').style.width=pct+'%';sec.querySelector('#rmPct').innerHTML='<b>أنجزت '+ARD(n)+' من ٣٠ جزءًا ('+ARD(pct)+'٪)</b>'+(n===30?' تقبّل الله! ختمت المصحف كاملًا.':'<span>بقي '+ARD(30-n)+' جزءًا</span>')}
  upd();
  sec.addEventListener('change',function(e){var c=e.target.closest('[data-rmj]');if(!c)return;done[c.dataset.rmj]=c.checked?1:0;if(!c.checked)delete done[c.dataset.rmj];save(KKEY,done);c.closest('.rm-j').classList.toggle('on',c.checked);upd()});
  sec.querySelector('#rmReset').addEventListener('click',function(){done={};save(KKEY,done);sec.querySelectorAll('[data-rmj]').forEach(function(c){c.checked=false;c.closest('.rm-j').classList.remove('on')});upd()});

@@ -10,3 +10,15 @@ html body #ramadan .rm-juz{gap:9px!important}
 /* الأزرار العايمة: واحد شمال وواحد يمين — مفيش تراكب */
 html body #noorToolsFab{left:14px!important;right:auto!important;bottom:calc(16px + env(safe-area-inset-bottom,0px))!important}
 html body .noor-help-dock{right:14px!important;left:auto!important;bottom:calc(16px + env(safe-area-inset-bottom,0px))!important;width:auto!important}
+/* v988: مربع الجزء ٢٨px + شريط تقدّم رفيع + إخفاء «؟» العايم */
+html body #ramadan .rm-j input[type=checkbox]{-webkit-appearance:none!important;appearance:none!important;width:28px!important;height:28px!important;min-width:28px!important;flex:0 0 28px!important;border:2px solid #b9c6bd!important;border-radius:7px!important;background:#fff!important;position:relative!important;margin:0!important;cursor:pointer!important}
+html body #ramadan .rm-j input[type=checkbox]:checked{background:#C59B27!important;border-color:#C59B27!important}
+html body #ramadan .rm-j input[type=checkbox]:checked:after{content:""!important;position:absolute!important;left:9px!important;top:3px!important;width:6px!important;height:13px!important;border:solid #fff!important;border-width:0 2.6px 2.6px 0!important;transform:rotate(45deg)!important;background:none!important}
+html body #ramadan .rm-bar{height:8px!important;border-radius:999px!important;background:#eceee9!important;overflow:hidden!important;margin:10px 0 8px!important}
+html body #ramadan .rm-bar>#rmBar{height:100%!important;border-radius:999px!important;background:linear-gradient(90deg,#C59B27,#0b5a40)!important;transition:width .3s ease!important}
+html body #ramadan #rmPct{display:flex!important;justify-content:space-between!important;gap:8px!important;font-size:13px!important;margin:0 0 12px!important}
+html body #ramadan #rmPct b{color:#0b5a40}
+html body #ramadan #rmPct span{color:#7b8a82}
+/* «؟» العايم: يتشال، القمر بيفضل لوحده */
+html body .noor-help-dock button:not(.noor-moon-fab),html body .noor-help-dock .noor-help-btn{display:none!important}
+html body .noor-help-dock{gap:0!important}
