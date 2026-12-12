@@ -118,43 +118,8 @@
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 })();
 
-/* noorArDigits-v994 / v990: توحيد الأرقام عربية هندية في كل الموقع (بدون لمس النص القرآني) */
-(function(){
-  var AR='٠١٢٣٤٥٦٧٨٩', has=/[0-9]/, all=/[0-9]/g;
-  function conv(s){return s.replace(all,function(c){return AR[+c]})}
-  function skip(n){
-    if(!n)return true;
-    if(n.nodeType!==1)return false;
-    var t=n.tagName;
-    if(t==='SCRIPT'||t==='STYLE'||t==='NOSCRIPT'||t==='CODE'||t==='PRE'||t==='TEXTAREA'||t==='INPUT'||t==='SELECT'||t==='OPTION')return true;
-    if(n.id==='noorBuildTag'||n.id==='noorVerBadge')return true;
-    if(n.hasAttribute&&(n.hasAttribute('data-latin')||n.hasAttribute('data-keep-digits')||n.hasAttribute('data-no-ar-digits')||n.getAttribute('dir')==='ltr'))return true;
-    if(n.classList&&(n.classList.contains('ayah-text')||n.classList.contains('quran-text')||n.classList.contains('keep-latin')||n.classList.contains('mk-ayah')))return true;
-    return false;
-  }
-  function guarded(el){ var d=0; while(el&&el.nodeType===1&&d<40){ if(skip(el)) return true; el=el.parentNode; d++; } return false }
-  function walk(n){
-    if(!n) return;
-    if(n.nodeType===3){ if(!guarded(n.parentNode)&&has.test(n.nodeValue)) n.nodeValue=conv(n.nodeValue); return }
-    if(n.nodeType!==1) return;
-    if(skip(n)) return;
-    for(var i=0;i<n.childNodes.length;i++) walk(n.childNodes[i]);
-  }
-  function run(){ try{ walk(document.body) }catch(e){} }
-  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',run); else run();
-  window.addEventListener('load',run);
-  [800,2500,5000,9000].forEach(function(t){ setTimeout(run,t) });
-  try{
-    var mo=new MutationObserver(function(muts){
-      for(var i=0;i<muts.length;i++){
-        var m=muts[i];
-        if(m.type==='characterData'){ if(!guarded(m.target.parentNode)&&has.test(m.target.nodeValue||'')) m.target.nodeValue=conv(m.target.nodeValue) }
-        else for(var j=0;j<m.addedNodes.length;j++) walk(m.addedNodes[j]);
-      }
-    });
-    document.addEventListener('DOMContentLoaded',function(){ mo.observe(document.body,{childList:true,subtree:true,characterData:true}) });
-  }catch(e){}
-})();;
+/* noorArDigits-v994 DISABLED (v1002): تحويل الأرقام في الـDOM كسر سكريبتات بتقرأ أرقام لاتينية من النص (قسم التاريخ خسر سطور المصادر). مفيش تحويل — النص زي ما الكود بيكتبه. */
+(function(){})();;
 
 /* v951: أي نص صغير (أقل من 17px) بخط أميري/رقعة يتحول لخط نسخ واضح النقاط — بدون مساس بنص القرآن */
 (function(){
