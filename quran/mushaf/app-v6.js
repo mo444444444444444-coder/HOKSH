@@ -351,7 +351,7 @@ function showIndex(){
  st.view='index';
  $('readerView').hidden=true;$('indexView').hidden=false;
  $('btnIndex').textContent='القارئ';
- if(!META.length){meta().then(function(){renderSurahs();renderJuz();khatma()})}else{renderSurahs();khatma()}
+ if(!META.length){meta().then(function(){renderSurahs();renderJuz();khatma()})}else{renderSurahs();renderJuz();khatma()}
 }
 function showReader(p){
  st.view='reader';
