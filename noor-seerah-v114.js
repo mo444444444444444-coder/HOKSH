@@ -21,7 +21,7 @@ function build(){
  function dots(){return '<div class="nsx-dots" role="tablist">'+ev.map(function(x,n){return '<button type="button" role="tab" class="nsx-dot'+(n===i?' on':'')+'" data-nx="'+n+'" aria-label="'+(n+1)+'"></button>'}).join('')+'</div>'}
  function station(){
   var x=ev[i];var vl=VID[x[0]]||[];var pl=PLACE[x[0]];
-  var vidHtml=vl.map(function(v){return '<div class="nv-wrap"><button type="button" class="nv-face" data-nv="'+esc(v.id)+'" aria-label="تشغيل الفيديو"><img src="https://i.ytimg.com/vi/'+esc(v.id)+'/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="nv-play" aria-hidden="true">▶</span></button><div class="nv-meta">'+esc(v.t)+' — '+esc(v.c)+' <small>(يوتيوب)</small></div></div>'}).join('');
+  var vidHtml=vl.map(function(v){return '<div class="nv-wrap"><button type="button" class="nv-face" data-nv="'+esc(v.id)+'" aria-label="تشغيل الفيديو"><img src="https://i.ytimg.com/vi/'+esc(v.id)+'/mqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="nv-play" aria-hidden="true">▶</span></button><div class="nv-meta">'+esc(v.t)+' — '+esc(v.c)+' <small>(يوتيوب)</small></div></div>'}).join('');
   return '<article class="content-card nsx-card"><small class="ref">المحطة '+(i+1).toLocaleString('ar-EG')+' من '+ev.length.toLocaleString('ar-EG')+(pl?' — '+esc(pl):'')+'</small><h3>'+esc(x[0])+'</h3><p>'+esc(x[1])+'</p><div class="nsx-refs"><b>آيات وأحاديث ومصادر مرتبطة:</b> '+esc(x[2])+'</div>'
    +vidHtml
    +'<div class="nsx-actions">'+(pl?'<button class="btn btn-outline" data-go="maps">اعرض على الخريطة <i class=ni-left></i></button>':'')+'<button class="btn btn-outline" data-go="seerah">الجدول الكامل <i class=ni-left></i></button></div></article>';

@@ -16,7 +16,7 @@ if(document.readyState==="complete")start();else window.addEventListener("load",
 const wrap=()=>document.querySelectorAll('.video-frame iframe:not([data-ready])').forEach(f=>{
  f.dataset.ready='1';const src=f.getAttribute('src')||'';const id=(src.match(/embed\/([\w-]+)/)||[])[1];if(!id)return;
  const b=document.createElement('button');b.type='button';b.className='np-video-play';b.setAttribute('aria-label','تشغيل '+(f.title||'الفيديو'));
- const im=document.createElement('img');im.src='https://i.ytimg.com/vi/'+id+'/hqdefault.jpg';im.alt='';im.loading='lazy';
+ const im=document.createElement('img');im.src='https://i.ytimg.com/vi/'+id+'/mqdefault.jpg';im.alt='';im.loading='lazy';
  const p=document.createElement('span');p.textContent='▶';const t=document.createElement('b');t.textContent='شغّل الفيديو';b.append(im,p,t);
  const parent=f.parentNode;f.remove();parent.append(b);
  b.addEventListener('click',()=>{b.replaceWith(f);f.src=src+'&autoplay=1';f.allow+='; autoplay'});
@@ -1375,7 +1375,7 @@ history:{
 var V=window.NOOR_VIDEOS||{};
 var esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
 function facade(v,label){
- return '<div class="nv-wrap"><button type="button" class="nv-face" data-nv="'+esc(v.id)+'" aria-label="تشغيل الفيديو"><img src="https://i.ytimg.com/vi/'+esc(v.id)+'/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="nv-play" aria-hidden="true">▶</span></button><div class="nv-meta">'+esc(label)+' — '+esc(v.c)+' <small>(يوتيوب)</small></div></div>';
+ return '<div class="nv-wrap"><button type="button" class="nv-face" data-nv="'+esc(v.id)+'" aria-label="تشغيل الفيديو"><img src="https://i.ytimg.com/vi/'+esc(v.id)+'/mqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="nv-play" aria-hidden="true">▶</span></button><div class="nv-meta">'+esc(label)+' — '+esc(v.c)+' <small>(يوتيوب)</small></div></div>';
 }
 function inject(gridId,map,noneNote){
  var grid=document.getElementById(gridId);if(!grid||!map)return 0;
@@ -1436,7 +1436,7 @@ function build(){
  function dots(){return '<div class="nsx-dots" role="tablist">'+ev.map(function(x,n){return '<button type="button" role="tab" class="nsx-dot'+(n===i?' on':'')+'" data-nx="'+n+'" aria-label="'+(n+1)+'"></button>'}).join('')+'</div>'}
  function station(){
   var x=ev[i];var vl=VID[x[0]]||[];var pl=PLACE[x[0]];
-  var vidHtml=vl.map(function(v){return '<div class="nv-wrap"><button type="button" class="nv-face" data-nv="'+esc(v.id)+'" aria-label="تشغيل الفيديو"><img src="https://i.ytimg.com/vi/'+esc(v.id)+'/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="nv-play" aria-hidden="true">▶</span></button><div class="nv-meta">'+esc(v.t)+' — '+esc(v.c)+' <small>(يوتيوب)</small></div></div>'}).join('');
+  var vidHtml=vl.map(function(v){return '<div class="nv-wrap"><button type="button" class="nv-face" data-nv="'+esc(v.id)+'" aria-label="تشغيل الفيديو"><img src="https://i.ytimg.com/vi/'+esc(v.id)+'/mqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="nv-play" aria-hidden="true">▶</span></button><div class="nv-meta">'+esc(v.t)+' — '+esc(v.c)+' <small>(يوتيوب)</small></div></div>'}).join('');
   return '<article class="content-card nsx-card"><small class="ref">المحطة '+(i+1).toLocaleString('ar-EG')+' من '+ev.length.toLocaleString('ar-EG')+(pl?' — '+esc(pl):'')+'</small><h3>'+esc(x[0])+'</h3><p>'+esc(x[1])+'</p><div class="nsx-refs"><b>آيات وأحاديث ومصادر مرتبطة:</b> '+esc(x[2])+'</div>'
    +vidHtml
    +'<div class="nsx-actions">'+(pl?'<button class="btn btn-outline" data-go="maps">اعرض على الخريطة <i class=ni-left></i></button>':'')+'<button class="btn btn-outline" data-go="seerah">الجدول الكامل <i class=ni-left></i></button></div></article>';
@@ -1568,7 +1568,7 @@ function matchVideo(title){
  return null;
 }
 function facade(v){
- return '<div class="nv-wrap nlv-reader"><button type="button" class="nv-face" data-nv="'+esc(v.id)+'" aria-label="تشغيل الفيديو"><img src="https://i.ytimg.com/vi/'+esc(v.id)+'/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="nv-play" aria-hidden="true">▶</span></button><div class="nv-meta">'+esc(v.t)+' — '+esc(v.c)+' <small>(يوتيوب، فيديو موثّق)</small></div></div>';
+ return '<div class="nv-wrap nlv-reader"><button type="button" class="nv-face" data-nv="'+esc(v.id)+'" aria-label="تشغيل الفيديو"><img src="https://i.ytimg.com/vi/'+esc(v.id)+'/mqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="nv-play" aria-hidden="true">▶</span></button><div class="nv-meta">'+esc(v.t)+' — '+esc(v.c)+' <small>(يوتيوب، فيديو موثّق)</small></div></div>';
 }
 function injectReader(title){
  var r=document.getElementById('lessonReader');if(!r||r.classList.contains('hidden'))return;
