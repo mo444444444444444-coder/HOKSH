@@ -1,0 +1,83 @@
+/* noor-polish-v1.css — طبقة الصقل الاحترافي: هوية واحدة، حالات فاضية/تحميل/خطأ، حركة 200ms.
+   مبنية على :where() عشان الأولوية تفضل منخفضة ومتكسرش تصميم أي صفحة موجودة. */
+:root{
+  --noor-green:#043927; --noor-green-2:#0a5240; --noor-gold:#C59B27; --noor-bg:#FAF8F5;
+  --noor-ink:#172f2a; --noor-muted:#53655d; --noor-line:#e7e2d8; --noor-card:#ffffff;
+  --noor-radius:14px; --noor-radius-sm:10px; --noor-t:200ms;
+  --noor-font-ui:'Cairo',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;
+  --noor-shadow:0 2px 10px rgba(4,57,39,.07); --noor-shadow-lg:0 10px 30px rgba(4,57,39,.12);
+}
+/* 1) حركة ناعمة موحّدة 200ms */
+:where(a,button,summary,label,input,select,textarea,[role="button"],.card,[class*="card"],[class*="btn"],[class*="tab"],[class*="chip"],[class*="pill"]){
+  transition:background-color var(--noor-t) ease,color var(--noor-t) ease,border-color var(--noor-t) ease,
+             box-shadow var(--noor-t) ease,transform var(--noor-t) ease,opacity var(--noor-t) ease;
+}
+:where(a,button,[role="button"],summary):active{transform:translateY(1px)}
+:where(a,button,input,select,textarea,summary,[tabindex]):focus-visible{
+  outline:2px solid var(--noor-gold); outline-offset:2px; border-radius:8px;
+}
+@media (prefers-reduced-motion:reduce){
+  :where(*){transition:none!important;animation:none!important;scroll-behavior:auto!important}
+}
+html{scroll-behavior:smooth}
+/* 2) أهداف اللمس: أي زر/رابط بشكل زر لا يقل عن 40px على الموبايل */
+@media (max-width:520px){
+  :where(.btn,[class*="btn"],[class*="button"],button:not([class*="icon"]):not([aria-label])){min-height:40px}
+  :where(a,button,summary,input,select,textarea){-webkit-tap-highlight-color:rgba(197,155,39,.18)}
+}
+/* 3) حالات فاضية */
+.noor-empty{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+  text-align:center;padding:34px 18px;margin:14px 0;border:1.5px dashed var(--noor-line);
+  border-radius:var(--noor-radius);background:linear-gradient(180deg,#fff,var(--noor-bg));color:var(--noor-muted);
+}
+.noor-empty .ne-ic{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;
+  background:rgba(197,155,39,.14);color:var(--noor-gold);font-size:22px;line-height:1}
+.noor-empty .ne-t{font-family:var(--noor-font-ui);font-weight:800;font-size:16px;color:var(--noor-green)}
+.noor-empty .ne-h{font-family:var(--noor-font-ui);font-size:13.5px;line-height:1.8;max-width:34ch}
+.noor-empty .ne-a{margin-top:6px;font-family:var(--noor-font-ui);font-weight:700;font-size:13.5px;
+  color:var(--noor-green);border:1.5px solid var(--noor-green);border-radius:999px;padding:8px 18px;text-decoration:none;background:#fff}
+.noor-empty .ne-a:hover{background:var(--noor-green);color:#fff}
+/* 4) سكيلتون تحميل */
+.noor-skel{position:relative;overflow:hidden;background:#eee9df;border-radius:var(--noor-radius-sm)}
+.noor-skel::after{content:"";position:absolute;inset:0;transform:translateX(-100%);
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.65),transparent);animation:noor-shimmer 1.25s infinite}
+@keyframes noor-shimmer{100%{transform:translateX(100%)}}
+.noor-skel-block{border-radius:var(--noor-radius);background:#fff;border:1px solid var(--noor-line);padding:16px;display:grid;gap:10px}
+.noor-skel-line{height:12px;border-radius:6px;background:#eee9df}
+.noor-skel-line.w70{width:70%} .noor-skel-line.w45{width:45%} .noor-skel-line.w90{width:90%}
+.noor-skel-title{height:18px;width:52%;border-radius:6px;background:#e6e0d4}
+/* 5) رسائل خطأ عربية مفهومة */
+.noor-error{
+  display:flex;gap:10px;align-items:flex-start;font-family:var(--noor-font-ui);font-size:14px;line-height:1.8;
+  background:#fff6f5;border:1.5px solid #f0c9c4;color:#8a2b20;border-radius:var(--noor-radius);padding:14px 16px;margin:12px 0;
+}
+.noor-error .nx-ic{font-size:18px;line-height:1.4}
+.noor-error b{display:block;font-weight:800;margin-bottom:2px}
+.noor-note{font-family:var(--noor-font-ui);font-size:13px;color:var(--noor-muted);line-height:1.8}
+/* 6) شريط تقدّم رفيع أثناء التنقل */
+#noorProgress{position:fixed;top:0;right:0;left:0;height:3px;background:var(--noor-gold);transform:scaleX(0);
+  transform-origin:right;z-index:99999;opacity:0;transition:transform .2s ease,opacity .2s ease;pointer-events:none}
+#noorProgress.on{opacity:1;transform:scaleX(.75)}
+#noorProgress.done{opacity:0;transform:scaleX(1)}
+/* 7) صور مكسورة */
+img.noor-img-fallback{object-fit:contain;background:#eee9df}
+/* 8) سلامة 360px: مفيش عنصر أوسع من الشاشة ومفيش كلمة تكسر التخطيط */
+:where(img,video,iframe,canvas,table,pre){max-width:100%}
+:where(img,video){height:auto}
+:where(p,li,td,th,h1,h2,h3,h4,figcaption,blockquote,.card,[class*="card"]){overflow-wrap:break-word}
+:where(pre,code){white-space:pre-wrap;word-break:break-word}
+@media (max-width:520px){
+  :where(nav a,footer a,ul li>a,.chips a,.tags a,[class*="chip"],[class*="tag"]){min-height:34px;display:inline-flex;align-items:center}
+  :where(h1){font-size:clamp(20px,6.2vw,30px);line-height:1.45}
+  :where(h2){font-size:clamp(17px,5.2vw,24px);line-height:1.5}
+  :where(p,li){line-height:1.9}
+}
+/* 9) توحيد شكل رسالة «مفيش نتائج» الموجودة في البحث */
+.v2-empty{
+  display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:26px 16px;margin:12px 0;
+  border:1.5px dashed var(--noor-line);border-radius:var(--noor-radius);background:linear-gradient(180deg,#fff,var(--noor-bg));
+  font-family:var(--noor-font-ui);font-size:14px;line-height:1.85;color:var(--noor-muted);
+}
+.v2-empty::before{content:"☾";display:grid;place-items:center;width:42px;height:42px;border-radius:50%;
+  background:rgba(197,155,39,.14);color:var(--noor-gold);font-size:20px;margin-bottom:2px}
