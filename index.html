@@ -1270,6 +1270,29 @@ window.addEventListener('scroll',upd,{passive:true});window.addEventListener('re
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',bind); else bind();
 })();
 </script>
+<style id="noorPolish-v980">/* v980 polish: scroll anchoring, library chip clipping, min label size */
+html{overflow-anchor:none}
+body #libraryCategories,body .libraryCategories{overflow-x:auto!important;overflow-y:hidden!important;-webkit-overflow-scrolling:touch}
+body .noor-cats-all{position:relative;z-index:9}
+/* minimum readable label size on phones */
+@media (max-width:760px){
+  body .v2h-lbl,body .v2h-ayah-lbl,body .brand small,body #noorBuildTag,body .v2h-kicker{font-size:12px!important;line-height:1.6!important}
+}
+</style>
+<script id="noorPolishScroll-v980">/* v980: keep hash-boot sections at their top after JS injects content */
+(function(){
+  var touched=false;
+  ['wheel','touchstart','keydown','pointerdown'].forEach(function(ev){window.addEventListener(ev,function(){touched=true;},{passive:true,once:true});});
+  function settle(){
+    if(touched) return;
+    var id=(location.hash||'').replace('#','')||'home';
+    var sec=document.getElementById(id);
+    if(sec && sec.classList.contains('active') && window.scrollY>4){ window.scrollTo(0,0); }
+  }
+  window.addEventListener('load',function(){ setTimeout(settle,350); setTimeout(settle,1200); });
+  window.addEventListener('hashchange',function(){ setTimeout(settle,500); });
+})();
+</script>
 </body></html>
     
 
