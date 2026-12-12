@@ -125,3 +125,11 @@ html body .v2h-hero h1 .v2h-dot{display:none!important}
 /* v954: الأزرار العائمة ماتغطيش المحتوى — تختفي مع النزول ومساحة أسفل الصفحة */
 #noorToolsFab,.noor-help-dock,.noor-dock{transition:opacity .2s ease,transform .2s ease!important}
 .noor-fab-hide{opacity:0!important;transform:translateY(160%)!important;pointer-events:none!important}
+
+/* v955: خط قرآن مخصص لنص الآيات — بيرسم الأقواس المزهرة ۝ ورموز النص العثماني بدل الدواير */
+@font-face{font-family:'NoorQuran';font-style:normal;font-weight:400;font-display:swap;
+  src:url('./assets/fonts/amiri-quran-ar.woff2') format('woff2');
+  unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFE;}
+html body .quran-calligraphy,html body #dailyAyah,html body [class*="quran-text"],html body .qayah{
+  font-family:'NoorQuran','Amiri Quran','Noto Naskh Arabic',serif!important;
+}
