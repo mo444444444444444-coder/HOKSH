@@ -208,7 +208,10 @@
     '<i class=ni-enter></i>': '<path d="M20 6v6a3 3 0 0 1-3 3H6"/><path d="M10 11 6 15l4 4"/>',
     '<i class=ni-refresh></i>': '<path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 4v4.6h-4.6"/>'
   };
-  var RX = new RegExp('[' + Object.keys(S).join('') + ']', 'g');
+  /* noorDsIcoRegexFix-v990 */
+  var KEYS = Object.keys(S).filter(function(k){return k.length>1;})
+    .sort(function(a,b){return b.length-a.length;});
+  var RX = new RegExp(KEYS.map(function(k){return k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}).join('|'), 'g');
   var SKIP = /^(SCRIPT|STYLE|TEXTAREA|INPUT|NOSCRIPT|svg)$/i;
   function svgFor(ch){
     return '<svg class="ds-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + S[ch] + '</svg>';
