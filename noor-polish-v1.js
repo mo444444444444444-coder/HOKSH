@@ -118,7 +118,7 @@
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 })();
 
-/* v990: توحيد الأرقام عربية هندية في كل الموقع (بدون لمس النص القرآني) */
+/* noorArDigits-v994 / v990: توحيد الأرقام عربية هندية في كل الموقع (بدون لمس النص القرآني) */
 (function(){
   var AR='٠١٢٣٤٥٦٧٨٩', has=/[0-9]/, all=/[0-9]/g;
   function conv(s){return s.replace(all,function(c){return AR[+c]})}
@@ -127,7 +127,8 @@
     if(n.nodeType!==1)return false;
     var t=n.tagName;
     if(t==='SCRIPT'||t==='STYLE'||t==='NOSCRIPT'||t==='CODE'||t==='PRE'||t==='TEXTAREA'||t==='INPUT'||t==='SELECT'||t==='OPTION')return true;
-    if(n.hasAttribute&&(n.hasAttribute('data-latin')||n.getAttribute('dir')==='ltr'))return true;
+    if(n.id==='noorBuildTag'||n.id==='noorVerBadge')return true;
+    if(n.hasAttribute&&(n.hasAttribute('data-latin')||n.hasAttribute('data-keep-digits')||n.hasAttribute('data-no-ar-digits')||n.getAttribute('dir')==='ltr'))return true;
     if(n.classList&&(n.classList.contains('ayah-text')||n.classList.contains('quran-text')||n.classList.contains('keep-latin')||n.classList.contains('mk-ayah')))return true;
     return false;
   }
@@ -142,6 +143,7 @@
   function run(){ try{ walk(document.body) }catch(e){} }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',run); else run();
   window.addEventListener('load',run);
+  [800,2500,5000,9000].forEach(function(t){ setTimeout(run,t) });
   try{
     var mo=new MutationObserver(function(muts){
       for(var i=0;i<muts.length;i++){
