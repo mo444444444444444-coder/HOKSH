@@ -66,6 +66,10 @@ def strip_tags(s):
     return html.unescape(re.sub(r'<[^>]+>', '', s)).strip()
 
 
+def clean_ref(s):
+    return re.sub(r'\s*·?\s*طبعة دار السلام\s*', ' ', strip_tags(s)).strip()
+
+
 def words(s):
     return [w for w in re.split(r'\s+', strip_tags(s)) if w]
 
@@ -138,9 +142,9 @@ def quote_keys(s):
     """بصمات الاقتباسات الموجودة في نسخة نصية (لاستثناء القديم غير المتغير من البوابة)."""
     keys = set()
     for m in HADITH_RE.finditer(s):
-        keys.add(('h', norm(html.unescape(m.group(1))).replace(' ', ''), strip_tags(ref_for(s, m))))
+        keys.add(('h', norm(html.unescape(m.group(1))).replace(' ', ''), clean_ref(ref_for(s, m))))
     for m in AYAH_RE.finditer(s):
-        keys.add(('a', nm(html.unescape(m.group(1))).replace(' ', ''), strip_tags(ref_for(s, m))))
+        keys.add(('a', nm(html.unescape(m.group(1))).replace(' ', ''), clean_ref(ref_for(s, m))))
     return keys
 
 
@@ -183,7 +187,7 @@ def audit_page(path, base=None):
     for m in HADITH_RE.finditer(s):
         quote = html.unescape(m.group(1)).strip()
         ref = ref_for(s, m)
-        if ('h', norm(quote).replace(' ', ''), strip_tags(ref)) in base:
+        if ('h', norm(quote).replace(' ', ''), clean_ref(ref)) in base:
             continue
         book = parse_book(ref)
         num_m = re.search(r'([٠-٩]+|\d+)', ref)
@@ -266,7 +270,7 @@ def audit_page(path, base=None):
     for m in AYAH_RE.finditer(s):
         text = html.unescape(m.group(1)).strip()
         ref = ref_for(s, m)
-        if ('a', nm(text).replace(' ', ''), strip_tags(ref)) in base:
+        if ('a', nm(text).replace(' ', ''), clean_ref(ref)) in base:
             continue
         mm = re.match(r'(.+?)\s+([٠-٩]+)$', ref)
         if not mm:
