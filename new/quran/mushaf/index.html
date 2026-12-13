@@ -3,6 +3,29 @@
 <head>
 <meta charset="UTF-8">
 <base href="/HOKSH/quran/mushaf/">
+<script>/* v1043: app-v6.js بيحط --qfam = 'NoorAmiri',serif في الرسم الأول قبل ما خط الصفحة يوصل،
+   فالمتصفح بينزّل amiri-400 (١٠٦KB) ومش بيترسم بيه. الشيم بيشيل Amiri من الاحتياطي فقط ويسيب خط الصفحة زي ما هو. */
+(function(){try{var sp=CSSStyleDeclaration.prototype.setProperty;
+ CSSStyleDeclaration.prototype.setProperty=function(n,v,pr){
+  if(n==='--qfam'&&typeof v==='string'){v=v.replace(/'NoorAmiri'\s*,\s*/g,'').replace(/NoorAmiri/g,'serif')}
+  return sp.call(this,n,v,pr);};}catch(e){}})();
+</script>
+
+<script>/* v1043: علامات التجويد القرآنية (ۡ ۖ ۗ …) مش موجودة في خط الواجهة، فكانت بتطلع مربعات في عنوان السورة.
+   بنشيلها من نص العنوان بس — نص الآيات مايتلمسش. */
+(function(){try{
+ var RE=/[\u06D6-\u06ED\u0670\u0651]/g;
+ function clean(){
+  var h=document.querySelectorAll('.shead span');
+  for(var i=0;i<h.length;i++){var t=h[i].textContent;var c=t.replace(RE,'');if(c!==t)h[i].textContent=c;}
+ }
+ var mo=new MutationObserver(clean);
+ document.addEventListener('DOMContentLoaded',function(){var p=document.getElementById('page');if(p)mo.observe(p,{childList:true,subtree:true});clean()});
+}catch(e){}})();
+</script>
+
+
+
 <script>/* v1034: مفيش تحميل خطوط للصفحات المجاورة — خط الصفحة اللي الزائر عليها بس (idlePrefetch في app-v6.js بيجيب p±1 وp±2 = ~٣١٦KB) */
 try{window.requestIdleCallback=function(){return 0}}catch(e){}
 </script>
@@ -67,6 +90,7 @@ document.addEventListener('click',function(e){try{var a=e.target&&e.target.close
    (خط Amiri ٤٠٠+٧٠٠ = ٢٠٤KB كان بيتحمّل كخط احتياطي وقت تحميل خط الصفحة) */
 .brand span,.sinfo,.shead,.mbas,.pg,.sname b,.sh-text,.anm,.sh-tafsir{font-family:system-ui,"Segoe UI",Tahoma,sans-serif!important}
 .qpage{font-family:var(--qfam,serif)!important}
+.brand span{white-space:nowrap}
 </style>
 </head>
 <body>
@@ -147,7 +171,7 @@ document.addEventListener('click',function(e){try{var a=e.target&&e.target.close
 </div>
 
 <script src="./app-v6.js?v=1001" defer></script><script src="./ayah-jump-v900.js?v=983" defer></script><script src="./jump-input-v902.js?v=983" defer></script>
-  <script src="noor-mushaf-ux-v998.js?v=1042" defer></script>
-<script src="noor-tafsir-v1000.js?v=1042" defer></script>
+  <script src="noor-mushaf-ux-v998.js?v=1043" defer></script>
+<script src="noor-tafsir-v1000.js?v=1043" defer></script>
 </body>
 </html>
