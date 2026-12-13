@@ -57,7 +57,7 @@ html[dir=rtl] .msg{color:var(--muted);font-family:system-ui,sans-serif;font-size
 <main class="wrap">
  <input class="q" id="q" type="search" placeholder="ابحث باسم السورة أو رقمها…" aria-label="بحث في السور">
  <div class="pick"><select id="surah" aria-label="اختر السورة"></select></div>
- <p class="hint">اضغط على أي آية تفتح تفسيرها من سبعة تفاسير.</p>
+ <p class="hint" id="resumeHint">اضغط على أي آية تفتح تفسيرها من سبعة تفاسير.</p>
  <div id="sres"></div>
  <div id="list"><div class="sk"></div><div class="sk"></div><div class="sk"></div></div>
 </main>
@@ -66,7 +66,7 @@ html[dir=rtl] .msg{color:var(--muted);font-family:system-ui,sans-serif;font-size
  <div class="tabs" id="tabs"></div>
  <div id="body"></div>
 </section>
-<script src="noor-tafsir-v1000.js?v=1037" defer></script>
+<script src="noor-tafsir-v1000.js?v=1038" defer></script>
 <script>
 (function(){
  var AR='٠١٢٣٤٥٦٧٨٩';
@@ -81,8 +81,12 @@ html[dir=rtl] .msg{color:var(--muted);font-family:system-ui,sans-serif;font-size
  j('/HOKSH/quran/data/meta.json').then(function(m){
   META=m;
   sel.innerHTML=m.map(function(x){return '<option value="'+x.n+'">'+ar(x.n)+' · '+x.name.replace(/^سُورَةُ\s*/,'').replace(/[\u064B-\u0652\u0670\u06D6-\u06ED\u0640]/g,'').replace(/\u0627\u0653/g,'\u0622')+'</option>'}).join('');
-  var m2=/[?&]s=(\d+)/.exec(location.search); if(m2&&+m2[1]>=1&&+m2[1]<=114){curS=+m2[1];sel.value=curS}
+  var m2=/[?&]s=(\d+)/.exec(location.search);
+  if(m2&&+m2[1]>=1&&+m2[1]<=114){curS=+m2[1];sel.value=curS}
+  else{ try{ var pos=JSON.parse(localStorage.getItem('noor.tafsir.pos')||'null'); if(pos&&pos.s>=1&&pos.s<=114){curS=pos.s;sel.value=curS;} }catch(e){} }
   loadSurah(curS);
+  try{ var pos2=JSON.parse(localStorage.getItem('noor.tafsir.pos')||'null');
+   if(pos2&&pos2.s===curS&&pos2.a>0){ setTimeout(function(){ openAyah(pos2.a); },1400); } }catch(e){}
  });
  sel.addEventListener('change',function(){curS=+sel.value;loadSurah(curS);});
  var qEl=document.getElementById('q'), sres=document.getElementById('sres');
@@ -133,6 +137,7 @@ html[dir=rtl] .msg{color:var(--muted);font-family:system-ui,sans-serif;font-size
  });
  function openAyah(a){
   curA=a;
+  try{localStorage.setItem('noor.tafsir.pos',JSON.stringify({s:curS,a:curA,t:Date.now()}))}catch(e){}
   titleEl.textContent='سورة '+(META?nameOf(curS):curS)+' — الآية '+ar(a);
   sheet.classList.add('open');
   if(!tabsEl.children.length)buildTabs();
