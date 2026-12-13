@@ -106,7 +106,7 @@ h2.ch:after{content:"";flex:1;height:1px;background:var(--line)}
   var b=e.target.closest?e.target.closest('.mas'):null;if(!b)return;
   var x=CUR[+b.getAttribute('data-i')];if(!x)return;
   titleEl.textContent=x.title||'';
-  bodyEl.innerHTML='<video id="v" controls playsinline preload="metadata" style="width:100%;border-radius:14px;background:#000" src="'+esc(x.src)+'"></video>'+
+  bodyEl.innerHTML='<video id="v" controls playsinline preload="none" style="width:100%;border-radius:14px;background:#000" src="'+esc(x.src)+'"></video>'+
    '<div class="meta"><b>القسم:</b> '+esc(x.sec||'')+' · <b>المدة:</b> '+esc(x.dur||'')+'</div>';
   sheet.classList.add('open');bodyEl.scrollTop=0;
   var v=document.getElementById('v'); if(v){try{v.play().catch(function(){})}catch(e){}}

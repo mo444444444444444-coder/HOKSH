@@ -52,3 +52,9 @@
 - `new/index.html`: كارت «المكتبة» بقى يوصل مكتبة الفيديو الحقيقية `https://mo444444444444444-coder.github.io/video-library/` (أكتر من ٢٤٠٠ كارت) بدل صفحة الـ٣ حلقات.
 - `new/index.html`: كارت «المسابقات» بقى «إنجازات وأرقام» ووصفه «أرقام الموقع وإنجازاته» ويوصل `/achievements/` — لأن `/achievements/` صفحة أرقام مش مسابقات، ومفيش بيانات مسابقات في الريبو.
 - اتشال مجلد `new/library/` (كان ٣ حلقات بس) — مش منشور.
+
+## v1034 — 2026-12-13
+- `adhan/index.html`: `afAdhan.preload` من `auto` لـ`none` — كان بيحمّل `adhan-full.mp3` (٢٦٩٥KB) مع فتح الصفحة قبل ما المستخدم يطلب الأذان.
+- `new/quran/mushaf/index.html`: اتقفل `idlePrefetch` (شيم على `requestIdleCallback`) فبقى يحمّل خط الصفحة اللي الزائر عليها بس بدل ٤ خطوط صفحات (~٣١٦KB)، وواجهة `/new/` بقت بخط النظام بدل Amiri ٤٠٠+٧٠٠ (٢٠٤KB).
+- `new/shorts/index.html`: `preload="none"` على مشغّل الفيديو.
+- `achievements/index.html`: عناوين الصفحة وأرقامها بخط النظام بدل Amiri (٢٠٤KB توفير).

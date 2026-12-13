@@ -443,7 +443,7 @@ function afSound(){return (S.sound==="short"||S.sound==="full")?S.sound:"tone"}
 function afPlayAdhan(){
  afCtx=afCtx||afCtxMake();try{if(afCtx&&afCtx.state==="suspended")afCtx.resume()}catch(e){}
  if(afSound()==="tone"){afPlayTone();return}
- if(!afAdhan){afAdhan=new Audio();afAdhan.preload="auto";afAdhan.addEventListener("ended",function(){afWatchStop()})}
+ if(!afAdhan){afAdhan=new Audio();afAdhan.preload="none";afAdhan.addEventListener("ended",function(){afWatchStop()})}
  var src=afSound()==="short"?"adhan-short.mp3":"adhan-full.mp3";
  if(afAdhan.getAttribute("data-src")!==src){afAdhan.src=src;afAdhan.setAttribute("data-src",src)}
  try{afAdhan.currentTime=0}catch(e){}
