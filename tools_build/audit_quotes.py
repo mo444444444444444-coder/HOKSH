@@ -24,6 +24,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from noor_src import hadiths, norm, ayah, _KEY, SURA  # noqa
 from normar import nm  # noqa
+import hadith_std  # noqa
 
 
 def SURA_NAME(n):
@@ -112,7 +113,7 @@ _NMATN = None
 def nmatns():
     global _NMATN
     if _NMATN is None:
-        _NMATN = [(k, norm(v['text']).replace(' ', '')) for k, v in hadiths().items()]
+        _NMATN = [(k, nm(v['text']).replace(' ', '')) for k, v in std_hadiths().items()]
     return _NMATN
 
 
@@ -156,12 +157,27 @@ def baseline_keys(path):
         return set()
 
 
+def std_hadiths():
+    """المتون بالترقيم المعتمد + الكتب القديمة اللي مش في المجموعة الجديدة (رياض/النووية)."""
+    global _STD
+    try:
+        return _STD
+    except NameError:
+        pass
+    H = hadith_std.all_hadiths()
+    for k, v in hadiths().items():
+        if k[0] in ('riyad', 'nawawi'):
+            H.setdefault(k, v)
+    globals()['_STD'] = H
+    return H
+
+
 def audit_page(path, base=None):
     slug = path.split(os.sep)[-2]
     s = open(path, encoding='utf-8').read()
     base = base or set()
     fails, notes, unparsed = [], [], []
-    H = hadiths()
+    H = std_hadiths()
 
     for m in HADITH_RE.finditer(s):
         quote = html.unescape(m.group(1)).strip()
