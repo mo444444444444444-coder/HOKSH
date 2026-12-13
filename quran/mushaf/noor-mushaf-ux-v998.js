@@ -47,7 +47,11 @@
   try {
     var OA = window.Audio;
     if (OA && !OA.__noorFixed) {
-      var NA = function (u) { return u ? new OA(fix(u)) : new OA(); };
+      var NA = function (u) {
+        var a = u ? new OA(fix(u)) : new OA();
+        try { (window.__noorAudios = window.__noorAudios || []).push(a); } catch (e) {}
+        return a;
+      };
       NA.prototype = OA.prototype;
       NA.__noorFixed = 1;
       window.Audio = NA;
@@ -147,12 +151,15 @@
     sel.addEventListener('change', function () {
       cur = sel.value;
       try { localStorage.setItem(KEY, cur); } catch (e) {}
-      var auds = document.querySelectorAll('audio');
-      for (var i = 0; i < auds.length; i++) {
-        var a = auds[i], u = a.getAttribute('src') || a.src || '';
+      var list = [];
+      var dom = document.querySelectorAll('audio');
+      for (var i = 0; i < dom.length; i++) list.push(dom[i]);
+      (window.__noorAudios || []).forEach(function (a) { if (list.indexOf(a) < 0) list.push(a); });
+      list.forEach(function (a) {
+        var u = a.getAttribute('src') || a.src || '';
         var m = /everyayah\.com\/data\/[^\/]+\/(.+)$/.exec(u);
         if (m) { a.src = 'https://everyayah.com/data/' + cur + '/' + m[1]; }
-      }
+      });
       var stop = document.getElementById('shPlay');
       if (stop && /إيقاف/.test(stop.textContent || '')) stop.click();
     });

@@ -44,10 +44,11 @@
   }
   function surahNo(name) {
     var n = norm(name);
-    if (!n) return 0;
+    if (!n || n.length < 3) return 0;
     for (var i = 0; i < SURAH.length; i++) if (SURAH[i] === n) return i + 1;
-    for (var j = 0; j < SURAH.length; j++) if (SURAH[j].indexOf(n) === 0 || n.indexOf(SURAH[j]) === 0) return j + 1;
-    return 0;
+    var hits = [];
+    for (var j = 0; j < SURAH.length; j++) if (SURAH[j].indexOf(n) === 0) hits.push(j + 1);
+    return hits.length === 1 ? hits[0] : 0;
   }
   function esc(t) {
     return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -185,11 +186,14 @@
       if (!el) break;
       var t = el.textContent || '';
       if (/الآية\s*[0-9٠-٩]/.test(t)) {
-        var mS = /سورة\s+([^\s·•|:،]+)/.exec(t);
+        var mS = /سورة\s+([^·•|]+?)\s*(?:·|•|\||:|$)/.exec(t);
         var mA = /الآية\s*([0-9٠-٩]+)/.exec(t);
         var s = mS ? surahNo(mS[1]) : 0;
         var a = mA ? arNum(mA[1]) : 0;
-        if (s && a) return { s: s, a: a, label: (SURAH_NAME[s - 1] || SURAH[s - 1] || '') + ' · ' + arDigits(a) };
+        if (!s || !a) return null;
+        var got = norm(mS[1]), want = SURAH[s - 1] || '';
+        if (got !== want && got.indexOf(want) !== 0 && want.indexOf(got) !== 0) return null;
+        return { s: s, a: a, label: (SURAH_NAME[s - 1] || want) + ' \u2014 \u0627\u0644\u0622\u064a\u0629 ' + arDigits(a) };
       }
     }
     return null;
@@ -242,8 +246,14 @@
     if (verified) { done(); return; }
     var left = SRC.length;
     SRC.forEach(function (s) {
-      fetch('tafsir/' + s.slug + '/001.json', { method: 'HEAD' })
-        .then(function (r) { s.local = !!r.ok; })
+      var probe = function (url) {
+        return fetch(url, { method: 'HEAD' }).then(function (r) { return !!r.ok; }).catch(function () { return false; });
+      };
+      probe('tafsir/' + s.slug + '/001.json').then(function (ok) {
+        if (ok) return true;
+        return probe('tafsir/' + s.slug + '/001/index.json');
+      })
+        .then(function (ok) { s.local = !!ok; })
         .catch(function () { s.local = false; })
         .then(function () {
           if (--left === 0) {
@@ -303,7 +313,7 @@
   function render() {
     var c = lastCtx, s = srcById(cur);
     if (!c) {
-      bodyEl.innerHTML = '<div id="ntMsg">مش قادر أحدد الآية من الشيت. اقفل وافتح التفسير تاني من الآية نفسها.</div>';
+      bodyEl.innerHTML = '<div id="ntMsg">مش قادر أحدد السورة والآية من الشيت، فمش هعرض تفسير ممكن يكون لسورة تانية. اقفل وافتح التفسير تاني من الآية نفسها.</div>';
       return;
     }
     titleEl.textContent = c.label;
