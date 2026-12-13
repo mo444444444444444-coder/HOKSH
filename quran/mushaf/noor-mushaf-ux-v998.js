@@ -77,6 +77,8 @@
     s.textContent = [
       '#prev,#next{display:none!important}',
       'html.noor-fine #prev,html.noor-fine #next{display:inline-flex!important}',
+      '@media (pointer:coarse){#prev,#next{display:inline-flex!important;width:46px!important;height:46px!important;font-size:22px!important;line-height:1!important;padding:0!important;align-items:center;justify-content:center}}',
+      '@media (pointer:coarse){.pnav{padding-left:72px!important}#noorVerBadge{pointer-events:none}}',
       '.noor-edge{position:fixed;top:64px;bottom:110px;width:12%;z-index:40;',
       'background:transparent;border:0;padding:0;margin:0;-webkit-tap-highlight-color:transparent;',
       'transition:background .15s}',
