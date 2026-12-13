@@ -7,6 +7,7 @@
 <meta name="theme-color" content="#0b3a2c">
 <link rel="icon" href="../../icon.svg">
 <link rel="stylesheet" href="../assets/new.css">
+<style>html[data-theme="dark"]{--bg:#0c1512;--paper:#111d19;--ink:#eaf1ec;--muted:#9db0a6;--line:#22322c;--green:#d9e8df;--gold:#d8b061;--goldsoft:#2a2418}</style>
 </head>
 <body>
 <header><div class="wrap bar">
@@ -44,5 +45,6 @@ fetch('../data/surahs.json',{cache:'force-cache'}).then(function(r){return r.jso
 }).catch(function(){app.innerHTML='<div class="empty">تعذر تحميل الفهرس.</div>'});
 })();
 </script>
+<script src="/HOKSH/new/assets/theme.js?v=1040" defer></script>
 </body>
 </html>
