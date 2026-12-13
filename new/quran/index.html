@@ -7,7 +7,13 @@
 <meta name="theme-color" content="#0b3a2c">
 <link rel="icon" href="../../icon.svg">
 <link rel="stylesheet" href="../assets/new.css">
-<style>html[data-theme="dark"]{--bg:#0c1512;--paper:#111d19;--ink:#eaf1ec;--muted:#9db0a6;--line:#22322c;--green:#d9e8df;--gold:#d8b061;--goldsoft:#2a2418}</style>
+<style>html[data-theme="dark"]{--bg:#0c1512;--paper:#111d19;--ink:#eaf1ec;--muted:#9db0a6;--line:#22322c;--green:#d9e8df;--gold:#d8b061;--goldsoft:#2a2418}.qs{margin:10px 0 16px}
+.qs input{width:100%;font-family:inherit;font-size:15px;padding:12px 13px;border:1px solid var(--line);border-radius:14px;background:var(--paper);color:var(--ink);margin-bottom:8px}
+.qs input:focus{outline:none;border-color:var(--gold)}
+.jump{display:flex;gap:8px}
+.jump input{flex:1;margin:0}
+.jump button{border:1px solid var(--line);background:var(--paper);color:var(--green);font-family:inherit;font-weight:800;font-size:13px;border-radius:12px;padding:0 16px;cursor:pointer}
+</style>
 </head>
 <body>
 <header><div class="wrap bar">
@@ -15,7 +21,7 @@
  <nav><a class="on" href="./">القرآن</a><a href="../hadith/">الحديث</a><a href="../">الرئيسية</a></nav>
 </div></header>
 <main class="wrap" id="app"><div class="empty">جارٍ التحميل…</div></main>
-<footer class="wrap"><p>نور الإسلام — معرفةٌ تنير الطريق.</p><span class="ver">v1021</span></footer>
+<footer class="wrap"><p>نور الإسلام — معرفةٌ تنير الطريق.</p><span class="ver">v1044</span></footer>
 <script>
 (function(){
 var app=document.getElementById('app'), META=[];
@@ -25,16 +31,56 @@ function param(k){var m=new RegExp('[?&]'+k+'=([^&#]*)').exec(location.search);r
 function pad(n){return ('00'+n).slice(-3)}
 function showList(){
  document.title='القرآن الكريم | نور الإسلام';
- var h='<h1>القرآن الكريم</h1><p class="sub">'+ar(META.length)+' سورة — اختر سورة لقراءتها.</p><div class="list">';
+ var h='<h1>القرآن الكريم</h1><p class="sub">'+ar(META.length)+' سورة — اختر سورة لقراءتها، أو ابحث في القرآن كله.</p>'
+   +'<div class="qs"><input id="qq" type="search" placeholder="ابحث في القرآن كله… مثال: الصبر" aria-label="بحث في القرآن">'
+   +'<div class="jump"><input id="qj" type="text" inputmode="text" placeholder="انتقال: سورة:آية — مثال ٣:٥" aria-label="انتقال"><button id="qjb" type="button">اذهب</button></div>'
+   +'<div id="qres"></div></div><div class="list" id="slist">';
  META.forEach(function(m){
   h+='<a class="row" href="?s='+m.n+'"><span class="num">'+ar(m.n)+'</span><span class="t">'+esc(m.name)+'</span><span class="m">'+ar(m.ayahs)+' آية · '+esc(m.type)+'</span></a>';
  });
  app.innerHTML=h+'</div>';
+ wireSearch();
+}
+var QIDX=null;
+function norm(t){t=String(t||'').replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g,'');t=t.replace(/\u0627\u0653/g,'\u0622');t=t.replace(/[\u0622\u0623\u0625\u0671]/g,'\u0627');return t.replace(/\u0649/g,'\u064A').replace(/\u0629/g,'\u0647')}
+function wireSearch(){
+ var qi=document.getElementById('qq'),res=document.getElementById('qres'),jl=document.getElementById('slist');
+ if(!qi)return;
+ function load(cb){ if(QIDX){cb();return} res.innerHTML='<div class="empty">جارٍ تجهيز فهرس القرآن…</div>';
+  fetch('../data/quran-index.json',{cache:'force-cache'}).then(function(r){return r.json()}).then(function(d){QIDX=d;cb()})
+   .catch(function(){res.innerHTML='<div class="empty">تعذّر تحميل الفهرس — جرّب تاني.</div>'}) }
+ qi.addEventListener('input',function(){
+  var raw=this.value.trim();
+  var v=norm(raw);
+  if(v.length<2){res.innerHTML='';jl.hidden=false;return}
+  load(function(){
+   var out=[],i;
+   for(i=0;i<QIDX.length&&out.length<60;i++){
+    if(QIDX[i][2].indexOf(v)>=0)out.push(QIDX[i]);
+   }
+   jl.hidden=true;
+   if(!out.length){res.innerHTML='<div class="empty">مفيش نتائج لكلمة «'+esc(raw)+'» — جرّب كلمة تانية.</div>';return}
+   var h='<p class="sub">'+ar(out.length)+' نتيجة</p><div class="list">';
+   out.forEach(function(x){var m=META[x[0]-1]||{name:''};
+    h+='<a class="row" href="./mushaf/?a='+x[0]+':'+x[1]+'"><span class="num">'+ar(x[0])+':'+ar(x[1])+'</span><span class="t">'+esc(m.name)+'</span><span class="m">'+esc(x[2].slice(0,80))+'…</span></a>'});
+   res.innerHTML=h+'</div>';
+  });
+ });
+ var j=document.getElementById('qj'),jb=document.getElementById('qjb');
+ function go(){var m=/(\d+|[٠-٩]+)\s*[:：]\s*(\d+|[٠-٩]+)/.exec(j.value||'');
+  if(!m){j.value='';j.placeholder='اكتب سورة:آية — مثال ٣:٥';return}
+  var toL=function(x){return +String(x).replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d)})};
+  var su=toL(m[1]),ay=toL(m[2]);
+  if(!(su>=1&&su<=114&&ay>=1)){j.value='';return}
+  location.href='./mushaf/?a='+su+':'+ay;
+ }
+ jb.addEventListener('click',go);
+ j.addEventListener('keydown',function(e){if(e.key==='Enter')go()});
 }
 function showSurah(n){
  var m=META[n-1]; if(!m){showList();return}
  document.title=m.name+' | نور الإسلام';
- app.innerHTML='<div class="crumb"><a href="./">القرآن</a> ← '+esc(m.name)+'</div><h1>'+esc(m.name)+'</h1><p class="sub">'+ar(m.ayahs)+' آية · '+esc(m.type)+' · تبدأ صفحة '+ar(m.page)+'</p><div id="ay"><div class="empty">جارٍ التحميل…</div></div><div class="pager"><a href="'+(n>1?'?s='+(n-1):'./')+'">'+(n>1?'السورة السابقة':'القائمة')+'</a><a href="'+(n<114?'?s='+(n+1):'./')+'">'+(n<114?'السورة التالية':'القائمة')+'</a></div>';
+ app.innerHTML='<div class="crumb"><a href="./">القرآن</a> ← '+esc(m.name)+'</div><h1>'+esc(m.name)+'</h1><p class="sub">'+ar(m.ayahs)+' آية · '+esc(m.type)+' · تبدأ صفحة '+ar(m.page)+' · <a href="./mushaf/?p='+m.page+'" style="color:var(--green);font-weight:800;text-decoration:underline">افتح في المصحف</a></p><div id="ay"><div class="empty">جارٍ التحميل…</div></div><div class="pager"><a href="'+(n>1?'?s='+(n-1):'./')+'">'+(n>1?'السورة السابقة':'القائمة')+'</a><a href="'+(n<114?'?s='+(n+1):'./')+'">'+(n<114?'السورة التالية':'القائمة')+'</a></div>';
  fetch('../../quran/data/text/'+pad(n)+'.json',{cache:'force-cache'}).then(function(r){return r.json()}).then(function(arr){
   var h='';arr.forEach(function(t,i){h+='<div class="ayah">'+esc(t)+'<span class="n">'+ar(i+1)+'</span></div>'});
   document.getElementById('ay').innerHTML=h;
