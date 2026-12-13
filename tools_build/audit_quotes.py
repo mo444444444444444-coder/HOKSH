@@ -138,13 +138,18 @@ def verses():
     return _VERSES
 
 
+def _digits_ascii(t):
+    """توحيد الأرقام العربية واللاتينية قبل بصمة البوابة (تحويل الأرقام في النصوص ما يعدّش تغيير اقتباس)."""
+    return t.translate(str.maketrans('٠١٢٣٤٥٦٧٨٩', '0123456789'))
+
+
 def quote_keys(s):
     """بصمات الاقتباسات الموجودة في نسخة نصية (لاستثناء القديم غير المتغير من البوابة)."""
     keys = set()
     for m in HADITH_RE.finditer(s):
-        keys.add(('h', norm(html.unescape(m.group(1))).replace(' ', ''), clean_ref(ref_for(s, m))))
+        keys.add(('h', _digits_ascii(norm(html.unescape(m.group(1)))).replace(' ', ''), _digits_ascii(clean_ref(ref_for(s, m)))))
     for m in AYAH_RE.finditer(s):
-        keys.add(('a', nm(html.unescape(m.group(1))).replace(' ', ''), clean_ref(ref_for(s, m))))
+        keys.add(('a', _digits_ascii(nm(html.unescape(m.group(1)))).replace(' ', ''), _digits_ascii(clean_ref(ref_for(s, m)))))
     return keys
 
 
@@ -187,7 +192,7 @@ def audit_page(path, base=None):
     for m in HADITH_RE.finditer(s):
         quote = html.unescape(m.group(1)).strip()
         ref = ref_for(s, m)
-        if ('h', norm(quote).replace(' ', ''), clean_ref(ref)) in base:
+        if ('h', _digits_ascii(norm(quote)).replace(' ', ''), _digits_ascii(clean_ref(ref))) in base:
             continue
         book = parse_book(ref)
         num_m = re.search(r'([٠-٩]+|\d+)', ref)
@@ -270,7 +275,7 @@ def audit_page(path, base=None):
     for m in AYAH_RE.finditer(s):
         text = html.unescape(m.group(1)).strip()
         ref = ref_for(s, m)
-        if ('a', nm(text).replace(' ', ''), clean_ref(ref)) in base:
+        if ('a', _digits_ascii(nm(text)).replace(' ', ''), _digits_ascii(clean_ref(ref))) in base:
             continue
         mm = re.match(r'(.+?)\s+([٠-٩]+)$', ref)
         if not mm:
