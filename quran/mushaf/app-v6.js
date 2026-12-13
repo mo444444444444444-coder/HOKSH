@@ -454,4 +454,73 @@ function boot(){
  setTimeout(swLater,1200);
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
+
+/* ── v1050: الشاشة تفضل مضاءة + عرض بكامل الشاشة ── */
+(function(){
+ var KAW='noor.keepawake', KF='noor.focus';
+ var lock=null, wantAwake=(read(KAW,'1')!=='0'), wantFocus=(read(KF,'0')==='1');
+ function icon(d){return '<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">'+d+'</svg>'}
+ var SUN=icon('<circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" stroke-width="1.7"/><g stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 2.6v2.3M12 19.1v2.3M2.6 12h2.3M19.1 12h2.3M5.5 5.5l1.6 1.6M16.9 16.9l1.6 1.6M18.5 5.5l-1.6 1.6M7.1 16.9l-1.6 1.6"/></g>');
+ var FS=icon('<g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 9.2V4h5.2M20 9.2V4h-5.2M4 14.8V20h5.2M20 14.8V20h-5.2"/></g>');
+ function sync(){
+  var a=$('btnAwake'), f=$('btnFocus');
+  if(a){a.classList.toggle('on',wantAwake);a.setAttribute('aria-pressed',wantAwake?'true':'false');a.title=wantAwake?'الشاشة مضاءة':'الشاشة تفضل مضاءة (متوقفة)'}
+  if(f){f.classList.toggle('on',wantFocus);f.setAttribute('aria-pressed',wantFocus?'true':'false')}
+ }
+ function ui(){
+  var bar=document.querySelector('.tbtns');
+  if(!bar||$('btnAwake'))return;
+  var a=document.createElement('button');
+  a.id='btnAwake';a.type='button';a.className='pill icon';
+  a.setAttribute('aria-label','الشاشة تفضل مضاءة');a.innerHTML=SUN;
+  var f=document.createElement('button');
+  f.id='btnFocus';f.type='button';f.className='pill icon';
+  f.setAttribute('aria-label','عرض بكامل الشاشة');f.innerHTML=FS;
+  bar.appendChild(a);bar.appendChild(f);
+  a.addEventListener('click',function(){wantAwake=!wantAwake;store(KAW,wantAwake?'1':'0');applyAwake();sync()});
+  f.addEventListener('click',function(){setFocus(!wantFocus)});
+  var ex=document.createElement('button');
+  ex.id='noorExitFocus';ex.type='button';ex.setAttribute('aria-label','خروج من العرض الكامل');
+  ex.innerHTML='<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></g></svg>';
+  ex.addEventListener('click',function(){setFocus(false)});
+  document.body.appendChild(ex);
+  sync();
+ }
+ function applyAwake(){
+  try{
+   if(!('wakeLock' in navigator))return;
+   if(wantAwake&&!lock&&document.visibilityState==='visible'){
+    navigator.wakeLock.request('screen').then(function(l){
+     lock=l;
+     var a=$('btnAwake');if(a)a.setAttribute('data-lock','1');
+     l.addEventListener('release',function(){lock=null;if(a)a.removeAttribute('data-lock')});
+    }).catch(function(){});
+   }else if(!wantAwake&&lock){
+    try{lock.release()}catch(e){} lock=null;
+    var b=$('btnAwake');if(b)b.removeAttribute('data-lock');
+   }
+  }catch(e){}
+ }
+ function setFocus(on){
+  wantFocus=!!on;
+  document.documentElement.classList.toggle('noor-focus',wantFocus);
+  store(KF,wantFocus?'1':'0');
+  try{
+   if(wantFocus){ if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(function(){}); }
+   else if(document.fullscreenElement&&document.exitFullscreen){ document.exitFullscreen().catch(function(){}); }
+  }catch(e){}
+  sync();
+  setTimeout(function(){try{paint(st.page)}catch(e){}},140);
+ }
+ document.addEventListener('fullscreenchange',function(){
+  if(!document.fullscreenElement&&wantFocus&&!document.documentElement.classList.contains('noor-focus'))setFocus(false);
+ });
+ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&wantFocus)setFocus(false)});
+ document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')applyAwake()});
+ window.addEventListener('noor:reader',function(){applyAwake()});
+ function start(){ui();applyAwake();if(wantFocus)setFocus(true)}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+ var t=0,iv=setInterval(function(){ui();if(++t>20||$('btnAwake'))clearInterval(iv)},300);
+})();
+
 })();

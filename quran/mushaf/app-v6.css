@@ -172,3 +172,17 @@ html[data-theme="night"] .frame:after,html[data-theme="emerald"] .frame:after{op
 #noorTafBtn svg{display:block}
 @keyframes noorPop{from{transform:scale(.9);opacity:0}to{transform:scale(1);opacity:1}}
 @media (prefers-reduced-motion:reduce){#noorTafBtn.on{animation:none}}
+/* ── v1050: أزرار الشاشة المضاءة والعرض الكامل + وضع العرض الكامل ── */
+.pill.icon{padding:5px 9px;display:inline-flex;align-items:center;justify-content:center;line-height:1;color:var(--muted)}
+.pill.icon.on{background:var(--gold);border-color:var(--gold);color:#1b1409}
+html.noor-focus .top,html.noor-focus .bar,html.noor-focus .pfoot,html.noor-focus .pnav,html.noor-focus #noorRecWrap,html.noor-focus #noorEdgeL,html.noor-focus #noorEdgeR{display:none!important}
+html.noor-focus body{padding-bottom:0!important;background:var(--bg)}
+html.noor-focus main{max-width:none;padding:0}
+html.noor-focus .frame{border:0;border-radius:0;box-shadow:none;padding:4px}
+html.noor-focus .frame:before{display:none}
+html.noor-focus .qpage{aspect-ratio:auto;height:calc(100vh - 8px);padding:2px 6px}
+#noorExitFocus{position:fixed;top:10px;inset-inline-start:10px;z-index:90;display:none;width:34px;height:34px;padding:0;
+ place-items:center;border-radius:50%;border:1px solid var(--gold-line);background:color-mix(in srgb,var(--page) 78%,transparent);
+ color:var(--muted);opacity:.9;backdrop-filter:blur(6px)}
+html.noor-focus #noorExitFocus{display:grid}
+html.noor-focus #noorVerBadge{display:none!important}
