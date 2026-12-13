@@ -103,7 +103,8 @@ def clean_start(text, idx):
     if 'يا' in norm(head).split()[-4:]:
         return True, ''
     for lead in ('صلى الله عليه وسلم', 'عليه وسلم', 'رضي الله عنه', 'رضي الله عنها',
-                 'رضي الله عنهم', 'عن النبي', 'عن رسول الله', 'انه', 'ان رسول الله'):
+                 'رضي الله عنهم', 'عن النبي', 'عن رسول الله', 'انه', 'ان رسول الله',
+                 'رسول الله', 'النبي', 'النبي صلى الله عليه وسلم', 'عن ابيه', 'عن جده'):
         if tail6.endswith(norm(lead)):
             return True, ''
     return False, prev
@@ -248,7 +249,11 @@ def audit_page(path, base=None):
         if book not in PAGED:
             ok, prev = clean_start(entry['text'], idx)
             if not ok:
-                fails.append('%s: %s مقطوع من وسط جملة (قبله %r)' % (slug, label, prev))
+                if len(words(quote)) <= 3:
+                    # عبارة قصيرة مقتبسة كمصطلح — موجودة حرفيًا في المتن
+                    notes.append((slug, label + ' (عبارة قصيرة)', quote, ''))
+                else:
+                    fails.append('%s: %s مقطوع من وسط جملة (قبله %r)' % (slug, label, prev))
 
         # السياق: الجملة اللي بتقدّم الاقتباس
         para = None
