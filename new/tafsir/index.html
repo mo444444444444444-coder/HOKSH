@@ -39,7 +39,12 @@ select{flex:1;font-family:inherit;font-size:15px;padding:12px 12px;border:1px so
 .sh-h{display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid var(--line)}
 .sh-h b{flex:1;font-size:14px;color:var(--green)}
 .sh-h button{border:1px solid var(--line);background:transparent;border-radius:10px;padding:6px 12px;font-family:inherit;font-size:13px;color:var(--ink)}
-.tabs{display:flex;gap:6px;overflow-x:auto;padding:8px 12px;border-bottom:1px solid var(--line);scrollbar-width:none}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:8px 12px;border-bottom:1px solid var(--line);scrollbar-width:none;position:relative;scroll-behavior:smooth}
+.tabs.fade-l{-webkit-mask-image:linear-gradient(to left,#000 calc(100% - 26px),transparent);mask-image:linear-gradient(to left,#000 calc(100% - 26px),transparent)}
+.tabs.fade-r{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 26px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 26px),transparent)}
+.tabs.fade-l.fade-r{-webkit-mask-image:linear-gradient(to right,transparent,#000 26px,#000 calc(100% - 26px),transparent);mask-image:linear-gradient(to right,transparent,#000 26px,#000 calc(100% - 26px),transparent)}
+.tabs:after{content:"اسحب ←";position:absolute;inset-inline-end:4px;top:2px;font-size:10px;color:var(--muted);background:linear-gradient(to left,var(--paper),transparent);padding:0 6px;pointer-events:none}
+.tabs.at-end:after{display:none}
 .tabs::-webkit-scrollbar{display:none}
 .tab{flex:0 0 auto;border:1px solid var(--line);background:transparent;border-radius:999px;padding:6px 12px;font-family:inherit;font-size:13px;color:var(--muted);white-space:nowrap}
 .tab.on{background:var(--green);color:#fff;border-color:var(--green);font-weight:800}
@@ -66,7 +71,7 @@ html[dir=rtl] .msg{color:var(--muted);font-family:system-ui,sans-serif;font-size
  <div class="tabs" id="tabs"></div>
  <div id="body"></div>
 </section>
-<script src="noor-tafsir-v1000.js?v=1038" defer></script>
+<script src="noor-tafsir-v1000.js?v=1039" defer></script>
 <script>
 (function(){
  var AR='٠١٢٣٤٥٦٧٨٩';
@@ -127,8 +132,17 @@ html[dir=rtl] .msg{color:var(--muted);font-family:system-ui,sans-serif;font-size
  function buildTabs(){
   var s=sources(); if(!s.length)return false;
   tabsEl.innerHTML=s.map(function(x,i){return '<button class="tab'+(i===0?' on':'')+'" data-id="'+x.id+'">'+x.name+'</button>'}).join('');
-  curSrc=s[0].id; return true;
+  curSrc=s[0].id; setTimeout(tabsFade,60); return true;
  }
+ function tabsFade(){
+  var max=tabsEl.scrollWidth-tabsEl.clientWidth;
+  var x=Math.abs(tabsEl.scrollLeft);
+  tabsEl.classList.toggle('fade-r', x<max-2);
+  tabsEl.classList.toggle('fade-l', x>2);
+  tabsEl.classList.toggle('at-end', x>=max-2);
+ }
+ tabsEl.addEventListener('scroll',tabsFade,{passive:true});
+ window.addEventListener('resize',tabsFade);
  tabsEl.addEventListener('click',function(e){
   var b=e.target.closest?e.target.closest('.tab'):null; if(!b)return;
   var all=tabsEl.querySelectorAll('.tab');
