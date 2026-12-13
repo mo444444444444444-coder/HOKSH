@@ -198,6 +198,7 @@ function paint(p,opts){
    box.classList.add(prevS&&sNow&&prevS!==sNow?'swap-surah':'swap-page');
    if(!box.__swapClean){box.__swapClean=1;box.addEventListener('animationend',function(ev){if(ev.animationName&&/^noor(Page|Surah)In$/.test(ev.animationName))box.classList.remove('swap-page','swap-surah')})}
    prevS=sNow;
+   try{hideTafBtn();tafK=null}catch(e){}
    refit(box,p);
    st.page=p;store(K.last,String(p));
    var m=surahOfPage(p,d),jz=(HIZB[String(p)]||'');
@@ -257,10 +258,45 @@ document.addEventListener('keydown',function(e){
 
 /* ورقة الآية */
 var selK=null;
+/* ── v1049: زر تفسير صغير يظهر مع التظليل (شريط الصفحة — مش فوق النص القرآني) ── */
+var tafBtn=null,tafK=null;
+function tafButton(){
+ if(tafBtn)return tafBtn;
+ var host=document.querySelector('.pfoot'); if(!host)return null;
+ var b=document.createElement('button');
+ b.id='noorTafBtn';b.type='button';b.setAttribute('aria-label','تفسير الآية');
+ b.innerHTML='<svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 7.5h7M8 11h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span id="noorTafLbl">تفسير</span>';
+ b.addEventListener('click',function(e){
+  e.preventDefault();e.stopPropagation();
+  if(!tafK)return;
+  $('sheet').hidden=false;document.body.classList.add('sheet-open');
+ });
+ var memo=$('memoBtn');
+ if(memo&&memo.parentNode===host)host.insertBefore(b,memo);else host.appendChild(b);
+ tafBtn=b;return b;
+}
+function showTafBtn(k){
+ var b=tafButton(); if(!b)return;
+ tafK=k;
+ var ay=String(k).split(':')[1],lb=document.getElementById('noorTafLbl');
+ if(lb)lb.textContent='تفسير الآية '+ar(+ay||ay);
+ b.classList.add('on');
+}
+function hideTafBtn(){if(tafBtn)tafBtn.classList.remove('on')}
+
 document.addEventListener('click',function(e){
  var tk=e.target.closest&&e.target.closest('.tk');
+ var anEl=e.target.closest&&e.target.closest('.anm[data-ak]');
+ if(!tk&&anEl){ /* v1049: النقر على رقم الآية نفسه يفتح التفسير فورًا */
+  var kk=anEl.getAttribute('data-ak'); selectAyah(kk);
+  $('sheet').hidden=false;document.body.classList.add('sheet-open');
+  return;
+ }
  if(!tk||!tk.dataset.k)return;
  var k=tk.dataset.k;
+ selectAyah(k);
+});
+function selectAyah(k){
  var old=document.querySelectorAll('.tk.sel');for(var i=0;i<old.length;i++)old[i].classList.remove('sel');
  var same=document.querySelectorAll('.tk[data-k="'+k+'"]');
  for(var j=0;j<same.length;j++)same[j].classList.add('sel');
@@ -271,12 +307,9 @@ document.addEventListener('click',function(e){
  $('shTitle').textContent='سورة '+(surahClean(metaOf(s).name)||s)+' · الآية '+ar(a);
  $('shText').textContent='…';
  ayahText(s,a).then(function(t){if(selK===k)$('shText').textContent=t||'تعذّر تحميل نص الآية'});
- /* v1048: نخلي حركة التظليل الذهبي تبان الأول، وبعدها تفتح ورقة الآية */
- clearTimeout(window.__noorShT);
- window.__noorShT=setTimeout(function(){
-  $('sheet').hidden=false;document.body.classList.add('sheet-open');
- },240);
-});
+ /* v1049: النقرة تظلل بس — ورقة الآية بتفتح من زر التفسير أو من رقم الآية */
+ showTafBtn(k);
+}
 function closeSheet(){if($('sheet')){$('sheet').hidden=true;document.body.classList.remove('sheet-open')}}
 $('shClose').addEventListener('click',closeSheet);
 $('sheet').addEventListener('click',function(e){if(e.target===$('sheet'))closeSheet()});
