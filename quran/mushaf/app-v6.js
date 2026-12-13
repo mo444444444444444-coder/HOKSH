@@ -180,6 +180,7 @@ function refit(box,p){
   if(document.fonts.ready)document.fonts.ready.then(function(){fitReal(box,p)});
  }
 }
+var prevS=0;
 function paint(p,opts){
  var my=++token, box=$('page'), usedGlyph=false;
  box.classList.add('loading');
@@ -190,6 +191,13 @@ function paint(p,opts){
   var show=function(glyph){
    if(my!==token||done)return;done=true;usedGlyph=!!glyph;
    renderPage(d,p,!!glyph);
+   /* v1048: انتقال ناعم — أطول وأهدى عند تغيير السورة، قصير عند تقليب الصفحات */
+   var sNow=(surahOfPage(p,d)||{}).n||0;
+   box.classList.remove('swap-page','swap-surah');
+   void box.offsetWidth;
+   box.classList.add(prevS&&sNow&&prevS!==sNow?'swap-surah':'swap-page');
+   if(!box.__swapClean){box.__swapClean=1;box.addEventListener('animationend',function(ev){if(ev.animationName&&/^noor(Page|Surah)In$/.test(ev.animationName))box.classList.remove('swap-page','swap-surah')})}
+   prevS=sNow;
    refit(box,p);
    st.page=p;store(K.last,String(p));
    var m=surahOfPage(p,d),jz=(HIZB[String(p)]||'');
@@ -217,7 +225,11 @@ function prefetch(p){
  font(p);pageData(p);
 }
 function idlePrefetch(p){
- var run=function(){prefetch(p+1);prefetch(p-1);setTimeout(function(){prefetch(p+2);prefetch(p-2)},900)};
+ /* v1048: خطوط الصفحتين المجاورتين فقط (±١ = ~٥٥KB بدل ~٢٠٨KB)؛ بيانات ±٢ بتتجاب من غير خطوط */
+ var run=function(){
+  prefetch(p+1);prefetch(p-1);
+  setTimeout(function(){if(p+2<=TOTAL)pageData(p+2);if(p-2>=1)pageData(p-2)},900);
+ };
  if(window.requestIdleCallback)requestIdleCallback(run,{timeout:1200});else setTimeout(run,250);
 }
 function goTo(p){
@@ -252,12 +264,18 @@ document.addEventListener('click',function(e){
  var old=document.querySelectorAll('.tk.sel');for(var i=0;i<old.length;i++)old[i].classList.remove('sel');
  var same=document.querySelectorAll('.tk[data-k="'+k+'"]');
  for(var j=0;j<same.length;j++)same[j].classList.add('sel');
+ var oldAn=document.querySelectorAll('.anm.sel');for(var ia=0;ia<oldAn.length;ia++)oldAn[ia].classList.remove('sel');
+ var an=document.querySelector('.anm[data-ak="'+k+'"]'); if(an)an.classList.add('sel');
  selK=k;
  var v=k.split(':'),s=+v[0],a=+v[1];
  $('shTitle').textContent='سورة '+(surahClean(metaOf(s).name)||s)+' · الآية '+ar(a);
  $('shText').textContent='…';
- $('sheet').hidden=false;document.body.classList.add('sheet-open');
  ayahText(s,a).then(function(t){if(selK===k)$('shText').textContent=t||'تعذّر تحميل نص الآية'});
+ /* v1048: نخلي حركة التظليل الذهبي تبان الأول، وبعدها تفتح ورقة الآية */
+ clearTimeout(window.__noorShT);
+ window.__noorShT=setTimeout(function(){
+  $('sheet').hidden=false;document.body.classList.add('sheet-open');
+ },240);
 });
 function closeSheet(){if($('sheet')){$('sheet').hidden=true;document.body.classList.remove('sheet-open')}}
 $('shClose').addEventListener('click',closeSheet);

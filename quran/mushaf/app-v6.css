@@ -138,3 +138,30 @@ body.sheet-open .pnav{display:none!important}
 .jrow .jzcard.done b{color:#0e3b2e}
 .jrow .jzcard.done{background:#f7ecc9;border-radius:12px}
 .jrow .jzcard.done>a{border-color:#c8a86a;background:transparent}
+
+/* ── v1048: زخرفة الورقة (حواف فقط، تحت النص) + تظليل ذهبي ناعم + انتقال ناعم بين السور ── */
+.frame{background-image:radial-gradient(125% 85% at 50% -10%,color-mix(in srgb,var(--gold) 7%,transparent),transparent 72%)}
+.frame:after{content:"";position:absolute;inset:6px;border-radius:10px;pointer-events:none;z-index:0;
+ background-image:
+  url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cg fill='none' stroke='%23b08341' stroke-width='1.5' stroke-linecap='round'%3E%3Cpath d='M3 22C3 11 11 3 22 3'/%3E%3Cpath d='M9 23C9 15 15 9 23 9'/%3E%3Cpath d='M15 15c5 0 8 3 8 8'/%3E%3C/g%3E%3Ccircle cx='21' cy='21' r='2' fill='%23b08341'/%3E%3C/svg%3E"),
+  url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cg fill='none' stroke='%23b08341' stroke-width='1.5' stroke-linecap='round'%3E%3Cpath d='M45 22C45 11 37 3 26 3'/%3E%3Cpath d='M39 23C39 15 33 9 25 9'/%3E%3Cpath d='M33 15c-5 0-8 3-8 8'/%3E%3C/g%3E%3Ccircle cx='27' cy='21' r='2' fill='%23b08341'/%3E%3C/svg%3E"),
+  url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cg fill='none' stroke='%23b08341' stroke-width='1.5' stroke-linecap='round'%3E%3Cpath d='M3 26C3 37 11 45 22 45'/%3E%3Cpath d='M9 25C9 33 15 39 23 39'/%3E%3Cpath d='M15 33c5 0 8-3 8-8'/%3E%3C/g%3E%3Ccircle cx='21' cy='27' r='2' fill='%23b08341'/%3E%3C/svg%3E"),
+  url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cg fill='none' stroke='%23b08341' stroke-width='1.5' stroke-linecap='round'%3E%3Cpath d='M45 26C45 37 37 45 26 45'/%3E%3Cpath d='M39 25C39 33 33 39 25 39'/%3E%3Cpath d='M33 33c-5 0-8-3-8-8'/%3E%3C/g%3E%3Ccircle cx='27' cy='27' r='2' fill='%23b08341'/%3E%3C/svg%3E"),
+  url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='9' viewBox='0 0 26 9'%3E%3Cg fill='none' stroke='%23b08341' stroke-width='1'%3E%3Cpath d='M0 4.5h7M19 4.5h7'/%3E%3Cpath d='M13 1.2l3.3 3.3-3.3 3.3L9.7 4.5z'/%3E%3C/g%3E%3C/svg%3E"),
+  url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='9' viewBox='0 0 26 9'%3E%3Cg fill='none' stroke='%23b08341' stroke-width='1'%3E%3Cpath d='M0 4.5h7M19 4.5h7'/%3E%3Cpath d='M13 1.2l3.3 3.3-3.3 3.3L9.7 4.5z'/%3E%3C/g%3E%3C/svg%3E");
+ background-repeat:no-repeat,no-repeat,no-repeat,no-repeat,repeat-x,repeat-x;
+ background-position:left 2px top 2px,right 2px top 2px,left 2px bottom 2px,right 2px bottom 2px,center top 3px,center bottom 3px;
+ background-size:34px 34px,34px 34px,34px 34px,34px 34px,26px 9px,26px 9px;
+ opacity:.55}
+html[data-theme="night"] .frame:after,html[data-theme="emerald"] .frame:after{opacity:.3}
+.qpage{z-index:1}
+.tk.sel{background:color-mix(in srgb,var(--gold) 17%,transparent);border-radius:2px;
+ box-shadow:0 0 0 1px color-mix(in srgb,var(--gold) 14%,transparent);-webkit-box-decoration-break:clone;box-decoration-break:clone;
+ animation:noorInk .26s ease-out}
+.anm.sel{color:var(--gold);background:color-mix(in srgb,var(--gold) 18%,transparent);border-radius:999px}
+@keyframes noorInk{from{background-color:transparent;box-shadow:none}to{background-color:color-mix(in srgb,var(--gold) 17%,transparent);box-shadow:0 0 0 1px color-mix(in srgb,var(--gold) 14%,transparent)}}
+.qpage.swap-page{animation:noorPageIn .13s ease-out}
+.qpage.swap-surah{animation:noorSurahIn .32s ease-out}
+@keyframes noorPageIn{from{opacity:.45}to{opacity:1}}
+@keyframes noorSurahIn{from{opacity:.12}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.qpage.swap-page,.qpage.swap-surah,.tk.sel{animation:none}}
