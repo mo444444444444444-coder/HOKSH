@@ -225,6 +225,7 @@ function paint(p,opts){
    if(!box.__swapClean){box.__swapClean=1;box.addEventListener('animationend',function(ev){if(ev.animationName&&/^noor(Page|Surah)In$/.test(ev.animationName))box.classList.remove('swap-page','swap-surah')})}
    prevS=sNow;
    try{hideTafBtn();tafK=null}catch(e){}
+   try{ntLoad();ntMark()}catch(e){}
    refit(box,p);
    st.page=p;store(K.last,String(p));
    try{var kAct=khActive();kAct.page=p;khSave()}catch(e){}
@@ -302,14 +303,39 @@ function tafButton(){
  if(memo&&memo.parentNode===host)host.insertBefore(b,memo);else host.appendChild(b);
  tafBtn=b;return b;
 }
+function noteButton(){
+ var nb=document.getElementById('noorNoteBtn');
+ if(nb)return nb;
+ var host=document.querySelector('.pfoot'); if(!host)return null;
+ nb=document.createElement('button');
+ nb.id='noorNoteBtn';nb.type='button';nb.setAttribute('aria-label','ملاحظة على الآية');
+ nb.innerHTML='<svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4l10-10-4-4L4 16z"/><path d="M14.5 5.5l4 4"/></g></svg><span>ملاحظة</span>';
+ nb.addEventListener('click',function(e){
+  e.preventDefault();e.stopPropagation();
+  if(!tafK)return;
+  if(selK!==tafK)selectAyah(tafK);
+  $('sheet').hidden=false;document.body.classList.add('sheet-open');
+  var box=ntBox(); if(box){box.hidden=false;document.getElementById('shNoteTxt').value=(NT[tafK]&&NT[tafK].t)||'';}
+ });
+ var memo=$('memoBtn');
+ if(memo&&memo.parentNode===host)host.insertBefore(nb,memo);else host.appendChild(nb);
+ return nb;
+}
 function showTafBtn(k){
  var b=tafButton(); if(!b)return;
  tafK=k;
+ try{
+  var nb=noteButton();
+  if(nb){ntLoad();nb.classList.add('on');nb.classList.toggle('has',!!(NT[k]&&NT[k].t));}
+ }catch(e){}
  var ay=String(k).split(':')[1],lb=document.getElementById('noorTafLbl');
  if(lb)lb.textContent='تفسير الآية '+ar(+ay||ay);
  b.classList.add('on');
 }
-function hideTafBtn(){if(tafBtn)tafBtn.classList.remove('on')}
+function hideTafBtn(){
+ if(tafBtn)tafBtn.classList.remove('on');
+ var nb=document.getElementById('noorNoteBtn');if(nb)nb.classList.remove('on');
+}
 
 document.addEventListener('click',function(e){
  var tk=e.target.closest&&e.target.closest('.tk');
@@ -330,6 +356,7 @@ function selectAyah(k){
  var oldAn=document.querySelectorAll('.anm.sel');for(var ia=0;ia<oldAn.length;ia++)oldAn[ia].classList.remove('sel');
  var an=document.querySelector('.anm[data-ak="'+k+'"]'); if(an)an.classList.add('sel');
  selK=k;
+ try{var nb=$('shNote');if(nb){ntLoad();nb.classList.toggle('on',!!(NT[k]&&NT[k].t))};var nbx=document.getElementById('shNoteBox');if(nbx)nbx.hidden=true}catch(e){}
  var v=k.split(':'),s=+v[0],a=+v[1];
  $('shTitle').textContent='سورة '+(surahClean(metaOf(s).name)||s)+' · الآية '+ar(a);
  $('shText').textContent='…';
@@ -344,7 +371,7 @@ $('sheet').addEventListener('click',function(e){if(e.target===$('sheet'))closeSh
 (function(){
  var acts=document.querySelector('#sheet .sh-acts');
  if(!acts||document.getElementById('shPlay'))return;
- acts.innerHTML='<button id="shPlay" type="button">▶ تشغيل</button><button id="shTaf" type="button">التفسير</button><button id="shCopy" type="button">نسخ</button>';
+ acts.innerHTML='<button id="shPlay" type="button">▶ تشغيل</button><button id="shTaf" type="button">التفسير</button><button id="shCopy" type="button">نسخ</button><button id="shNote" type="button">ملاحظة</button>';
  var box=document.createElement('div'); box.id='shTafBox'; box.className='sh-tafsir'; box.hidden=true;
  acts.parentNode.insertBefore(box,acts);
  var au=null;
@@ -358,6 +385,7 @@ $('sheet').addEventListener('click',function(e){if(e.target===$('sheet'))closeSh
  /* v1023: اتشال طلب ../data/tafsir/muyassar — المصدر مش موجود، والتفسير بقى في لوحة noor-tafsir-v1000 */
 
 })();
+$('shNote')&&$('shNote').addEventListener('click',function(){ntToggle()});
 $('shCopy').addEventListener('click',function(){
  var t=$('shText').textContent;
  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t);$('shCopy').innerHTML='تم النسخ <i class=ni-check></i>';setTimeout(function(){$('shCopy').textContent='نسخ الآية'},1400)}
@@ -461,6 +489,96 @@ function khSwitch(id){
  if(mb){var on=memo.has(st.page);mb.setAttribute('aria-pressed',on?'true':'false');mb.innerHTML=on?'محفوظة <i class=ni-check></i>':'علامة حفظ'}
 }
 
+
+/* ── v1052: ملاحظات مكتوبة على الآيات ── */
+var NT_KEY='noor.notes.v1';
+var NT={};
+function ntLoad(){try{NT=JSON.parse(localStorage.getItem(NT_KEY)||'{}')||{}}catch(e){NT={}}}
+function ntSave(){try{localStorage.setItem(NT_KEY,JSON.stringify(NT))}catch(e){}}
+function ntCount(){var n=0;for(var k in NT)if(NT[k]&&NT[k].t)n++;return n}
+function ntMark(){
+ var an=document.querySelectorAll('.anm[data-ak]');
+ for(var i=0;i<an.length;i++){
+  var k=an[i].getAttribute('data-ak');
+  an[i].classList.toggle('hasnote',!!(NT[k]&&NT[k].t));
+ }
+}
+function ntBox(){
+ var box=document.getElementById('shNoteBox');
+ if(box)return box;
+ var sheet=document.getElementById('sheet');if(!sheet)return null;
+ box=document.createElement('div');box.id='shNoteBox';box.hidden=true;
+ box.innerHTML='<textarea id="shNoteTxt" rows="3" placeholder="اكتب ملاحظتك على الآية…" aria-label="ملاحظة"></textarea>'
+  +'<div class="sh-nb"><button id="shNoteSave" type="button">حفظ الملاحظة</button><button id="shNoteDel" type="button">حذف</button></div>';
+ var host=sheet.querySelector('.sh-in')||sheet;
+ host.appendChild(box);
+ document.getElementById('shNoteSave').addEventListener('click',function(){
+  var t=document.getElementById('shNoteTxt').value.trim();
+  if(!selK)return;
+  if(t)NT[selK]={t:t,ts:Date.now()};else delete NT[selK];
+  ntSave();ntMark();
+  var b=document.getElementById('shNote');if(b)b.classList.toggle('on',!!t);
+  box.hidden=true;
+  try{ntList()}catch(e){}
+ });
+ document.getElementById('shNoteDel').addEventListener('click',function(){
+  if(selK){delete NT[selK];ntSave();ntMark()}
+  document.getElementById('shNoteTxt').value='';
+  box.hidden=true;
+  var b=document.getElementById('shNote');if(b)b.classList.remove('on');
+  try{ntList()}catch(e){}
+ });
+ return box;
+}
+function ntToggle(){
+ var box=ntBox();if(!box)return;
+ if(!box.hidden){box.hidden=true;return}
+ document.getElementById('shNoteTxt').value=(NT[selK]&&NT[selK].t)||'';
+ box.hidden=false;
+ setTimeout(function(){try{document.getElementById('shNoteTxt').focus()}catch(e){}},60);
+}
+/* تبويب الملاحظات في الفهرس */
+function ntList(){
+ var box=document.getElementById('notesList');if(!box)return;
+ var keys=[];for(var k in NT)if(NT[k]&&NT[k].t)keys.push(k);
+ if(!keys.length){box.innerHTML='<p class="empty">مفيش ملاحظات لسه — اضغط على آية واكتب ملاحظتك.</p>';return}
+ keys.sort(function(a,b){return (NT[b].ts||0)-(NT[a].ts||0)});
+ var html='';
+ for(var i=0;i<keys.length;i++){
+  var v=keys[i].split(':'),s=+v[0],a=+v[1],m=metaOf(s);
+  html+='<a class="nrow" href="#p'+((m&&m.page)||1)+'" data-s="'+s+'" data-a="'+a+'">'
+   +'<span class="nhead"><b>'+esc(surahClean(m.name)||('سورة '+s))+' · الآية '+ar(a)+'</b>'
+   +'<small>'+(m&&m.page?('صفحة '+ar(m.page)):'')+'</small></span>'
+   +'<span class="ntxt">'+esc(NT[keys[i]].t).slice(0,180)+'</span></a>';
+ }
+ box.innerHTML=html;
+ var rows=box.querySelectorAll('.nrow');
+ for(var j=0;j<rows.length;j++)rows[j].addEventListener('click',function(e){
+  e.preventDefault();
+  var s=+this.getAttribute('data-s'),a=+this.getAttribute('data-a'),m=metaOf(s);
+  showReader((m&&m.page)||1);
+  setTimeout(function(){selectAyah(s+':'+a);try{document.querySelector('.anm[data-ak="'+s+':'+a+'"]').scrollIntoView({block:'center'})}catch(er){}},700);
+ });
+}
+function ntTabs(){
+ var tabs=document.querySelector('.tabs');
+ if(!tabs||document.getElementById('tabNotes'))return;
+ var b=document.createElement('button');b.id='tabNotes';b.type='button';b.textContent='ملاحظاتي';
+ tabs.appendChild(b);
+ var box=document.createElement('div');box.id='notesList';box.className='nlist';box.hidden=true;
+ var host=document.getElementById('juzList')||document.getElementById('surahList');
+ if(host&&host.parentNode)host.parentNode.insertBefore(box,host.nextSibling);
+ b.addEventListener('click',function(){
+  b.classList.add('on');
+  var ts=document.getElementById('tabSurah'),tj=document.getElementById('tabJuz');
+  if(ts)ts.classList.remove('on');if(tj)tj.classList.remove('on');
+  document.getElementById('surahList').hidden=true;document.getElementById('juzList').hidden=true;
+  box.hidden=false;ntList();
+ });
+ var ts2=document.getElementById('tabSurah'),tj2=document.getElementById('tabJuz');
+ if(ts2)ts2.addEventListener('click',function(){box.hidden=true;b.classList.remove('on')});
+ if(tj2)tj2.addEventListener('click',function(){box.hidden=true;b.classList.remove('on')});
+}
 /* ── v1051: سجل قراءة (صفحات + دقائق + بداية اليوم) ── */
 var RL_KEY='noor.readlog.v1';
 var RL={dayStart:0,days:{}};
@@ -497,15 +615,20 @@ function rlWeek(){
  }
  var p=0,sec=0;
  for(var j=0;j<keys.length;j++){p+=keys[j].p.length;sec+=keys[j].s}
- return {pages:p,mins:Math.round(sec/60)};
+ return {pages:p,secs:sec,mins:Math.round(sec/60)};
+}
+function rlTime(sec){
+ sec=Math.max(0,Math.round(sec||0));
+ if(sec<60)return ar(sec)+' ثانية';
+ return ar(Math.round(sec/60))+' دقيقة';
 }
 function rlUI(){
  var box=document.getElementById('rlBox');if(!box)return;
  rlLoad();
  var t=rlToday(),w=rlWeek(),mins=Math.round(t.s/60);
  var todayEl=document.getElementById('rlToday'),weekEl=document.getElementById('rlWeek');
- if(todayEl)todayEl.textContent='اليوم: '+ar(t.p.length)+' صفحة · '+ar(mins)+' دقيقة';
- if(weekEl)weekEl.textContent='آخر ٧ أيام: '+ar(w.pages)+' صفحة · '+ar(w.mins)+' دقيقة';
+ if(todayEl)todayEl.textContent='اليوم: '+ar(t.p.length)+' صفحة · '+rlTime(t.s);
+ if(weekEl)weekEl.textContent='آخر ٧ أيام: '+ar(w.pages)+' صفحة · '+rlTime(w.secs||0)
  var sel=document.getElementById('rlStart');
  if(sel)sel.value=String(RL.dayStart||0);
 }
@@ -544,7 +667,7 @@ document.addEventListener('visibilitychange',function(){if(document.visibilitySt
 function showIndex(){
  st.view='index';
  $('readerView').hidden=true;$('indexView').hidden=false;
- try{khChips();rlBox();khSync();rlUI()}catch(e){}
+ try{khChips();rlBox();khSync();rlUI();ntTabs();ntList()}catch(e){}
  $('btnIndex').textContent='القارئ';
  if(!META.length){meta().then(function(){renderSurahs();renderJuz();khatma()})}else{renderSurahs();renderJuz();khatma()}
 }
@@ -599,7 +722,7 @@ function swLater(){
 }
 function boot(){
  theme(read(K.theme,'paper'));
- meta().then(function(){hizb();route();khChips();rlBox();khatma()});
+ ntLoad();meta().then(function(){hizb();route();khChips();rlBox();khatma();ntTabs()});
  setTimeout(swLater,1200);
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
