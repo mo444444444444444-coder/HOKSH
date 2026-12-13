@@ -71,12 +71,13 @@
     var x=Math.round(r.left); if(x+w>vw-6) x=vw-6-w; if(x<6) x=6;
     box.style.setProperty('--nis-w',w+'px');
     box.style.setProperty('--nis-x',x+'px');
-    var gap=6, below=vBottom-(r.bottom+gap), above=(r.top-gap)-v.top, head=41;
-    var room=Math.max(below,above), rows=Math.min(5,Math.max(2,Math.floor((room-head-2)/56)));
+    var gap=6, below=vBottom-(r.bottom+gap), head=41;
+    /* البانل يفتح تحت الخانة دايمًا وميطلعش فوق الهيدر، وبحد أقصى ٤٠٪ من الشاشة مع سكرول جوّه */
+    var avail=Math.max(120,Math.min(below,Math.round(v.h*0.4)));
+    var rows=Math.min(5,Math.max(2,Math.floor((avail-head-2)/56)));
     box.style.setProperty('--nis-rows',String(rows));
+    box.style.setProperty('--nis-maxh',Math.round(avail)+'px');
     box.style.setProperty('--nis-y',Math.round(r.bottom+gap)+'px');
-    var h=box.offsetHeight;
-    if(below<h&&above>below) box.style.setProperty('--nis-y',Math.round(r.top-gap-h)+'px');
   }
   function fullSearch(q){
     var nav=doc.querySelector('[data-go="search"]');

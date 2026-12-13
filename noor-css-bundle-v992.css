@@ -5677,3 +5677,6 @@ html body #noorFooter .developer-social-link path,html body #noorFooter .develop
 #search .page-head h1,#search .page-head h2{font-size:18px!important;margin:0 0 3px!important;line-height:1.3!important}
 #search .page-head p{font-size:12px!important;line-height:1.5!important}
 #search .page-head .eyebrow{font-size:10.5px!important;padding:2px 8px!important}
+
+/* v1085: بانل الاقتراحات يفتح تحت خانة البحث بحد أقصى ٤٠٪ من الشاشة وسكرول جوّه */
+.nis-drop{max-height:var(--nis-maxh,40vh)!important;overflow-y:auto!important;overflow-x:hidden!important;z-index:4000!important}
