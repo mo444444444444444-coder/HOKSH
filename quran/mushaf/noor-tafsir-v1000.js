@@ -118,6 +118,14 @@
       .catch(function (e) { if (!done) { done = true; clearTimeout(t); cb(String((e && e.message) || e)); } });
   }
 
+  /* v1023: إعادة محاولة واحدة بكاش-باستر — GitHub Pages بيرجّع 504 متقطّع على ملفات كبيرة (الجلالين 136KB) */
+  function getJSON2(url, cb) {
+    getJSON(url, function (e, j) {
+      if (!e || e === '404') { cb(e, j); return; }
+      getJSON(url + (url.indexOf('?') < 0 ? '?' : '&') + 'r=' + Date.now(), cb);
+    });
+  }
+
   /* ---------------- الجلب ---------------- */
   /* يرجّع {text, notes} أو '' لو الآية مش موجودة، أو err */
   function loadAyah(src, s, a, cb) {
@@ -131,7 +139,7 @@
     var singleKey = 'single:' + src.slug + ':' + s;
     cacheGet(singleKey, function (hit) {
       if (hit) { take(hit); return; }
-      getJSON(base + '.json', function (err, j) {
+      getJSON2(base + '.json', function (err, j) {
         if (!err) { cachePut(singleKey, j); take(j); return; }
         if (err === '404') { /* مفيش ملف سورة كامل — نروح للفهرس */ } else if (err) { /* أي خطأ تاني (504/شبكة): برضه نجرّب الفهرس المقسم بدل ما نفشل */ }
         // ٢) سورة مقسمة: اقرأ الفهرس واجيب الجزء اللي فيه الآية
@@ -144,7 +152,7 @@
             var ck = 'chunk:' + src.slug + ':' + s + ':' + pick.file;
             cacheGet(ck, function (ch) {
               if (ch) { take(ch); window.__ntNext = { src: src, s: s, idx: idx, file: pick.file }; return; }
-              getJSON(base + '/' + pick.file, function (e2, o) {
+              getJSON2(base + '/' + pick.file, function (e2, o) {
                 if (e2) { cb(e2); return; }
                 cachePut(ck, o);
                 window.__ntNext = { src: src, s: s, idx: idx, file: pick.file };
@@ -153,7 +161,7 @@
             });
           };
           if (ih) { afterIdx(ih); return; }
-          getJSON(base + '/index.json', function (e3, idx) {
+          getJSON2(base + '/index.json', function (e3, idx) {
             if (e3) { cb(e3); return; }
             cachePut(idxKey, idx);
             afterIdx(idx);
