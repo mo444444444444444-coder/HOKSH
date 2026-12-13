@@ -124,6 +124,8 @@ function renderPage(d,p,glyph){
 }
 function esc(s){return String(s).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
 function metaOf(n){for(var i=0;i<META.length;i++)if(META[i].n===n)return META[i];return {}}
+/* v1023: اسم السورة في meta.json جاي «سُورَةُ ٱلْفَاتِحَةِ» — نشيل التشكيل وبادئة «سورة» قبل التركيب */
+function surahClean(n){if(!n)return '';var t=String(n).replace(/\u0627\u0653/g,'\u0622').replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g,'').replace(/^\s*سورة\s+/,'').replace(/\s+/g,' ').trim();return t}
 function inkW(l){
  var tks=l.querySelectorAll('.tk'),L=1e9,R=-1e9,i,r;
  if(!tks.length)return 0;
@@ -252,7 +254,7 @@ document.addEventListener('click',function(e){
  for(var j=0;j<same.length;j++)same[j].classList.add('sel');
  selK=k;
  var v=k.split(':'),s=+v[0],a=+v[1];
- $('shTitle').textContent='سورة '+((metaOf(s).name)||s)+' · الآية '+ar(a);
+ $('shTitle').textContent='سورة '+(surahClean(metaOf(s).name)||s)+' · الآية '+ar(a);
  $('shText').textContent='…';
  $('sheet').hidden=false;document.body.classList.add('sheet-open');
  ayahText(s,a).then(function(t){if(selK===k)$('shText').textContent=t||'تعذّر تحميل نص الآية'});
@@ -275,14 +277,8 @@ $('sheet').addEventListener('click',function(e){if(e.target===$('sheet'))closeSh
   if(!au||au.dataset.k!==selK){au=new Audio(u);au.dataset.k=selK;au.addEventListener('ended',function(){b.textContent='▶ تشغيل'});au.addEventListener('error',function(){b.textContent='تعذّر التشغيل';});}
   b.textContent='… جارٍ';au.play().then(function(){b.textContent='⏸ إيقاف'}).catch(function(){b.textContent='تعذّر التشغيل'});
  });
- document.getElementById('shTaf').addEventListener('click',function(){
-  var b=this; if(!selK)return; var v=selK.split(':'),s=+v[0],a=+v[1];
-  if(!box.hidden){box.hidden=true;b.textContent='التفسير';return}
-  box.hidden=false; box.textContent='…'; b.textContent='إخفاء';
-  fetch('../data/tafsir/muyassar/'+('00'+s).slice(-3)+'.json',{cache:'force-cache'}).then(function(r){return r.json()})
-   .then(function(arr){var it=arr&&arr[a-1];box.textContent=(it&&(it.text||it))||'لا يوجد تفسير لهذه الآية في المصدر المحلي'})
-   .catch(function(){box.textContent='تعذّر تحميل التفسير'});
- });
+ /* v1023: اتشال طلب ../data/tafsir/muyassar — المصدر مش موجود، والتفسير بقى في لوحة noor-tafsir-v1000 */
+
 })();
 $('shCopy').addEventListener('click',function(){
  var t=$('shText').textContent;
