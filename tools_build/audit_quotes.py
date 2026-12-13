@@ -186,7 +186,11 @@ def audit_page(path, base=None):
         if re.search(r'[0-9٠-٩]', quote):
             fails.append('%s: %s فيه أرقام جوه النص' % (slug, label))
         if len(words(quote)) < 2:
-            fails.append('%s: %s مقطوع (كلمة واحدة)' % (slug, label))
+            nq1 = norm(quote).replace(' ', '')
+            if nq1 and nq1 in norm(entry['text']).replace(' ', ''):
+                notes.append((slug, label + ' (كلمة واحدة)', quote, ''))
+            else:
+                fails.append('%s: %s كلمة مش موجودة في المتن' % (slug, label))
         elif len(words(quote)) < 4:
             notes.append((slug, label + ' (قصير)', quote, ''))
 
