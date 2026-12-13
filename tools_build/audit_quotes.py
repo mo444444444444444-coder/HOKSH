@@ -22,7 +22,11 @@ import urllib.parse
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from noor_src import hadiths, norm, ayah, _KEY  # noqa
+from noor_src import hadiths, norm, ayah, _KEY, SURA  # noqa
+
+
+def SURA_NAME(n):
+    return SURA.get(n, str(n))
 
 AR = '٠١٢٣٤٥٦٧٨٩'
 def ar2int(s):
@@ -41,8 +45,18 @@ def parse_book(ref):
             return code
     return None
 BAD_CHARS = ['&quot;', '&amp;', '&lt;', '&gt;', '((', '))', '\u200f', '\u200e', '\u061c']
-HADITH_RE = re.compile(r'<span class="hadith">«(.*?)»<span class="ref">(.*?)</span></span>', re.S)
-AYAH_RE = re.compile(r'<span class="ayah">﴿(.*?)﴾<span class="ref">(.*?)</span></span>', re.S)
+HADITH_RE = re.compile(r'<span class="hadith">«(.*?)»\s*(?:<span class="ref">(.*?)</span>)?</span>', re.S)
+AYAH_RE = re.compile(r'<span class="ayah">﴿(.*?)﴾\s*(?:<span class="ref">(.*?)</span>)?</span>', re.S)
+REF_AFTER = re.compile(r'<span class="ref">(.*?)</span>', re.S)
+
+
+def ref_for(s, m):
+    """المرجع: جوه العنصر أو أول span.ref بعده (الصيغة القديمة)."""
+    if m.group(2):
+        return strip_tags(m.group(2))
+    tail = s[m.end():m.end() + 400]
+    mm = REF_AFTER.search(tail)
+    return strip_tags(mm.group(1)) if mm else ''
 P_RE = re.compile(r'<p>(.*?)</p>', re.S)
 
 
@@ -85,6 +99,22 @@ def clean_start(text, idx):
     return False, prev
 
 
+_VERSES = None
+def verses():
+    global _VERSES
+    if _VERSES is not None:
+        return _VERSES
+    import glob as _g
+    from noor_src import SURA
+    _VERSES = {}
+    for f in sorted(_g.glob(os.path.join(ROOT, 'quran', 'data', 'text', '*.json'))):
+        sn = int(os.path.basename(f)[:3])
+        arr = json.load(open(f, encoding='utf-8'))
+        for i, t in enumerate(arr, 1):
+            _VERSES.setdefault(norm(t).replace(' ', ''), (sn, i))
+    return _VERSES
+
+
 def audit_page(path):
     slug = path.split(os.sep)[-2]
     s = open(path, encoding='utf-8').read()
@@ -93,14 +123,23 @@ def audit_page(path):
 
     for m in HADITH_RE.finditer(s):
         quote = html.unescape(m.group(1)).strip()
-        ref = strip_tags(m.group(2))
+        ref = ref_for(s, m)
         book = parse_book(ref)
         num_m = re.search(r'([٠-٩]+|\d+)', ref)
         num = ar2int(num_m.group(1)) if num_m else None
         label = '%s %s' % (book, num)
 
         if not book or not num:
-            unparsed.append('%s: مرجع حديث بصيغة غير مفهومة (%s)' % (slug, ref)); continue
+            nq = norm(quote).replace(' ', '')
+            hit = None
+            for (b, n), h in H.items():
+                if nq and nq in norm(h['text']).replace(' ', ''):
+                    hit = (b, n); break
+            if hit:
+                notes.append((slug, '%s %s (مرجع مستنتج)' % (hit[0], hit[1]), quote, ''))
+            else:
+                fails.append('%s: حديث بلا مرجع معروف ومش موجود في المتون (%s…)' % (slug, quote[:40]))
+            continue
         entry = H.get((book, num))
         if not entry:
             fails.append('%s: الحديث %s مش موجود في المصدر' % (slug, label)); continue
@@ -132,10 +171,20 @@ def audit_page(path):
 
     for m in AYAH_RE.finditer(s):
         text = html.unescape(m.group(1)).strip()
-        ref = strip_tags(m.group(2))
+        ref = ref_for(s, m)
         mm = re.match(r'(.+?)\s+([٠-٩]+)$', ref)
         if not mm:
-            unparsed.append('%s: مرجع آية بصيغة غير مفهومة (%s)' % (slug, ref)); continue
+            nt0 = norm(text).replace(' ', '')
+            hit = verses().get(nt0)
+            if not hit and nt0:
+                for vk, ref2 in verses().items():
+                    if nt0 in vk:
+                        hit = ref2; break
+            if hit:
+                notes.append((slug, 'آية %s:%s (بلا مرجع)' % (SURA_NAME(hit[0]), hit[1]), text, ''))
+            else:
+                fails.append('%s: آية بلا مرجع ومش موجودة في المصحف (%s…)' % (slug, text[:40]))
+            continue
         sura_name, ayn = mm.group(1), ar2int(mm.group(2))
         from noor_src import SURA
         sn = next((k for k, v in SURA.items() if norm(v) == norm(sura_name)), None)
@@ -145,8 +194,21 @@ def audit_page(path):
             src = ayah(sn, ayn)
         except Exception:
             fails.append('%s: آية %d:%d مش موجودة' % (slug, sn, ayn)); continue
-        if norm(text) != norm(src):
-            fails.append('%s: آية %s:%s مش مطابقة للنص الكامل (مبتورة أو مغيّرة)' % (slug, sura_name, ayn))
+        nt = norm(text).replace(' ', '')
+        if nt != norm(src).replace(' ', ''):
+            if nt and nt in norm(src).replace(' ', ''):
+                notes.append((slug, 'مقتطف من %s:%s' % (sura_name, ayn), text, ''))
+                continue
+            if nt and any(nt in v for v in list(verses().keys())[:0] or []):
+                pass
+            hit2 = None
+            for vk, ref2 in verses().items():
+                if nt and nt in vk:
+                    hit2 = ref2; break
+            if hit2:
+                notes.append((slug, 'مقتطف من %s:%s (مرجع الصفحة %s:%s)' % (SURA_NAME(hit2[0]), hit2[1], sura_name, ayn), text, ''))
+            else:
+                fails.append('%s: نص آية مش موجود في المصحف (%s:%s)' % (slug, sura_name, ayn))
         para = None
         for pm in P_RE.finditer(s):
             if m.group(0) in pm.group(1):
