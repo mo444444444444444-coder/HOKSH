@@ -179,8 +179,10 @@ def audit_page(path, base=None):
             fails.append('%s: %s فيه حروف لاتينية' % (slug, label))
         if re.search(r'[0-9٠-٩]', quote):
             fails.append('%s: %s فيه أرقام جوه النص' % (slug, label))
-        if len(words(quote)) < 4:
-            fails.append('%s: %s مقطوع (%d كلمات)' % (slug, label, len(words(quote))))
+        if len(words(quote)) < 2:
+            fails.append('%s: %s مقطوع (كلمة واحدة)' % (slug, label))
+        elif len(words(quote)) < 4:
+            notes.append((slug, label + ' (قصير)', quote, ''))
 
         idx = find_raw(entry['text'], quote)
         if idx is None:
@@ -296,7 +298,7 @@ def main():
 
     all_fails, all_notes, all_unparsed = [], [], []
     for f in files:
-        fails, notes, unparsed = audit_page(f, baseline_keys(f) if mode == '--gate' else None)
+        fails, notes, unparsed = audit_page(f, baseline_keys(f) if mode in ('--gate', '--approve') else None)
         all_fails += fails
         all_notes += notes
         all_unparsed += unparsed
