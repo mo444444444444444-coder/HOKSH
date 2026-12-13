@@ -43,9 +43,12 @@ def main():
 
 
 def save(store):
+    """كتابة آمنة: ملف مؤقت + rename، عشان لو الرن اتقطع ما يخرّبش المخزن."""
     out = sorted(store.items(), key=lambda kv: (str(type(kv[0])), kv[0] if isinstance(kv[0], int) else int(re.match(r"\d+", kv[0]).group())))
-    with gzip.open(P, 'wt', encoding='utf-8') as f:
+    tmp = P + '.tmp'
+    with gzip.open(tmp, 'wt', encoding='utf-8') as f:
         json.dump(out, f, ensure_ascii=False)
+    os.replace(tmp, P)
 
 
 main()
