@@ -53,3 +53,6 @@
 
 /* v1054: آخر سطر في النصوص العربية يفضل على جهة البداية (كان بيتوسّط لأن الأب عنده text-align:center) */
 .intro,.intro p,article p,article li,.points li,.src{text-align-last:start}
+
+/* v1060: نص الآيات بالرسم العثماني — مساحة كافية لعلامات الوقف */
+.ayah,.hadith{line-height:2.15}

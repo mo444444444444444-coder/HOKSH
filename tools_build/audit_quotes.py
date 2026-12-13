@@ -23,6 +23,7 @@ import urllib.parse
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from noor_src import hadiths, norm, ayah, _KEY, SURA  # noqa
+from normar import nm  # noqa
 
 
 def SURA_NAME(n):
@@ -111,19 +112,46 @@ def verses():
         sn = int(os.path.basename(f)[:3])
         arr = json.load(open(f, encoding='utf-8'))
         for i, t in enumerate(arr, 1):
-            _VERSES.setdefault(norm(t).replace(' ', ''), (sn, i))
+            _VERSES.setdefault(nm(t).replace(' ', ''), (sn, i))
     return _VERSES
 
 
-def audit_page(path):
+def quote_keys(s):
+    """بصمات الاقتباسات الموجودة في نسخة نصية (لاستثناء القديم غير المتغير من البوابة)."""
+    keys = set()
+    for m in HADITH_RE.finditer(s):
+        keys.add(('h', norm(html.unescape(m.group(1))).replace(' ', ''), strip_tags(ref_for(s, m))))
+    for m in AYAH_RE.finditer(s):
+        keys.add(('a', nm(html.unescape(m.group(1))).replace(' ', ''), strip_tags(ref_for(s, m))))
+    return keys
+
+
+def baseline_keys(path):
+    """اقتباسات النسخة المنشورة (origin/main) لنفس الصفحة."""
+    import subprocess
+    rel = os.path.relpath(path, ROOT).replace(os.sep, '/')
+    try:
+        old = subprocess.run(['git', '-C', ROOT, 'show', 'origin/main:' + rel],
+                             capture_output=True, timeout=20)
+        if old.returncode != 0:
+            return set()
+        return quote_keys(old.stdout.decode('utf-8', 'ignore'))
+    except Exception:
+        return set()
+
+
+def audit_page(path, base=None):
     slug = path.split(os.sep)[-2]
     s = open(path, encoding='utf-8').read()
+    base = base or set()
     fails, notes, unparsed = [], [], []
     H = hadiths()
 
     for m in HADITH_RE.finditer(s):
         quote = html.unescape(m.group(1)).strip()
         ref = ref_for(s, m)
+        if ('h', norm(quote).replace(' ', ''), strip_tags(ref)) in base:
+            continue
         book = parse_book(ref)
         num_m = re.search(r'([٠-٩]+|\d+)', ref)
         num = ar2int(num_m.group(1)) if num_m else None
@@ -172,9 +200,11 @@ def audit_page(path):
     for m in AYAH_RE.finditer(s):
         text = html.unescape(m.group(1)).strip()
         ref = ref_for(s, m)
+        if ('a', nm(text).replace(' ', ''), strip_tags(ref)) in base:
+            continue
         mm = re.match(r'(.+?)\s+([٠-٩]+)$', ref)
         if not mm:
-            nt0 = norm(text).replace(' ', '')
+            nt0 = nm(text).replace(' ', '')
             hit = verses().get(nt0)
             if not hit and nt0:
                 for vk, ref2 in verses().items():
@@ -194,9 +224,9 @@ def audit_page(path):
             src = ayah(sn, ayn)
         except Exception:
             fails.append('%s: آية %d:%d مش موجودة' % (slug, sn, ayn)); continue
-        nt = norm(text).replace(' ', '')
-        if nt != norm(src).replace(' ', ''):
-            if nt and nt in norm(src).replace(' ', ''):
+        nt = nm(text).replace(' ', '')
+        if nt != nm(src).replace(' ', ''):
+            if nt and nt in nm(src).replace(' ', ''):
                 notes.append((slug, 'مقتطف من %s:%s' % (sura_name, ayn), text, ''))
                 continue
             if nt and any(nt in v for v in list(verses().keys())[:0] or []):
@@ -266,7 +296,7 @@ def main():
 
     all_fails, all_notes, all_unparsed = [], [], []
     for f in files:
-        fails, notes, unparsed = audit_page(f)
+        fails, notes, unparsed = audit_page(f, baseline_keys(f) if mode == '--gate' else None)
         all_fails += fails
         all_notes += notes
         all_unparsed += unparsed
