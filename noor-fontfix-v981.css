@@ -57,5 +57,6 @@
 /* v1060: نص الآيات بالرسم العثماني — مساحة كافية لعلامات الوقف */
 .ayah,.hadith{line-height:2.15}
 
-/* v1074: بيان الطبعة تحت كل حديث */
-.hadith .ref::after{content:" · طبعة دار السلام";font-size:.82em;opacity:.7;font-weight:400}
+
+/* v1075: بيان الطبعة */
+.edition{font-size:.8em;opacity:.72;font-weight:400;white-space:nowrap}
