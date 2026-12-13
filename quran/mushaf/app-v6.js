@@ -125,7 +125,7 @@ function renderPage(d,p,glyph){
 function esc(s){return String(s).replace(/[&<>]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
 function metaOf(n){for(var i=0;i<META.length;i++)if(META[i].n===n)return META[i];return {}}
 /* v1023: اسم السورة في meta.json جاي «سُورَةُ ٱلْفَاتِحَةِ» — نشيل التشكيل وبادئة «سورة» قبل التركيب */
-function surahClean(n){if(!n)return '';var t=String(n).replace(/\u0627\u0653/g,'\u0622').replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g,'').replace(/^\s*سورة\s+/,'').replace(/\s+/g,' ').trim();return t}
+function surahClean(n){if(!n)return '';var t=String(n).replace(/\u0627\u0653/g,'\u0622').replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g,'').replace(/^\s*سورة\s+/,'').replace(/\u0671/g,'\u0627').replace(/\s+/g,' ').trim();return t}
 function inkW(l){
  var tks=l.querySelectorAll('.tk'),L=1e9,R=-1e9,i,r;
  if(!tks.length)return 0;
