@@ -58,3 +58,4 @@
 - `new/quran/mushaf/index.html`: اتقفل `idlePrefetch` (شيم على `requestIdleCallback`) فبقى يحمّل خط الصفحة اللي الزائر عليها بس بدل ٤ خطوط صفحات (~٣١٦KB)، وواجهة `/new/` بقت بخط النظام بدل Amiri ٤٠٠+٧٠٠ (٢٠٤KB).
 - `new/shorts/index.html`: `preload="none"` على مشغّل الفيديو.
 - `achievements/index.html`: عناوين الصفحة وأرقامها بخط النظام بدل Amiri (٢٠٤KB توفير).
+- v1035: غطاء Amiri ٧٠٠ كمان في `/new/quran/mushaf/` (كان لسه بيتحمّل ٩٨KB).
