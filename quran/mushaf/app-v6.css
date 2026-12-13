@@ -173,7 +173,7 @@ html[data-theme="night"] .frame:after,html[data-theme="emerald"] .frame:after{op
 @keyframes noorPop{from{transform:scale(.9);opacity:0}to{transform:scale(1);opacity:1}}
 @media (prefers-reduced-motion:reduce){#noorTafBtn.on{animation:none}}
 /* ── v1050: أزرار الشاشة المضاءة والعرض الكامل + وضع العرض الكامل ── */
-.pill.icon{padding:5px 9px;display:inline-flex;align-items:center;justify-content:center;line-height:1;color:var(--muted)}
+.pill.icon{padding:4px 7px;display:inline-flex;align-items:center;justify-content:center;line-height:1;color:var(--muted)}
 .pill.icon.on{background:var(--gold);border-color:var(--gold);color:#1b1409}
 html.noor-focus .top,html.noor-focus .bar,html.noor-focus .pfoot,html.noor-focus .pnav,html.noor-focus #noorRecWrap,html.noor-focus #noorEdgeL,html.noor-focus #noorEdgeR{display:none!important}
 html.noor-focus body{padding-bottom:0!important;background:var(--bg)}
@@ -186,3 +186,25 @@ html.noor-focus .qpage{aspect-ratio:auto;height:calc(100vh - 8px);padding:2px 6p
  color:var(--muted);opacity:.9;backdrop-filter:blur(6px)}
 html.noor-focus #noorExitFocus{display:grid}
 html.noor-focus #noorVerBadge{display:none!important}
+/* ── v1051: شرائح الختمات الثلاث + سجل القراءة ── */
+.kh-chips{display:flex;gap:6px;margin-top:10px;overflow-x:auto;scrollbar-width:none}
+.kh-chips::-webkit-scrollbar{display:none}
+.kh-chips button{flex:0 0 auto;border:1px solid var(--gold-line);background:transparent;color:var(--muted);
+ border-radius:999px;padding:5px 11px;font-size:12.5px;font-family:inherit;white-space:nowrap}
+.kh-chips button.on{background:var(--gold);border-color:var(--gold);color:#1b1409;font-weight:700}
+.rl{margin-top:12px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:color-mix(in srgb,var(--gold) 5%,transparent)}
+.rl-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--ink)}
+.rl-h b{font-size:13.5px}
+.rl-h label{color:var(--muted);font-size:12px;margin-inline-start:auto}
+.rl-h select{font-family:inherit;font-size:12.5px;padding:3px 6px;border-radius:9px;border:1px solid var(--gold-line);background:var(--page);color:var(--ink)}
+.rl-l{display:flex;flex-direction:column;gap:2px;margin-top:6px;font-size:12.5px;color:var(--muted)}
+/* v1051: الشريط العلوي ما يتزحمش مع الأزرار الجديدة */
+.brand span{white-space:nowrap}
+.tbtns{gap:4px}
+@media (max-width:400px){
+ .top{padding:7px 8px;gap:6px}
+ .brand{gap:5px}
+ .brand span{font-size:13.5px}
+ .pill{padding:4px 9px;font-size:12.5px}
+ .themes button{padding:3px 6px;font-size:11.5px}
+}
