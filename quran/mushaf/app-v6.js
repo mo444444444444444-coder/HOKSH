@@ -193,7 +193,7 @@ function paint(p,opts){
    refit(box,p);
    st.page=p;store(K.last,String(p));
    var m=surahOfPage(p,d),jz=(HIZB[String(p)]||'');
-   $('surahInfo').textContent=m&&m.name?m.name:('سورة '+m.n);
+   $('surahInfo').textContent='سورة '+(surahClean(m&&m.name)||(m&&m.n)||'');
    $('posInfo').textContent='صفحة '+ar(p)+' من '+ar(TOTAL);
    $('pgNum').textContent=ar(p);
    $('juzInfo').textContent=jz?('الجزء '+ar(Math.ceil(jz/2))):'';
