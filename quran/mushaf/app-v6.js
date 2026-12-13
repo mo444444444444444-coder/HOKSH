@@ -15,7 +15,7 @@ document.addEventListener('change',function(e){
 'use strict';
 var TOTAL=604, META=[], HIZB={}, metaP=null, hizbP=null;
 var pcache=new Map(), fcache=new Map(), tcache=new Map();
-var K={last:'nm.last',theme:'nm.theme',memo:'nm.memo',seen:'nm.seen'};
+var K={last:'nm.last',theme:'nm.theme',memo:'nm.memo',seen:'nm.seen',read:'nm.read'};
 var st={page:1,view:'reader',filter:'all',tab:'surah',q:''};
 /* ── v1051: ٣ ختمات بأسماء، لكل واحدة علامة وصفحة مستقلة ── */
 var KH_KEY='noor.khatma.v1';
@@ -261,9 +261,12 @@ function idlePrefetch(p){
  };
  if(window.requestIdleCallback)requestIdleCallback(run,{timeout:1200});else setTimeout(run,250);
 }
+function readSet(){try{var v=JSON.parse(read(K.read,'{}'));return (v&&typeof v==='object')?v:{}}catch(e){return {}}}
 function goTo(p){
  p=Math.min(TOTAL,Math.max(1,+p||1));
+ try{var r=readSet();if(!r[p]){r[p]=1;store(K.read,JSON.stringify(r))}}catch(e){}
  paint(p);
+ try{khatma()}catch(e){}
 }
 function nav(d){goTo(st.page+d)}
 
@@ -377,7 +380,7 @@ $('sheet').addEventListener('click',function(e){if(e.target===$('sheet'))closeSh
  var au=null;
  document.getElementById('shPlay').addEventListener('click',function(){
   var b=this; if(!selK)return;
-  var v=selK.split(':'),u='https://everyayah.com/data/Alafasy_128kbps/'+('00'+v[0]).slice(-3)+('00'+v[1]).slice(-3)+'.mp3';
+  var v=selK.split(':'),rs=document.getElementById('noorRecSel'),rec=(rs&&rs.value)||(function(){try{return localStorage.getItem('noor.reciter')||''}catch(e){return ''}})()||'Minshawy_Murattal_128kbps',u='https://everyayah.com/data/'+rec+'/'+('00'+v[0]).slice(-3)+('00'+v[1]).slice(-3)+'.mp3';
   if(au&&!au.paused){au.pause();b.textContent='▶ تشغيل';return}
   if(!au||au.dataset.k!==selK){au=new Audio(u);au.dataset.k=selK;au.addEventListener('ended',function(){b.textContent='▶ تشغيل'});au.addEventListener('error',function(){b.textContent='تعذّر التشغيل';});}
   b.textContent='… جارٍ';au.play().then(function(){b.textContent='⏸ إيقاف'}).catch(function(){b.textContent='تعذّر التشغيل'});
@@ -443,7 +446,7 @@ function renderJuz(){
 }
 function khatma(){
  var last=+read(K.last,0)||0;
- var done=memo.size,pct=Math.round(done/TOTAL*100);
+ var done=Object.keys(readSet()).length,pct=Math.round(done/TOTAL*100);
  var el=$('khPct');if(el)el.textContent=ar(pct)+'٪';
  var arc=$('khArc');if(arc)arc.style.strokeDashoffset=String(113-(113*pct/100));
  var txt=$('khPage');
