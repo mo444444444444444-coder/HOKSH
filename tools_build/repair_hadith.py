@@ -103,6 +103,9 @@ def build():
         same = [h for h in hits if h[0][0] == x['book']]
         if len(same) == 1:
             hits = same
+        elif len(same) > 1:
+            # الأقرب رقمًا للرقم المذكور
+            hits = [min(same, key=lambda h: abs(h[0][1] - (x['num'] or 0)))]
         if len(hits) == 1:
             p2 = propose(x['quote'], hits[0][1])
             if p2 and validate(hits[0][1], p2):
