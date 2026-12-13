@@ -1,6 +1,28 @@
 {
  "source": "https://hadits.net/ar/muslim:<n>",
  "fetched_at": "2026-12-13",
- "numbers": 202,
- "note": "نصوص صفحات hadits.net للترقيم المعتمد (sunnah.com)"
+ "numbers": 206,
+ "note": "نصوص صفحات hadits.net للترقيم المعتمد (sunnah.com)",
+ "added_manual": [
+  {
+   "n": "602",
+   "source": "https://hadits.net/ar/muslim:602",
+   "at": "2026-12-13"
+  },
+  {
+   "n": "710",
+   "source": "https://hadits.net/ar/muslim:710",
+   "at": "2026-12-13"
+  },
+  {
+   "n": "2565",
+   "source": "https://hadits.net/ar/muslim:2565",
+   "at": "2026-12-13"
+  },
+  {
+   "n": "1413",
+   "source": "https://hadits.net/ar/muslim:1413",
+   "at": "2026-12-13"
+  }
+ ]
 }
