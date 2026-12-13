@@ -447,7 +447,7 @@ function renderJuz(){
 function khatma(){
  var last=+read(K.last,0)||0;
  var done=Object.keys(readSet()).length,pct=Math.round(done/TOTAL*100);
- var el=$('khPct');if(el)el.textContent=ar(pct)+'٪';
+ var el=$('khPct');if(el){var raw=done/TOTAL*100;el.textContent=(done&&raw<1)?ar(String(raw.toFixed(1)).replace('.','٫'))+'٪':ar(pct)+'٪';}
  var arc=$('khArc');if(arc)arc.style.strokeDashoffset=String(113-(113*pct/100));
  var txt=$('khPage');
  if(txt)txt.textContent=done?('خلصت '+ar(done)+' صفحة من '+ar(TOTAL)+' · وصلت لصفحة '+ar(last)):'لم تبدأ بعد';

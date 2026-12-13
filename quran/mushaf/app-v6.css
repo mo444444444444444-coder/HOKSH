@@ -111,7 +111,7 @@ main{padding:0 8px 14px;max-width:640px;margin:0 auto}
 .sh-in{width:100%;max-width:640px;margin:0 auto;background:var(--page);border-radius:18px 18px 0 0;padding:14px 14px calc(16px + env(safe-area-inset-bottom));box-shadow:0 -8px 30px rgba(0,0,0,.25)}
 .sh-head{display:flex;align-items:center;justify-content:space-between;font-size:13px;color:var(--gold)}
 .sh-head button{border:0;background:transparent;font-size:17px;color:var(--muted)}
-.sh-text{font-family:'NoorAmiri',serif;font-size:19px;line-height:2;margin:10px 0 14px;color:var(--ink)}
+.sh-text{font-family:'NoorAmiri',serif;font-size:19px;line-height:3;margin:10px 0 14px;padding:4px 0 16px;overflow:visible;color:var(--ink)}
 .sh-acts{display:flex;gap:8px}
 .sh-acts button{flex:1;border:1px solid var(--gold-line);background:transparent;border-radius:11px;padding:11px;font-size:13.5px}
 .sh-acts button:first-child{background:var(--gold);border-color:var(--gold);color:#1b1409;font-weight:700}
