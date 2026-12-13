@@ -32,6 +32,9 @@ h1{font-size:15px;margin:0;color:var(--green)}
 .tools{display:flex;gap:8px;margin:0 0 14px}
 .tools button{flex:1;border:1px solid var(--line);background:var(--paper);border-radius:12px;padding:11px;font-family:inherit;font-size:13px;font-weight:700;color:var(--green);cursor:pointer}
 .empty{color:var(--muted);font-size:14px;text-align:center;padding:36px 0}
+.sug{margin-top:6px;display:grid;gap:8px;text-align:right}
+.sug b{font-size:13px;color:var(--green)}
+.sug a.s{display:block;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:11px 13px;font-size:13.5px;color:var(--ink)}
 </style>
 </head>
 <body>
@@ -45,8 +48,8 @@ h1{font-size:15px;margin:0;color:var(--green)}
  <div id="list"></div>
 </main>
 <input type="file" id="file" accept="application/json,.json" style="display:none">
-<script src="/HOKSH/new/assets/fav.js?v=1076"></script>
-<script src="/HOKSH/new/assets/theme.js?v=1076" defer></script>
+<script src="/HOKSH/new/assets/fav.js?v=1077"></script>
+<script src="/HOKSH/new/assets/theme.js?v=1077" defer></script>
 <script>
 (function(){
  var AR='٠١٢٣٤٥٦٧٨٩';function ar(n){return String(n).replace(/\d/g,function(d){return AR[+d]})}
@@ -55,7 +58,7 @@ h1{font-size:15px;margin:0;color:var(--green)}
  function render(){
   var a=window.NoorFav?window.NoorFav.all():[];
   hint.textContent=a.length?(ar(a.length)+' عنصر محفوظ على جهازك — بيشتغل من غير نت.'):'';
-  if(!a.length){listEl.innerHTML='<div class="empty">مفيش حاجة محفوظة لسه.<br>افتح أي آية أو ذكر أو حديث واضغط «حفظ».</div>';return}
+  if(!a.length){listEl.innerHTML='<div class="empty">مفيش حاجة محفوظة لسه.<br>افتح أي آية أو ذكر أو حديث واضغط «حفظ».</div>'+'<div class="sug"><b>اقتراحات تبدأ بيها:</b>'+'<a class="s" href="/HOKSH/quran/mushaf/">آية من المصحف</a>'+'<a class="s" href="/HOKSH/new/adhkar/">ذكر من الأذكار</a>'+'<a class="s" href="/HOKSH/new/hadith/">حديث من الصحيحين</a>'+'<a class="s" href="/HOKSH/topic/حسن-الخلق/">موضوع: حسن الخلق</a></div>';return}
   listEl.innerHTML=a.map(function(x,i){
    return '<div class="item"><div class="top"><span class="ty">'+esc(x.type||'')+'</span><b>'+esc(x.title||'')+'</b></div>'+
     '<p>'+esc(x.text||'')+'</p><div class="row"><a href="'+esc(x.url||'#')+'">افتح</a><button class="del" data-k="'+esc(x.k)+'">حذف</button></div></div>';
