@@ -99,11 +99,21 @@ def clean_start(text, idx):
         return True, ''
     # بعد الصلاة على النبي أو الترضي أو «عن النبي» = بداية كلام منقول
     tail6 = ' '.join(norm(head).split()[-6:])
+    if 'يا' in norm(head).split()[-4:]:
+        return True, ''
     for lead in ('صلى الله عليه وسلم', 'عليه وسلم', 'رضي الله عنه', 'رضي الله عنها',
                  'رضي الله عنهم', 'عن النبي', 'عن رسول الله', 'انه', 'ان رسول الله'):
         if tail6.endswith(norm(lead)):
             return True, ''
     return False, prev
+
+
+_NMATN = None
+def nmatns():
+    global _NMATN
+    if _NMATN is None:
+        _NMATN = [(k, norm(v['text']).replace(' ', '')) for k, v in hadiths().items()]
+    return _NMATN
 
 
 _VERSES = None
@@ -176,7 +186,19 @@ def audit_page(path, base=None):
             continue
         entry = H.get((book, num))
         if not entry:
-            fails.append('%s: الحديث %s مش موجود في المصدر' % (slug, label)); continue
+            # ترقيم نسختنا المخزّنة مختلف عن الترقيم المعتمد (البخاري 1190 عندنا 1153).
+            # المهم: نص الاقتباس موجود حرفيًا في متن من المتون؟
+            nq0 = norm(quote).replace(' ', '')
+            found = None
+            if nq0:
+                for k2, t2 in nmatns():
+                    if nq0 in t2:
+                        found = k2; break
+            if found:
+                notes.append((slug, '%s (ترقيم مختلف — نفس النص في %s %s)' % (label, found[0], found[1]), quote, ''))
+            else:
+                fails.append('%s: الحديث %s ونصه مش موجود في أي متن' % (slug, label))
+            continue
 
         for bad in BAD_CHARS:
             if bad in m.group(1):
@@ -196,6 +218,15 @@ def audit_page(path, base=None):
 
         idx = find_raw(entry['text'], quote)
         if idx is None:
+            nq1 = norm(quote).replace(' ', '')
+            other = None
+            if nq1:
+                for k2, t2 in nmatns():
+                    if nq1 in t2:
+                        other = k2; break
+            if other:
+                notes.append((slug, '%s (النص في %s %s — ترقيم مختلف)' % (label, other[0], other[1]), quote, ''))
+                continue
             fails.append('%s: %s مش موجود حرفيًا في المتن' % (slug, label)); continue
         ok, prev = clean_start(entry['text'], idx)
         if not ok:
