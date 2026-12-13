@@ -232,6 +232,7 @@ def audit_page(path, base=None):
         elif len(words(quote)) < 4:
             notes.append((slug, label + ' (قصير)', quote, ''))
 
+        PAGED = ('muslim',)  # نصوص مسلم مصدرها صفحات كاملة، فحدود الجملة مش موثوقة
         idx = find_raw(entry['text'], quote)
         if idx is None:
             nq1 = norm(quote).replace(' ', '')
@@ -244,9 +245,10 @@ def audit_page(path, base=None):
                 notes.append((slug, '%s (النص في %s %s — ترقيم مختلف)' % (label, other[0], other[1]), quote, ''))
                 continue
             fails.append('%s: %s مش موجود حرفيًا في المتن' % (slug, label)); continue
-        ok, prev = clean_start(entry['text'], idx)
-        if not ok:
-            fails.append('%s: %s مقطوع من وسط جملة (قبله %r)' % (slug, label, prev))
+        if book not in PAGED:
+            ok, prev = clean_start(entry['text'], idx)
+            if not ok:
+                fails.append('%s: %s مقطوع من وسط جملة (قبله %r)' % (slug, label, prev))
 
         # السياق: الجملة اللي بتقدّم الاقتباس
         para = None

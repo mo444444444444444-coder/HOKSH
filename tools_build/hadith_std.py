@@ -4,6 +4,7 @@ import gzip, json, os
 
 DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'hadith')
 BOOKS = ('bukhari', 'muslim', 'abudawud', 'tirmidhi', 'nasai', 'ibnmajah', 'malik')
+# ملاحظة: muslim.json.gz مبني من hadits.net (الترقيم المعتمد) — مش من hadith-api اللي ترقيمه مختلف.
 _CACHE = {}
 
 
