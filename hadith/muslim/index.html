@@ -27,15 +27,17 @@ a.back{color:var(--g);text-decoration:none;font-weight:700;font-size:15px}
 .search{margin:18px 0 8px;position:relative}
 .search input{width:100%;padding:14px 16px;border:1px solid var(--line);border-radius:16px;font-size:16px;background:#fff;color:var(--g2);outline:none}
 .search input:focus{border-color:var(--g);box-shadow:0 0 0 3px rgba(15,92,70,.12)}
+.search input::placeholder{color:#8a968f;opacity:1}
 .hint{font-size:13px;color:#6b7b73;margin:0 4px 14px;min-height:20px}
 article.hadith{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 16px 12px;margin:0 0 14px;box-shadow:0 1px 2px rgba(23,61,48,.04)}
 article.hadith .num{display:inline-block;background:#f3efe4;color:var(--g);border-radius:999px;padding:2px 12px;font-size:13px;font-weight:700;margin-bottom:10px}
-article.hadith p{margin:0 0 12px;font-size:19px;line-height:2.05}
+article.hadith p{margin:0 0 12px;font-size:19px;line-height:2.05;text-align:right}
 article.hadith .tools{display:flex;gap:10px;border-top:1px dashed var(--line);padding-top:10px}
 button.act{background:none;border:1px solid var(--line);color:var(--g);border-radius:12px;padding:7px 14px;font-size:14px;font-weight:700;cursor:pointer}
 button.act:active{transform:scale(.98)}
 .skel{height:96px;border-radius:18px;background:linear-gradient(90deg,#f3efe6,#faf7f0,#f3efe6);background-size:200% 100%;animation:sh 1.2s infinite;margin-bottom:14px}
 @keyframes sh{0%{background-position:200% 0}100%{background-position:-200% 0}}
+.more[hidden]{display:none}
 .more{display:block;width:100%;margin:10px 0 0;padding:13px;border-radius:14px;border:1px solid var(--g);background:#fff;color:var(--g);font-weight:800;font-size:15px;cursor:pointer}
 footer.f{text-align:center;color:#7b8a82;font-size:13px;margin-top:26px}
 mark{background:#fff2c9;color:inherit;border-radius:4px;padding:0 2px}
@@ -47,7 +49,7 @@ mark{background:#fff2c9;color:inherit;border-radius:4px;padding:0 2px}
 <header class="top"><a class="back" href="../../index.html#hadith">← الحديث والسنة</a><a class="back" href="../../index.html">الرئيسية</a></header>
 <section class="hero">
   <h1>صحيح مسلم</h1>
-  <p>الإمام مسلم بن الحجاج النيسابوري · النص العربي كامل</p>
+  <p>الإمام مسلم بن الحجاج النيسابوري<br>النص العربي كامل</p>
   <span class="cnt" id="cnt">…</span>
 </section>
 <div class="search"><input id="q" type="search" inputmode="search" placeholder="ابحث في المتون… (٣ حروف تكفي)" autocomplete="off"></div>
@@ -60,7 +62,7 @@ mark{background:#fff2c9;color:inherit;border-radius:4px;padding:0 2px}
 (function(){
 'use strict';
 var BASE='../data/muslim/', SHARD=196, idx=null, cache={}, pending={}, shown=0, page=20, mode='browse', results=[], q='';
-var AR=function(n){return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})};
+var AR=function(n){return String(n).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]}).replace(/[a-z]+/g,function(w){return w.split('').map(function(c){return 'أبجدهوزحطيكلمنسعفصقرشتثخذضظغ'['abcdefghijklmnopqrstuvwxyz'.indexOf(c)]||c}).join('')})};
 function norm(s){return String(s||'').replace(/[\u064B-\u0652\u0670\u06D6-\u06ED]/g,'').replace(/[^\u0621-\u063A\u0641-\u064A\u0671-\u06D3 ]/g,' ').replace(/\u0623|\u0625|\u0622/g,'\u0627').replace(/\u0649/g,'\u064A').replace(/\u0629/g,'\u0647').replace(/\s+/g,' ').trim()}
 function el(id){return document.getElementById(id)}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -132,7 +134,7 @@ function openNum(num){
   if(i<0){ el('hint').textContent='الحديث '+AR(num)+' مش موجود.'; return; }
   el('q').value=''; el('hint').textContent='الحديث '+AR(num)+' من صحيح مسلم';
   el('list').innerHTML='<div class="skel"></div>'; el('more').hidden=true;
-  loadShard(shardOf(i)).then(function(items){ var row=items[i-shardOf(i)*SHARD]; el('list').innerHTML=card(row[0],row[1],null); setMeta(row[0],row[1]); window.scrollTo({top:0,behavior:'smooth'}); });
+  loadShard(shardOf(i)).then(function(items){ var row=items[i-shardOf(i)*SHARD]; el('list').innerHTML=card(row[0],row[1],null); setMeta(row[0],row[1]); el('more').hidden=true; window.scrollTo({top:0,behavior:'smooth'}); });
 }
 document.addEventListener('click',function(e){
   var t=e.target.closest('[data-share],[data-copy],[data-n]'); if(!t) return;
