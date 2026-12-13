@@ -2,11 +2,12 @@
 (function(){
   var AR='٠١٢٣٤٥٦٧٨٩';
   function conv(s){return s.replace(/[0-9]/g,function(d){return AR[+d]})}
-  var SEL=['#hadithResults','#nhBody','#hadith .nh-card','#hadith .hadith-card'];
+  var SEL=['#hadithResults','#nhBody','#hadith .nh-card','#hadith .hadith-card','#npcCd','#libraryCount','#mediaCount','.v2h-cd'];
+  var SKIP={SCRIPT:1,STYLE:1,INPUT:1,TEXTAREA:1,CODE:1,PRE:1};
   function fix(node){
     if(!node)return;
     var w=document.createTreeWalker(node,NodeFilter.SHOW_TEXT,null),n;
-    while(n=w.nextNode()){ if(/[0-9]/.test(n.nodeValue||'')) n.nodeValue=conv(n.nodeValue); }
+    while(n=w.nextNode()){ var pe=n.parentElement; if(pe&&SKIP[pe.tagName])continue; if(pe&&(pe.id==='noorBuildTag'||pe.id==='noorVerBadge'))continue; if(/[0-9]/.test(n.nodeValue||'')) n.nodeValue=conv(n.nodeValue); }
   }
   function run(){ SEL.forEach(function(s){ document.querySelectorAll(s).forEach(fix); }); }
   var mo=new MutationObserver(function(){ run(); });
