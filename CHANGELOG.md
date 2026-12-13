@@ -59,3 +59,4 @@
 - `new/shorts/index.html`: `preload="none"` على مشغّل الفيديو.
 - `achievements/index.html`: عناوين الصفحة وأرقامها بخط النظام بدل Amiri (٢٠٤KB توفير).
 - v1035: غطاء Amiri ٧٠٠ كمان في `/new/quran/mushaf/` (كان لسه بيتحمّل ٩٨KB).
+- v1036: في `/new/quran/mushaf/` استبدال كل استخدامات NoorAmiri بخط النظام (`.brand span,.sinfo,.shead,.mbas,.pg,.sname b,.sh-text,.anm,.sh-tafsir`) وصفحة المصحف تقع على `serif` بدل Amiri — الخط كان بيتحمّل كاحتياطي وقت تحميل خط الصفحة (٢٠٤KB).
