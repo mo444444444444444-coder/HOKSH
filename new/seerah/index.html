@@ -53,13 +53,20 @@ html[data-theme="dark"]{--bg:#0c1512;--paper:#111d19;--ink:#eaf1ec;--muted:#9db0
  <div id="list"></div>
 </main>
 <section id="sheet" aria-label="الحدث">
- <div class="sh-h"><b id="shTitle">…</b><button id="shClose" type="button">إغلاق</button></div>
+ <div class="sh-h"><b id="shTitle">…</b><button id="shShare" type="button">مشاركة</button><button id="shClose" type="button">إغلاق</button></div>
  <div id="body"></div>
 </section>
 <script>
 (function(){
  var AR='٠١٢٣٤٥٦٧٨٩';
  function ar(n){return String(n).replace(/\d/g,function(d){return AR[+d]})}
+
+ function shareLink(url,title){
+  if(navigator.share){ navigator.share({title:title,url:url}).catch(function(){}); return; }
+  var done=function(){var b=document.getElementById('shShare');if(b){b.textContent='تم النسخ ✓';setTimeout(function(){b.textContent='مشاركة'},1500)}};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(done).catch(done)}
+  else{var t=document.createElement('textarea');t.value=url;document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(e){}t.remove();done()}
+ }
  var ITEMS=[],listEl=document.getElementById('list'),hint=document.getElementById('hint'),
      sheet=document.getElementById('sheet'),titleEl=document.getElementById('shTitle'),bodyEl=document.getElementById('body');
  fetch('/HOKSH/seerah/data/events-v1.json').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
@@ -83,14 +90,24 @@ html[data-theme="dark"]{--bg:#0c1512;--paper:#111d19;--ink:#eaf1ec;--muted:#9db0
  listEl.addEventListener('click',function(e){
   var b=e.target.closest?e.target.closest('.ev'):null; if(!b)return;
   var it=ITEMS[+b.getAttribute('data-i')]; if(!it)return;
+  var _sb=document.getElementById('shShare');if(_sb)_sb.setAttribute('data-i',b.getAttribute('data-i'));
   titleEl.textContent=it.name||'';
   var s=esc(it.t||'');
   s+='<div class="src">المصدر: '+(it.srcTitle?esc(it.srcTitle):'البداية والنهاية')+
      (it.url?' — <a href="'+it.url+'" target="_blank" rel="noopener">ويكي مصدر</a>':'')+'</div>';
   bodyEl.innerHTML=s; sheet.classList.add('open');
  });
+ (function(){var sb=document.getElementById('shShare');if(sb)sb.addEventListener('click',function(){
+   var i=+sb.getAttribute('data-i'); var it=CUR&&CUR[i]?CUR[i]:ITEMS[i];
+   var url=location.origin+location.pathname+'?i='+i;
+   shareLink(url,(it&&(it.title||it.name))||document.getElementById('shTitle').textContent);
+  });})();
  document.getElementById('shClose').addEventListener('click',function(){sheet.classList.remove('open')});
  sheet.addEventListener('click',function(e){if(e.target===sheet)sheet.classList.remove('open')});
+ (function(){var m=/[?&]i=(\d+)/.exec(location.search);if(!m)return;
+  var want=m[1],tries=0;
+  var iv=setInterval(function(){tries++;var el=listEl.querySelector('[data-i="'+want+'"]');if(el){clearInterval(iv);el.click()}else if(tries>20)clearInterval(iv)},250);
+ })();
 })();
 </script>
 <script src="/HOKSH/new/assets/theme.js?v=1040" defer></script>
