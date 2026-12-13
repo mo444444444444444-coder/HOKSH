@@ -1,4 +1,6 @@
 /* نور الإسلام — مكتبة أحاديث موثّقة (تحميل عند الطلب) v1 */
+
+function NoorAr(v){return String(v==null?'':v).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[+d]})}
 (function(){
 var DATA='hadith/data/sahih-v2.json',PER=15,state={book:'all',q:'',shown:PER},data=null,busy=false;
 var NAMES={bukhari:'صحيح البخاري',muslim:'صحيح مسلم',nawawi:'الأربعون النووية',riyad:'رياض الصالحين'};
@@ -119,7 +121,7 @@ function loadExtra(k){
 function card(x,i){
   return '<article class="nh-card" data-nh-i="'+i+'"><div class="nh-t">'+esc(x.t)+'</div>'+
   '<div class="nh-m">'+(x.rc?'<div><b>الراوي:</b> '+esc(x.r||'—')+'</div>':'')+
-  '<div><b>المصدر:</b> '+esc(x.bn)+' — '+esc(x.c||'')+' — حديث رقم '+esc(x.n)+'</div>'+
+  '<div><b>المصدر:</b> '+esc(x.bn)+' — '+esc(x.c||'')+' — حديث رقم '+NoorAr(esc(x.n))+'</div>'+
   '<div><b>الحكم:</b> <span class="nh-g">'+esc(x.g)+'</span>'+(x.gs?' — «'+esc(x.gs)+'»':'')+'</div></div>'+
   '<div class="nh-act"><button data-nh-copy="'+esc(x.t)+'">نسخ المتن</button><button data-nh-save="'+i+'"><i class=ni-heart></i> حفظ</button></div></article>';
 }
