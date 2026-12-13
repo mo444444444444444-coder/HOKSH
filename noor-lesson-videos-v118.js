@@ -87,7 +87,7 @@ function matchVideo(title){
  return null;
 }
 function facade(v){
- return '<div class="nv-wrap nlv-reader"><button type="button" class="nv-face" data-nv="'+esc(v.id)+'" aria-label="تشغيل الفيديو"><img src="https://i.ytimg.com/vi/'+esc(v.id)+'/mqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="nv-play" aria-hidden="true">▶</span></button><div class="nv-meta">'+esc(v.t)+' — '+esc(v.c)+' <small>(يوتيوب، فيديو موثّق)</small></div></div>';
+ return '<div class="nv-wrap nlv-reader"><button type="button" class="nv-face" data-nv="'+esc(v.id)+'" aria-label="تشغيل الفيديو"><img src="/HOKSH/assets/thumbs/'+esc(v.id)+'.jpg" onerror="this.onerror=null;this.src=&quot;/HOKSH/assets/thumbs/_fallback.svg&quot;" alt="" loading="lazy" decoding="async"><span class="nv-play" aria-hidden="true">▶</span></button><div class="nv-meta">'+esc(v.t)+' — '+esc(v.c)+' <small>(يوتيوب، فيديو موثّق)</small></div></div>';
 }
 function injectReader(title){
  var r=document.getElementById('lessonReader');if(!r||r.classList.contains('hidden'))return;

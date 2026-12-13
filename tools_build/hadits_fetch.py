@@ -6,7 +6,7 @@ CACHE = os.environ.get('HADITS_CACHE', '/tmp/hadits_cache')
 os.makedirs(CACHE, exist_ok=True)
 UA = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36'
 _last = [0.0]
-MIN_GAP = 0.7  # ~1.4 طلب/ثانية
+MIN_GAP = 0.55  # ~1.3-1.8 طلب/ثانية
 
 
 def url_for(book, num):
@@ -23,7 +23,8 @@ def raw(url):
     _last[0] = time.time()
     t = subprocess.run(['curl', '-sL', '--max-time', '25', '-A', UA, url],
                        capture_output=True, text=True, errors='ignore').stdout or ''
-    open(fn, 'w', encoding='utf-8').write(t)
+    if len(t) > 2000:  # متخزّنش رد فاشل/فاضي في الكاش
+        open(fn, 'w', encoding='utf-8').write(t)
     return t
 
 
@@ -35,13 +36,17 @@ def text(html):
 def matn(url):
     """نص الحديث (الإسناد + المتن) من صفحة hadits.net، أو '' لو الصفحة مش عربية/فاضية."""
     t = text(raw(url))
-    i = t.find('الإسناد الإسناد')
-    if i < 0:
-        i = t.rfind('الإسناد')
-        if i < 0:
-            return ''
-    body = t[i + len('الإسناد الإسناد'):] if i >= 0 else ''
-    j = body.find('صحيح ')
-    if j > 40:
+    starts = [t.find('اسأل عنه'), t.find('الإسناد الإسناد')]
+    starts = [i for i in starts if i > 0]
+    if not starts:
+        return ''
+    i = min(starts)
+    body = t[i:]
+    for lead in ('اعرض الإسناد', 'اسأل عنه', 'الإسناد الإسناد', 'الإسناد'):
+        if body.startswith(lead):
+            body = body[len(lead):]
+            break
+    j = body.find(' · رقم ')
+    if j > 0:
         body = body[:j]
     return body.strip()

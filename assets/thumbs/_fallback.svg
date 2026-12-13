@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" role="img" aria-label="فيديو">
+  <rect width="480" height="360" fill="#0f3d2e"/>
+  <circle cx="240" cy="170" r="46" fill="#f3e6c4" opacity="0.95"/>
+  <path d="M228 148l38 22-38 22z" fill="#0f3d2e"/>
+  <text x="240" y="268" text-anchor="middle" font-family="serif" font-size="26" fill="#f3e6c4">نور الإسلام</text>
+</svg>

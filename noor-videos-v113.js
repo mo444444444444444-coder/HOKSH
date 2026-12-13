@@ -4,7 +4,7 @@
 var V=window.NOOR_VIDEOS||{};
 var esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
 function facade(v,label){
- return '<div class="nv-wrap"><button type="button" class="nv-face" data-nv="'+esc(v.id)+'" aria-label="تشغيل الفيديو"><img src="https://i.ytimg.com/vi/'+esc(v.id)+'/mqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="nv-play" aria-hidden="true">▶</span></button><div class="nv-meta">'+esc(label)+' — '+esc(v.c)+' <small>(يوتيوب)</small></div></div>';
+ return '<div class="nv-wrap"><button type="button" class="nv-face" data-nv="'+esc(v.id)+'" aria-label="تشغيل الفيديو"><img src="/HOKSH/assets/thumbs/'+esc(v.id)+'.jpg" onerror="this.onerror=null;this.src=&quot;/HOKSH/assets/thumbs/_fallback.svg&quot;" alt="" loading="lazy" decoding="async"><span class="nv-play" aria-hidden="true">▶</span></button><div class="nv-meta">'+esc(label)+' — '+esc(v.c)+' <small>(يوتيوب)</small></div></div>';
 }
 function inject(gridId,map,noneNote){
  var grid=document.getElementById(gridId);if(!grid||!map)return 0;

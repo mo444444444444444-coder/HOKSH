@@ -68,25 +68,25 @@ const regions=[
 ['الأمريكتان وأوقيانوسيا','الولايات المتحدة، كندا، البرازيل، الأرجنتين، أستراليا، نيوزيلندا','وصل الإسلام عبر الهجرات والتجارة والعبيد الأفارقة تاريخيًا، ثم المجتمعات الحديثة والدعوة والتحول الفردي.']
 ];
 const sites=[
-['مكة المكرمة — المسجد الحرام','السعودية','أقدس مسجد في الإسلام، والكعبة قبلة المسلمين ومقصد الحج والعمرة.','المسجد الحرام','https://commons.wikimedia.org/wiki/Special:FilePath/Great_Mosque_of_Mecca.jpg?width=1000'],
-['المدينة المنورة — المسجد النبوي','السعودية','مركز المجتمع الإسلامي الأول، وفيه الروضة الشريفة وحجرة النبي ﷺ.','المسجد النبوي','https://commons.wikimedia.org/wiki/Special:FilePath/Al-Masjid_an-Nabawi.jpg?width=1000'],
+['مكة المكرمة — المسجد الحرام','السعودية','أقدس مسجد في الإسلام، والكعبة قبلة المسلمين ومقصد الحج والعمرة.','المسجد الحرام','/HOKSH/assets/heritage/great-mosque-of-mecca-jpg.jpg'],
+['المدينة المنورة — المسجد النبوي','السعودية','مركز المجتمع الإسلامي الأول، وفيه الروضة الشريفة وحجرة النبي ﷺ.','المسجد النبوي','/HOKSH/assets/heritage/al-masjid-an-nabawi-jpg.jpg'],
 ['القدس — قبة الصخرة والمسجد الأقصى','فلسطين','مجمع الحرم القدسي الشريف؛ قبة الصخرة معلم أموي، والمسجد الأقصى ذو مكانة دينية عظيمة.','قبة الصخرة','./assets/photos/dome-of-the-rock-jerusalem.jpg'],
-['القاهرة التاريخية','مصر','نسيج حضري يضم جوامع ومدارس وأسواقًا وآثارًا من عصور إسلامية متعددة.','القاهرة الإسلامية','https://commons.wikimedia.org/wiki/Special:FilePath/Cairo,_Cairo_Citadel,_Muhammad_Ali_Mosque,_Egypt.jpg?width=1000'],
+['القاهرة التاريخية','مصر','نسيج حضري يضم جوامع ومدارس وأسواقًا وآثارًا من عصور إسلامية متعددة.','القاهرة الإسلامية','/HOKSH/assets/heritage/cairo-cairo-citadel-muhammad-ali-mosque-egypt-jpg.jpg'],
 ['القيروان','تونس','مدينة علمية مبكرة، وجامع عقبة بن نافع من أبرز معالم العمارة الإسلامية في المغرب.','جامع عقبة','./assets/photos/kairouan-great-mosque.jpg'],
 ['دمشق القديمة','سوريا','الجامع الأموي أحد أهم المعالم الأموية، والمدينة ذات طبقات تاريخية متراكمة.','الجامع الأموي','./assets/photos/umayyad-mosque-damascus.jpg'],
-['قرطبة','إسبانيا','جامع قرطبة شاهد على العمارة الأندلسية وتحولات المدينة عبر العصور.','جامع قرطبة','https://commons.wikimedia.org/wiki/Special:FilePath/Córdoba_-_Mezquita-Catedral_-_Interior_-_07.jpg?width=1000'],
+['قرطبة','إسبانيا','جامع قرطبة شاهد على العمارة الأندلسية وتحولات المدينة عبر العصور.','جامع قرطبة','/HOKSH/assets/heritage/c-rdoba-mezquita-catedral-interior-07-jpg.jpg'],
 ['غرناطة','إسبانيا','قصر الحمراء وحي البيازين من أبرز آثار مملكة غرناطة النصرية.','قصر الحمراء','./assets/photos/alhambra-generalife.jpg'],
-['فاس','المغرب','مدينة تاريخية ومركز علمي، تضم القرويين وأسواقًا ومدارس تقليدية.','القرويين','https://commons.wikimedia.org/wiki/Special:FilePath/The_minaret_of_Al-Qarawiyyin_Mosque_in_Fez.jpg?width=1000'],
+['فاس','المغرب','مدينة تاريخية ومركز علمي، تضم القرويين وأسواقًا ومدارس تقليدية.','القرويين','/HOKSH/assets/heritage/the-minaret-of-al-qarawiyyin-mosque-in-fez-jpg.jpg'],
 ['إسطنبول','تركيا','مدينة إمبراطورية عثمانية، تشتهر بآيا صوفيا والسليمانية والسلطان أحمد وتوبكابي.','الجامع الأزرق','./assets/photos/sultan-ahmed-mosque-istanbul-turkey.webp'],
-['سمرقند','أوزبكستان','مركز تيموري على طرق الحرير، يضم ريغستان وشاه زنده وبيبي خانم.','ميدان ريغستان','https://commons.wikimedia.org/wiki/Special:FilePath/Registan_Samarkand.jpg?width=1000'],
-['بخارى','أوزبكستان','مدينة علمية وتجارية في آسيا الوسطى، تضم آثارًا سامانية ومدارس ومساجد تاريخية.','بخارى القديمة','https://commons.wikimedia.org/wiki/Special:FilePath/Kalan_Minaret_01.jpg?width=1000'],
-['أصفهان','إيران','ميدان نقش جهان ومساجد الصفويين من روائع العمارة والفنون الإسلامية.','ميدان نقش جهان','https://commons.wikimedia.org/wiki/Special:FilePath/Naghshe_Jahan_Square_Isfahan_modified.jpg?width=1000'],
+['سمرقند','أوزبكستان','مركز تيموري على طرق الحرير، يضم ريغستان وشاه زنده وبيبي خانم.','ميدان ريغستان','/HOKSH/assets/heritage/registan-samarkand-jpg.jpg'],
+['بخارى','أوزبكستان','مدينة علمية وتجارية في آسيا الوسطى، تضم آثارًا سامانية ومدارس ومساجد تاريخية.','بخارى القديمة','/HOKSH/assets/heritage/kalan-minaret-01-jpg.jpg'],
+['أصفهان','إيران','ميدان نقش جهان ومساجد الصفويين من روائع العمارة والفنون الإسلامية.','ميدان نقش جهان','/HOKSH/assets/heritage/naghshe-jahan-square-isfahan-modified-jpg.jpg'],
 ['أغرا','الهند','تاج محل وقلعة أغرا من أبرز آثار الدولة المغولية الهندية.','تاج محل','./assets/photos/taj-mahal-in-march-2004.jpg'],
-['دلهي','الهند','قطب منار والمسجد الجامع وقلعة دلهي شواهد على سلطنة دلهي والعصر المغولي.','قطب منار','https://commons.wikimedia.org/wiki/Special:FilePath/Qutb_Minar_Delhi.jpg?width=1000'],
-['تمبكتو','مالي','مركز علمي وتجاري أفريقي، اشتهر بمدارس القرآن ومخطوطاته ومساجده الطينية.','مسجد جينغاريبير','https://commons.wikimedia.org/wiki/Special:FilePath/Djinguereber_Mosque,_Timbuktu.jpg?width=1000'],
-['جينيه','مالي','الجامع الكبير نموذج بارز للعمارة الطينية في منطقة الساحل الأفريقي.','جامع جينيه','https://commons.wikimedia.org/wiki/Special:FilePath/Great_Mosque_of_Djenne.jpg?width=1000'],
-['زنجبار الحجرية','تنزانيا','مدينة ساحلية تعكس تفاعل التجارة السواحيلية والعربية والهندية في المحيط الهندي.','ستون تاون','https://commons.wikimedia.org/wiki/Special:FilePath/Stone_Town_Zanzibar.jpg?width=1000'],
-['ملاكا','ماليزيا','ميناء تاريخي مهم في طرق التجارة وانتشار الإسلام في الأرخبيل الملايوي.','ملاكا التاريخية','https://commons.wikimedia.org/wiki/Special:FilePath/Melaka_Malaysia.jpg?width=1000']
+['دلهي','الهند','قطب منار والمسجد الجامع وقلعة دلهي شواهد على سلطنة دلهي والعصر المغولي.','قطب منار','/HOKSH/assets/heritage/qutb-minar-delhi-jpg.jpg'],
+['تمبكتو','مالي','مركز علمي وتجاري أفريقي، اشتهر بمدارس القرآن ومخطوطاته ومساجده الطينية.','مسجد جينغاريبير','/HOKSH/assets/heritage/djinguereber-mosque-timbuktu-jpg.jpg'],
+['جينيه','مالي','الجامع الكبير نموذج بارز للعمارة الطينية في منطقة الساحل الأفريقي.','جامع جينيه','/HOKSH/assets/heritage/great-mosque-of-djenne-jpg.jpg'],
+['زنجبار الحجرية','تنزانيا','مدينة ساحلية تعكس تفاعل التجارة السواحيلية والعربية والهندية في المحيط الهندي.','ستون تاون','/HOKSH/assets/heritage/stone-town-zanzibar-jpg.jpg'],
+['ملاكا','ماليزيا','ميناء تاريخي مهم في طرق التجارة وانتشار الإسلام في الأرخبيل الملايوي.','ملاكا التاريخية','/HOKSH/assets/heritage/melaka-malaysia-jpg.jpg']
 ];
 function ensureSection(){
  const history=$('history');if(!history||$('heritage'))return;
