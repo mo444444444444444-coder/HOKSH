@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>القرآن الكريم | نور الإسلام</title>
+<meta name="theme-color" content="#0b3a2c">
+<link rel="icon" href="../../icon.svg">
+<link rel="stylesheet" href="../assets/new.css">
+</head>
+<body>
+<header><div class="wrap bar">
+ <a class="brand" href="../"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.5 14.8A8.4 8.4 0 0 1 9.2 3.5a8.4 8.4 0 1 0 11.3 11.3z"/></svg></i><span>نُورُ الإِسْلَام</span></a>
+ <nav><a class="on" href="./">القرآن</a><a href="../hadith/">الحديث</a><a href="../">الرئيسية</a></nav>
+</div></header>
+<main class="wrap" id="app"><div class="empty">جارٍ التحميل…</div></main>
+<footer class="wrap"><p>نور الإسلام — معرفةٌ تنير الطريق.</p><span class="ver">v1008</span></footer>
+<script>
+(function(){
+var app=document.getElementById('app'), META=[];
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var AR='٠١٢٣٤٥٦٧٨٩';function ar(n){return String(n).replace(/[0-9]/g,function(d){return AR[+d]})}
+function param(k){var m=new RegExp('[?&]'+k+'=([^&#]*)').exec(location.search);return m?decodeURIComponent(m[1]):''}
+function pad(n){return ('00'+n).slice(-3)}
+function showList(){
+ document.title='القرآن الكريم | نور الإسلام';
+ var h='<h1>القرآن الكريم</h1><p class="sub">'+ar(META.length)+' سورة — اختر سورة لقراءتها.</p><div class="list">';
+ META.forEach(function(m){
+  h+='<a class="row" href="?s='+m.n+'"><span class="num">'+ar(m.n)+'</span><span class="t">'+esc(m.name)+'</span><span class="m">'+ar(m.ayahs)+' آية · '+esc(m.type)+'</span></a>';
+ });
+ app.innerHTML=h+'</div>';
+}
+function showSurah(n){
+ var m=META[n-1]; if(!m){showList();return}
+ document.title=m.name+' | نور الإسلام';
+ app.innerHTML='<div class="crumb"><a href="./">القرآن</a> ← '+esc(m.name)+'</div><h1>'+esc(m.name)+'</h1><p class="sub">'+ar(m.ayahs)+' آية · '+esc(m.type)+' · تبدأ صفحة '+ar(m.page)+'</p><div id="ay"><div class="empty">جارٍ التحميل…</div></div><div class="pager"><a href="'+(n>1?'?s='+(n-1):'./')+'">'+(n>1?'السورة السابقة':'القائمة')+'</a><a href="'+(n<114?'?s='+(n+1):'./')+'">'+(n<114?'السورة التالية':'القائمة')+'</a></div>';
+ fetch('../../quran/data/text/'+pad(n)+'.json',{cache:'force-cache'}).then(function(r){return r.json()}).then(function(arr){
+  var h='';arr.forEach(function(t,i){h+='<div class="ayah">'+esc(t)+'<span class="n">'+ar(i+1)+'</span></div>'});
+  document.getElementById('ay').innerHTML=h;
+ }).catch(function(){document.getElementById('ay').innerHTML='<div class="empty">تعذر تحميل السورة. تأكد من الاتصال وحاول مرة أخرى.</div>'});
+}
+fetch('../data/surahs.json',{cache:'force-cache'}).then(function(r){return r.json()}).then(function(d){
+ META=d; var s=+param('s'); if(s>=1&&s<=114)showSurah(s); else showList();
+}).catch(function(){app.innerHTML='<div class="empty">تعذر تحميل الفهرس.</div>'});
+})();
+</script>
+</body>
+</html>

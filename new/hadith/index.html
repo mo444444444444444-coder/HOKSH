@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>الحديث الشريف | نور الإسلام</title>
+<meta name="theme-color" content="#0b3a2c">
+<link rel="icon" href="../../icon.svg">
+<link rel="stylesheet" href="../assets/new.css">
+</head>
+<body>
+<header><div class="wrap bar">
+ <a class="brand" href="../"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.5 14.8A8.4 8.4 0 0 1 9.2 3.5a8.4 8.4 0 1 0 11.3 11.3z"/></svg></i><span>نُورُ الإِسْلَام</span></a>
+ <nav><a href="../quran/">القرآن</a><a class="on" href="./">الحديث</a><a href="../">الرئيسية</a></nav>
+</div></header>
+<main class="wrap" id="app"><div class="empty">جارٍ التحميل…</div></main>
+<footer class="wrap"><p>نور الإسلام — معرفةٌ تنير الطريق.</p><span class="ver">v1008</span></footer>
+<script>
+(function(){
+var app=document.getElementById('app'), IDX=null;
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var AR='٠١٢٣٤٥٦٧٨٩';function ar(n){return String(n).replace(/[0-9]/g,function(d){return AR[+d]})}
+function param(k){var m=new RegExp('[?&]'+k+'=([^&#]*)').exec(location.search);return m?decodeURIComponent(m[1]):''}
+function booksView(){
+ document.title='الحديث الشريف | نور الإسلام';
+ var h='<h1>الحديث الشريف</h1><p class="sub">أحاديث مخرَّجة بدرجتها من كتب السنة المعتمدة.</p><div class="list">';
+ Object.keys(IDX).forEach(function(k){
+  var b=IDX[k];
+  h+='<a class="row" href="?b='+encodeURIComponent(k)+'"><span class="num">'+ar(b.chapters.length)+'</span><span class="t">'+esc(b.name)+'</span><span class="m">'+ar(b.count)+' حديثًا · '+ar(b.chapters.length)+' بابًا</span></a>';
+ });
+ app.innerHTML=h+'</div>';
+}
+function chaptersView(k){
+ var b=IDX[k]; if(!b){booksView();return}
+ document.title=b.name+' | نور الإسلام';
+ var h='<div class="crumb"><a href="./">الحديث</a> ← '+esc(b.name)+'</div><h1>'+esc(b.name)+'</h1><p class="sub">'+ar(b.count)+' حديثًا في '+ar(b.chapters.length)+' بابًا.</p><div class="list">';
+ b.chapters.forEach(function(c,i){
+  h+='<a class="row" href="?b='+encodeURIComponent(k)+'&c='+i+'"><span class="num">'+ar(i+1)+'</span><span class="t">'+esc(c.t)+'</span><span class="m">'+ar(c.n)+' حديثًا</span></a>';
+ });
+ app.innerHTML=h+'</div>';
+}
+function chapterView(k,ci){
+ var b=IDX[k]; if(!b||!b.chapters[ci]){chaptersView(k);return}
+ var c=b.chapters[ci];
+ document.title=c.t+' | '+b.name;
+ app.innerHTML='<div class="crumb"><a href="./">الحديث</a> ← <a href="?b='+encodeURIComponent(k)+'">'+esc(b.name)+'</a></div><h1>'+esc(c.t)+'</h1><p class="sub">'+ar(c.n)+' حديثًا</p><div id="hs"><div class="empty">جارٍ التحميل…</div></div><div class="pager"><a href="'+(ci>0?'?b='+encodeURIComponent(k)+'&c='+(ci-1):'?b='+encodeURIComponent(k))+'">'+(ci>0?'الباب السابق':'الأبواب')+'</a><a href="'+(ci<b.chapters.length-1?'?b='+encodeURIComponent(k)+'&c='+(ci+1):'?b='+encodeURIComponent(k))+'">'+(ci<b.chapters.length-1?'الباب التالي':'الأبواب')+'</a></div>';
+ fetch('../data/'+c.f,{cache:'force-cache'}).then(function(r){return r.json()}).then(function(d){
+  var h='';d.items.forEach(function(it){
+   h+='<article class="hadith"><div class="tx">'+esc(it.t)+'</div><span class="ref">'+esc(it.bn||b.name)+' — رقم '+ar(it.n)+(it.g?'<span class="grade">'+esc(it.g)+'</span>':'')+(it.r?' · '+esc(it.r):'')+'</span></article>';
+  });
+  document.getElementById('hs').innerHTML=h;
+ }).catch(function(){document.getElementById('hs').innerHTML='<div class="empty">تعذر تحميل الباب.</div>'});
+}
+fetch('../data/h/index.json',{cache:'force-cache'}).then(function(r){return r.json()}).then(function(d){
+ IDX=d; var b=param('b'), c=param('c');
+ if(b&&c!==''&&IDX[b])chapterView(b,+c); else if(b&&IDX[b])chaptersView(b); else booksView();
+}).catch(function(){app.innerHTML='<div class="empty">تعذر تحميل الفهرس.</div>'});
+})();
+</script>
+</body>
+</html>
