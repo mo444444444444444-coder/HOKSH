@@ -208,7 +208,7 @@
       '@font-face{font-family:"NoorNaskh";src:url("fonts/noto-naskh-arabic-var.woff2") format("woff2");font-weight:400 700;font-display:swap}',
       '@font-face{font-family:"IBM Plex Sans Arabic";src:url("fonts/ibm-plex-sans-arabic-400.woff2") format("woff2");font-weight:400;font-display:swap}',
       '@font-face{font-family:"IBM Plex Sans Arabic";src:url("fonts/ibm-plex-sans-arabic-700.woff2") format("woff2");font-weight:700;font-display:swap}',
-      '#ntPanel{position:fixed;inset:0;z-index:9000;background:#fffdf6;display:none;flex-direction:column;direction:rtl;font-family:"IBM Plex Sans Arabic",system-ui,sans-serif}',
+      '#ntPanel{position:fixed;inset:0;z-index:2147483000;background:#fffdf6;display:none;flex-direction:column;direction:rtl;font-family:"IBM Plex Sans Arabic",system-ui,sans-serif}',
       '#ntPanel.open{display:flex}',
       '#ntHead{display:flex;align-items:center;gap:8px;padding:10px 12px;background:linear-gradient(#f7f0d8,#efe4c4);border-bottom:1px solid #d9c07a}',
       '#ntTitle{font-size:14px;font-weight:700;color:#4a3a10;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
