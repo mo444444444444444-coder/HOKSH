@@ -133,7 +133,7 @@
       if (hit) { take(hit); return; }
       getJSON(base + '.json', function (err, j) {
         if (!err) { cachePut(singleKey, j); take(j); return; }
-        if (err !== '404') { cb(err); return; }
+        if (err === '404') { /* مفيش ملف سورة كامل — نروح للفهرس */ } else if (err) { /* أي خطأ تاني (504/شبكة): برضه نجرّب الفهرس المقسم بدل ما نفشل */ }
         // ٢) سورة مقسمة: اقرأ الفهرس واجيب الجزء اللي فيه الآية
         var idxKey = 'idx:' + src.slug + ':' + s;
         cacheGet(idxKey, function (ih) {
