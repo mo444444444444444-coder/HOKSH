@@ -42,8 +42,11 @@
     var d = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
     return String(n).replace(/[0-9]/g, function (c) { return d[+c]; });
   }
+  function stripSur(n) {
+    return String(n || '').replace(/^سوره/, '').replace(/^سورة/, '');
+  }
   function surahNo(name) {
-    var n = norm(name);
+    var n = stripSur(norm(name));
     if (!n || n.length < 3) return 0;
     for (var i = 0; i < SURAH.length; i++) if (SURAH[i] === n) return i + 1;
     var hits = [];
@@ -188,12 +191,21 @@
       if (/الآية\s*[0-9٠-٩]/.test(t)) {
         var mS = /سورة\s+([^·•|]+?)\s*(?:·|•|\||:|$)/.exec(t);
         var mA = /الآية\s*([0-9٠-٩]+)/.exec(t);
-        var s = mS ? surahNo(mS[1]) : 0;
         var a = mA ? arNum(mA[1]) : 0;
+        if (!a) return null;
+        var s = 0, name = mS ? mS[1].trim() : '';
+        if (name && /^[0-9٠-٩]+$/.test(name)) {
+          var num = arNum(name);
+          if (num >= 1 && num <= 114) s = num;
+        } else if (name) {
+          s = surahNo(name);
+          if (s) {
+            var got = stripSur(norm(name)), want = stripSur(norm(SURAH[s - 1] || ''));
+            if (got !== want && got.indexOf(want) !== 0 && want.indexOf(got) !== 0) return null;
+          }
+        }
         if (!s || !a) return null;
-        var got = norm(mS[1]), want = SURAH[s - 1] || '';
-        if (got !== want && got.indexOf(want) !== 0 && want.indexOf(got) !== 0) return null;
-        return { s: s, a: a, label: (SURAH_NAME[s - 1] || want) + ' \u2014 \u0627\u0644\u0622\u064a\u0629 ' + arDigits(a) };
+        return { s: s, a: a, label: (SURAH_NAME[s - 1] || SURAH[s - 1] || '') + ' \u2014 \u0627\u0644\u0622\u064a\u0629 ' + arDigits(a) };
       }
     }
     return null;
@@ -339,6 +351,10 @@
   function open() {
     build();
     loadFont();
+    var ab = document.getElementById('shTafBox');
+    if (ab) { ab.hidden = true; }
+    var at = document.getElementById('shTaf');
+    if (at) { at.textContent = 'التفسير'; }
     var oc = document.getElementById('shClose');
     if (oc) { try { oc.click(); } catch (e) {} }
     lastCtx = ctx();
