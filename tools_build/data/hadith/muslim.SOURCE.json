@@ -24,5 +24,14 @@
    "source": "https://hadits.net/ar/muslim:1413",
    "at": "2026-12-13"
   }
- ]
+ ],
+ "ihadis_additions": {
+  "source": "https://ihadis.com/muslim/hadith/<n>",
+  "fetched_at": "2026-12-14",
+  "ihadis_total_pages": 7453,
+  "numbered_added": 794,
+  "unnumbered_added": 313,
+  "skipped_duplicates": 38,
+  "note": "ترقيم ihadis متسلسل ١..٧٤٥٣ مش ترقيم sunnah؛ الأرقام اتحددت بالترتيب فقط حيث كان الترتيب مؤكد. الإجمالي بعد الإضافة ٧٨٥٤."
+ }
 }
