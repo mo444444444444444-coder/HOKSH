@@ -119,7 +119,7 @@ function applyFilter(){
   o.el.classList.toggle('hidden',!ok);
  });
  var cnt=$('#qcount');
- if(cnt)cnt.textContent=(nq||state.f!=='all')?(shown+' نتيجة'):'114 سورة';
+ if(cnt)cnt.textContent=(nq||state.f!=='all')?(shown+' نتيجة'):'١١٤ سورة';
  var empty=$('#sempty');if(empty)empty.classList.toggle('hidden',shown>0||!NODES.length);
 }
 

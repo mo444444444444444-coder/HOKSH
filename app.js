@@ -18,12 +18,12 @@ function cards(id,items){var _el=$(id);if(!_el)return;_el.innerHTML=items.map(([
 function people(id,items,icon){$(id).innerHTML=items.map(([name,desc,ref])=>'<article class="person-card"><div class="person-icon">'+icon+'</div><h3>'+esc(name)+'</h3><p>'+esc(desc)+'</p><small>'+esc(ref)+'</small>'+(id==='prophets'?'<button class="btn btn-outline topic-open" data-prophet-topic="'+esc(name.replace(' عليه السلام',''))+'">اقرأ القصة المفصلة <i class=ni-left></i></button>':(id==='companions'&&LESSONS[name]?'<button class="btn btn-outline topic-open" data-companion-topic="'+esc(name)+'">اقرأ السيرة <i class=ni-left></i></button>':''))+'</article>').join('')}
 function timeline(id,items){$(id).innerHTML=items.map(([title,text,ref],i)=>'<article class="timeline-item"><small>محطة '+(i+1).toLocaleString('ar-EG')+'</small><h3>'+esc(title)+'</h3><p>'+esc(text)+'</p><div class="evidence"><i class=ni-moon></i> '+esc(ref)+'</div></article>').join('')}
 function renderKnowledge(){cards('tafsirContent',[
-['ما هو التفسير؟','بيان معاني كلام الله تعالى، وشرح دلالاته بحسب أصول اللغة والسياق والنقل الصحيح.','الإسراء 36؛ ص 29'],
+['ما هو التفسير؟','بيان معاني كلام الله تعالى، وشرح دلالاته بحسب أصول اللغة والسياق والنقل الصحيح.','الإسراء ٣٦؛ ص ٢٩'],
 ['مصادر التفسير','تفسير القرآن بالقرآن، ثم بالسنة الصحيحة، وأقوال الصحابة والتابعين، ثم الاجتهاد المنضبط.','مقدمة في أصول التفسير'],
 ['المكي والمدني','من مباحث علوم القرآن معرفة ما نزل قبل الهجرة وما نزل بعدها، وما يرتبط بذلك من سياقات وأحكام.','كتب علوم القرآن'],
 ['أسباب النزول','روايات تشرح سبب نزول آية أو آيات، ولا يعتمد منها إلا ما ثبت بطريق معتبر.','الواحدي؛ لباب النقول مع التخريج'],
-['المحكم والمتشابه','المحكم واضح الدلالة، والمتشابه يرد علم حقيقته إلى الله أو يفسر في ضوء المحكم وفق مناهج العلماء.','آل عمران 7'],
-['القراءات والتجويد','القراءات القرآنية نقل متواتر في أصوله، والتجويد أداء الحروف والصفات كما تلقاه أهل الأداء.','الحجر 9؛ كتب القراءات']
+['المحكم والمتشابه','المحكم واضح الدلالة، والمتشابه يرد علم حقيقته إلى الله أو يفسر في ضوء المحكم وفق مناهج العلماء.','آل عمران ٧'],
+['القراءات والتجويد','القراءات القرآنية نقل متواتر في أصوله، والتجويد أداء الحروف والصفات كما تلقاه أهل الأداء.','الحجر ٩؛ كتب القراءات']
 ]);
 for(const key of ['aqeedah','angels','fiqh','ethics','family','afterlife','adhkar'])cards(key+'Content',K[key]||[]);
 people('prophetsGrid',K.prophets||[],'<i class=ni-moon></i>');timeline('seerahTimeline',K.seerah||[]);timeline('hijrahContent',K.hijrah||[]);people('companionsGrid',K.companions||[],'<i class=ni-moon></i>');cards('ahlbaytContent',K.ahlbayt||[]);timeline('historyTimeline',K.history||[]);$('namesGrid').innerHTML=(K.names||[]).map(([name,meaning],i)=>'<article class="name-tile"><small>'+String(i+1).toLocaleString('ar-EG')+'</small><b>'+esc(name)+'</b><span>'+esc(meaning)+'</span></article>').join('');

@@ -55,7 +55,7 @@
     if (!raw) return 'pass';
     if (/^\d+$/.test(raw)) return 'pass';            // رقم صفحة: السلوك القديم
     var m = /^(\d+)\s*[:\uFF1A\/\-]\s*(\d+)$/.exec(raw);
-    if (!m) { input.value = ''; say('الإدخال غير مفهوم. اكتب رقم صفحة (مثال ١٠٠) أو سورة:آية (مثال 2:255).'); return 'bad'; }
+    if (!m) { input.value = ''; say('الإدخال غير مفهوم. اكتب رقم صفحة (مثال ١٠٠) أو سورة:آية (مثال ٢:٢٥٥).'); return 'bad'; }
     var s = +m[1], a = +m[2];
     if (!(s >= 1 && s <= 114) || a < 1) { say('رقم السورة لازم يكون من ١ إلى ١١٤، ورقم الآية ١ أو أكثر.'); return 'bad'; }
     loadMap(function (d) {
@@ -74,6 +74,6 @@
     var r = handle();
     if (r === 'bad') { e.preventDefault(); e.stopPropagation(); }
     else if (r === 'handled') { e.preventDefault(); e.stopPropagation(); }
-    else if (!/^\d+$/.test(lat(input.value))) { e.preventDefault(); e.stopPropagation(); say('الإدخال غير مفهوم. اكتب رقم صفحة (١٠٠) أو سورة:آية (2:255).'); }
+    else if (!/^\d+$/.test(lat(input.value))) { e.preventDefault(); e.stopPropagation(); say('الإدخال غير مفهوم. اكتب رقم صفحة (١٠٠) أو سورة:آية (٢:٢٥٥).'); }
   }, true);
 })();

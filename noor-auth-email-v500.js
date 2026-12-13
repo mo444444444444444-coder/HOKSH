@@ -5,7 +5,7 @@
   var MSG={
     exists:'الإيميل ده مسجل بالفعل. جرّب تسجيل الدخول بدل إنشاء حساب.',
     creds:'الإيميل أو كلمة المرور غير صحيحة.',
-    short:'كلمة المرور قصيرة. لازم 8 أحرف على الأقل.',
+    short:'كلمة المرور قصيرة. لازم ٨ أحرف على الأقل.',
     badmail:'صيغة الإيميل غير صحيحة.',
     unconfirmed:'لازم تأكيد الإيميل الأول قبل الدخول.',
     rate:'محاولات كثيرة في وقت قصير. استنى شوية وجرّب تاني.',
@@ -78,7 +78,7 @@
       e.preventDefault();
       var email=(mail.value||'').trim().toLowerCase(), p=pass.value||'', p2=pass2.value||'';
       if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){say('اكتب إيميل صحيح زي name@example.com');mail.focus();return}
-      if(p.length<8){say('كلمة المرور لازم 8 أحرف على الأقل');pass.focus();return}
+      if(p.length<8){say('كلمة المرور لازم ٨ أحرف على الأقل');pass.focus();return}
       if(mode==='signup'&&p!==p2){say('كلمتا المرور غير متطابقتين');pass2.focus();return}
       btn.disabled=true;btn.setAttribute('aria-busy','true');
       say(mode==='signup'?'جارٍ إنشاء الحساب…':'جارٍ تسجيل الدخول…',true);
