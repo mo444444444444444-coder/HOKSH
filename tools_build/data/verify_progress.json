@@ -1,9 +1,286 @@
 {
- "checked": [
-  {"ref": "مسلم 233", "quote": "الصلوات الخمس والجمعة إلى الجمعة ورمضان إلى رمضان مكفرات ما بينهن إذا اجتنب الكبائر",
-   "verdict": "مطابق", "evidence": "ihadis.com/ar/muslim/hadith/233a"},
-  {"ref": "مسلم 710", "quote": "إذا أتيتم الصلاة فلا تأتوها وأنتم تسعون، وأتوها وعليكم السكينة، فما أدركتم فصلوا وما فاتكم فأتموا",
-   "verdict": "محتاج تأكيد — البحث بيرجّح مسلم 602b (hadits.net/ar/muslim:602b) مش 710", "evidence": "hadits.net 602b"}
+ "note": "تحقق خارجي (hadits.net/ihadis.com) لكل رقم في missing_from_matn.json — قياس تغطية نص الاقتباس داخل صفحة الرقم. ممنوع hadith.dev و sunnah.com.",
+ "checked_at": "2026-12-13",
+ "confirmed": [
+  {
+   "i": 2,
+   "ref": "رواه مسلم، 233 · طبعة دار السلام",
+   "url": "https://hadits.net/ar/muslim:233b",
+   "score": 1.0
+  },
+  {
+   "i": 3,
+   "ref": "رواه مسلم، 612 · طبعة دار السلام",
+   "url": "https://hadits.net/ar/muslim:612d",
+   "score": 1.0
+  },
+  {
+   "i": 4,
+   "ref": "رواه مسلم، 2675 · طبعة دار السلام",
+   "url": "https://hadits.net/ar/muslim:2675d",
+   "score": 1.0
+  },
+  {
+   "i": 5,
+   "ref": "رواه مسلم، 2564 · طبعة دار السلام",
+   "url": "https://hadits.net/ar/muslim:2564c",
+   "score": 1.0
+  },
+  {
+   "i": 6,
+   "ref": "رواه مسلم، 2865 · طبعة دار السلام",
+   "url": "https://hadits.net/ar/muslim:2865d",
+   "score": 1.0
+  },
+  {
+   "i": 10,
+   "ref": "رواه مسلم، 2590 · طبعة دار السلام",
+   "url": "https://hadits.net/ar/muslim:2590b",
+   "score": 1.0
+  },
+  {
+   "i": 13,
+   "ref": "رواه مسلم، 2564 · طبعة دار السلام",
+   "url": "https://hadits.net/ar/muslim:2564c",
+   "score": 1.0
+  },
+  {
+   "i": 15,
+   "ref": "رواه مسلم، 2653 · طبعة دار السلام",
+   "url": "https://hadits.net/ar/muslim:2653b",
+   "score": 1.0
+  },
+  {
+   "i": 17,
+   "ref": "رواه مسلم، 1468 · طبعة دار السلام",
+   "url": "https://hadits.net/ar/muslim:1468b",
+   "score": 1.0
+  },
+  {
+   "i": 18,
+   "ref": "رواه مسلم، 651 · طبعة دار السلام",
+   "url": "https://hadits.net/ar/muslim:651b",
+   "score": 1.0
+  },
+  {
+   "i": 21,
+   "ref": "رواه مسلم، 2564 · طبعة دار السلام",
+   "url": "https://hadits.net/ar/muslim:2564c",
+   "score": 1.0
+  },
+  {
+   "i": 22,
+   "ref": "رواه مسلم، 2877 · طبعة دار السلام",
+   "url": "https://ihadis.com/ar/muslim/hadith/2877c",
+   "score": 1.0
+  },
+  {
+   "i": 23,
+   "ref": "رواه مسلم، 2162 · طبعة دار السلام",
+   "url": "https://hadits.net/ar/muslim:2162b",
+   "score": 1.0
+  },
+  {
+   "i": 24,
+   "ref": "رواه مسلم، 2199 · طبعة دار السلام",
+   "url": "https://hadits.net/ar/muslim:2199e",
+   "score": 1.0
+  },
+  {
+   "i": 25,
+   "ref": "رواه مسلم، 2877 · طبعة دار السلام",
+   "url": "https://ihadis.com/ar/muslim/hadith/2877c",
+   "score": 1.0
+  },
+  {
+   "i": 26,
+   "ref": "رواه مسلم، 2435 · طبعة دار السلام",
+   "url": "https://ihadis.com/ar/muslim/hadith/2435b",
+   "score": 1.0
+  },
+  {
+   "i": 29,
+   "ref": "رواه مسلم، 2564 · طبعة دار السلام",
+   "url": "https://hadits.net/ar/muslim:2564c",
+   "score": 1.0
+  },
+  {
+   "i": 34,
+   "ref": "رواه مسلم، 728 · طبعة دار السلام",
+   "url": "https://hadits.net/ar/muslim:728c",
+   "score": 1.0
+  },
+  {
+   "i": 35,
+   "ref": "رواه مسلم، 857 · طبعة دار السلام",
+   "url": "https://hadits.net/ar/muslim:857b",
+   "score": 1.0
+  },
+  {
+   "i": 36,
+   "ref": "رواه مسلم، 612 · طبعة دار السلام",
+   "url": "https://hadits.net/ar/muslim:612b",
+   "score": 1.0
+  },
+  {
+   "i": 37,
+   "ref": "رواه مسلم، 612 · طبعة دار السلام",
+   "url": "https://hadits.net/ar/muslim:612d",
+   "score": 1.0
+  },
+  {
+   "i": 38,
+   "ref": "رواه مسلم، 612 · طبعة دار السلام",
+   "url": "https://hadits.net/ar/muslim:612b",
+   "score": 1.0
+  },
+  {
+   "i": 39,
+   "ref": "رواه مسلم، 1153 · طبعة دار السلام",
+   "url": "https://hadits.net/ar/muslim:1153c",
+   "score": 1.0
+  },
+  {
+   "i": 40,
+   "ref": "رواه مسلم، 1768 · طبعة دار السلام",
+   "url": "https://hadits.net/ar/muslim:1768b",
+   "score": 1.0
+  },
+  {
+   "i": 41,
+   "ref": "رواه مسلم، 2870 · طبعة دار السلام",
+   "url": "https://hadits.net/ar/muslim:2870b",
+   "score": 1.0
+  },
+  {
+   "i": 42,
+   "ref": "رواه مسلم، 2543 · طبعة دار السلام",
+   "url": "https://hadits.net/ar/muslim:2543b",
+   "score": 1.0
+  },
+  {
+   "i": 44,
+   "ref": "رواه مسلم، 2548 · طبعة دار السلام",
+   "url": "https://hadits.net/ar/muslim:2548b",
+   "score": 1.0
+  },
+  {
+   "i": 45,
+   "ref": "رواه مسلم، 1162 · طبعة دار السلام",
+   "url": "https://hadits.net/ar/muslim:1162b",
+   "score": 1.0
+  },
+  {
+   "i": 27,
+   "ref": "رواه مسلم، 2435",
+   "url": "https://hadits.net/ar/muslim:2435b",
+   "score": 1.0
+  },
+  {
+   "i": 31,
+   "ref": "رواه مسلم، 162",
+   "url": "https://hadits.net/ar/muslim:162c",
+   "score": 1.0
+  },
+  {
+   "i": 32,
+   "ref": "رواه مسلم، 162",
+   "url": "https://hadits.net/ar/muslim:162c",
+   "score": 1.0
+  },
+  {
+   "i": 46,
+   "ref": "رواه مسلم، 1162",
+   "url": "https://hadits.net/ar/muslim:1162b",
+   "score": 1.0
+  }
  ],
- "note": "التحقق ببحث الويب: العنوان بيرجّع رقم الحديث. ممنوع hadith.dev و sunnah.com."
+ "partial": [
+  {
+   "i": 1,
+   "ref": "رواه البخاري، 50 · طبعة دار السلام",
+   "url": "https://ihadis.com/ar/bukhari/hadith/50",
+   "score": 0.53
+  },
+  {
+   "i": 7,
+   "ref": "رواه البخاري، 1521 · طبعة دار السلام",
+   "url": "https://hadits.net/ar/bukhari:1521",
+   "score": 0.43
+  },
+  {
+   "i": 12,
+   "ref": "رواه مسلم، 2564 · طبعة دار السلام",
+   "url": "https://ihadis.com/ar/muslim/hadith/2564a",
+   "score": 0.58
+  },
+  {
+   "i": 14,
+   "ref": "رواه مسلم، 2589 · طبعة دار السلام",
+   "url": "https://ihadis.com/ar/muslim/hadith/2589",
+   "score": 0.53
+  },
+  {
+   "i": 16,
+   "ref": "رواه مسلم، 106 · طبعة دار السلام",
+   "url": "https://hadits.net/ar/muslim:106",
+   "score": 0.67
+  },
+  {
+   "i": 20,
+   "ref": "رواه البخاري، 660 · طبعة دار السلام",
+   "url": "https://hadits.net/ar/bukhari:660",
+   "score": 0.5
+  },
+  {
+   "i": 28,
+   "ref": "رواه الترمذي، 2554",
+   "url": "https://hadits.net/ar/tirmidhi:2554",
+   "score": 0.3
+  },
+  {
+   "i": 43,
+   "ref": "رواه البخاري، 7274 · طبعة دار السلام",
+   "url": "https://hadits.net/ar/bukhari:7274",
+   "score": 0.67
+  }
+ ],
+ "unmatched": [
+  {
+   "i": 0,
+   "ref": "رواه مسلم، 710 · طبعة دار السلام",
+   "score": 0.09
+  },
+  {
+   "i": 8,
+   "ref": "رواه البخاري، 6536 · طبعة دار السلام",
+   "score": 0.0
+  },
+  {
+   "i": 9,
+   "ref": "رواه مسلم، 1408 · طبعة دار السلام",
+   "score": 0.0
+  },
+  {
+   "i": 11,
+   "ref": "رواه البخاري، 5143 · طبعة دار السلام",
+   "score": 0.0
+  },
+  {
+   "i": 19,
+   "ref": "رواه البخاري، 5971 · طبعة دار السلام",
+   "score": 0.0
+  },
+  {
+   "i": 30,
+   "ref": "رواه مسلم، 6544 · طبعة دار السلام",
+   "score": 0.0
+  },
+  {
+   "i": 33,
+   "ref": "رواه البخاري، 660 · طبعة دار السلام",
+   "score": 0.09
+  }
+ ],
+ "method": "لكل رقم: سحب صفحات hadits.net/ihadis.com للرقم ولواحقه a..e، وتطبيع النص، وقياس تغطية نص الاقتباس؛ للأقتباسات القصيرة مطابقة العبارة حرفيًا."
 }
