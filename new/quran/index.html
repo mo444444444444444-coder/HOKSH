@@ -7,6 +7,9 @@
 <meta name="theme-color" content="#0b3a2c">
 <link rel="icon" href="../../icon.svg">
 <link rel="stylesheet" href="../assets/new.css">
+<base href="/HOKSH/quran/mushaf/">
+<script>try{var rs=history.replaceState.bind(history);history.replaceState=function(st,t,u){try{if(typeof u==='string'&&u.charAt(0)==='#')u=location.pathname+location.search+u;}catch(e){} return rs(st,t,u);};}catch(e){}</script>
+
 <style>html[data-theme="dark"]{--bg:#0c1512;--paper:#111d19;--ink:#eaf1ec;--muted:#9db0a6;--line:#22322c;--green:#d9e8df;--gold:#d8b061;--goldsoft:#2a2418}.qs{margin:10px 0 16px}
 .qs input{width:100%;font-family:inherit;font-size:15px;padding:12px 13px;border:1px solid var(--line);border-radius:14px;background:var(--paper);color:var(--ink);margin-bottom:8px}
 .qs input:focus{outline:none;border-color:var(--gold)}
@@ -17,6 +20,10 @@
 .sres .sm{display:block;font-size:11.5px;font-weight:800;color:var(--green);margin-bottom:6px}
 .sres .st{display:block;font-family:"NoorNaskh","Noto Naskh Arabic",serif;font-size:18px;line-height:2;color:var(--ink)}
 .sres mark{background:var(--goldsoft);color:#4a3a10;border-radius:4px;padding:0 2px}
+.resume{display:block;margin:10px 0 14px;padding:12px 14px;border-radius:14px;background:var(--green);color:#fff;font-weight:800;text-decoration:none}
+.sblk{margin:0 0 8px}
+.shead2{text-align:center;color:var(--green);font-weight:800;font-size:15px;margin:22px 0 10px;padding-top:14px;border-top:1px solid var(--line)}
+.ayah{cursor:pointer}
 </style>
 </head>
 <body>
@@ -39,6 +46,14 @@ function showList(){
    +'<div class="qs"><input id="qq" type="search" placeholder="ابحث في القرآن كله… مثال: الصبر" aria-label="بحث في القرآن">'
    +'<div class="jump"><input id="qj" type="text" inputmode="text" placeholder="انتقال: سورة:آية — مثال ٣:٥" aria-label="انتقال"><button id="qjb" type="button">اذهب</button></div>'
    +'<div id="qres"></div></div><div class="list" id="slist">';
+ var pos=null;try{pos=JSON.parse(localStorage.getItem('noor.quran.pos')||'null')}catch(e){}
+ if(pos&&pos.s>=1&&pos.s<=114){
+  h='<h1>القرآن الكريم</h1><p class="sub">'+ar(META.length)+' سورة — اختر سورة لقراءتها، أو ابحث في القرآن كله.</p>'
+   +'<a class="resume" href="?s='+pos.s+'&a='+pos.a+'">متابعة القراءة: سورة '+esc((META[pos.s-1]||{}).name||'')+' — الآية '+ar(pos.a)+' ←</a>'
+   +'<div class="qs"><input id="qq" type="search" placeholder="ابحث في القرآن كله… مثال: الصبر" aria-label="بحث في القرآن">'
+   +'<div class="jump"><input id="qj" type="text" inputmode="text" placeholder="انتقال: سورة:آية — مثال ٣:٥" aria-label="انتقال"><button id="qjb" type="button">اذهب</button></div>'
+   +'<div id="qres"></div></div><div class="list" id="slist">';
+ }
  META.forEach(function(m){
   h+='<a class="row" href="?s='+m.n+'"><span class="num">'+ar(m.n)+'</span><span class="t">'+esc(m.name)+'</span><span class="m">'+ar(m.ayahs)+' آية · '+esc(m.type)+'</span></a>';
  });
@@ -63,7 +78,7 @@ function wireSearch(){
  var qi=document.getElementById('qq'),res=document.getElementById('qres'),jl=document.getElementById('slist');
  if(!qi)return;
  function load(cb){ if(QIDX){cb();return} res.innerHTML='<div class="empty">جارٍ تجهيز فهرس القرآن…</div>';
-  fetch('../data/quran-index.json',{cache:'force-cache'}).then(function(r){return r.json()}).then(function(d){QIDX=d;cb()})
+  fetch('/HOKSH/new/data/quran-index.json',{cache:'force-cache'}).then(function(r){return r.json()}).then(function(d){QIDX=d;cb()})
    .catch(function(){res.innerHTML='<div class="empty">تعذّر تحميل الفهرس — جرّب تاني.</div>'}) }
  qi.addEventListener('input',function(){
   var raw=this.value.trim();
@@ -83,7 +98,7 @@ function wireSearch(){
    var need={};shown.forEach(function(x){need[x[0]]=1});
    var keys=Object.keys(need),texts={},left=keys.length;
    keys.forEach(function(sn){
-    fetch('../../quran/data/text/'+pad(+sn)+'.json',{cache:'force-cache'}).then(function(r){return r.json()})
+    fetch('/HOKSH/quran/data/text/'+pad(+sn)+'.json',{cache:'force-cache'}).then(function(r){return r.json()})
      .then(function(a){texts[sn]=a}).catch(function(){}).then(function(){
       if(--left===0)draw();
      });
@@ -111,20 +126,128 @@ function wireSearch(){
  jb.addEventListener('click',go);
  j.addEventListener('keydown',function(e){if(e.key==='Enter')go()});
 }
-function showSurah(n){
+var LAST_S=0;
+function showSurah(n,restoreA){
  var m=META[n-1]; if(!m){showList();return}
  document.title=m.name+' | نور الإسلام';
- app.innerHTML='<div class="crumb"><a href="./">القرآن</a> ← '+esc(m.name)+'</div><h1>'+esc(m.name)+'</h1><p class="sub">'+ar(m.ayahs)+' آية · '+esc(m.type)+' · تبدأ صفحة '+ar(m.page)+' · <a href="./mushaf/?p='+m.page+'" style="color:var(--green);font-weight:800;text-decoration:underline">افتح في المصحف</a></p><div id="ay"><div class="empty">جارٍ التحميل…</div></div><div class="pager"><a href="'+(n>1?'?s='+(n-1):'./')+'">'+(n>1?'السورة السابقة':'القائمة')+'</a><a href="'+(n<114?'?s='+(n+1):'./')+'">'+(n<114?'السورة التالية':'القائمة')+'</a></div>';
- fetch('../../quran/data/text/'+pad(n)+'.json',{cache:'force-cache'}).then(function(r){return r.json()}).then(function(arr){
-  var h='';arr.forEach(function(t,i){h+='<div class="ayah">'+esc(t)+'<span class="n">'+ar(i+1)+'</span></div>'});
-  document.getElementById('ay').innerHTML=h;
- }).catch(function(){document.getElementById('ay').innerHTML='<div class="empty">تعذر تحميل السورة. تأكد من الاتصال وحاول مرة أخرى.</div>'});
+ app.innerHTML='<div class="crumb"><a href="./">القرآن</a> ← '+esc(m.name)+'</div>'
+  +'<h1 id="stitle">'+esc(m.name)+'</h1><p class="sub" id="ssub">'+ar(m.ayahs)+' آية · '+esc(m.type)+' · تبدأ صفحة '+ar(m.page)
+  +' · <a href="./mushaf/?p='+m.page+'" style="color:var(--green);font-weight:800;text-decoration:underline">افتح في المصحف</a></p>'
+  +'<div id="ay"></div><div id="sentinel" style="height:1px"></div>'
+  +'<p class="sub" id="loading" hidden>جارٍ تحميل السورة التالية…</p>';
+ LAST_S=n; window.CUR_S=n;
+ appendSurah(n,true).then(function(){ if(restoreA) scrollToAyah(n,restoreA); startTracking(); });
 }
-fetch('../data/surahs.json',{cache:'force-cache'}).then(function(r){return r.json()}).then(function(d){
- META=d; var s=+param('s'); if(s>=1&&s<=114)showSurah(s); else showList();
+function appendSurah(n,first){
+ return fetch('/HOKSH/quran/data/text/'+pad(n)+'.json',{cache:'force-cache'}).then(function(r){return r.json()}).then(function(arr){
+  var m=META[n-1]||{},box=document.getElementById('ay');
+  var h='<section class="sblk" data-s="'+n+'">';
+  if(!first)h+='<div class="shead2">سورة '+esc(m.name)+'</div>';
+  arr.forEach(function(t,i){h+='<div class="ayah" data-s="'+n+'" data-a="'+(i+1)+'">'+esc(t)+'<span class="n">'+ar(i+1)+'</span></div>'});
+  box.insertAdjacentHTML('beforeend',h+'</section>');
+ }).catch(function(){});
+}
+function scrollToAyah(s,a){var el=document.querySelector('.ayah[data-s="'+s+'"][data-a="'+a+'"]');if(el)el.scrollIntoView({block:'center'})}
+function startTracking(){
+ var sentinel=document.getElementById('sentinel'),busy=false;
+ function more(){
+  if(busy||LAST_S>=114)return; busy=true;
+  var ld=document.getElementById('loading'); if(ld)ld.hidden=false;
+  appendSurah(LAST_S+1,false).then(function(){LAST_S++;busy=false;if(ld)ld.hidden=true;});
+ }
+ if(window.IntersectionObserver){
+  new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)more()})},{rootMargin:'600px'}).observe(sentinel);
+ }
+ // تسجيل الموضع
+ var t=null;
+ window.addEventListener('scroll',function(){
+  if(t)return; t=setTimeout(function(){t=null;
+   var els=document.querySelectorAll('.ayah'),best=null;
+   for(var i=0;i<els.length;i++){var r=els[i].getBoundingClientRect();if(r.bottom>80){best=els[i];break}}
+   if(best){try{localStorage.setItem('noor.quran.pos',JSON.stringify({s:+best.getAttribute('data-s'),a:+best.getAttribute('data-a'),t:Date.now()}))}catch(e){}}
+  },700);
+ },{passive:true});
+}
+fetch('/HOKSH/new/data/surahs.json',{cache:'force-cache'}).then(function(r){return r.json()}).then(function(d){
+ META=d; if(param('list')){showList();return} var s=+param('s');
+ if(s>=1&&s<=114){var ra=+param('a');showSurah(s,ra>=1?ra:0)}
+ else{ var pos=null; try{pos=JSON.parse(localStorage.getItem('noor.quran.pos')||'null')}catch(e){}
+  if(pos&&pos.s>=1&&pos.s<=114){showSurah(pos.s,pos.a)} else showList(); }
 }).catch(function(){app.innerHTML='<div class="empty">تعذر تحميل الفهرس.</div>'});
 })();
 </script>
-<script src="/HOKSH/new/assets/theme.js?v=1040" defer></script>
+<script src="noor-tafsir-v1000.js?v=1046" defer></script>
+<script src="/HOKSH/new/assets/theme.js?v=1046" defer></script>
+<section id="sheet" aria-label="الآية">
+ <div class="sh-h"><b id="shTitle">…</b><button id="shPlay" type="button">▶ تلاوة</button><button id="shFav" type="button">حفظ</button><button id="shShare" type="button">مشاركة</button><button id="shClose" type="button">إغلاق</button></div>
+ <div class="tabs" id="tabs"></div>
+ <div id="body"></div>
+</section>
+<script>
+(function(){
+ var AR='٠١٢٣٤٥٦٧٨٩';function ar(n){return String(n).replace(/[0-9]/g,function(d){return AR[+d]})}
+ function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+ var sheet=document.getElementById('sheet'),tabsEl=document.getElementById('tabs'),bodyEl=document.getElementById('body'),titleEl=document.getElementById('shTitle');
+ var curS=0,curA=0,curSrc=null,au=null;
+ window.CUR_S=0;
+ document.addEventListener('click',function(e){
+  var el=e.target.closest?e.target.closest('.ayah'):null; if(!el)return;
+  curA=+el.getAttribute('data-a'); curS=+el.getAttribute('data-s')||window.CUR_S||0; if(!curS)return;
+  var hd=el.closest('.sblk')?el.closest('.sblk').querySelector('.shead2'):null;
+  var m=hd||document.querySelector('h1'); titleEl.textContent=(m?m.textContent:'')+' — الآية '+ar(curA);
+  sheet.classList.add('open');
+  if(!tabsEl.children.length)buildTabs();
+  render(); bodyEl.scrollTop=0;
+ });
+ function sources(){return (window.NoorTafsir&&window.NoorTafsir.sources)||[]}
+ function buildTabs(){var s=sources();if(!s.length){setTimeout(buildTabs,400);return}
+  tabsEl.innerHTML=s.map(function(x,i){return '<button class="tab'+(i===0?' on':'')+'" data-id="'+x.id+'">'+x.name+'</button>'}).join('');
+  curSrc=s[0].id;}
+ tabsEl.addEventListener('click',function(e){var b=e.target.closest?e.target.closest('.tab'):null;if(!b)return;
+  var all=tabsEl.querySelectorAll('.tab');for(var i=0;i<all.length;i++)all[i].classList.remove('on');
+  b.classList.add('on');curSrc=b.getAttribute('data-id');render();});
+ function render(){
+  if(!window.NoorTafsir){bodyEl.innerHTML='<div class="empty">الوحدة لسه بتجهز…</div>';return}
+  var src=sources().filter(function(x){return x.id===curSrc})[0]||sources()[0];
+  bodyEl.innerHTML='<div class="empty">جارٍ التحميل…</div>';
+  window.NoorTafsir.get(curSrc,curS,curA,function(err,res){
+   if(err){bodyEl.innerHTML='<div class="empty">تعذّر تحميل التفسير — جرّب تاني.</div>';return}
+   var t=(res&&res.text)||''; var notes=(res&&res.notes)||[];
+   var h=t||'لا يوجد تفسير لهذه الآية عند هذا المفسر.';
+   if(notes.length)h+='<div class="notes">'+notes.map(function(n){return typeof n==='string'?n:(n.text||'')}).join('<br>')+'</div>';
+   h+='<div class="src">المصدر: '+esc(src.name)+(src.author?' — '+esc(src.author):'')+'</div>';
+   bodyEl.innerHTML=h;
+  });
+ }
+ document.getElementById('shPlay').addEventListener('click',function(){
+  var b=this; if(!curS||!curA)return;
+  var u='https://everyayah.com/data/Minshawy_Murattal_128kbps/'+('00'+curS).slice(-3)+('00'+curA).slice(-3)+'.mp3';
+  if(au&&!au.paused){au.pause();b.textContent='▶ تلاوة';return}
+  if(!au||au.dataset.k!==u){au=new Audio(u);au.dataset.k=u;au.addEventListener('ended',function(){b.textContent='▶ تلاوة'})}
+  b.textContent='… جارٍ'; au.play().then(function(){b.textContent='⏸ إيقاف'}).catch(function(){b.textContent='تعذّر التشغيل'});
+ });
+ document.getElementById('shShare').addEventListener('click',function(){
+  var url=location.origin+'/HOKSH/new/quran/mushaf/?a='+curS+':'+curA;
+  if(navigator.share){navigator.share({title:titleEl.textContent,url:url}).catch(function(){});return}
+  var b=this; if(navigator.clipboard){navigator.clipboard.writeText(url).then(function(){b.textContent='تم النسخ ✓';setTimeout(function(){b.textContent='مشاركة'},1500)})}
+ });
+ document.getElementById('shClose').addEventListener('click',function(){sheet.classList.remove('open');if(au){try{au.pause()}catch(e){}}});
+})();
+</script>
+<style>
+#sheet{position:fixed;left:0;right:0;bottom:0;max-height:88vh;display:none;flex-direction:column;background:var(--paper);border-radius:18px 18px 0 0;box-shadow:0 -12px 40px rgba(0,0,0,.28);z-index:50;border-top:1px solid var(--line)}
+#sheet.open{display:flex}
+#sheet:before{content:"";flex:0 0 auto;width:44px;height:4px;border-radius:3px;background:var(--gold);opacity:.6;margin:8px auto 0}
+.sh-h{display:flex;gap:6px;align-items:center;padding:8px 10px;border-bottom:1px solid var(--line);flex-wrap:wrap;flex:0 0 auto}
+.sh-h b{flex:1;font-size:13px;color:var(--green);min-width:100px}
+.sh-h button{border:1px solid var(--line);background:transparent;border-radius:10px;padding:6px 10px;font-family:inherit;font-size:12.5px;color:var(--ink);cursor:pointer}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:8px 12px;border-bottom:1px solid var(--line);scrollbar-width:none;flex:0 0 auto}
+.tab{flex:0 0 auto;border:1px solid var(--line);background:transparent;border-radius:999px;padding:6px 12px;font-family:inherit;font-size:13px;color:var(--muted);white-space:nowrap;cursor:pointer}
+.tab.on{background:var(--green);color:#fff;font-weight:800}
+html[data-theme="dark"] .tab.on,html[data-theme="dark"] .resume{color:#0c1512}
+#body{flex:1 1 auto;min-height:0;overflow-y:auto;padding:14px 14px 22px;font-family:"NoorNaskh","Noto Naskh Arabic",serif;font-size:18px;line-height:2;white-space:pre-wrap}
+#body .src{margin-top:12px;padding-top:8px;border-top:1px dashed var(--line);font-family:system-ui,sans-serif;font-size:11.5px;color:var(--muted)}
+#body .notes{margin-top:10px;background:var(--goldsoft);border-radius:10px;padding:8px 10px;font-family:system-ui,sans-serif;font-size:13px;line-height:1.8;color:#4a3a10}
+</style>
 </body>
 </html>
