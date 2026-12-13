@@ -136,7 +136,7 @@ function showSurah(n,restoreA){
   +'<div id="ay"></div><div id="sentinel" style="height:1px"></div>'
   +'<p class="sub" id="loading" hidden>جارٍ تحميل السورة التالية…</p>';
  LAST_S=n; window.CUR_S=n;
- appendSurah(n,true).then(function(){ if(restoreA) scrollToAyah(n,restoreA); startTracking(); });
+ appendSurah(n,true).then(function(){ if(restoreA){window.__posHold=Date.now()+1600; scrollToAyah(n,restoreA);} startTracking(); });
 }
 function appendSurah(n,first){
  return fetch('/HOKSH/quran/data/text/'+pad(n)+'.json',{cache:'force-cache'}).then(function(r){return r.json()}).then(function(arr){
@@ -162,6 +162,7 @@ function startTracking(){
  var t=null;
  window.addEventListener('scroll',function(){
   if(t)return; t=setTimeout(function(){t=null;
+   if(window.__posHold&&Date.now()<window.__posHold)return;
    var els=document.querySelectorAll('.ayah'),best=null;
    for(var i=0;i<els.length;i++){var r=els[i].getBoundingClientRect();if(r.bottom>80){best=els[i];break}}
    if(best){try{localStorage.setItem('noor.quran.pos',JSON.stringify({s:+best.getAttribute('data-s'),a:+best.getAttribute('data-a'),t:Date.now()}))}catch(e){}}
@@ -176,8 +177,8 @@ fetch('/HOKSH/new/data/surahs.json',{cache:'force-cache'}).then(function(r){retu
 }).catch(function(){app.innerHTML='<div class="empty">تعذر تحميل الفهرس.</div>'});
 })();
 </script>
-<script src="noor-tafsir-v1000.js?v=1046" defer></script>
-<script src="/HOKSH/new/assets/theme.js?v=1046" defer></script>
+<script src="noor-tafsir-v1000.js?v=1047" defer></script>
+<script src="/HOKSH/new/assets/theme.js?v=1047" defer></script>
 <section id="sheet" aria-label="الآية">
  <div class="sh-h"><b id="shTitle">…</b><button id="shPlay" type="button">▶ تلاوة</button><button id="shFav" type="button">حفظ</button><button id="shShare" type="button">مشاركة</button><button id="shClose" type="button">إغلاق</button></div>
  <div class="tabs" id="tabs"></div>
