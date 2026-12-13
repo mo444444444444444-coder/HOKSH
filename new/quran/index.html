@@ -13,6 +13,10 @@
 .jump{display:flex;gap:8px}
 .jump input{flex:1;margin:0}
 .jump button{border:1px solid var(--line);background:var(--paper);color:var(--green);font-family:inherit;font-weight:800;font-size:13px;border-radius:12px;padding:0 16px;cursor:pointer}
+.sres{display:block;text-decoration:none;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:11px 13px;margin:0 0 9px}
+.sres .sm{display:block;font-size:11.5px;font-weight:800;color:var(--green);margin-bottom:6px}
+.sres .st{display:block;font-family:"NoorNaskh","Noto Naskh Arabic",serif;font-size:18px;line-height:2;color:var(--ink)}
+.sres mark{background:var(--goldsoft);color:#4a3a10;border-radius:4px;padding:0 2px}
 </style>
 </head>
 <body>
@@ -21,7 +25,7 @@
  <nav><a class="on" href="./">القرآن</a><a href="../hadith/">الحديث</a><a href="../">الرئيسية</a></nav>
 </div></header>
 <main class="wrap" id="app"><div class="empty">جارٍ التحميل…</div></main>
-<footer class="wrap"><p>نور الإسلام — معرفةٌ تنير الطريق.</p><span class="ver">v1044</span></footer>
+<footer class="wrap"><p>نور الإسلام — معرفةٌ تنير الطريق.</p><span class="ver">v1045</span></footer>
 <script>
 (function(){
 var app=document.getElementById('app'), META=[];
@@ -43,6 +47,18 @@ function showList(){
 }
 var QIDX=null;
 function norm(t){t=String(t||'').replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g,'');t=t.replace(/\u0627\u0653/g,'\u0622');t=t.replace(/[\u0622\u0623\u0625\u0671]/g,'\u0627');return t.replace(/\u0649/g,'\u064A').replace(/\u0629/g,'\u0647')}
+function hl(orig,q){
+ // نطبّع النص مع خريطة للفهرس الأصلي، ونظلّل الكلمة المطابقة في النص الأصلي
+ var out='',normS='',map=[];
+ for(var i=0;i<orig.length;i++){
+  var ch=orig[i],n=norm(ch);
+  for(var k=0;k<n.length;k++){normS+=n[k];map.push(i)}
+ }
+ var pos=normS.indexOf(q);
+ if(pos<0)return esc(orig);
+ var sIdx=map[pos],eIdx=map[pos+q.length-1]+1;
+ return esc(orig.slice(0,sIdx))+'<mark>'+esc(orig.slice(sIdx,eIdx))+'</mark>'+esc(orig.slice(eIdx));
+}
 function wireSearch(){
  var qi=document.getElementById('qq'),res=document.getElementById('qres'),jl=document.getElementById('slist');
  if(!qi)return;
@@ -60,10 +76,28 @@ function wireSearch(){
    }
    jl.hidden=true;
    if(!out.length){res.innerHTML='<div class="empty">مفيش نتائج لكلمة «'+esc(raw)+'» — جرّب كلمة تانية.</div>';return}
-   var h='<p class="sub">'+ar(out.length)+' نتيجة</p><div class="list">';
-   out.forEach(function(x){var m=META[x[0]-1]||{name:''};
-    h+='<a class="row" href="./mushaf/?a='+x[0]+':'+x[1]+'"><span class="num">'+ar(x[0])+':'+ar(x[1])+'</span><span class="t">'+esc(m.name)+'</span><span class="m">'+esc(x[2].slice(0,80))+'…</span></a>'});
-   res.innerHTML=h+'</div>';
+   res.innerHTML='<p class="sub">'+ar(out.length)+' نتيجة</p><div class="list" id="qlist"></div>';
+   var box=document.getElementById('qlist');
+   var shown=out.slice(0,20);
+   // نجيب النص الأصلي لكل سورة في النتائج، ونعرض الآية بالرسم العثماني الكامل
+   var need={};shown.forEach(function(x){need[x[0]]=1});
+   var keys=Object.keys(need),texts={},left=keys.length;
+   keys.forEach(function(sn){
+    fetch('../../quran/data/text/'+pad(+sn)+'.json',{cache:'force-cache'}).then(function(r){return r.json()})
+     .then(function(a){texts[sn]=a}).catch(function(){}).then(function(){
+      if(--left===0)draw();
+     });
+   });
+   function draw(){
+    var h='';
+    shown.forEach(function(x){
+     var m=META[x[0]-1]||{name:''},arr=texts[String(x[0])]||[],orig=arr[x[1]-1]||x[2];
+     h+='<a class="sres" href="./mushaf/?a='+x[0]+':'+x[1]+'">'+
+        '<span class="sm">سورة '+esc(m.name)+' · الآية '+ar(x[1])+'</span>'+
+        '<span class="st">'+hl(orig,v)+'</span></a>';
+    });
+    box.innerHTML=h;
+   }
   });
  });
  var j=document.getElementById('qj'),jb=document.getElementById('qjb');
