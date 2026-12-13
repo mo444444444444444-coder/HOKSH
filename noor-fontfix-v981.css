@@ -60,3 +60,6 @@
 
 /* v1075: بيان الطبعة */
 .edition{font-size:.8em;opacity:.72;font-weight:400;white-space:nowrap}
+
+/* v1078: زرار الوضع الداكن ميفوتش على الكروت */
+@media (max-width:520px){body{padding-bottom:70px}}
