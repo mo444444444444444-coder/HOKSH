@@ -18,7 +18,7 @@ def main():
             reason = None
             if not book or not num:
                 continue
-            e = A.hadiths().get((book, num))
+            e = A.std_hadiths().get((book, num))
             if not e:
                 reason = 'no_source'
             elif len(A.words(q)) < 4:

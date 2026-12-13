@@ -81,9 +81,13 @@ def validate(entry, new):
     return ok
 
 
+VERIFIED = ('bukhari', 'abudawud', 'tirmidhi', 'nasai', 'ibnmajah', 'malik', 'riyad', 'nawawi')
+
+
 def build():
     bad = json.load(open('/tmp/bad_hadith.json', encoding='utf-8'))
-    H = A.hadiths()
+    bad = [x for x in bad if x['book'] in VERIFIED]
+    H = A.std_hadiths()
     for k, v in H.items():
         nmatn(k, v)
     res = {'ok': [], 'ref_fix': [], 'drop': []}
@@ -152,6 +156,7 @@ def arnum(n, like):
 
 def apply_ref_fix():
     plan = json.load(open('/tmp/repair_plan.json', encoding='utf-8'))
+    plan['ref_fix'] = [x for x in plan['ref_fix'] if x['book'] in VERIFIED and x['new_book'] in VERIFIED]
     seen = collections.Counter()
     for x in plan['ref_fix']:
         seen[(x['page'], x['new_book'], x['new_num'])] += 1

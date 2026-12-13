@@ -1401,7 +1401,7 @@ try{
     }catch(e){}
   }
   /* v985: النسخة محفورة في الملف نفسه — مفيش تأخير CDN */
-  var BUILD='v1068';
+  var BUILD='v1069';
   badge(BUILD);
   try{fetch('sw.js?b='+BUILD,{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){var m=/SW_BUILD\s*=\s*'([^']+)'/.exec(t);if(m&&m[1]!==BUILD)badge(m[1])}).catch(function(){})}catch(e){}
 })();
