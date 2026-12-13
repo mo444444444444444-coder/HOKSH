@@ -1,5 +1,8 @@
-/* v1012: أرقام عربية هندية داخل حاويات العرض فقط (الحديث) — مش تحويل عام للصفحة */
+/* noor-num-ar-v996.js — أرقام عربية هندية في حاويات العرض (بلا تحويل عام للصفحة)
+   بيصدّر window.NoorAr للاستخدام المباشر في أي موديول. */
 (function(){
+  var ARD='٠١٢٣٤٥٦٧٨٩';
+  window.NoorAr=window.NoorAr||function(v){return String(v==null?'':v).replace(/[0-9]/g,function(d){return ARD[+d]})};
   var AR='٠١٢٣٤٥٦٧٨٩';
   function conv(s){return s.replace(/[0-9]/g,function(d){return AR[+d]})}
   var SEL=['#hadithResults','#nhBody','#hadith .nh-card','#hadith .hadith-card','#npcCd','#libraryCount','#mediaCount','.v2h-cd'];
