@@ -232,6 +232,17 @@ h2.sh:before{content:"";width:6px;height:30px;border-radius:99px;background:line
 <div class="shorts-head"><h2>▶ فيديوهات شورتس</h2><a href="/HOKSH/new/shorts/">شاهد الكل (293) ←</a></div>
 <div class="shorts-row"><a class="short-card" href="/HOKSH/new/shorts/" aria-label="شاهد شورتس: العطاء"><span class="short-play">▶</span><span class="short-title">العطاء</span><span class="short-dur">0:39</span></a><a class="short-card" href="/HOKSH/new/shorts/" aria-label="شاهد شورتس: اللي بيتعلم من غلطه"><span class="short-play">▶</span><span class="short-title">اللي بيتعلم من غلطه</span><span class="short-dur">0:36</span></a><a class="short-card" href="/HOKSH/new/shorts/" aria-label="شاهد شورتس: اقفل يومك بمهمة سهلة"><span class="short-play">▶</span><span class="short-title">اقفل يومك بمهمة سهلة</span><span class="short-dur">0:37</span></a><a class="short-card" href="/HOKSH/new/shorts/" aria-label="شاهد شورتس: قاعدة الثلاثين يوم"><span class="short-play">▶</span><span class="short-title">قاعدة الثلاثين يوم</span><span class="short-dur">0:34</span></a><a class="short-card" href="/HOKSH/new/shorts/" aria-label="شاهد شورتس: اسكت دقيقتين قبل ما ترد"><span class="short-play">▶</span><span class="short-title">اسكت دقيقتين قبل ما ترد</span><span class="short-dur">0:38</span></a><a class="short-card" href="/HOKSH/new/shorts/" aria-label="شاهد شورتس: راجع يومك قبل ما تنام"><span class="short-play">▶</span><span class="short-title">راجع يومك قبل ما تنام</span><span class="short-dur">0:35</span></a><a class="short-card" href="/HOKSH/new/shorts/" aria-label="شاهد شورتس: ليه السمك بيتنفس تحت المية؟"><span class="short-play">▶</span><span class="short-title">ليه السمك بيتنفس تحت المية؟</span><span class="short-dur">0:37</span></a><a class="short-card" href="/HOKSH/new/shorts/" aria-label="شاهد شورتس: ليه الشعر بيقف في البرد؟"><span class="short-play">▶</span><span class="short-title">ليه الشعر بيقف في البرد؟</span><span class="short-dur">0:37</span></a><a class="short-card" href="/HOKSH/new/shorts/" aria-label="شاهد شورتس: ليه بنحس بالدوار لما نلف؟"><span class="short-play">▶</span><span class="short-title">ليه بنحس بالدوار لما نلف؟</span><span class="short-dur">0:38</span></a><a class="short-card" href="/HOKSH/new/shorts/" aria-label="شاهد شورتس: ليه النمل بيمشي في خط؟"><span class="short-play">▶</span><span class="short-title">ليه النمل بيمشي في خط؟</span><span class="short-dur">0:38</span></a><a class="short-card" href="/HOKSH/new/shorts/" aria-label="شاهد شورتس: ليه بنشوف البرق قبل الرعد؟"><span class="short-play">▶</span><span class="short-title">ليه بنشوف البرق قبل الرعد؟</span><span class="short-dur">0:34</span></a><a class="short-card" href="/HOKSH/new/shorts/" aria-label="شاهد شورتس: ليه الجليد بيطفو؟"><span class="short-play">▶</span><span class="short-title">ليه الجليد بيطفو؟</span><span class="short-dur">0:39</span></a></div>
 </section>
+
+<section class="daily-sec" aria-label="نور اليوم">
+<h2>✦ نور اليوم ✦</h2>
+<p class="daily-quote" id="dailyQuote">﴿إِنَّ مَعَ الْعُسْرِ يُسْرًا﴾</p>
+<p class="daily-src" id="dailySrc">سورة الشرح — الآية ٦</p>
+<div class="daily-btns">
+<button type="button" id="dailyNext">نور آخر ↻</button>
+<button type="button" id="dhikrBtn">سبحان الله وبحمده</button>
+</div>
+<p class="daily-count" id="dhikrCount" aria-live="polite"></p>
+</section>
 </main>
 <footer class="wrap">
  <p>نور الإسلام — معرفةٌ تنير الطريق.</p>
@@ -241,9 +252,27 @@ h2.sh:before{content:"";width:6px;height:30px;border-radius:99px;background:line
  </div>
  <p class="dev-credit">إعداد وتطوير<br><a href="/HOKSH/developer/"><b>محمد شعبان محارب</b></a></p>
  <p><a href="#sections">كل أقسام الموسوعة</a> · <a href="/HOKSH/version/">عن الإصدار</a></p>
- <span class="ver">v1118</span>
+ <span class="ver">v1126</span>
 </footer>
 <script src="/HOKSH/new/assets/theme.js?v=1115" defer></script>
 <script src="/HOKSH/new/assets/num-ar.js?v=1115" defer></script>
+
+<script>
+(function(){
+var items=[
+["﴿إِنَّ مَعَ الْعُسْرِ يُسْرًا﴾","سورة الشرح — الآية ٦"],
+["﴿أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ﴾","سورة الرعد — الآية ٢٨"],
+["﴿وَقُل رَّبِّ زِدْنِي عِلْمًا﴾","سورة طه — الآية ١١٤"],
+["«خيرُكم من تعلَّم القرآنَ وعلَّمَه»","رواه البخاري"],
+["«إنما الأعمالُ بالنيات»","متفق عليه"],
+["﴿إِنَّ اللَّهَ مَعَ الصَّابِرِينَ﴾","سورة البقرة — الآية ١٥٣"]];
+var i=new Date().getDate()%items.length,q=document.getElementById('dailyQuote'),src=document.getElementById('dailySrc');
+function show(){q.textContent=items[i][0];src.textContent=items[i][1];}
+show();
+document.getElementById('dailyNext').addEventListener('click',function(){i=(i+1)%items.length;show();});
+var n=0,c=document.getElementById('dhikrCount');
+document.getElementById('dhikrBtn').addEventListener('click',function(){n++;c.textContent='ذكرتَ الله '+n.toLocaleString('ar-EG')+' مرة — تقبّل الله';});
+})();
+</script>
 </body>
 </html>
