@@ -64,6 +64,25 @@ main{max-width:900px;margin:auto;padding:26px 16px 10px}
 footer{border-top:1px solid var(--line);padding:22px 16px 34px;text-align:center;color:var(--muted);font-size:14px}
 footer a{color:var(--emerald);font-weight:700}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+/* v1117 visual richness + calligraphic typography */
+@font-face{font-family:'Aref Ruqaa';src:url('/HOKSH/assets/fonts/aref-ruqaa-700-ar.woff2') format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'Amiri';src:url('/HOKSH/assets/fonts/amiri-700-ar.woff2') format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'Cairo';src:url('/HOKSH/assets/fonts/cairo-400-ar.woff2') format('woff2');font-weight:400;font-display:swap}
+body{font-family:'Cairo',system-ui,Tahoma,sans-serif}
+.hero{background:linear-gradient(180deg,rgba(7,26,46,.72),rgba(10,53,39,.88)),url('/HOKSH/assets/photos/kaaba.webp') center/cover no-repeat}
+.hero h1{font-family:'Aref Ruqaa',serif;font-weight:700;text-shadow:0 4px 24px rgba(0,0,0,.55)}
+.hero .kicker{font-family:'Amiri',serif;font-size:19px}
+.era{padding:0;overflow:hidden;border-radius:26px 26px 20px 20px}
+.era .body{padding:20px 22px 18px}
+.era figure{margin:0;position:relative;height:210px;overflow:hidden;border-radius:120px 120px 0 0/70px 70px 0 0}
+.era figure img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s ease}
+.era:hover figure img,.era:focus-within figure img{transform:scale(1.06)}
+.era figure:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(7,26,46,.55))}
+.era figcaption{position:absolute;bottom:10px;inset-inline-start:16px;z-index:2;color:#f4ecd8;font-family:'Amiri',serif;font-size:16px;text-shadow:0 2px 10px #000}
+.era h2{font-family:'Aref Ruqaa',serif}
+.era .when{display:inline-block;background:linear-gradient(135deg,var(--gold),#a87f2e);color:#1c1503;padding:2px 12px;border-radius:999px}
+@media(max-width:560px){.era figure{height:165px}.era .body{padding:16px}}
 </style>
 </head>
 <body>
@@ -87,79 +106,79 @@ footer a{color:var(--emerald);font-weight:700}
 <main>
 <div class="timeline">
 
-<article class="era" id="creation"><div class="when">البداية</div><h2>الخلق وآدم عليه السلام</h2>
+<article class="era" id="creation"><figure><img src="/HOKSH/assets/photos/nasir-almulk-s.webp" alt="زخارف مسجد نصير الملك" loading="lazy" decoding="async"><figcaption>نورٌ يملأ المكان</figcaption></figure><div class="body"><div class="when">البداية</div><h2>الخلق وآدم عليه السلام</h2>
 <p>تبدأ الحكاية بخلق السماوات والأرض، ثم خلق آدم عليه السلام واستخلافه في الأرض، وتعلّمه الأسماء، وسجود الملائكة له، ونزوله إلى الأرض ليبدأ عمر الإنسان ورسالة التوحيد.</p>
 <ul class="chips"><li>خلق آدم</li><li>الاستخلاف</li><li>بداية البشرية</li></ul>
-<div class="links"><a href="/HOKSH/topic/خلق-آدم-بين-النص-الشرعي-والنظريات-الحديثة/">اقرأ: خلق آدم</a><a class="alt" href="/HOKSH/quran/mushaf/">المصحف الشريف</a></div></article>
+<div class="links"><a href="/HOKSH/topic/خلق-آدم-بين-النص-الشرعي-والنظريات-الحديثة/">اقرأ: خلق آدم</a><a class="alt" href="/HOKSH/quran/mushaf/">المصحف الشريف</a></div></div></article>
 
-<article class="era" id="prophets"><div class="when">عبر القرون</div><h2>الأنبياء والرسل</h2>
+<article class="era" id="prophets"><figure><img src="/HOKSH/assets/photos/quran-manuscript-s.webp" alt="مخطوط من المصحف الشريف" loading="lazy" decoding="async"><figcaption>مخطوط قرآني</figcaption></figure><div class="body"><div class="when">عبر القرون</div><h2>الأنبياء والرسل</h2>
 <p>رسالة واحدة تتنقل بين الأمم: نوح وهود وصالح ولوط وشعيب وغيرهم من الأنبياء والرسل الذين ذُكروا في القرآن، يدعون أقوامهم إلى عبادة الله وحده وترك الظلم والفساد.</p>
 <ul class="chips"><li>وحدة الرسالات</li><li>قصص الأنبياء</li><li>عبر وعظات</li></ul>
-<div class="links"><a href="/HOKSH/topic/الإيمان-بالرسل-والأنبياء-معناه-والفرق-بين-النبي-والرسول/">الإيمان بالرسل والأنبياء</a><a class="alt" href="/HOKSH/topic/سورة-هود-مقاصدها-وقصص-الأنبياء-فيها/">قصص الأنبياء في سورة هود</a></div></article>
+<div class="links"><a href="/HOKSH/topic/الإيمان-بالرسل-والأنبياء-معناه-والفرق-بين-النبي-والرسول/">الإيمان بالرسل والأنبياء</a><a class="alt" href="/HOKSH/topic/سورة-هود-مقاصدها-وقصص-الأنبياء-فيها/">قصص الأنبياء في سورة هود</a></div></div></article>
 
-<article class="era" id="ibrahim"><div class="when">أبو الأنبياء</div><h2>إبراهيم عليه السلام وبناء البيت</h2>
+<article class="era" id="ibrahim"><figure><img src="/HOKSH/assets/photos/kaaba-s.webp" alt="الكعبة المشرفة في مكة" loading="lazy" decoding="async"><figcaption>الكعبة المشرفة</figcaption></figure><div class="body"><div class="when">أبو الأنبياء</div><h2>إبراهيم عليه السلام وبناء البيت</h2>
 <p>خليل الرحمن الذي حطّم الأصنام وهاجر في سبيل الله، وبنى مع ابنه إسماعيل قواعد البيت الحرام في مكة، فصارت قبلة للمسلمين ومهوى أفئدتهم إلى اليوم.</p>
 <ul class="chips"><li>بناء الكعبة</li><li>الحنيفية</li><li>إسماعيل وإسحاق</li></ul>
-<div class="links"><a href="/HOKSH/topic/سورة-إبراهيم-مقاصدها-في-الشكر-والتوحيد/">سورة إبراهيم ومقاصدها</a><a class="alt" href="/HOKSH/topic/الأحناف-في-الجاهلية-من-كانوا-على-دين-إبراهيم/">الحنفاء على دين إبراهيم</a></div></article>
+<div class="links"><a href="/HOKSH/topic/سورة-إبراهيم-مقاصدها-في-الشكر-والتوحيد/">سورة إبراهيم ومقاصدها</a><a class="alt" href="/HOKSH/topic/الأحناف-في-الجاهلية-من-كانوا-على-دين-إبراهيم/">الحنفاء على دين إبراهيم</a></div></div></article>
 
-<article class="era" id="musa"><div class="when">بنو إسرائيل</div><h2>موسى عليه السلام والخروج</h2>
+<article class="era" id="musa"><figure><img src="/HOKSH/assets/photos/dome-of-the-rock-jerusalem-s.webp" alt="قبة الصخرة في القدس" loading="lazy" decoding="async"><figcaption>القدس</figcaption></figure><div class="body"><div class="when">بنو إسرائيل</div><h2>موسى عليه السلام والخروج</h2>
 <p>كليم الله الذي واجه فرعون، وخرج ببني إسرائيل من مصر، وتلقى التوراة في الطور. قصة من أكثر قصص القرآن تفصيلًا، مليئة بالدروس في الثبات والنجاة.</p>
 <ul class="chips"><li>مواجهة فرعون</li><li>الخروج من مصر</li><li>التوراة</li></ul>
-<div class="links"><a href="/HOKSH/topic/سورة-طه-مقاصدها-وقصة-موسى-فيها/">قصة موسى في سورة طه</a><a class="alt" href="/HOKSH/topic/سورة-القصص-مقاصدها-وقصة-موسى-فيها-تفصيلا/">قصة موسى في سورة القصص</a></div></article>
+<div class="links"><a href="/HOKSH/topic/سورة-طه-مقاصدها-وقصة-موسى-فيها/">قصة موسى في سورة طه</a><a class="alt" href="/HOKSH/topic/سورة-القصص-مقاصدها-وقصة-موسى-فيها-تفصيلا/">قصة موسى في سورة القصص</a></div></div></article>
 
-<article class="era" id="isa"><div class="when">قبل البعثة المحمدية</div><h2>عيسى عليه السلام</h2>
+<article class="era" id="isa"><figure><img src="/HOKSH/assets/photos/blue-ceiling-s.webp" alt="زخارف قبة زرقاء" loading="lazy" decoding="async"><figcaption>زخارف إسلامية</figcaption></figure><div class="body"><div class="when">قبل البعثة المحمدية</div><h2>عيسى عليه السلام</h2>
 <p>المسيح عيسى ابن مريم عليهما السلام، رسول الله وكلمته، دعا بني إسرائيل إلى التوحيد والرحمة، وبشّر برسول يأتي من بعده اسمه أحمد.</p>
 <ul class="chips"><li>المسيح ابن مريم</li><li>الإنجيل</li><li>البشارة بأحمد</li></ul>
-<div class="links"><a href="/HOKSH/new/tafsir/">تفسير الآيات</a><a class="alt" href="/HOKSH/search/?q=عيسى">ابحث عن عيسى عليه السلام</a></div></article>
+<div class="links"><a href="/HOKSH/new/tafsir/">تفسير الآيات</a><a class="alt" href="/HOKSH/search/?q=عيسى">ابحث عن عيسى عليه السلام</a></div></div></article>
 
-<article class="era" id="birth"><div class="when">عام الفيل — ٦١٠م</div><h2>ميلاد النبي محمد ﷺ والبعثة</h2>
+<article class="era" id="birth"><figure><img src="/HOKSH/assets/heritage/masjid-al-nabawi-madinah-jpg.jpg" alt="المسجد النبوي في المدينة" loading="lazy" decoding="async"><figcaption>المسجد النبوي</figcaption></figure><div class="body"><div class="when">عام الفيل — ٦١٠م</div><h2>ميلاد النبي محمد ﷺ والبعثة</h2>
 <p>وُلد النبي ﷺ في مكة يتيمًا، ونشأ صادقًا أمينًا، حتى جاءه الوحي في غار حراء بسورة العلق، فبدأت الرسالة الخاتمة ودعوة التوحيد من قلب الجزيرة العربية.</p>
 <ul class="chips"><li>عام الفيل</li><li>غار حراء</li><li>أول الوحي</li></ul>
-<div class="links"><a href="/HOKSH/topic/ولادة-النبي-ﷺ-ورضاعته-في-بني-سعد/">ولادة النبي ﷺ</a><a class="alt" href="/HOKSH/topic/النبي-ﷺ-قبل-البعثة-صدقه-وأمانته/">النبي ﷺ قبل البعثة</a><a class="alt" href="/HOKSH/new/seerah/">السيرة النبوية</a></div></article>
+<div class="links"><a href="/HOKSH/topic/ولادة-النبي-ﷺ-ورضاعته-في-بني-سعد/">ولادة النبي ﷺ</a><a class="alt" href="/HOKSH/topic/النبي-ﷺ-قبل-البعثة-صدقه-وأمانته/">النبي ﷺ قبل البعثة</a><a class="alt" href="/HOKSH/new/seerah/">السيرة النبوية</a></div></div></article>
 
-<article class="era" id="hijra"><div class="when">١هـ / ٦٢٢م</div><h2>الهجرة وبناء الدولة</h2>
+<article class="era" id="hijra"><figure><img src="/HOKSH/assets/heritage/al-masjid-an-nabawi-jpg.jpg" alt="المسجد النبوي الشريف" loading="lazy" decoding="async"><figcaption>المدينة المنورة</figcaption></figure><div class="body"><div class="when">١هـ / ٦٢٢م</div><h2>الهجرة وبناء الدولة</h2>
 <p>هاجر النبي ﷺ إلى المدينة المنورة فأسس أول مجتمع إسلامي: المسجد، والمؤاخاة بين المهاجرين والأنصار، وصحيفة المدينة، ثم الغزوات وفتح مكة وانتشار الإسلام في الجزيرة.</p>
 <ul class="chips"><li>الهجرة النبوية</li><li>صحيفة المدينة</li><li>فتح مكة</li></ul>
-<div class="links"><a href="/HOKSH/topic/الهجرة-النبوية-خروج-النبي-من-مكة/">الهجرة النبوية</a><a class="alt" href="/HOKSH/topic/الهجرة-إلى-المدينة-وأسس-المجتمع-الجديد/">أسس المجتمع الجديد</a></div></article>
+<div class="links"><a href="/HOKSH/topic/الهجرة-النبوية-خروج-النبي-من-مكة/">الهجرة النبوية</a><a class="alt" href="/HOKSH/topic/الهجرة-إلى-المدينة-وأسس-المجتمع-الجديد/">أسس المجتمع الجديد</a></div></div></article>
 
-<article class="era" id="rashidun"><div class="when">١١–٤٠هـ</div><h2>الخلفاء الراشدون</h2>
+<article class="era" id="rashidun"><figure><img src="/HOKSH/assets/photos/kairouan-great-mosque-s.webp" alt="جامع عقبة بن نافع بالقيروان" loading="lazy" decoding="async"><figcaption>جامع القيروان</figcaption></figure><div class="body"><div class="when">١١–٤٠هـ</div><h2>الخلفاء الراشدون</h2>
 <p>أبو بكر وعمر وعثمان وعلي رضي الله عنهم: جمع القرآن وتدوين الدواوين وفتح الشام ومصر وفارس، وبناء دولة قائمة على الشورى والعدل.</p>
 <ul class="chips"><li>جمع القرآن</li><li>الفتوحات</li><li>الدواوين</li></ul>
-<div class="links"><a href="/HOKSH/new/history/">التاريخ الإسلامي</a><a class="alt" href="/HOKSH/aalam/">أعلام الإسلام</a></div></article>
+<div class="links"><a href="/HOKSH/new/history/">التاريخ الإسلامي</a><a class="alt" href="/HOKSH/aalam/">أعلام الإسلام</a></div></div></article>
 
-<article class="era" id="umayyad"><div class="when">٤١–١٣٢هـ</div><h2>الدولة الأموية</h2>
+<article class="era" id="umayyad"><figure><img src="/HOKSH/assets/photos/umayyad-mosque-damascus-s.webp" alt="الجامع الأموي بدمشق" loading="lazy" decoding="async"><figcaption>دمشق</figcaption></figure><div class="body"><div class="when">٤١–١٣٢هـ</div><h2>الدولة الأموية</h2>
 <p>من دمشق امتدت الفتوحات شرقًا إلى ما وراء النهر وغربًا إلى الأندلس، وتعربت الدواوين، وبرز خلفاء مصلحون كعمر بن عبد العزيز رحمه الله.</p>
 <ul class="chips"><li>دمشق</li><li>الفتوحات</li><li>عمر بن عبد العزيز</li></ul>
-<div class="links"><a href="/HOKSH/topic/الفتوحات-في-العصر-الأموي-من-بلاد-ما-وراء-النهر-إلى-الأندلس/">الفتوحات في العصر الأموي</a><a class="alt" href="/HOKSH/topic/عمر-بن-عبد-العزيز-خلافته-وإصلاحاته/">عمر بن عبد العزيز</a></div></article>
+<div class="links"><a href="/HOKSH/topic/الفتوحات-في-العصر-الأموي-من-بلاد-ما-وراء-النهر-إلى-الأندلس/">الفتوحات في العصر الأموي</a><a class="alt" href="/HOKSH/topic/عمر-بن-عبد-العزيز-خلافته-وإصلاحاته/">عمر بن عبد العزيز</a></div></div></article>
 
-<article class="era" id="abbasid"><div class="when">١٣٢–٦٥٦هـ</div><h2>الدولة العباسية والعلم</h2>
+<article class="era" id="abbasid"><figure><img src="/HOKSH/assets/heritage/registan-samarkand-jpg.jpg" alt="ميدان ريجستان بسمرقند" loading="lazy" decoding="async"><figcaption>سمرقند</figcaption></figure><div class="body"><div class="when">١٣٢–٦٥٦هـ</div><h2>الدولة العباسية والعلم</h2>
 <p>بغداد عاصمة للعلم والترجمة: بيت الحكمة، وازدهار الفقه والحديث والطب والفلك والرياضيات، حتى صارت الحضارة الإسلامية مرجعًا للعالم قرونًا طويلة.</p>
 <ul class="chips"><li>بغداد</li><li>بيت الحكمة</li><li>ازدهار العلوم</li></ul>
-<div class="links"><a href="/HOKSH/topic/الدولة-العباسية-تأسيسها-وتطورها/">الدولة العباسية</a><a class="alt" href="/HOKSH/topic/أثر-الحضارة-الإسلامية-في-النهضة-الأوروبية/">أثر الحضارة الإسلامية</a></div></article>
+<div class="links"><a href="/HOKSH/topic/الدولة-العباسية-تأسيسها-وتطورها/">الدولة العباسية</a><a class="alt" href="/HOKSH/topic/أثر-الحضارة-الإسلامية-في-النهضة-الأوروبية/">أثر الحضارة الإسلامية</a></div></div></article>
 
-<article class="era" id="andalus"><div class="when">٩٢–٨٩٧هـ</div><h2>الأندلس</h2>
+<article class="era" id="andalus"><figure><img src="/HOKSH/assets/photos/court-lions-s.webp" alt="بهو الأسود في الحمراء" loading="lazy" decoding="async"><figcaption>قصر الحمراء</figcaption></figure><div class="body"><div class="when">٩٢–٨٩٧هـ</div><h2>الأندلس</h2>
 <p>ثمانية قرون من الحضارة في قرطبة وغرناطة وإشبيلية: مكتبات وجامعات وعمارة مبهرة، ثم سقوط تدريجي ترك دروسًا لا تُنسى في الوحدة والفرقة.</p>
 <ul class="chips"><li>قرطبة</li><li>غرناطة</li><li>الحمراء</li></ul>
-<div class="links"><a href="/HOKSH/topic/الأندلس-الفتح-والازدهار-والسقوط/">الأندلس: الفتح والازدهار والسقوط</a><a class="alt" href="/HOKSH/topic/سقوط-الأندلس-أسبابه-ودروسه/">سقوط الأندلس ودروسه</a></div></article>
+<div class="links"><a href="/HOKSH/topic/الأندلس-الفتح-والازدهار-والسقوط/">الأندلس: الفتح والازدهار والسقوط</a><a class="alt" href="/HOKSH/topic/سقوط-الأندلس-أسبابه-ودروسه/">سقوط الأندلس ودروسه</a></div></div></article>
 
-<article class="era" id="mamluk"><div class="when">٦٤٨هـ – ١٣٤٢هـ</div><h2>المماليك والعثمانيون</h2>
+<article class="era" id="mamluk"><figure><img src="/HOKSH/assets/photos/sultan-ahmed-mosque-istanbul-turkey-s.webp" alt="جامع السلطان أحمد بإسطنبول" loading="lazy" decoding="async"><figcaption>إسطنبول</figcaption></figure><div class="body"><div class="when">٦٤٨هـ – ١٣٤٢هـ</div><h2>المماليك والعثمانيون</h2>
 <p>المماليك صدّوا المغول في عين جالوت وأعادوا إحياء القاهرة علميًا، ثم قامت الدولة العثمانية ففتحت القسطنطينية ووحدت بلادًا واسعة قرونًا حتى مطلع القرن العشرين.</p>
 <ul class="chips"><li>عين جالوت</li><li>صلاح الدين</li><li>فتح القسطنطينية</li></ul>
-<div class="links"><a href="/HOKSH/topic/صلاح-الدين-الأيوبي-سيرته-وجهاده/">صلاح الدين الأيوبي</a><a class="alt" href="/HOKSH/topic/الدولة-العثمانية-تأسيسها-وتوسعها/">الدولة العثمانية</a></div></article>
+<div class="links"><a href="/HOKSH/topic/صلاح-الدين-الأيوبي-سيرته-وجهاده/">صلاح الدين الأيوبي</a><a class="alt" href="/HOKSH/topic/الدولة-العثمانية-تأسيسها-وتوسعها/">الدولة العثمانية</a></div></div></article>
 
-<article class="era" id="modern"><div class="when">القرنان ١٩ و٢٠</div><h2>العصر الحديث</h2>
+<article class="era" id="modern"><figure><img src="/HOKSH/assets/photos/taj-mahal-in-march-2004-s.webp" alt="تاج محل في الهند" loading="lazy" decoding="async"><figcaption>تاج محل</figcaption></figure><div class="body"><div class="when">القرنان ١٩ و٢٠</div><h2>العصر الحديث</h2>
 <p>الاستعمار وقيام الدول الحديثة، وبقاء الأزهر والجامعات والمكتبات حاملة للعلم، وانتشار الإسلام في قارات العالم، ووسائل جديدة لنشر المعرفة الشرعية الموثقة.</p>
 <ul class="chips"><li>الأزهر الشريف</li><li>انتشار الإسلام</li><li>العلم والوسائل الحديثة</li></ul>
-<div class="links"><a href="/HOKSH/topic/الأزهر-الشريف-تاريخه-ودوره/">الأزهر الشريف</a><a class="alt" href="/HOKSH/library/">المكتبة العلمية</a></div></article>
+<div class="links"><a href="/HOKSH/topic/الأزهر-الشريف-تاريخه-ودوره/">الأزهر الشريف</a><a class="alt" href="/HOKSH/library/">المكتبة العلمية</a></div></div></article>
 
-<article class="era" id="today"><div class="when">الآن</div><h2>الإسلام اليوم — في يومك</h2>
+<article class="era" id="today"><figure><img src="/HOKSH/assets/photos/kaaba-s.webp" alt="الكعبة المشرفة" loading="lazy" decoding="async"><figcaption>مكة المكرمة</figcaption></figure><div class="body"><div class="when">الآن</div><h2>الإسلام اليوم — في يومك</h2>
 <p>الرحلة لم تنتهِ؛ أنت حلقتها الحاضرة. صلاتك وأذكارك وقراءتك للقرآن وصلتك بالنص الأصلي هي امتداد هذا التاريخ الطويل، ونور الإسلام يرافقك فيها كل يوم.</p>
 <ul class="chips"><li>المصحف</li><li>مواقيت الصلاة والقبلة</li><li>الأذكار</li></ul>
-<div class="links"><a href="/HOKSH/quran/mushaf/">افتح المصحف</a><a class="alt" href="/HOKSH/adhan/">المواقيت والقبلة</a><a class="alt" href="/HOKSH/new/adhkar/">الأذكار والأدعية</a></div></article>
+<div class="links"><a href="/HOKSH/quran/mushaf/">افتح المصحف</a><a class="alt" href="/HOKSH/adhan/">المواقيت والقبلة</a><a class="alt" href="/HOKSH/new/adhkar/">الأذكار والأدعية</a></div></div></article>
 
 </div>
 </main>
-<p class="note">هذه الرحلة مدخل تعريفي مختصر؛ التفاصيل والأدلة والمصادر في أقسام الموسوعة وموضوعاتها المرتبطة بكل محطة. لا تُعرض صور مجسّدة للأنبياء احترامًا لمقامهم.</p>
+<p class="note">هذه الرحلة مدخل تعريفي مختصر؛ التفاصيل والأدلة والمصادر في أقسام الموسوعة وموضوعاتها المرتبطة بكل محطة. لا تُعرض صور مجسّدة للأنبياء احترامًا لمقامهم. الصور المعمارية من مكتبة الموقع، وحقوقها موثقة في <a href="/HOKSH/assets/photos/credits.html">صفحة المصادر</a>.</p>
 <footer><p>نور الإسلام — معرفةٌ تنير الطريق.</p><p><a href="/HOKSH/">الرئيسية</a> · <a href="/HOKSH/search/">البحث الشامل</a> · <a href="/HOKSH/new/history/">التاريخ الإسلامي</a></p></footer>
 <script>
 (function(){var bar=document.getElementById('progress');function onScroll(){var h=document.documentElement;var max=h.scrollHeight-h.clientHeight;bar.style.width=(max>0?(h.scrollTop/max*100):0)+'%'}addEventListener('scroll',onScroll,{passive:true});onScroll();
