@@ -65,8 +65,8 @@ html,body{overflow-x:clip}
  <div class="grid" id="list"></div>
  <button class="more" id="more" type="button" hidden>المزيد</button>
 </main>
-<footer class="wrap"><p>نور الإسلام — معرفةٌ تنير الطريق.</p><span class="ver">v1113</span></footer>
-<script src="/HOKSH/new/assets/num-ar.js?v=1113" defer></script>
+<footer class="wrap"><p>نور الإسلام — معرفةٌ تنير الطريق.</p><span class="ver">v1114</span></footer>
+<script src="/HOKSH/new/assets/num-ar.js?v=1114" defer></script>
 <script>
 (function(){
 'use strict';
@@ -96,7 +96,13 @@ function paint(reset){
 function apply(){
   var nq=norm(q);
   var bare=nq.replace(/^ال/,'').replace(/^لل/,'');
-  function hit(hay){ return hay.indexOf(nq)>-1 || (bare&&bare!==nq&&hay.indexOf(bare)>-1) }
+  var toks=nq.split(' ').filter(function(x){return x.length>1});
+  function hit(hay){
+    if(hay.indexOf(nq)>-1) return true;
+    if(bare&&bare!==nq&&hay.indexOf(bare)>-1) return true;
+    if(toks.length>1){ for(var i=0;i<toks.length;i++){ var t=toks[i], b=t.replace(/^ال/,''); if(hay.indexOf(t)<0 && !(b&&hay.indexOf(b)>-1)) return false; } return true; }
+    return false;
+  }
   VIEW=ALL.filter(function(v){
     if(sec && v.sn!==sec) return false;
     if(!nq) return true;
