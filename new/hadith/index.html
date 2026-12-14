@@ -34,7 +34,7 @@
  <nav><a href="../quran/">القرآن</a><a class="on" href="./">الحديث</a><a href="../prayer/">المواقيت</a><a href="../">الرئيسية</a></nav>
 </div></header>
 <main class="wrap" id="app"><div class="empty">جارٍ التحميل…</div></main>
-<footer class="wrap"><p>نور الإسلام — معرفةٌ تنير الطريق.</p><span class="ver">v1097</span></footer>
+<footer class="wrap"><p>نور الإسلام — معرفةٌ تنير الطريق.</p><span class="ver">v1098</span></footer>
 <script src="../assets/fav.js"></script>
 <script>
 (function(){
@@ -73,9 +73,11 @@ function loadBook(b){
 }
 
 /* ====== بطاقة حديث ====== */
+var ABL='أبتثجحخدذرزسشصضطظعغفقكلمنهوي';
+function arNum(v){ return ar(String(v==null?'':v)).replace(/[a-z]/g,function(c){var i=c.charCodeAt(0)-97;return ABL.charAt(i)||c}) }
 function card(o){
  var key=o.key, fav=has(key);
- var numTxt = o.num? ('حديث '+ar(o.num)) : 'بدون رقم';
+ var numTxt = o.num? ('حديث '+arNum(o.num)) : 'بدون رقم';
  var link = o.static? '<a href="'+o.static+'" rel="bookmark">صفحة الحديث</a>' : '';
  return '<article class="hcard" data-k="'+esc(key)+'" data-t="'+esc(o.num||'')+'">'
   +'<div class="hd"><b>'+numTxt+'</b><span>'+esc(o.bookName||'')+(o.chapter?' · '+esc(o.chapter):'')+'</span></div>'
@@ -271,6 +273,6 @@ else { booksView(); }
 })();
 </script>
 <script src="../assets/theme.js" defer></script>
-<script src="/HOKSH/new/assets/num-ar.js?v=1097" defer></script>
+<script src="/HOKSH/new/assets/num-ar.js?v=1098" defer></script>
 </body>
 </html>
