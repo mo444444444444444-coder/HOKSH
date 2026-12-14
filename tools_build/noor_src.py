@@ -34,6 +34,7 @@ def ARNUM(n):
 # ---------- الأحاديث ----------
 _BOOKS = [
     ('hadith/data/sahih-v2.json', 'b'),
+    ('hadith/data/sahih-extra-v1.json', 'b'),
     ('hadith/data/sunan/abudawud-v1.json', None),
     ('hadith/data/sunan/tirmidhi-v1.json', None),
     ('hadith/data/sunan/nasai-v1.json', None),
