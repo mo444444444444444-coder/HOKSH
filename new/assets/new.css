@@ -40,3 +40,18 @@ footer a{color:var(--green);font-weight:700}
 .ver{display:inline-block;margin-top:6px;padding:2px 8px;border:1px solid var(--line);border-radius:999px;font-size:11px;font-weight:700}
 .crumb{font-size:12px;color:var(--muted);margin:10px 0}
 .crumb a{color:var(--green);font-weight:700}
+/* secondary nav row (app-style section switcher) */
+.subnav{display:flex;gap:6px;overflow-x:auto;padding:10px 0 2px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.subnav::-webkit-scrollbar{display:none}
+.subnav a{flex:0 0 auto;font-size:12.5px;font-weight:700;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--muted);text-decoration:none}
+.subnav a.on{background:var(--goldsoft);color:var(--green);border-color:var(--gold)}
+/* mobile: keep the header inside the viewport (nav scrolls instead of pushing the page) */
+html,body{overflow-x:clip}
+@media(max-width:560px){
+ .bar{height:auto;min-height:52px;flex-wrap:wrap;padding:8px 0;gap:6px}
+ .bar h1{font-size:15px;margin:0;flex:1 1 auto}
+ .brand{flex:0 0 auto;font-size:15px;white-space:nowrap}
+ .bar nav,nav{width:100%;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;gap:2px}
+ nav::-webkit-scrollbar{display:none}
+ nav a{flex:0 0 auto;padding:5px 9px;font-size:12.5px}
+}

@@ -35,6 +35,17 @@ h1{font-size:15px;margin:0;color:var(--green)}
 .sug{margin-top:6px;display:grid;gap:8px;text-align:right}
 .sug b{font-size:13px;color:var(--green)}
 .sug a.s{display:block;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:11px 13px;font-size:13.5px;color:var(--ink)}
+
+/* mobile: keep header inside viewport */
+html,body{overflow-x:clip}
+@media(max-width:560px){
+ .bar{height:auto;min-height:52px;flex-wrap:wrap;gap:6px;padding:8px 0}
+ .brand{flex:0 0 auto;font-size:15px;white-space:nowrap}
+ .bar h1{font-size:15px;margin:0;flex:1 1 auto}
+ nav{width:100%;overflow-x:auto;scrollbar-width:none;gap:2px}
+ nav::-webkit-scrollbar{display:none}
+ nav a{flex:0 0 auto;padding:5px 9px;font-size:12.5px}
+}
 </style>
 </head>
 <body>
@@ -42,14 +53,15 @@ h1{font-size:15px;margin:0;color:var(--green)}
  <a class="brand" href="/HOKSH/new/"><i><svg viewBox='0 0 24 24' fill='none' stroke='#f3e6c4' stroke-width='2'><path d='M20.5 14.8A8.4 8.4 0 0 1 9.2 3.5a8.4 8.4 0 1 0 11.3 11.3z'/></svg></i><span>نُورُ الإِسْلَام</span></a>
  <h1>المفضلة</h1>
 </div></header>
+<nav class="subnav wrap"><a href="/HOKSH/new/">الرئيسية</a><a href="/HOKSH/new/quran/">القرآن</a><a href="/HOKSH/new/hadith/">الحديث</a><a href="/HOKSH/new/prayer/">المواقيت</a><a href="/HOKSH/new/tafsir/">التفسير</a><a href="/HOKSH/new/adhkar/">الأذكار</a><a href="/HOKSH/new/fiqh/">الفقه</a><a href="/HOKSH/new/seerah/">السيرة</a><a href="/HOKSH/new/history/">التاريخ</a><a href="/HOKSH/new/shorts/">الفوائد</a><a href="/HOKSH/new/favorites/" class="on">المفضلة</a></nav>
 <main class="wrap">
  <div class="tools"><button id="exp">تصدير ملف</button><button id="imp">استيراد ملف</button></div>
  <p class="hint" id="hint">…</p>
  <div id="list"></div>
 </main>
 <input type="file" id="file" accept="application/json,.json" style="display:none">
-<script src="/HOKSH/new/assets/fav.js?v=1079"></script>
-<script src="/HOKSH/new/assets/theme.js?v=1079" defer></script>
+<script src="/HOKSH/new/assets/fav.js?v=1094"></script>
+<script src="/HOKSH/new/assets/theme.js?v=1094" defer></script>
 <script>
 (function(){
  var AR='٠١٢٣٤٥٦٧٨٩';function ar(n){return String(n).replace(/\d/g,function(d){return AR[+d]})}

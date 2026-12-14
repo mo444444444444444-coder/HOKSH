@@ -46,6 +46,17 @@ h2.ch:after{content:"";flex:1;height:1px;background:var(--line)}
 #body .meta b{color:var(--green)}
 .msg{color:var(--muted);font-family:system-ui,sans-serif;font-size:14px}
 html[data-theme="dark"]{--bg:#0c1512;--paper:#111d19;--ink:#eaf1ec;--muted:#9db0a6;--line:#22322c;--green:#d9e8df;--gold:#d8b061;--goldsoft:#2a2418}
+
+/* mobile: keep header inside viewport */
+html,body{overflow-x:clip}
+@media(max-width:560px){
+ .bar{height:auto;min-height:52px;flex-wrap:wrap;gap:6px;padding:8px 0}
+ .brand{flex:0 0 auto;font-size:15px;white-space:nowrap}
+ .bar h1{font-size:15px;margin:0;flex:1 1 auto}
+ nav{width:100%;overflow-x:auto;scrollbar-width:none;gap:2px}
+ nav::-webkit-scrollbar{display:none}
+ nav a{flex:0 0 auto;padding:5px 9px;font-size:12.5px}
+}
 </style>
 </head>
 <body>
@@ -53,6 +64,7 @@ html[data-theme="dark"]{--bg:#0c1512;--paper:#111d19;--ink:#eaf1ec;--muted:#9db0
  <a class="brand" href="/HOKSH/new/"><i><svg viewBox='0 0 24 24' fill='none' stroke='#f3e6c4' stroke-width='2'><path d='M20.5 14.8A8.4 8.4 0 0 1 9.2 3.5a8.4 8.4 0 1 0 11.3 11.3z'/></svg></i><span>نُورُ الإِسْلَام</span></a>
  <h1>الأذكار والدعاء</h1>
 </div></header>
+<nav class="subnav wrap"><a href="/HOKSH/new/">الرئيسية</a><a href="/HOKSH/new/quran/">القرآن</a><a href="/HOKSH/new/hadith/">الحديث</a><a href="/HOKSH/new/prayer/">المواقيت</a><a href="/HOKSH/new/tafsir/">التفسير</a><a href="/HOKSH/new/adhkar/" class="on">الأذكار</a><a href="/HOKSH/new/fiqh/">الفقه</a><a href="/HOKSH/new/seerah/">السيرة</a><a href="/HOKSH/new/history/">التاريخ</a><a href="/HOKSH/new/shorts/">الفوائد</a><a href="/HOKSH/new/favorites/">المفضلة</a></nav>
 <main class="wrap">
  <input class="q" id="q" type="search" placeholder="ابحث في الأذكار…" aria-label="بحث">
  <select id="ch" aria-label="اختر الكتاب"><option value="">كل الكتب</option></select>
@@ -131,8 +143,8 @@ html[data-theme="dark"]{--bg:#0c1512;--paper:#111d19;--ink:#eaf1ec;--muted:#9db0
  })();
 })();
 </script>
-<script src="/HOKSH/new/assets/fav.js?v=1079"></script>
-<script src="/HOKSH/new/assets/fav-wire.js?v=1079" defer></script>
-<script src="/HOKSH/new/assets/theme.js?v=1079" defer></script>
+<script src="/HOKSH/new/assets/fav.js?v=1094"></script>
+<script src="/HOKSH/new/assets/fav-wire.js?v=1094" defer></script>
+<script src="/HOKSH/new/assets/theme.js?v=1094" defer></script>
 </body>
 </html>

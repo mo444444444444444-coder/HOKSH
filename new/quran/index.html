@@ -29,10 +29,10 @@
 <body>
 <header><div class="wrap bar">
  <a class="brand" href="../"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.5 14.8A8.4 8.4 0 0 1 9.2 3.5a8.4 8.4 0 1 0 11.3 11.3z"/></svg></i><span>نُورُ الإِسْلَام</span></a>
- <nav><a class="on" href="./">القرآن</a><a href="../hadith/">الحديث</a><a href="../">الرئيسية</a></nav>
+ <nav><a class="on" href="./">القرآن</a><a href="../hadith/">الحديث</a><a href="../prayer/">المواقيت</a><a href="../">الرئيسية</a></nav>
 </div></header>
 <main class="wrap" id="app"><div class="empty">جارٍ التحميل…</div></main>
-<footer class="wrap"><p>نور الإسلام — معرفةٌ تنير الطريق.</p><span class="ver">v1045</span></footer>
+<footer class="wrap"><p>نور الإسلام — معرفةٌ تنير الطريق.</p><span class="ver">v1094</span></footer>
 <script>
 (function(){
 var app=document.getElementById('app'), META=[];
@@ -177,8 +177,10 @@ fetch('/HOKSH/new/data/surahs.json',{cache:'force-cache'}).then(function(r){retu
 }).catch(function(){app.innerHTML='<div class="empty">تعذر تحميل الفهرس.</div>'});
 })();
 </script>
-<script src="noor-tafsir-v1000.js?v=1079" defer></script>
-<script src="/HOKSH/new/assets/theme.js?v=1079" defer></script>
+<script src="noor-tafsir-v1000.js?v=1094" defer></script>
+<script src="/HOKSH/new/assets/fav.js?v=1094"></script>
+<script src="/HOKSH/new/assets/fav-wire.js?v=1094"></script>
+<script src="/HOKSH/new/assets/theme.js?v=1094" defer></script>
 <section id="sheet" aria-label="الآية">
  <div class="sh-h"><b id="shTitle">…</b><button id="shPlay" type="button">▶ تلاوة</button><button id="shFav" type="button">حفظ</button><button id="shShare" type="button">مشاركة</button><button id="shClose" type="button">إغلاق</button></div>
  <div class="tabs" id="tabs"></div>
