@@ -2,6 +2,8 @@
 """يبني ملفات نشر صحيح مسلم: فهرس + شرائح + فهرس بحث مقسم على الحروف.
 مصدر النصوص: tools_build/data/hadith/muslim.json.gz (٧٨٥٤ حديث)."""
 import gzip, json, os, re, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from muslim_order import ordered  # ترتيب واحد معتمد لكل الملفات
 from collections import defaultdict
 
 SRC = 'tools_build/data/hadith/muslim.json.gz'
@@ -25,17 +27,7 @@ def clean(t):
     t = re.sub(r'حدّدته الآلة[^\u0600-\u06FF]*', '', t)
     return re.sub(r'\s+', ' ', t).strip()
 
-def sort_key(key):
-    m = re.match(r'^(\d+)([a-z]*)$', str(key))
-    if m:
-        return (0, int(m.group(1)), len(m.group(2)), m.group(2))
-    m2 = re.match(r'^x(\d+)$', str(key))
-    if m2:
-        return (1, int(m2.group(1)), '')
-    return (2, 0, str(key))
-
-data = [[n, clean(t)] for n, t in json.load(gzip.open(SRC, 'rt', encoding='utf-8'))]
-data.sort(key=lambda kv: sort_key(kv[0]))
+data = ordered([[n, clean(t)] for n, t in json.load(gzip.open(SRC, 'rt', encoding='utf-8'))])
 n = len(data)
 index = []
 for i, (num, text) in enumerate(data):

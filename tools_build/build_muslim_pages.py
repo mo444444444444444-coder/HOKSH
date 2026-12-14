@@ -6,6 +6,9 @@
 الروابط: hadith/muslim/n/<key>.html
 """
 import gzip, json, os, re, html, shutil
+import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from muslim_order import ordered  # ترتيب واحد معتمد لكل الملفات
 
 SRC = 'tools_build/data/hadith/muslim.json.gz'
 OUTDIR = 'hadith/muslim/n'
@@ -20,17 +23,6 @@ LET = {'a': 'أ', 'b': 'ب', 'c': 'ج', 'd': 'د', 'e': 'ه', 'f': 'و', 'g': '�
 def arabize(key):
     out = key.translate(AR)
     return re.sub(r'[a-z]+', lambda m: ''.join(LET.get(c, c) for c in m.group(0)), out)
-
-
-def sort_key(key):
-    """ترتيب: الرقم كـint، وبعده الحرف؛ والمفاتيح من غير رقم (x1..x313) في الآخر بترتيب رقمها."""
-    m = re.match(r'^(\d+)([a-z]*)$', key)
-    if m:
-        return (0, int(m.group(1)), len(m.group(2)), m.group(2))
-    m2 = re.match(r'^x(\d+)$', key)
-    if m2:
-        return (1, int(m2.group(1)), '')
-    return (2, 0, key)
 
 
 def clean(t):
@@ -95,8 +87,7 @@ TPL = """<!doctype html>
 
 
 def main():
-    data = [[str(n), clean(t)] for n, t in json.load(gzip.open(SRC, 'rt', encoding='utf-8'))]
-    data.sort(key=lambda kv: sort_key(kv[0]))
+    data = ordered([[str(n), clean(t)] for n, t in json.load(gzip.open(SRC, 'rt', encoding='utf-8'))])
     if os.path.isdir(OUTDIR):
         shutil.rmtree(OUTDIR)
     os.makedirs(OUTDIR, exist_ok=True)
