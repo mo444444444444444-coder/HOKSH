@@ -47,7 +47,7 @@
  <p class="err" id="err"></p>
  <p class="sub" style="margin-top:18px;font-size:12.5px">الحساب محلي على جهازك (بدون إرسال موقعك لأي جهة). الطريقة الافتراضية: الهيئة المصرية العامة للمساحة. اختر طريقة بلدك إن اختلفت.</p>
 </main>
-<footer class="wrap"><p>نور الإسلام — معرفةٌ تنير الطريق.</p><span class="ver">v1096</span></footer>
+<footer class="wrap"><p>نور الإسلام — معرفةٌ تنير الطريق.</p><span class="ver">v1097</span></footer>
 <script src="../../noor-tools-v106.js"></script>
 <script>
 (function(){
@@ -114,8 +114,8 @@ function render(){
  document.getElementById('qibla').textContent=ar(b.toFixed(1))+'°';
  var R=6371, dLat=(21.4225-ST.lat)*Math.PI/180, dLng=(39.8262-ST.lng)*Math.PI/180;
  var a=Math.sin(dLat/2)*Math.sin(dLat/2)+Math.cos(ST.lat*Math.PI/180)*Math.cos(21.4225*Math.PI/180)*Math.sin(dLng/2)*Math.sin(dLng/2);
- document.getElementById('qdist').textContent=ar(Math.round(2*R*Math.asin(Math.sqrt(a))).toLocaleString('en'))+' كم';
- document.getElementById('hijri').textContent=ST.name+' · '+new Intl.DateTimeFormat('ar-EG-u-ca-islamic-umalqura',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(d);
+ document.getElementById('qdist').textContent=ar(String(Math.round(2*R*Math.asin(Math.sqrt(a)))).replace(/\B(?=(\d{3})+(?!\d))/g,'\u066C'))+' كم';
+ document.getElementById('hijri').textContent=ST.name+' · '+ar(new Intl.DateTimeFormat('ar-EG-u-ca-islamic-umalqura-nu-arab',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(d));
  tick();
 }
 function tick(){
@@ -151,5 +151,6 @@ setInterval(tick,1000);
 })();
 </script>
 <script src="../assets/theme.js" defer></script>
+<script src="/HOKSH/new/assets/num-ar.js?v=1097" defer></script>
 </body>
 </html>
