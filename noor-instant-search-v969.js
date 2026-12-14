@@ -50,7 +50,7 @@
     box=doc.createElement('div');
     box.className='nis-drop'; box.hidden=true;
     box.setAttribute('role','listbox'); box.setAttribute('aria-label','نتائج البحث');
-    box.innerHTML='<div class="nis-head"><span class="nis-count"></span><span class="nis-hint">Enter للنتائج الكاملة</span></div><div class="nis-list"></div>';
+    box.innerHTML='<div class="nis-head"><span class="nis-count"></span><span class="nis-hint">أول ٣٠ موضوعًا — كمّل الكتابة للتدقيق</span></div><div class="nis-list"></div>';
     doc.body.appendChild(box);
     box.addEventListener('mousedown',function(e){ if(e.target.closest('.nis-item')) e.preventDefault(); });
     box.addEventListener('click',function(e){
@@ -103,7 +103,7 @@
       out.push({it:it,s:score});
     }
     out.sort(function(a,b){ return b.s-a.s || a.it.n.length-b.it.n.length; });
-    return out.slice(0,8).map(function(x){ return x.it; });
+    return out.map(function(x){ return x.it; });
   }
   function searchQ(q){
     var nq=normQ(q), toks=nq?nq.split(' '):[];
@@ -115,7 +115,7 @@
       if(ok) out.push({it:it,s:sc});
     }
     out.sort(function(a,b){ return b.s-a.s; });
-    return out.slice(0,4).map(function(x){ return x.it; });
+    return out.map(function(x){ return x.it; });
   }
   function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]}) }
   function cut(s,n){ s=String(s); return s.length>n? s.slice(0,n-1)+'…' : s }
@@ -126,6 +126,7 @@
     var vs=searchQ(q);
     var list=box.querySelector('.nis-list');
     var total=results.length+vs.length;
+    results=results.slice(0,30); vs=vs.slice(0,10);
     box.querySelector('.nis-count').textContent = total? (total+' نتيجة') : 'مفيش نتائج';
     var h='';
     for(var i=0;i<results.length;i++){
