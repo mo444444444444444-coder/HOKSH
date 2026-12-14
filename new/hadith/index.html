@@ -34,7 +34,7 @@
  <nav><a href="../quran/">القرآن</a><a class="on" href="./">الحديث</a><a href="../prayer/">المواقيت</a><a href="../">الرئيسية</a></nav>
 </div></header>
 <main class="wrap" id="app"><div class="empty">جارٍ التحميل…</div></main>
-<footer class="wrap"><p>نور الإسلام — معرفةٌ تنير الطريق.</p><span class="ver">v1101</span></footer>
+<footer class="wrap"><p>نور الإسلام — معرفةٌ تنير الطريق.</p><span class="ver">v1102</span></footer>
 <script src="../assets/fav.js"></script>
 <script>
 (function(){
@@ -74,6 +74,7 @@ function loadBook(b){
 
 /* ====== بطاقة حديث ====== */
 var ABL='أبتثجحخدذرزسشصضطظعغفقكلمنهوي';
+function Nar(v){ var t=ar(String(v==null?'':v)); return /[٠-٩]{4,}/.test(t)? t.replace(/\B(?=(?:[٠-٩]{3})+(?![٠-٩]))/g,'٬') : t }
 function arNum(v){ return ar(String(v==null?'':v)).replace(/[a-z]/g,function(c){var i=c.charCodeAt(0)-97;return ABL.charAt(i)||c}) }
 function card(o){
  var key=o.key, fav=has(key);
@@ -92,7 +93,7 @@ function booksView(){
  document.title='الحديث الشريف | نور الإسلام';
  var h='<h1>الحديث الشريف</h1><p class="sub">كتب السنة المعتمدة، بنصوصها العربية ودرجاتها كما وردت في المصادر.</p><div class="list">';
  BOOKS.forEach(function(b){
-  h+='<a class="row" href="?b='+b.id+'"><span class="num">'+ar(b.count)+'</span><span class="t">'+esc(b.name)+'</span><span class="m">'+esc(b.note)+'</span></a>';
+  h+='<a class="row" href="?b='+b.id+'"><span class="num">'+Nar(b.count)+'</span><span class="t">'+esc(b.name)+'</span><span class="m">'+esc(b.note)+'</span></a>';
  });
  app.innerHTML=h+'</div>';
 }
@@ -107,7 +108,7 @@ function muslimShell(){
 }
 function muslimShell2(b){
  app.innerHTML='<div class="crumb"><a href="./">الحديث</a> ← '+esc(b.name)+'</div>'
-  +'<h1>'+esc(b.name)+'</h1><p class="sub">'+ar(b.count)+' حديثًا بنصها العربي · بحث فوري من ٣ حروف</p>'
+  +'<h1>'+esc(b.name)+'</h1><p class="sub">'+Nar(b.count)+' حديثًا بنصها العربي · بحث فوري من ٣ حروف</p>'
   +'<div class="srch"><input id="q" type="search" inputmode="search" placeholder="ابحث في المتون…" autocomplete="off" aria-label="ابحث في أحاديث صحيح مسلم"><button type="button" id="qclear">مسح</button></div>'
   +'<p class="hint" id="hint">اكتب ٣ حروف على الأقل للبحث.</p><div id="list"></div><button class="more" id="more" hidden>عرض المزيد</button>';
  document.getElementById('more').addEventListener('click',function(){ if(mState.mode==='search') renderSearch(); else renderBrowse(); });
@@ -193,7 +194,7 @@ function bookView(id){
  if(!b){ booksView(); return; }
  if(b.kind==='sharded'){ muslimShell(); return; }
  app.innerHTML='<div class="crumb"><a href="./">الحديث</a> ← '+esc(b.name)+'</div><h1>'+esc(b.name)+'</h1>'
-  +'<p class="sub">'+ar(b.count)+' حديثًا · '+esc(b.note)+'</p>'
+  +'<p class="sub">'+Nar(b.count)+' حديثًا · '+esc(b.note)+'</p>'
   +'<div class="srch"><input id="q" type="search" placeholder="ابحث في '+esc(b.name)+'…" aria-label="بحث"><button type="button" id="qclear">مسح</button></div>'
   +'<p class="hint" id="hint">جارٍ تحميل الكتاب…</p><div id="list"></div><button class="more" id="more" hidden>عرض المزيد</button>';
  document.title=b.name+' | نور الإسلام';
@@ -273,6 +274,6 @@ else { booksView(); }
 })();
 </script>
 <script src="../assets/theme.js" defer></script>
-<script src="/HOKSH/new/assets/num-ar.js?v=1101" defer></script>
+<script src="/HOKSH/new/assets/num-ar.js?v=1102" defer></script>
 </body>
 </html>

@@ -6,6 +6,8 @@
   function conv(s){
     return s.replace(/(\d),(?=\d{3}(\D|$))/g,'$1'+TH).replace(/[0-9]/g,function(d){return ARD[+d]});
   }
+  function group(v){ var d=String(v==null?'':v).replace(/[^0-9]/g,''); if(d.length<4) return conv(String(v==null?'':v)); return conv(String(v==null?'':v).replace(/\B(?=(\d{3})+(?!\d))/g,TH)); }
+  window.NoorArN=group;
   var SKIP={SCRIPT:1,STYLE:1,TEXTAREA:1,INPUT:1,CODE:1};
   function ok(el){
     if(!el) return false;
