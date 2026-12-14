@@ -8,6 +8,25 @@
 <link rel="icon" href="../../icon.svg">
 <link rel="stylesheet" href="../assets/new.css">
 <style>html[data-theme="dark"]{--bg:#0c1512;--paper:#111d19;--ink:#eaf1ec;--muted:#9db0a6;--line:#22322c;--green:#d9e8df;--gold:#d8b061;--goldsoft:#2a2418}</style>
+<style>
+.srch{display:flex;gap:8px;margin:14px 0 6px}
+.srch input{flex:1;padding:13px 14px;border:1.5px solid var(--line);border-radius:14px;background:var(--paper);color:var(--ink);font-size:16px;font-family:inherit}
+.srch input:focus{outline:none;border-color:var(--green)}
+.srch button{padding:0 18px;border-radius:14px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-family:inherit;font-size:15px;font-weight:700}
+.hint{font-size:13px;color:var(--muted);margin:0 4px 14px;min-height:18px}
+.acts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.acts button,.acts a{font:inherit;font-size:13px;font-weight:700;padding:7px 13px;border-radius:11px;border:1px solid var(--line);background:transparent;color:var(--green);text-decoration:none;cursor:pointer}
+.acts button.on{background:var(--goldsoft);border-color:var(--gold);color:var(--gold)}
+.chips{display:flex;gap:8px;overflow:auto;padding:2px 2px 10px;margin-bottom:6px}
+.chips a{white-space:nowrap;font-size:13px;padding:7px 13px;border-radius:999px;border:1px solid var(--line);color:var(--ink);text-decoration:none;background:var(--paper)}
+.chips a.on{background:var(--green);color:#0b3a2c;border-color:var(--green);font-weight:800}
+.skel{height:90px;border-radius:16px;background:var(--paper);border:1px solid var(--line);margin-bottom:12px;opacity:.6}
+.hcard{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:15px 15px 12px;margin-bottom:12px}
+.hcard .hd{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;font-size:13px;color:var(--muted)}
+.hcard .hd b{color:var(--green);font-size:13px}
+.hcard .tx{font-size:17px;line-height:2;margin:0}
+.more{display:block;width:100%;margin:8px 0 0;padding:13px;border-radius:14px;border:1px solid var(--green);background:transparent;color:var(--green);font-family:inherit;font-weight:800;font-size:15px;cursor:pointer}
+</style>
 </head>
 <body>
 <header><div class="wrap bar">
@@ -15,49 +34,242 @@
  <nav><a href="../quran/">القرآن</a><a class="on" href="./">الحديث</a><a href="../">الرئيسية</a></nav>
 </div></header>
 <main class="wrap" id="app"><div class="empty">جارٍ التحميل…</div></main>
-<footer class="wrap"><p>نور الإسلام — معرفةٌ تنير الطريق.</p><span class="ver">v1021</span></footer>
+<footer class="wrap"><p>نور الإسلام — معرفةٌ تنير الطريق.</p><span class="ver">v1093</span></footer>
+<script src="../assets/fav.js"></script>
 <script>
 (function(){
-var app=document.getElementById('app'), IDX=null;
+'use strict';
+var app=document.getElementById('app');
+var BASE='../../hadith/data/';
+var ARD='٠١٢٣٤٥٦٧٨٩';
+function ar(n){return String(n==null?'':n).replace(/[0-9]/g,function(d){return ARD[+d]})}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-var AR='٠١٢٣٤٥٦٧٨٩';function ar(n){return String(n).replace(/[0-9]/g,function(d){return AR[+d]})}
-function param(k){var m=new RegExp('[?&]'+k+'=([^&#]*)').exec(location.search);return m?decodeURIComponent(m[1]):''}
+function norm(s){return String(s||'').replace(/[\u064B-\u0652\u0670\u06D6-\u06ED]/g,'').replace(/[^\u0621-\u063A\u0641-\u064A\u0671-\u06D3 ]/g,' ').replace(/\u0623|\u0625|\u0622/g,'\u0627').replace(/\u0649/g,'\u064A').replace(/\u0629/g,'\u0647').replace(/\s+/g,' ').trim()}
+function param(k){var m=new RegExp('[?&]'+k+'=([^&#]*)').exec(location.search);return m?decodeURIComponent(m[1].replace(/\+/g,' ')):'-'}
+function has(k){return !!(window.NoorFav&&window.NoorFav.has(k))}
+
+/* ====== البيانات ====== */
+var BOOKS=[
+ {id:'muslim',name:'صحيح مسلم',note:'أصل من أصول الحديث الصحيح',count:7895,kind:'sharded'},
+ {id:'abudawud',name:'سنن أبي داود',note:'أحاديث بأحكام متفاوتة',count:3637,kind:'file',file:'sunan/abudawud-v1.json'},
+ {id:'tirmidhi',name:'جامع الترمذي',note:'مع أحكام الترمذي على عدد من الروايات',count:2739,kind:'file',file:'sunan/tirmidhi-v1.json'},
+ {id:'nasai',name:'سنن النسائي',note:'من كتب السنن المعتمدة',count:4981,kind:'file',file:'sunan/nasai-v1.json'},
+ {id:'ibnmajah',name:'سنن ابن ماجه',note:'يحتاج كل حديث إلى النظر في درجته',count:2905,kind:'file',file:'sunan/ibnmajah-v1.json'}
+];
+var cacheM={idx:null,shards:{},letters:{}}, cacheF={};
+function loadMuslimIndex(){
+ if(cacheM.idx) return Promise.resolve(cacheM.idx);
+ return fetch(BASE+'muslim/index-v1.json',{cache:'force-cache'}).then(function(r){if(!r.ok)throw Error(r.status);return r.json()}).then(function(j){cacheM.idx=j;return j});
+}
+function loadShard(s){
+ if(cacheM.shards[s]) return Promise.resolve(cacheM.shards[s]);
+ var f=BASE+'muslim/shard-'+String(s).padStart(2,'0')+'.json';
+ return fetch(f,{cache:'force-cache'}).then(function(r){if(!r.ok)throw Error(r.status);return r.json()}).then(function(j){cacheM.shards[s]=j.items;return j.items});
+}
+function loadBook(b){
+ if(b.kind==='sharded') return loadMuslimIndex();
+ if(cacheF[b.id]) return Promise.resolve(cacheF[b.id]);
+ return fetch(BASE+b.file,{cache:'force-cache'}).then(function(r){if(!r.ok)throw Error(r.status);return r.json()}).then(function(j){var items=(j.items||j);cacheF[b.id]=items;return items});
+}
+
+/* ====== بطاقة حديث ====== */
+function card(o){
+ var key=o.key, fav=has(key);
+ var numTxt = o.num? ('حديث '+ar(o.num)) : 'بدون رقم';
+ var link = o.static? '<a href="'+o.static+'" rel="bookmark">صفحة الحديث</a>' : '';
+ return '<article class="hcard" data-k="'+esc(key)+'" data-t="'+esc(o.num||'')+'">'
+  +'<div class="hd"><b>'+numTxt+'</b><span>'+esc(o.bookName||'')+(o.chapter?' · '+esc(o.chapter):'')+'</span></div>'
+  +'<p class="tx">'+esc(o.text)+'</p>'
+  +(o.grade?'<div class="ref" style="margin-top:8px">'+esc(o.grade)+'</div>':'')
+  +'<div class="acts"><button type="button" data-save="'+esc(key)+'" class="'+(fav?'on':'')+'">'+(fav?'محفوظ ✓':'حفظ')+'</button>'
+  +'<button type="button" data-share="'+esc(key)+'">مشاركة</button>'+link+'</div></article>';
+}
+
+/* ====== عروض ====== */
 function booksView(){
  document.title='الحديث الشريف | نور الإسلام';
- var h='<h1>الحديث الشريف</h1><p class="sub">أحاديث مخرَّجة بدرجتها من كتب السنة المعتمدة.</p><div class="list">';
- Object.keys(IDX).forEach(function(k){
-  var b=IDX[k];
-  h+='<a class="row" href="?b='+encodeURIComponent(k)+'"><span class="num">'+ar(b.chapters.length)+'</span><span class="t">'+esc(b.name)+'</span><span class="m">'+ar(b.count)+' حديثًا · '+ar(b.chapters.length)+' بابًا</span></a>';
+ var h='<h1>الحديث الشريف</h1><p class="sub">كتب السنة المعتمدة، بنصوصها العربية ودرجاتها كما وردت في المصادر.</p><div class="list">';
+ BOOKS.forEach(function(b){
+  h+='<a class="row" href="?b='+b.id+'"><span class="num">'+ar(b.count)+'</span><span class="t">'+esc(b.name)+'</span><span class="m">'+esc(b.note)+'</span></a>';
  });
  app.innerHTML=h+'</div>';
 }
-function chaptersView(k){
- var b=IDX[k]; if(!b){booksView();return}
+
+/* ---- مسلم ---- */
+var mState={shown:0,page:40,mode:'browse',results:[],q:''};
+function muslimShell(){
+ var b=BOOKS[0];
+ loadMuslimIndex().then(function(){ muslimShell2(b) }).catch(function(){
+   app.innerHTML='<div class="empty">تعذر تحميل فهرس صحيح مسلم — جرّب تحديث الصفحة.</div>';
+ });
+}
+function muslimShell2(b){
+ app.innerHTML='<div class="crumb"><a href="./">الحديث</a> ← '+esc(b.name)+'</div>'
+  +'<h1>'+esc(b.name)+'</h1><p class="sub">'+ar(b.count)+' حديثًا بنصها العربي · بحث فوري من ٣ حروف</p>'
+  +'<div class="srch"><input id="q" type="search" inputmode="search" placeholder="ابحث في المتون…" autocomplete="off" aria-label="ابحث في أحاديث صحيح مسلم"><button type="button" id="qclear">مسح</button></div>'
+  +'<p class="hint" id="hint">اكتب ٣ حروف على الأقل للبحث.</p><div id="list"></div><button class="more" id="more" hidden>عرض المزيد</button>';
+ document.getElementById('more').addEventListener('click',function(){ if(mState.mode==='search') renderSearch(); else renderBrowse(); });
+ var t=null,inp=document.getElementById('q');
+ inp.addEventListener('input',function(){ clearTimeout(t); var v=this.value; t=setTimeout(function(){ doSearch(v) },150); });
+ document.getElementById('qclear').addEventListener('click',function(){ inp.value=''; doSearch(''); inp.focus(); });
+ mState={shown:0,page:40,mode:'browse',results:[],q:''};
+ renderBrowse();
+}
+function renderBrowse(){
+ var list=document.getElementById('list'), idx=cacheM.idx, start=mState.shown, end=Math.min(start+mState.page, idx.items.length), html='';
+ for(var i=start;i<end;i++) html+='<div class="skel" data-i="'+i+'"></div>';
+ list.insertAdjacentHTML('beforeend',html);
+ for(var j=start;j<end;j++){(function(i){
+   var s=Math.floor(i/idx.shard);
+   loadShard(s).then(function(items){
+     var row=items[i-s*idx.shard]; var el=list.querySelector('.skel[data-i="'+i+'"]');
+     if(el&&row) el.outerHTML=card({key:row[0],num:row[0],text:row[1],bookName:'صحيح مسلم',static:'../../hadith/muslim/n/'+encodeURIComponent(row[0])+'.html'});
+   }).catch(function(){ var el=list.querySelector('.skel[data-i="'+i+'"]'); if(el) el.innerHTML='<div class="empty">تعذر تحميل الحديث '+ar(i+1)+'</div>'; });
+ })(j);}
+ mState.shown=end;
+ document.getElementById('more').hidden = end>=idx.items.length;
+}
+function letterFile(w){var L=w.charAt(0);return BASE+'muslim/s/'+('0000'+L.charCodeAt(0).toString(16)).slice(-4)+'.json'}
+function postings(w){
+ if(cacheM.letters[w]) return Promise.resolve(cacheM.letters[w]);
+ return fetch(letterFile(w),{cache:'force-cache'}).then(function(r){return r.ok?r.json():{}}).then(function(m){cacheM.letters[w]=m[w]||[];return cacheM.letters[w]}).catch(function(){cacheM.letters[w]=[];return []});
+}
+function doSearch(v){
+ var q=norm(v); mState.q=q;
+ var hint=document.getElementById('hint'), list=document.getElementById('list'), more=document.getElementById('more');
+ if(q.replace(/ /g,'').length<3){
+   mState.mode='browse'; hint.textContent='اكتب ٣ حروف على الأقل للبحث.'; list.innerHTML=''; mState.shown=0; more.hidden=true; renderBrowse(); return;
+ }
+ mState.mode='search'; hint.textContent='جارٍ البحث…';
+ var words=q.split(' ').filter(function(w){return w.length>1}).slice(0,4);
+ Promise.all(words.map(postings)).then(function(lists){
+   lists=lists.filter(function(x){return x&&x.length});
+   if(!lists.length){ mState.results=[]; }
+   else{
+     lists.sort(function(a,b){return a.length-b.length});
+     var base=lists[0], sets=lists.slice(1).map(function(a){return new Set(a)});
+     mState.results=base.filter(function(i){return sets.every(function(s){return s.has(i)})});
+   }
+   hint.textContent = mState.results.length? ('عدد النتائج: '+ar(mState.results.length)) : 'مفيش نتائج — جرّب كلمة تانية.';
+   list.innerHTML=''; mState.shown=0; more.hidden=true; renderSearch();
+ }).catch(function(){ hint.textContent='تعذر البحث الآن.'; });
+}
+function renderSearch(){
+ var list=document.getElementById('list'), idx=cacheM.idx, start=mState.shown, end=Math.min(start+mState.page, mState.results.length), html='';
+ for(var i=start;i<end;i++) html+='<div class="skel" data-r="'+mState.results[i]+'"></div>';
+ list.insertAdjacentHTML('beforeend',html);
+ for(var j=start;j<end;j++){(function(ri){
+   var s=Math.floor(ri/idx.shard);
+   loadShard(s).then(function(items){
+     var row=items[ri-s*idx.shard]; var el=list.querySelector('.skel[data-r="'+ri+'"]');
+     if(el&&row) el.outerHTML=card({key:row[0],num:row[0],text:row[1],bookName:'صحيح مسلم',static:'../../hadith/muslim/n/'+encodeURIComponent(row[0])+'.html'});
+   }).catch(function(){});
+ })(mState.results[j]);}
+ mState.shown=end;
+ document.getElementById('more').hidden = end>=mState.results.length;
+}
+function openMuslimNum(num){
+ loadMuslimIndex().then(function(idx){
+   var i=idx.items.findIndex(function(x){return x[0]===String(num)});
+   if(i<0 && /^\d+$/.test(String(num))) i=idx.items.findIndex(function(x){return x[0].indexOf(String(num))===0 && /^\d+[a-z]+$/.test(x[0])});
+   muslimShell();
+   if(i<0){ document.getElementById('hint').textContent='الحديث '+ar(num)+' مش موجود.'; return; }
+   document.getElementById('hint').textContent='الحديث '+ar(num);
+   var s=Math.floor(i/idx.shard);
+   loadShard(s).then(function(items){
+     var row=items[i-s*idx.shard];
+     document.getElementById('list').innerHTML=card({key:row[0],num:row[0],text:row[1],bookName:'صحيح مسلم',static:'../../hadith/muslim/n/'+encodeURIComponent(row[0])+'.html'});
+     document.getElementById('more').hidden=true;
+     document.title='صحيح مسلم '+ar(row[0])+' | نور الإسلام';
+   });
+ });
+}
+
+/* ---- بقية الكتب (ملف واحد لكل كتاب) ---- */
+function bookView(id){
+ var b=BOOKS.filter(function(x){return x.id===id})[0];
+ if(!b){ booksView(); return; }
+ if(b.kind==='sharded'){ muslimShell(); return; }
+ app.innerHTML='<div class="crumb"><a href="./">الحديث</a> ← '+esc(b.name)+'</div><h1>'+esc(b.name)+'</h1>'
+  +'<p class="sub">'+ar(b.count)+' حديثًا · '+esc(b.note)+'</p>'
+  +'<div class="srch"><input id="q" type="search" placeholder="ابحث في '+esc(b.name)+'…" aria-label="بحث"><button type="button" id="qclear">مسح</button></div>'
+  +'<p class="hint" id="hint">جارٍ تحميل الكتاب…</p><div id="list"></div><button class="more" id="more" hidden>عرض المزيد</button>';
  document.title=b.name+' | نور الإسلام';
- var h='<div class="crumb"><a href="./">الحديث</a> ← '+esc(b.name)+'</div><h1>'+esc(b.name)+'</h1><p class="sub">'+ar(b.count)+' حديثًا في '+ar(b.chapters.length)+' بابًا.</p><div class="list">';
- b.chapters.forEach(function(c,i){
-  h+='<a class="row" href="?b='+encodeURIComponent(k)+'&c='+i+'"><span class="num">'+ar(i+1)+'</span><span class="t">'+esc(c.t)+'</span><span class="m">'+ar(c.n)+' حديثًا</span></a>';
- });
- app.innerHTML=h+'</div>';
+ loadBook(b).then(function(items){
+   var chapters=[],seen={};
+   items.forEach(function(it){ var c=it.c||'بدون باب'; if(!seen[c]){seen[c]=1;chapters.push(c)} });
+   var state={items:items,chapters:chapters,shown:0,page:40,filtered:null};
+   var list=document.getElementById('list'), hint=document.getElementById('hint'), more=document.getElementById('more');
+   function renderChips(){
+     var h='<div class="chips"><a href="#" class="on" data-c="">كل الأبواب ('+ar(items.length)+')</a>';
+     chapters.forEach(function(c,i){ h+='<a href="#" data-c="'+i+'">'+esc(c)+'</a>' });
+     return h+'</div>';
+   }
+   list.innerHTML=renderChips();
+   var chips=list.querySelector('.chips');
+   function current(){ return state.filtered||state.items }
+   function paint(reset){
+     if(reset){ state.shown=0; list.querySelectorAll('.hcard,.skel').forEach(function(n){n.remove()}); }
+     var arr=current(), end=Math.min(state.shown+state.page, arr.length), h='';
+     for(var i=state.shown;i<end;i++){
+       var it=arr[i];
+       h+=card({key:'hadith:'+b.id+':'+(it.n||i),num:it.n,text:it.t,bookName:b.name,chapter:it.c,grade:it.g});
+     }
+     list.insertAdjacentHTML('beforeend',h);
+     state.shown=end;
+     more.hidden = end>=arr.length;
+     hint.textContent = arr.length? (ar(arr.length)+' حديثًا') : 'مفيش نتائج.';
+   }
+   chips.addEventListener('click',function(e){
+     var a=e.target.closest('a[data-c]'); if(!a) return; e.preventDefault();
+     chips.querySelectorAll('a').forEach(function(x){x.classList.remove('on')}); a.classList.add('on');
+     var ci=a.getAttribute('data-c');
+     state.filtered = ci===''? null : state.items.filter(function(it){return (it.c||'بدون باب')===chapters[+ci]});
+     paint(true);
+   });
+   more.addEventListener('click',function(){ paint(false) });
+   var t=null;
+   document.getElementById('q').addEventListener('input',function(){
+     clearTimeout(t); var v=this.value;
+     t=setTimeout(function(){
+       var q=norm(v);
+       if(q.length<2){ state.filtered=null; paint(true); return; }
+       state.filtered=state.items.filter(function(it){return norm(it.t).indexOf(q)>-1});
+       paint(true);
+     },160);
+   });
+   document.getElementById('qclear').addEventListener('click',function(){ this.previousElementSibling.value=''; state.filtered=null; paint(true); });
+   paint(true);
+ }).catch(function(){ document.getElementById('hint').textContent='تعذر تحميل الكتاب — جرّب تحديث الصفحة.'; });
 }
-function chapterView(k,ci){
- var b=IDX[k]; if(!b||!b.chapters[ci]){chaptersView(k);return}
- var c=b.chapters[ci];
- document.title=c.t+' | '+b.name;
- app.innerHTML='<div class="crumb"><a href="./">الحديث</a> ← <a href="?b='+encodeURIComponent(k)+'">'+esc(b.name)+'</a></div><h1>'+esc(c.t)+'</h1><p class="sub">'+ar(c.n)+' حديثًا</p><div id="hs"><div class="empty">جارٍ التحميل…</div></div><div class="pager"><a href="'+(ci>0?'?b='+encodeURIComponent(k)+'&c='+(ci-1):'?b='+encodeURIComponent(k))+'">'+(ci>0?'الباب السابق':'الأبواب')+'</a><a href="'+(ci<b.chapters.length-1?'?b='+encodeURIComponent(k)+'&c='+(ci+1):'?b='+encodeURIComponent(k))+'">'+(ci<b.chapters.length-1?'الباب التالي':'الأبواب')+'</a></div>';
- fetch('../data/'+c.f,{cache:'force-cache'}).then(function(r){return r.json()}).then(function(d){
-  var h='';d.items.forEach(function(it){
-   h+='<article class="hadith"><div class="tx">'+esc(it.t)+'</div><span class="ref">'+esc(it.bn||b.name)+' — رقم '+ar(it.n)+(it.g?'<span class="grade">'+esc(it.g)+'</span>':'')+(it.r?' · '+esc(it.r):'')+'</span></article>';
-  });
-  document.getElementById('hs').innerHTML=h;
- }).catch(function(){document.getElementById('hs').innerHTML='<div class="empty">تعذر تحميل الباب.</div>'});
-}
-fetch('../data/h/index.json',{cache:'force-cache'}).then(function(r){return r.json()}).then(function(d){
- IDX=d; var b=param('b'), c=param('c');
- if(b&&c!==''&&IDX[b])chapterView(b,+c); else if(b&&IDX[b])chaptersView(b); else booksView();
-}).catch(function(){app.innerHTML='<div class="empty">تعذر تحميل الفهرس.</div>'});
+
+/* ====== أحداث ====== */
+document.addEventListener('click',function(e){
+ var sv=e.target.closest('[data-save]');
+ if(sv){
+   var k=sv.getAttribute('data-save'), art=sv.closest('.hcard');
+   var txt=art.querySelector('.tx').textContent;
+   var num=art.getAttribute('data-t');
+   var on=window.NoorFav? window.NoorFav.toggle({k:k,type:'حديث',title:(num?('حديث '+ar(num)):'حديث'),text:txt.replace(/\s+/g,' ').slice(0,180),url:location.origin+location.pathname+location.search,t:Date.now()}) : false;
+   sv.textContent = on? 'محفوظ ✓':'حفظ'; sv.classList.toggle('on',!!on);
+   return;
+ }
+ var sh=e.target.closest('[data-share]');
+ if(sh){
+   var k2=sh.getAttribute('data-share'), a2=sh.closest('.hcard'), link=a2.querySelector('a[rel=bookmark]');
+   var url = link? link.href : location.href;
+   if(navigator.share){ navigator.share({title:'حديث من '+ (a2.querySelector('.hd b')||{}).textContent, url:url}).catch(function(){}) }
+   else if(navigator.clipboard){ navigator.clipboard.writeText(url); sh.textContent='اتنسخ ✓'; setTimeout(function(){sh.textContent='مشاركة'},1500); }
+ }
+});
+
+/* ====== التوجيه ====== */
+var b=param('b'), n=param('n');
+if(b==='muslim' && n!=='-'){ openMuslimNum(n); }
+else if(b){ bookView(b); }
+else { booksView(); }
 })();
 </script>
-<script src="/HOKSH/new/assets/theme.js?v=1079" defer></script>
+<script src="../assets/theme.js" defer></script>
 </body>
 </html>
