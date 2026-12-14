@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>البحث الشامل | نور الإسلام</title>
+<meta name="description" content="ابحث في موسوعة نور الإسلام: القرآن والتفسير والحديث والسيرة والفقه والأذكار والتاريخ.">
+<meta name="robots" content="noindex,follow">
+<meta name="theme-color" content="#0b3a2c">
+<link rel="icon" href="/HOKSH/icon.svg">
+<link rel="canonical" href="https://mo444444444444444-coder.github.io/HOKSH/search/">
+<style>
+:root{--bg:#f7f4ec;--paper:#fffdf8;--ink:#12261f;--muted:#5f7268;--line:#e3ded0;--green:#0b3a2c;--gold:#b8892f;--goldsoft:#f3e6c4}
+@media(prefers-color-scheme:dark){:root{--bg:#0c1512;--paper:#111d19;--ink:#eaf1ec;--muted:#9db0a6;--line:#22322c;--green:#d9e8df;--gold:#d8b061;--goldsoft:#2a2418}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,"Segoe UI",Tahoma,"Noto Naskh Arabic",sans-serif;line-height:1.8}
+.wrap{max-width:760px;margin:0 auto;padding:28px 16px 48px}
+a{color:var(--green);font-weight:800;text-decoration:none}
+h1{color:var(--green);font-size:clamp(26px,6vw,40px);margin:18px 0 6px}
+p{color:var(--muted)}
+form{display:flex;gap:8px;margin:22px 0 14px}
+input{flex:1;min-width:0;min-height:56px;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:14px;padding:14px 16px;font-size:16px;font-family:inherit}
+input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px color-mix(in srgb,var(--gold) 22%,transparent)}
+button{min-height:56px;min-width:96px;border:0;border-radius:14px;background:#0b3a2c;color:#fff;font-weight:800;font-size:15px;font-family:inherit;cursor:pointer}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chips a{padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--paper);color:var(--muted);font-size:13px}
+.chips a:hover{border-color:var(--gold);color:var(--green)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+</style>
+</head>
+<body>
+<main class="wrap">
+<a href="/HOKSH/">← نور الإسلام</a>
+<h1>البحث الشامل</h1>
+<p>ابحث بكلمة أو أكثر في كل أقسام الموسوعة: القرآن والتفسير والحديث والسيرة والفقه والأذكار والتاريخ.</p>
+<form id="f" role="search">
+<input id="q" type="search" name="q" placeholder="ابحث: الصلاة، الصبر، بر الوالدين…" aria-label="بحث شامل" autocomplete="off">
+<button type="submit">ابحث</button>
+</form>
+<div class="chips" aria-label="عمليات بحث شائعة">
+<a href="?q=الصلاة">الصلاة</a><a href="?q=الصبر">الصبر</a><a href="?q=الوضوء">الوضوء</a><a href="?q=بر الوالدين">بر الوالدين</a><a href="?q=الصدقة">الصدقة</a><a href="?q=رمضان">رمضان</a>
+</div>
+</main>
+<script>
+(function(){
+  var q=new URLSearchParams(location.search).get('q');
+  function go(v){ if(v&&v.trim()) location.replace('/HOKSH/old/?q='+encodeURIComponent(v.trim())+'#search'); }
+  if(q) go(q);
+  document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();go(document.getElementById('q').value);});
+})();
+</script>
+</body>
+</html>
