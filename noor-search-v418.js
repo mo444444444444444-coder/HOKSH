@@ -27,7 +27,7 @@ function build(){
   el.innerHTML='<div class="nq-panel"><div class="nq-bar"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.6-3.6"></path></svg></span>'+
     '<input id="nqInput" type="text" autocomplete="off" spellcheck="false" placeholder="ابحث في مواضيع الموسوعة…" aria-label="كلمة البحث">'+
     '<button class="nq-x" type="button" aria-label="إغلاق">\u2715</button></div>'+
-    '<div class="nq-hint">ابحث في 1325 موضوعًا: العقيدة، الفقه، السيرة، الحديث، التفسير، الأذكار، التاريخ.</div>'+
+    '<div class="nq-hint">ابحث في 1853 موضوعًا: العقيدة، الفقه، السيرة، الحديث، التفسير، الأذكار، التاريخ.</div>'+
     '<ul class="nq-list" id="nqList" role="listbox"></ul>'+
     '<div class="nq-foot"><span><kbd>\u2191</kbd> <kbd>\u2193</kbd> للتنقل \u2022 <kbd>Enter</kbd> للفتح \u2022 <kbd>Esc</kbd> للإغلاق</span><span>Ctrl + K</span></div></div>';
   doc.body.appendChild(el);

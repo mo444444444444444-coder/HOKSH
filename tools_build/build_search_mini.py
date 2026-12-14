@@ -26,12 +26,17 @@ def main():
         pm = re.search(r'<p[^>]*>(.*?)</p>', s, re.S)
         if pm:
             desc = text_of(pm.group(1))
-        snip = body[:200]
-        d2 = (desc[:120] + ' — ' + snip)[:200] if desc else snip
+        snip = body[:600]
+        d2 = (desc[:120] + " — " + snip)[:600] if desc else snip
         out.append({'t': title, 'u': 'topic/%s/' % urllib.parse.quote(slug), 'd': d2})
     json.dump(out, open(os.path.join(ROOT, 'search-mini-v968.json'), 'w', encoding='utf-8'),
               ensure_ascii=False, separators=(',', ':'))
     print('indexed', len(out), 'entries')
+    # فهرس المحرك الكامل: نفس المداخل، والمقتطف في الحقل i لأنه هو اللي بيتفحص
+    v418 = [{'t': x['t'], 'u': x['u'], 'd': x['d'][:120], 'i': x['d']} for x in out]
+    json.dump(v418, open(os.path.join(ROOT, 'search-index-v418.json'), 'w', encoding='utf-8'),
+              ensure_ascii=False, separators=(',', ':'))
+    print('v418 index rebuilt', len(v418))
 
 
 if __name__ == '__main__':
