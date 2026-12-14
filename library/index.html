@@ -65,8 +65,8 @@ html,body{overflow-x:clip}
  <div class="grid" id="list"></div>
  <button class="more" id="more" type="button" hidden>المزيد</button>
 </main>
-<footer class="wrap"><p>نور الإسلام — معرفةٌ تنير الطريق.</p><span class="ver">v1112</span></footer>
-<script src="/HOKSH/new/assets/num-ar.js?v=1112" defer></script>
+<footer class="wrap"><p>نور الإسلام — معرفةٌ تنير الطريق.</p><span class="ver">v1113</span></footer>
+<script src="/HOKSH/new/assets/num-ar.js?v=1113" defer></script>
 <script>
 (function(){
 'use strict';
@@ -95,10 +95,13 @@ function paint(reset){
 }
 function apply(){
   var nq=norm(q);
+  var bare=nq.replace(/^ال/,'').replace(/^لل/,'');
+  function hit(hay){ return hay.indexOf(nq)>-1 || (bare&&bare!==nq&&hay.indexOf(bare)>-1) }
   VIEW=ALL.filter(function(v){
     if(sec && v.sn!==sec) return false;
     if(!nq) return true;
-    return norm(v.t).indexOf(nq)>-1 || norm(v.d).indexOf(nq)>-1 || norm(v.sn).indexOf(nq)>-1 || norm(v.x||'').indexOf(nq)>-1;
+    var hay=norm(v.t)+' '+norm(v.d)+' '+norm(v.sn)+' '+norm(v.x||'');
+    return hit(hay);
   });
   paint(true);
   hint.textContent = VIEW.length? 'النتائج مرتبة: الأحدث أولًا — اضغط «تشغيل / تحميل» لأي فيديو.' : 'مفيش نتائج بالكلمة دي — جرّب كلمة أقصر أو قسمًا تاني.';
