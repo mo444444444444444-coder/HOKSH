@@ -109,6 +109,13 @@ form.s input{min-height:54px}form.s button{min-height:54px;min-width:92px}
 @keyframes sp-draw{to{stroke-dashoffset:0}}
 #splash .hint{margin-top:16px;font-size:12px;color:#b9c8bb;opacity:0;animation:sp-pop .5s 1.5s ease forwards}
 @media (prefers-reduced-motion:reduce){#splash{display:none}}
+/* developer credit + social (restored) */
+.dev-social{display:flex;gap:10px;justify-content:center;margin:16px 0 6px}
+.dev-social a{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 20px;border-radius:14px;color:#fff;font-weight:800;font-size:14px;box-shadow:0 8px 20px rgba(0,0,0,.14)}
+.dev-social a svg{width:22px;height:22px;fill:currentColor}
+.dev-social a.fb{background:#1877F2}.dev-social a.wa{background:#25D366}
+.dev-credit{margin-top:12px;font-size:13px}
+.dev-credit a{color:var(--green);font-weight:800}
 </style>
 </head>
 <body>
@@ -140,8 +147,13 @@ form.s input{min-height:54px}form.s button{min-height:54px;min-width:92px}
 </main>
 <footer class="wrap">
  <p>نور الإسلام — معرفةٌ تنير الطريق.</p>
+ <div class="dev-social" aria-label="التواصل مع المطور">
+  <a class="fb" href="https://www.facebook.com/Mohamed.Shaban.Mohareb" target="_blank" rel="noopener noreferrer" aria-label="صفحة المطور على فيسبوك" title="فيسبوك"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-8h2.7l.4-3.1h-3.1v-2c0-.9.3-1.5 1.6-1.5h1.7V3.6c-.3 0-1.3-.1-2.4-.1-2.4 0-4.1 1.5-4.1 4.2v2.2H7.6V13h2.7v8h3.2z"/></svg><span>فيسبوك</span></a>
+  <a class="wa" href="https://wa.me/201146808655" target="_blank" rel="noopener noreferrer" aria-label="مراسلة المطور على واتساب" title="واتساب"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5A11.8 11.8 0 0 0 2 17.7L.5 23.5l6-1.6A11.8 11.8 0 0 0 20.5 3.5ZM12 21a9.7 9.7 0 0 1-4.9-1.3l-.4-.2-3.6 1 1-3.5-.2-.4A9.7 9.7 0 1 1 12 21Zm5.3-7.3c-.3-.2-1.7-.9-2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8 8 0 0 1-2.4-1.5 9 9 0 0 1-1.7-2.1c-.2-.3 0-.5.1-.7l.5-.6.2-.5-.1-.5c-.1-.2-.7-1.6-.9-2.1s-.5-.4-.7-.4h-.6c-.2 0-.5.1-.8.4s-1 1-1 2.3 1 2.7 1.1 2.9a11 11 0 0 0 4.3 4.1c.6.3 1.1.5 1.5.6.6.2 1.2.2 1.6.1.5-.1 1.7-.7 1.9-1.4s.2-1.3.2-1.4-.2-.2-.5-.4Z"/></svg><span>واتساب</span></a>
+ </div>
+ <p class="dev-credit">إعداد وتطوير<br><a href="/HOKSH/developer/"><b>محمد شعبان محارب</b></a></p>
  <p><a href="/HOKSH/old/">كل أقسام الموسوعة</a> · <a href="/HOKSH/version/">عن الإصدار</a></p>
- <span class="ver">v1117</span>
+ <span class="ver">v1118</span>
 </footer>
 <script src="/HOKSH/new/assets/theme.js?v=1115" defer></script>
 <script src="/HOKSH/new/assets/num-ar.js?v=1115" defer></script>
