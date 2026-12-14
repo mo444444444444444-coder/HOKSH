@@ -1,4 +1,4 @@
-/* نور الإسلام v1120 — شريط المصحف السفلي المنظم + ورقة الآية الكاملة
+/* نور الإسلام v1123 — شريط المصحف السفلي المنظم + ورقة الآية الكاملة
    لا يحذف أي محتوى: ينقل العناصر الموجودة نفسها لشريط نظيف من صفين. */
 (function () {
   'use strict';
@@ -23,11 +23,19 @@
       '#noorTb #memoBtn{height:40px;border-radius:10px;padding:0 10px;white-space:nowrap}',
       '.pnav,.pfoot{display:none!important}',
       'body{padding-bottom:138px!important}',
-      '#sheet .sh-acts{display:grid!important;grid-template-columns:repeat(3,1fr);gap:8px}',
-      '#sheet .sh-acts button{min-height:46px;border-radius:12px;font-size:14px;font-weight:700}',
+      '#sheet{position:fixed!important;inset:0!important;z-index:300!important;background:rgba(10,8,4,.55)!important;display:flex!important;align-items:flex-end!important}',
+      '#sheet[hidden]{display:none!important}',
+      '#sheet .sh-in{width:100%!important;max-width:640px!important;max-height:88dvh!important;overflow-y:auto!important;overscroll-behavior:contain;margin:0 auto!important;background:#fffdf6!important;border-radius:20px 20px 0 0!important;padding:16px 16px calc(18px + env(safe-area-inset-bottom,0px))!important;box-shadow:0 -12px 40px rgba(0,0,0,.35)!important;box-sizing:border-box}',
+      'body.sheet-open #noorTb,body.sheet-open .pnav,body.sheet-open #noorRecWrap{display:none!important}',
+      '#sheet .sh-head{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px}',
+      '#shClose{flex:0 0 42px!important;width:42px!important;height:42px!important;border-radius:50%!important;border:1px solid #d9c48a!important;background:#f7f0d8!important;font-size:20px!important;line-height:1!important;cursor:pointer}',
+      '#sheet .sh-acts{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;position:relative;z-index:1}',
+      '#sheet .sh-acts button{min-height:46px;min-width:0;border-radius:12px;font-size:14px;font-weight:700;padding:8px 4px;white-space:normal}',
+      '@media(max-width:380px){#sheet .sh-acts{grid-template-columns:repeat(2,minmax(0,1fr))}}',
       '#shInfo{margin:8px 0;padding:10px 12px;border:1px solid #d9c48a;border-radius:12px;background:#fffdf6;font-size:14px;line-height:1.9}',
-      '#shRecRow{display:flex;align-items:center;gap:8px;margin:8px 0}',
-      '#shRecSel{flex:1;height:42px;border-radius:10px;font-family:inherit;font-size:14px;border:1px solid #c9a94a;background:#fffdf6;color:#3b2f12}'
+      '#shRecRow{display:block!important;margin:10px 0 12px!important}',
+      '#shRecRow label{display:block!important;margin:0 0 6px!important;font-weight:800;color:#3b2f12;font-size:14px}',
+      '#shRecSel{display:block!important;width:100%!important;max-width:100%!important;min-width:0!important;height:46px!important;border-radius:12px!important;font-family:inherit!important;font-size:15px!important;border:1px solid #c9a94a!important;background:#fff!important;color:#3b2f12!important;padding:0 12px!important;box-sizing:border-box!important;text-overflow:ellipsis}'
     ].join('');
     document.head.appendChild(s);
   }
@@ -141,7 +149,8 @@
       if (sh) { sh.hidden = false; document.body.classList.add('sheet-open'); enhanceSheet(); }
     }, 60);
   });
-  function boot() { buildBar(); enhanceSheet(); }
+  function syncSheet(){var sh=$('sheet');if(sh)document.body.classList.toggle('sheet-open',!sh.hidden);}
+  function boot() { buildBar(); enhanceSheet(); syncSheet(); var sh=$('sheet'); if(sh&&!sh.__noorObs){sh.__noorObs=1;new MutationObserver(syncSheet).observe(sh,{attributes:true,attributeFilter:['hidden']});} }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
   var tries = 0;
