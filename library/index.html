@@ -40,6 +40,7 @@ h1{font-size:22px;margin:18px 0 6px;color:var(--green)}
 .v p{margin:0 0 6px;font-size:11.5px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .v .m{display:flex;gap:8px;align-items:center;font-size:11px;color:var(--muted)}
 .v .play{background:var(--green);color:#fff;font-weight:800;font-size:11.5px;padding:4px 10px;border-radius:999px}
+.more[hidden]{display:none}
 .more{display:block;width:100%;margin:14px 0 24px;padding:13px;border-radius:14px;border:1px solid var(--line);background:var(--paper);color:var(--green);font:inherit;font-weight:800;font-size:13.5px;cursor:pointer}
 .empty{padding:26px;text-align:center;color:var(--muted);font-size:13px}
 footer{margin:26px 0 30px;text-align:center;color:var(--muted);font-size:12px}
@@ -64,8 +65,8 @@ html,body{overflow-x:clip}
  <div class="grid" id="list"></div>
  <button class="more" id="more" type="button" hidden>المزيد</button>
 </main>
-<footer class="wrap"><p>نور الإسلام — معرفةٌ تنير الطريق.</p><span class="ver">v1110</span></footer>
-<script src="/HOKSH/new/assets/num-ar.js?v=1110" defer></script>
+<footer class="wrap"><p>نور الإسلام — معرفةٌ تنير الطريق.</p><span class="ver">v1111</span></footer>
+<script src="/HOKSH/new/assets/num-ar.js?v=1111" defer></script>
 <script>
 (function(){
 'use strict';
@@ -89,7 +90,7 @@ function paint(reset){
   var slice=VIEW.slice(shown,shown+PAGE);
   list.insertAdjacentHTML('beforeend', slice.map(card).join(''));
   shown+=slice.length;
-  more.hidden = shown>=VIEW.length;
+  more.hidden = (VIEW.length===0) || (shown>=VIEW.length);
   countEl.textContent = VIEW.length? (ar(VIEW.length)+' فيديو'+(sec?(' في «'+sec+'»'):'')+(q?(' يطابق «'+q+'»'):'')) : 'مفيش نتائج';
 }
 function apply(){
