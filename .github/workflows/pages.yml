@@ -32,6 +32,7 @@ jobs:
           python3 tools_build/build_muslim_shards.py
           python3 tools_build/build_muslim_pages.py
           python3 tools_build/gen_muslim_sitemap.py
+          python3 tools_build/check_muslim_pages.py
       - name: Upload site
         uses: actions/upload-pages-artifact@v3
         with:

@@ -22,6 +22,17 @@ def arabize(key):
     return re.sub(r'[a-z]+', lambda m: ''.join(LET.get(c, c) for c in m.group(0)), out)
 
 
+def sort_key(key):
+    """ترتيب: الرقم كـint، وبعده الحرف؛ والمفاتيح من غير رقم (x1..x313) في الآخر بترتيب رقمها."""
+    m = re.match(r'^(\d+)([a-z]*)$', key)
+    if m:
+        return (0, int(m.group(1)), m.group(2))
+    m2 = re.match(r'^x(\d+)$', key)
+    if m2:
+        return (1, int(m2.group(1)), '')
+    return (2, 0, key)
+
+
 def clean(t):
     t = re.sub(r'^\s*اعرض الإسناد\s*الإسناد\s*', '', t)
     t = re.sub(r'^\s*الإسناد\s+', '', t)
@@ -85,6 +96,7 @@ TPL = """<!doctype html>
 
 def main():
     data = [[str(n), clean(t)] for n, t in json.load(gzip.open(SRC, 'rt', encoding='utf-8'))]
+    data.sort(key=lambda kv: sort_key(kv[0]))
     if os.path.isdir(OUTDIR):
         shutil.rmtree(OUTDIR)
     os.makedirs(OUTDIR, exist_ok=True)
