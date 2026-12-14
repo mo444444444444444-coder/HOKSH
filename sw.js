@@ -1,4 +1,4 @@
-const SW_BUILD='v1114';
+const SW_BUILD='v1120';
 const CACHE_NAME = 'noor-islam-'+SW_BUILD;
 const API_CACHE='noor-islam-api-v171';
 /* v777: precache للصفحات الأساسية فقط (الرئيسية، القرآن، فهرس السور، صفحة القراءة).
@@ -23,7 +23,7 @@ const CORE=["./index.html",
 "./quran/mushaf/index.html",
 "./quran/mushaf/app-v6.css",
 "./quran/mushaf/app-v6.js",
-"./quran/reader.js"];
+"./quran/reader.js","./journey/index.html","./search/index.html","./new/shorts/index.html","./developer/index.html","./quran/mushaf/noor-mushaf-toolbar-v1120.js"];
 /* Offline-first: الصفحات الأساسية بس في الكاش المسبق. الباقي runtime cache.
    الصلاة تفضل نت فقط عشان ما تبقاش قديمة. */
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE_NAME).then(c=>Promise.all(CORE.map(u=>c.add(u).then(()=>null).catch(err=>{console.warn('[SW] precache FAILED',u,err&&err.message);return u})))).then(res=>{const bad=res.filter(Boolean);console.log('[SW] precache',CORE.length-bad.length,'/',CORE.length,'ok');if(bad.length)console.warn('[SW] precache incomplete:',bad.length,bad.join(', '))}).then(()=>self.skipWaiting()))});

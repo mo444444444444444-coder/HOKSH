@@ -120,7 +120,7 @@ form.s input{min-height:54px}form.s button{min-height:54px;min-width:92px}
 #splash svg.fl path{fill:none;stroke:#c9a24b;stroke-width:2.4;stroke-linecap:round;stroke-dasharray:320;stroke-dashoffset:320;animation:sp-draw 1.1s .8s ease forwards}
 @keyframes sp-draw{to{stroke-dashoffset:0}}
 #splash .hint{margin-top:16px;font-size:12px;color:#b9c8bb;opacity:0;animation:sp-pop .5s 1.5s ease forwards}
-@media (prefers-reduced-motion:reduce){#splash{display:none}}
+@media (prefers-reduced-motion:reduce){#splash .app,#splash .by{clip-path:none;animation:none}#splashStart{opacity:1!important;animation:none!important}}
 /* developer credit + social (restored) */
 .dev-social{display:flex;gap:10px;justify-content:center;margin:16px 0 6px}
 .dev-social a{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 20px;border-radius:14px;color:#fff;font-weight:800;font-size:14px;box-shadow:0 8px 20px rgba(0,0,0,.14)}
@@ -136,9 +136,9 @@ form.s input{min-height:54px}form.s button{min-height:54px;min-width:92px}
 <div class="app">نُورُ الإِسْلَام</div>
 <div class="by">محمد شعبان</div>
 <svg class="fl" viewBox="0 0 280 26" aria-hidden="true"><path d="M6 18 C 60 4, 110 24, 150 13 S 240 5, 274 15"/></svg>
-<div class="hint">المس للمتابعة</div>
+<button id="splashStart" type="button" style="margin-top:22px;padding:14px 46px;font-size:20px;font-weight:800;font-family:inherit;color:#071a2e;background:linear-gradient(135deg,#e8cf8f,#c9a24b);border:0;border-radius:999px;box-shadow:0 12px 30px rgba(0,0,0,.4);cursor:pointer;opacity:0;animation:sp-pop .6s 1.6s ease forwards">ابدأ الآن</button>
 </div></div>
-<script>(function(){var sp=document.getElementById('splash');if(!sp)return;var seen=false;try{seen=sessionStorage.getItem('noor-splash')==='1';sessionStorage.setItem('noor-splash','1')}catch(e){}if(seen||matchMedia('(prefers-reduced-motion: reduce)').matches){sp.remove();return}var done=false;function hide(){if(done)return;done=true;sp.classList.add('gone');setTimeout(function(){sp.remove()},500)}sp.addEventListener('pointerdown',hide,{once:true});setTimeout(hide,2200)})();</script>
+<script>(function(){var sp=document.getElementById('splash');if(!sp)return;var seen=false;try{seen=sessionStorage.getItem('noor-splash')==='1';sessionStorage.setItem('noor-splash','1')}catch(e){}if(seen){sp.remove();return}var done=false;function hide(){if(done)return;done=true;sp.classList.add('gone');setTimeout(function(){sp.remove()},500)}var bs=document.getElementById('splashStart');if(bs){bs.style.opacity='1';bs.addEventListener('click',hide,{once:true});bs.focus()}})();</script>
 <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
 <header><div class="wrap bar">
  <a class="brand" href="/HOKSH/"><i><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M20.5 14.8A8.4 8.4 0 0 1 9.2 3.5a8.4 8.4 0 1 0 11.3 11.3z'/></svg></i><span>نُورُ الإِسْلَام</span></a>

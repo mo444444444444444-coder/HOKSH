@@ -9,18 +9,27 @@
   window.__noorMushafUX = V;
 
   var RECITERS = [
-    { f: 'Minshawy_Murattal_128kbps', n: 'المنشاوي' },
-    { f: 'Husary_128kbps', n: 'الحصري' },
-    { f: 'Abdul_Basit_Murattal_192kbps', n: 'عبد الباسط' },
+    { f: 'Minshawy_Murattal_128kbps', n: 'محمد صديق المنشاوي (مرتل)' },
+    { f: 'Minshawy_Mujawwad_192kbps', n: 'محمد صديق المنشاوي (مجود)' },
+    { f: 'Husary_128kbps', n: 'محمود خليل الحصري' },
+    { f: 'Abdul_Basit_Murattal_192kbps', n: 'عبد الباسط عبد الصمد (مرتل)' },
+    { f: 'Abdul_Basit_Mujawwad_128kbps', n: 'عبد الباسط عبد الصمد (مجود)' },
     { f: 'Mohammad_al_Tablaway_128kbps', n: 'الطبلاوي' },
-    { f: 'Muhammad_AbdulKareem_128kbps', n: 'البنا' },
+    { f: 'Muhammad_AbdulKareem_128kbps', n: 'محمد عبد الكريم' },
     { f: 'Muhammad_Ayyoub_128kbps', n: 'محمد أيوب' },
     { f: 'Mustafa_Ismail_48kbps', n: 'مصطفى إسماعيل' },
     { f: 'Abdurrahmaan_As-Sudais_192kbps', n: 'السديس' },
     { f: 'Saood_ash-Shuraym_128kbps', n: 'الشريم' },
     { f: 'MaherAlMuaiqly128kbps', n: 'المعيقلي' },
     { f: 'Ghamadi_40kbps', n: 'الغامدي' },
-    { f: 'ahmed_ibn_ali_al_ajamy_128kbps', n: 'العجمي' }
+    { f: 'ahmed_ibn_ali_al_ajamy_128kbps', n: 'العجمي' },
+    { f: 'Muhammad_Jibreel_128kbps', n: 'محمد جبريل' },
+    { f: 'Ahmed_Neana_128kbps', n: 'أحمد نعينع' },
+    { f: 'Ali_Hajjaj_AlSuesy_128kbps', n: 'علي حجاج السويسي' },
+    { f: 'Nasser_Alqatami_128kbps', n: 'ناصر القطامي' },
+    { f: 'Hudhaify_128kbps', n: 'علي الحذيفي' },
+    { f: 'Yasser_Ad-Dussary_128kbps', n: 'ياسر الدوسري' },
+    { f: 'Fares_Abbad_64kbps', n: 'فارس عباد' }
   ];
   var KEY = 'noor.reciter';
   var cur = RECITERS[0].f;
