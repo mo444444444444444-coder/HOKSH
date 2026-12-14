@@ -30,7 +30,7 @@ body .search input#q{width:100%!important;padding:15px 16px!important;border:2px
 body .search input#q::placeholder{color:#57685f!important;opacity:1!important;font-weight:500}
 .hint{font-size:13px;color:#6b7b73;margin:0 4px 14px;min-height:20px}
 article.hadith{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 16px 12px;margin:0 0 14px;box-shadow:0 1px 2px rgba(23,61,48,.04)}
-article.hadith .num{display:inline-block;background:#f3efe4;color:var(--g);border-radius:999px;padding:2px 12px;font-size:13px;font-weight:700;margin-bottom:10px}
+article.hadith .num{display:inline-block;background:#f3efe4;color:var(--g);border-radius:999px;padding:2px 12px;font-size:13px;font-weight:700;margin-bottom:10px;text-decoration:none}
 article.hadith p{margin:0 0 12px;font-size:19px;line-height:2.05;text-align:right}
 article.hadith .tools{display:flex;gap:10px;border-top:1px dashed var(--line);padding-top:10px}
 button.act{background:none;border:1px solid var(--line);color:var(--g);border-radius:12px;padding:7px 14px;font-size:14px;font-weight:700;cursor:pointer}
@@ -75,7 +75,7 @@ function loadShard(s){
 }
 function hl(t,words){ if(!words||!words.length) return esc(t); var out=esc(t); words.forEach(function(w){ if(w.length<3)return; try{ out=out.replace(new RegExp('('+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','g'),'<mark>$1</mark>'); }catch(e){} }); return out; }
 function card(num,text,words){
-  return '<article class="hadith" data-n="'+esc(num)+'"><span class="num">حديث '+AR(num)+'</span><p>'+hl(text,words)+'</p>'+
+  return '<article class="hadith" data-n="'+esc(num)+'"><a class="num" href="n/'+esc(num)+'.html">حديث '+AR(num)+'</a><p>'+hl(text,words)+'</p>'+
   '<div class="tools"><button class="act" data-share="'+esc(num)+'">مشاركة</button><button class="act" data-copy="'+esc(num)+'">نسخ المتن</button></div></article>';
 }
 function renderBrowse(){
@@ -125,7 +125,7 @@ function setMeta(num,text){
   var snip=String(text).replace(/\s+/g,' ').slice(0,150);
   document.title='صحيح مسلم '+AR(num)+' — '+snip.slice(0,45)+' | نور الإسلام';
   var m=document.querySelector('meta[name=description]'); if(m) m.setAttribute('content',snip);
-  var c=document.querySelector('link[rel=canonical]'); if(c) c.setAttribute('href',location.origin+location.pathname+'?n='+encodeURIComponent(num));
+  var c=document.querySelector('link[rel=canonical]'); if(c) c.setAttribute('href',location.origin+location.pathname+'n/'+encodeURIComponent(num)+'.html');
 }
 function openNum(num){
   var s=String(num), i=-1, k;
@@ -138,7 +138,7 @@ function openNum(num){
 }
 document.addEventListener('click',function(e){
   var t=e.target.closest('[data-share],[data-copy],[data-n]'); if(!t) return;
-  if(t.hasAttribute('data-share')){ var n=t.getAttribute('data-share'); var url=location.origin+location.pathname+'?n='+encodeURIComponent(n);
+  if(t.hasAttribute('data-share')){ var n=t.getAttribute('data-share'); var url=location.origin+location.pathname+'n/'+encodeURIComponent(n)+'.html';
     if(navigator.share){ navigator.share({title:'صحيح مسلم '+AR(n),url:url}).catch(function(){}); }
     else if(navigator.clipboard){ navigator.clipboard.writeText(url); el('hint').textContent='اتنسخ لينك الحديث '+AR(n); }
     return; }
