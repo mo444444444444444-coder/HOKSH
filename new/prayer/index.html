@@ -9,21 +9,22 @@
 <link rel="stylesheet" href="../assets/new.css">
 <style>html[data-theme="dark"]{--bg:#0c1512;--paper:#111d19;--ink:#eaf1ec;--muted:#9db0a6;--line:#22322c;--green:#d9e8df;--gold:#d8b061;--goldsoft:#2a2418}</style>
 <style>
+@font-face{font-family:"NoorNum";src:url("/HOKSH/quran/mushaf/fonts/noto-naskh-arabic-var.woff2") format("woff2");font-display:swap;font-weight:400 700}
 .place{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0 14px}
 .place .pill{font-size:13px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--muted)}
 .place button,.place select{font:inherit;font-size:13px;font-weight:700;padding:9px 13px;border-radius:12px;border:1px solid var(--line);background:var(--paper);color:var(--green);cursor:pointer}
 .next{background:linear-gradient(150deg,#0b3a2c,#124a38);color:#fff;border-radius:18px;padding:16px 18px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;gap:12px}
 .next small{display:block;opacity:.8;font-size:12px;margin-bottom:2px}
 .next b{font-size:20px}
-.next span{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums}
+.next span{font-size:22px;font-weight:800;font-family:"NoorNum",system-ui,sans-serif;font-variant-numeric:normal;unicode-bidi:isolate}
 .times{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 @media(max-width:380px){.times{grid-template-columns:repeat(2,1fr)}}
 .t{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
 .t span{display:block;font-size:12.5px;color:var(--muted);margin-bottom:4px}
-.t b{font-size:17px;color:var(--green);font-variant-numeric:tabular-nums}
+.t b{font-size:17px;color:var(--green);font-family:"NoorNum",system-ui,sans-serif;font-variant-numeric:normal;unicode-bidi:isolate;letter-spacing:0}
 .t.on{border-color:var(--gold);box-shadow:0 0 0 2px var(--goldsoft) inset}
 .qibla{margin-top:14px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;justify-content:space-between;align-items:center}
-.qibla b{font-size:18px;color:var(--green)}
+.qibla b{font-size:18px;color:var(--green);font-family:"NoorNum",system-ui,sans-serif;unicode-bidi:isolate}
 .err{color:#b23; font-size:13px;margin:8px 0}
 </style>
 </head>
@@ -46,7 +47,7 @@
  <p class="err" id="err"></p>
  <p class="sub" style="margin-top:18px;font-size:12.5px">الحساب محلي على جهازك (بدون إرسال موقعك لأي جهة). الطريقة الافتراضية: الهيئة المصرية العامة للمساحة. اختر طريقة بلدك إن اختلفت.</p>
 </main>
-<footer class="wrap"><p>نور الإسلام — معرفةٌ تنير الطريق.</p><span class="ver">v1094</span></footer>
+<footer class="wrap"><p>نور الإسلام — معرفةٌ تنير الطريق.</p><span class="ver">v1095</span></footer>
 <script src="../../noor-tools-v106.js"></script>
 <script>
 (function(){
@@ -107,7 +108,7 @@ function render(){
  var tz=offsetFor(ST.zone,d);
  var t=P.compute(d,ST.lat,ST.lng,tz,ST.method,false);
  document.getElementById('times').innerHTML=NAMES.map(function(x){
-   return '<div class="t" data-k="'+x[0]+'"><span>'+x[1]+'</span><b dir="ltr">'+ar(hm(t[x[0]]))+'</b></div>';
+   return '<div class="t" data-k="'+x[0]+'"><span>'+x[1]+'</span><b>'+ar(hm(t[x[0]]))+'</b></div>';
  }).join('');
  var b=P.qiblaBearing(ST.lat,ST.lng);
  document.getElementById('qibla').textContent=ar(b.toFixed(1))+'°';
