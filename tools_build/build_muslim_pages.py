@@ -26,7 +26,7 @@ def sort_key(key):
     """ترتيب: الرقم كـint، وبعده الحرف؛ والمفاتيح من غير رقم (x1..x313) في الآخر بترتيب رقمها."""
     m = re.match(r'^(\d+)([a-z]*)$', key)
     if m:
-        return (0, int(m.group(1)), m.group(2))
+        return (0, int(m.group(1)), len(m.group(2)), m.group(2))
     m2 = re.match(r'^x(\d+)$', key)
     if m2:
         return (1, int(m2.group(1)), '')
