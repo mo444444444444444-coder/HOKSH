@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>فيديوهات شورتس | نور الإسلام</title>
 <meta name="description" content="215 فيديو ديني قصير بملء الشاشة — اسحب لفوق للفيديو التالي.">
-<meta name="theme-color" content="#000000"><link rel="icon" href="/HOKSH/icon.svg"><link rel="canonical" href="https://mo444444444444444-coder.github.io/HOKSH/new/shorts/"><meta property="og:title" content="فيديوهات شورتس | نور الإسلام"><meta property="og:description" content="215 فيديو ديني قصير بملء الشاشة — اسحب لفوق للفيديو التالي."><meta property="og:image" content="https://mo444444444444444-coder.github.io/HOKSH/brand-logo.jpg">
+<meta name="theme-color" content="#000000"><link rel="icon" href="/HOKSH/icon.svg"><link rel="canonical" href="https://mo444444444444444-coder.github.io/HOKSH/new/shorts/"><meta property="og:title" content="فيديوهات شورتس | نور الإسلام"><meta property="og:description" content="215 فيديو ديني قصير بملء الشاشة — اسحب لفوق للفيديو التالي."><meta property="og:image" content="https://mo444444444444444-coder.github.io/HOKSH/brand-logo.jpg"><meta property="og:type" content="website"><meta property="og:site_name" content="نور الإسلام"><meta property="og:locale" content="ar_EG"><meta property="og:url" content="https://mo444444444444444-coder.github.io/HOKSH/new/shorts/"><meta property="og:image:alt" content="شعار نور الإسلام"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="فيديوهات شورتس | نور الإسلام"><meta name="twitter:description" content="215 فيديو ديني قصير بملء الشاشة — اسحب لفوق للفيديو التالي."><meta name="twitter:image" content="https://mo444444444444444-coder.github.io/HOKSH/brand-logo.jpg">
 <style>
 *{box-sizing:border-box}html,body{margin:0;height:100%;background:#000;color:#fff;font-family:system-ui,"Segoe UI",Tahoma,sans-serif;overflow:hidden}
 #feed{height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none}
@@ -22,6 +22,7 @@
 .actions small{font-size:11px;margin-top:-10px;text-shadow:0 1px 6px #000}
 .prog{position:absolute;bottom:0;inset-inline:0;height:4px;background:rgba(255,255,255,.25);z-index:6}
 .prog i{display:block;height:100%;width:0;background:#c9a24b}
+.meta .readmore{display:inline-block;margin-top:8px;padding:7px 14px;border-radius:999px;background:rgba(201,162,75,.92);color:#071a2e;font-weight:800;font-size:13px;text-decoration:none;text-shadow:none}
 .hint{position:fixed;bottom:calc(10px + env(safe-area-inset-bottom));inset-inline:0;text-align:center;z-index:5;font-size:12px;opacity:.85;pointer-events:none}
 #msg{position:fixed;inset:0;display:grid;place-items:center;z-index:9;background:#000;font-size:18px}
 </style></head><body>
@@ -39,9 +40,9 @@ function toggle(arr,id,btn,key){var i=arr.indexOf(id);if(i>-1){arr.splice(i,1);b
 fetch('/HOKSH/shorts/shorts-manifest.json').then(function(r){return r.json()}).then(function(d){
  var items=(d.items||[]).filter(function(it){return it.cls==='religious'});document.getElementById('count').textContent=items.length+' فيديو';
  items.forEach(function(it,i){
-  var s=document.createElement('section');s.className='slide';
+  var s=document.createElement('section');s.className='slide';s.dataset.vid=(it.src||'').split('/').pop().replace(/\.mp4$/,'');s.dataset.title=it.title||'';
   s.innerHTML='<video playsinline loop muted preload="none"></video>'+
-  '<div class="meta"><div class="brand">نُورُ الإِسْلَام</div><h2></h2><span>'+(it.dur||'')+' · '+(i+1)+' / '+items.length+'</span></div>'+
+  '<div class="meta"><div class="brand">نُورُ الإِسْلَام</div><h2></h2><span>'+(it.dur||'')+' · '+(i+1)+' / '+items.length+'</span><br><a class="readmore" href="/HOKSH/search/?q='+encodeURIComponent((it.title||'').split(/[—:\-؟?]/)[0].trim().split(/\s+/).slice(0,3).join(' '))+'">اقرأ عن الموضوع ←</a></div>'+
   '<div class="actions"><button class="like" aria-label="إعجاب">♥</button><small>إعجاب</small><button class="save" aria-label="حفظ">🔖</button><small>حفظ</small><button class="share" aria-label="مشاركة">↗</button><small>مشاركة</small><button class="mute" aria-label="الصوت">🔇</button><small>الصوت</small></div>'+
   '<div class="prog"><i></i></div>';
   s.querySelector('h2').textContent=it.title||'';
@@ -51,7 +52,7 @@ fetch('/HOKSH/shorts/shorts-manifest.json').then(function(r){return r.json()}).t
   if(saved.indexOf(it.src)>-1)save.classList.add('on');
   like.onclick=function(){toggle(liked,it.src,like,'noor-shorts-liked')};
   save.onclick=function(){toggle(saved,it.src,save,'noor-shorts-saved')};
-  s.querySelector('.share').onclick=function(){if(navigator.share)navigator.share({title:it.title,text:it.title+' — نور الإسلام',url:location.href});else if(navigator.clipboard)navigator.clipboard.writeText(location.href)};
+  s.querySelector('.share').onclick=function(){var u=location.origin+location.pathname+'?v='+encodeURIComponent(s.dataset.vid);if(navigator.share)navigator.share({title:it.title,text:it.title+' — نور الإسلام',url:u});else if(navigator.clipboard)navigator.clipboard.writeText(u)};
   function toggleMute(){muted=!muted;document.querySelectorAll('video').forEach(function(x){x.muted=muted});document.querySelectorAll('.mute').forEach(function(b){b.textContent=muted?'🔇':'🔊'})}
   s.querySelector('.mute').onclick=toggleMute;v.onclick=toggleMute;
   v.ontimeupdate=function(){if(v.duration)s.querySelector('.prog i').style.width=(v.currentTime/v.duration*100)+'%'};
@@ -60,10 +61,12 @@ fetch('/HOKSH/shorts/shorts-manifest.json').then(function(r){return r.json()}).t
  msg.remove();
  var io=new IntersectionObserver(function(es){es.forEach(function(e){
    var v=e.target.querySelector('video');
-   if(e.isIntersecting&&e.intersectionRatio>.65){if(!v.src)v.src=v.dataset.src;v.muted=muted;v.play().catch(function(){})}
+   if(e.isIntersecting&&e.intersectionRatio>.65){if(!v.src)v.src=v.dataset.src;v.muted=muted;v.play().catch(function(){});try{history.replaceState(null,'',location.pathname+'?v='+encodeURIComponent(e.target.dataset.vid||''))}catch(_){}}
    else{v.pause();if(Math.abs(e.boundingClientRect.top)>innerHeight*2&&v.src){v.removeAttribute('src');v.load()}}
  })},{root:feed,threshold:[0,.65,1]});
  document.querySelectorAll('.slide').forEach(function(s){io.observe(s)});
+ var want=new URLSearchParams(location.search).get('v');
+ if(want){var tgt=document.querySelector('.slide[data-vid="'+CSS.escape(want)+'"]');if(tgt)setTimeout(function(){tgt.scrollIntoView()},60);}
 }).catch(function(){msg.textContent='تعذر تحميل الشورتس، حدّث الصفحة.'});
 })();
 </script></body></html>

@@ -1,11 +1,12 @@
 /* نور الإسلام — Service Worker نظيف واحد.
    تخزين مسبق للغلاف الحالي فقط، HTML بشبكة ذات مهلة ثم كاش حتى لا تعلّق الصفحة،
    كود stale-while-revalidate، صور كاش أولًا، والأساسيات تعمل دون اتصال. */
-const BUILD='clean-2026-12-15-c';
+const BUILD='clean-2026-12-15-d';
 const CACHE='noor-islam-'+BUILD;
 const API_CACHE='noor-islam-api-v171';
 const CORE=['./','./index.html','./offline.html','./manifest.webmanifest','./icon.svg',
- './new/assets/theme.js','./new/assets/num-ar.js','./search/','./developer/','./new/shorts/','./ask/'];
+ './new/assets/theme.js','./new/assets/num-ar.js','./search/','./developer/','./new/shorts/','./ask/',
+ './journey/','./achievements/','./library/','./reciters/','./adhan/','./new/quran/','./new/adhkar/','./new/hadith/','./new/tafsir/','./new/seerah/','./new/fiqh/','./new/history/','./new/prayer/','./new/favorites/'];
 self.addEventListener('install',e=>{
   e.waitUntil(caches.open(CACHE)
     .then(c=>Promise.all(CORE.map(u=>c.add(u).catch(()=>null))))

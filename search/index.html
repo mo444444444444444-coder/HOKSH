@@ -9,6 +9,14 @@
 <meta name="theme-color" content="#0b3a2c">
 <link rel="icon" href="/HOKSH/icon.svg">
 <link rel="canonical" href="https://mo444444444444444-coder.github.io/HOKSH/search/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="نور الإسلام"><meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="البحث الشامل | نور الإسلام">
+<meta property="og:description" content="ابحث في موسوعة نور الإسلام: القرآن والتفسير والحديث والسيرة والفقه والأذكار والتاريخ.">
+<meta property="og:url" content="https://mo444444444444444-coder.github.io/HOKSH/search/">
+<meta property="og:image" content="https://mo444444444444444-coder.github.io/HOKSH/brand-logo.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="البحث الشامل | نور الإسلام">
+<meta name="twitter:description" content="ابحث في موسوعة نور الإسلام بكلمة واحدة.">
+<meta name="twitter:image" content="https://mo444444444444444-coder.github.io/HOKSH/brand-logo.jpg">
 <style>
 :root{--bg:#f7f4ec;--paper:#fffdf8;--ink:#12261f;--muted:#5f7268;--line:#e3ded0;--green:#0b3a2c;--gold:#b8892f;--goldsoft:#f3e6c4}
 @media(prefers-color-scheme:dark){:root{--bg:#0c1512;--paper:#111d19;--ink:#eaf1ec;--muted:#9db0a6;--line:#22322c;--green:#d9e8df;--gold:#d8b061;--goldsoft:#2a2418}}
@@ -49,7 +57,7 @@ button{min-height:56px;min-width:96px;border:0;border-radius:14px;background:#0b
 <div class="filters" id="filters" aria-label="تصفية النتائج"></div>
 <p id="status" aria-live="polite"></p>
 <ul id="results"></ul>
-<p><a href="/HOKSH/old/#search">بحث نصي كامل داخل كل المحتوى في النسخة الكاملة ←</a></p>
+<p>بحث نصي كامل داخل كل المحتوى في النسخة الكاملة: <a href="/HOKSH/topic/">تصفح كل المواضيع داخل الموسوعة ←</a> · <a href="/HOKSH/aalam/">أعلام الإسلام ←</a> · <a href="/HOKSH/ask/">اسأل الشيخ ←</a></p>
 </main>
 <script>
 (function(){
@@ -65,11 +73,16 @@ function norm(s){return (s||'').toLowerCase()
 function render(){
   if(!data)return;
   var q=norm(input.value),words=q?q.split(' '):[];
-  var out=data.filter(function(e){
-    if(activeType!=='الكل'&&e[2]!==activeType)return false;
-    if(!words.length)return false;
-    var t=norm(e[0]);return words.every(function(w){return t.indexOf(w)>-1});
-  }).slice(0,60);
+  var pool=data.filter(function(e){return activeType==='الكل'||e[2]===activeType});
+  var out=[];
+  if(words.length){
+    out=pool.filter(function(e){var t=norm(e[0]);return words.every(function(w){return t.indexOf(w)>-1})});
+    if(!out.length){ /* أقرب النتائج بدل صفحة فاضية */
+      out=pool.map(function(e){var t=norm(e[0]),sc=0;words.forEach(function(w){if(t.indexOf(w)>-1)sc++});return[e,sc]})
+        .filter(function(x){return x[1]>0}).sort(function(a,b){return b[1]-a[1]}).map(function(x){return x[0]});
+    }
+    out=out.slice(0,60);
+  }
   list.innerHTML='';
   out.forEach(function(e){
     var li=document.createElement('li'),a=document.createElement('a'),sm=document.createElement('small');
