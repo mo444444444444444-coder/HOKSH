@@ -230,6 +230,42 @@ h2.sh:before{content:"";width:6px;height:30px;border-radius:99px;background:line
 @media(prefers-reduced-motion:reduce){.hero{animation:none}}
 </style>
 <!-- v1125 -->
+
+<style>
+/* تنسيق منظم: هيدر مدمج + نور اليوم + فوتر + رصيف جانبي + أداء */
+header{backdrop-filter:none;background:var(--bg)}
+.bar{height:54px;flex-wrap:nowrap;gap:8px}
+.bar nav{flex:1 1 auto;min-width:0;overflow-x:auto;scrollbar-width:none;flex-wrap:nowrap;justify-content:flex-start}
+.bar nav::-webkit-scrollbar{display:none}
+.bar nav a{flex:0 0 auto;min-height:36px;padding:6px 10px;font-size:12.5px}
+#noorThemeBtn,#noorFontBtn{width:34px!important;height:34px!important;border-radius:10px!important;font-size:14px!important;margin-inline-start:2px!important}
+@media(max-width:560px){.bar{height:50px;min-height:50px;padding:0;flex-wrap:nowrap}.brand{font-size:13.5px;gap:5px}.brand i{width:24px;height:24px}.bar nav{width:auto}.bar nav a{font-size:12px;padding:5px 8px;min-height:34px}}
+.daily-sec{max-width:720px;margin:40px auto 8px;padding:26px 22px;text-align:center;background:linear-gradient(160deg,var(--paper),var(--goldsoft));border:1px solid var(--line);border-radius:26px;box-shadow:0 14px 34px rgba(11,58,44,.10)}
+.daily-sec h2{margin:0 0 4px;font-size:20px;color:var(--green)}
+.daily-date{margin:0 0 14px}
+.daily-quote{font-size:clamp(21px,5vw,28px);font-weight:800;color:var(--green);line-height:1.9;margin:0 0 6px}
+.daily-src{color:var(--muted);font-size:13px;margin:0 0 18px}
+.daily-btns{display:grid;grid-template-columns:1fr 1fr;gap:9px;max-width:520px;margin:0 auto}
+.daily-btns button,.daily-btns a{display:flex;align-items:center;justify-content:center;min-height:46px;padding:10px 12px;border-radius:14px;border:1px solid var(--line);background:var(--paper);font-family:inherit;font-weight:800;font-size:13.5px;color:var(--green);cursor:pointer;text-align:center}
+.daily-btns #dhikrBtn{background:linear-gradient(135deg,#14684f,#0b3a2c);color:#f4e7c3;border-color:#c9a24b}
+.daily-btns #dailyShare{grid-column:1/-1;background:#25D366;color:#fff;border-color:#1da851}
+.daily-count{min-height:24px;margin:12px 0 0;color:var(--gold);font-weight:800;font-size:13.5px}
+footer{max-width:720px;margin:26px auto 34px;padding:24px 18px 8px;border-top:1px solid var(--line)}
+footer p{margin:8px 0}
+.dev-social{margin:14px 0 4px}
+.dev-social a{min-height:46px;border-radius:14px;flex:1;max-width:220px;justify-content:center}
+.dev-credit{font-size:13px;line-height:1.9}
+.dev-credit a{font-size:16px}
+.staff-entry{margin-top:16px}
+.staff-entry a{min-height:44px;display:inline-flex;align-items:center;padding:9px 22px}
+.side-dock{gap:6px;padding:7px;border-radius:999px;background:color-mix(in srgb,var(--paper) 92%,transparent);border:1px solid var(--line);box-shadow:0 14px 34px rgba(11,58,44,.22);align-items:center}
+.side-dock a,.side-dock button{width:46px;height:46px;box-shadow:none}
+.side-dock a.sheikh-dock{width:52px;border-radius:18px;padding:3px 3px 5px}
+.side-dock a.sheikh-dock img{width:42px;height:42px}
+.hero{animation:none}
+@media(max-width:560px){.hero,.card,.tcard,.journey-banner{animation:none}.card-img img,.journey-banner img{transition:none}.quick a{backdrop-filter:none}.hero-badge,.stats>div{backdrop-filter:none}}
+section{content-visibility:auto;contain-intrinsic-size:auto 600px}
+</style>
 </head>
 <body>
 <div id="splash" role="presentation" aria-hidden="true"><div class="in">
