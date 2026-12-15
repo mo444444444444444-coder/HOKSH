@@ -285,6 +285,28 @@ section{content-visibility:auto;contain-intrinsic-size:auto 600px}
 .card .ic{margin:-23px 14px 0;width:46px;height:46px}
 @media(max-width:560px){.card-img{height:108px}.side-dock{max-width:60px;inset-inline-end:8px}.hero .stats{gap:7px}}
 </style>
+<style>
+/* نظام موحد: قوائم وتنقل وبطاقات ودليل بمسافات ومقاسات واحدة */
+:root{--gap:14px;--radius:20px}
+main.wrap{padding-inline:16px}
+section,h2.sh{scroll-margin-top:70px}
+h2.sh{font-size:19px;margin:38px 0 16px}
+.bar nav a{border-radius:999px}
+.quick{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.quick a{display:inline-flex;align-items:center;min-height:38px;padding:8px 14px;border-radius:999px;background:rgba(255,253,248,.94);border:1px solid rgba(232,207,143,.7);color:#0b3a2c;font-size:13px;font-weight:800}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:var(--gap)}
+.card{height:100%;border-radius:var(--radius)}
+.card .ct{line-height:1.5}.card .cd{line-height:1.8}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.tcard{min-height:56px;border-radius:16px}
+.all-grid{display:flex;flex-wrap:wrap;gap:8px}
+.all-grid a{display:inline-flex;align-items:center;min-height:38px;padding:8px 14px;border-radius:999px}
+.journey-banner{border-radius:26px;margin:22px 0 6px}
+.shorts-row{gap:12px;padding-bottom:10px}
+.daily-sec,.all-sec{margin-top:38px}
+footer{margin-top:40px}
+@media(max-width:560px){.grid{grid-template-columns:1fr 1fr;gap:11px}.tgrid{grid-template-columns:1fr}.quick a{font-size:12px;padding:7px 11px;min-height:36px}h2.sh{font-size:17px;margin:30px 0 13px}}
+</style>
 </head>
 <body>
 <div id="splash" role="presentation" aria-hidden="true"><div class="in">
