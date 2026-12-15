@@ -1,7 +1,7 @@
 /* نور الإسلام — Service Worker نظيف واحد.
    تخزين مسبق للغلاف الحالي فقط، HTML بشبكة ذات مهلة ثم كاش حتى لا تعلّق الصفحة،
    كود stale-while-revalidate، صور كاش أولًا، والأساسيات تعمل دون اتصال. */
-const BUILD='clean-2026-12-15-b';
+const BUILD='clean-2026-12-15-c';
 const CACHE='noor-islam-'+BUILD;
 const API_CACHE='noor-islam-api-v171';
 const CORE=['./','./index.html','./offline.html','./manifest.webmanifest','./icon.svg',

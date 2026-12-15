@@ -2,8 +2,8 @@
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>فيديوهات شورتس | نور الإسلام</title>
-<meta name="description" content="293 فيديو قصير بملء الشاشة — اسحب لفوق للفيديو التالي.">
-<meta name="theme-color" content="#000000"><link rel="icon" href="/HOKSH/icon.svg"><link rel="canonical" href="https://mo444444444444444-coder.github.io/HOKSH/new/shorts/"><meta property="og:title" content="فيديوهات شورتس | نور الإسلام"><meta property="og:description" content="293 فيديو قصير بملء الشاشة — اسحب لفوق للفيديو التالي."><meta property="og:image" content="https://mo444444444444444-coder.github.io/HOKSH/brand-logo.jpg">
+<meta name="description" content="215 فيديو ديني قصير بملء الشاشة — اسحب لفوق للفيديو التالي.">
+<meta name="theme-color" content="#000000"><link rel="icon" href="/HOKSH/icon.svg"><link rel="canonical" href="https://mo444444444444444-coder.github.io/HOKSH/new/shorts/"><meta property="og:title" content="فيديوهات شورتس | نور الإسلام"><meta property="og:description" content="215 فيديو ديني قصير بملء الشاشة — اسحب لفوق للفيديو التالي."><meta property="og:image" content="https://mo444444444444444-coder.github.io/HOKSH/brand-logo.jpg">
 <style>
 *{box-sizing:border-box}html,body{margin:0;height:100%;background:#000;color:#fff;font-family:system-ui,"Segoe UI",Tahoma,sans-serif;overflow:hidden}
 #feed{height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none}
@@ -37,7 +37,7 @@ function read(k){try{return JSON.parse(localStorage.getItem(k)||'[]')}catch(e){r
 var liked=read('noor-shorts-liked'),saved=read('noor-shorts-saved');
 function toggle(arr,id,btn,key){var i=arr.indexOf(id);if(i>-1){arr.splice(i,1);btn.classList.remove('on')}else{arr.push(id);btn.classList.add('on')}store(key,arr)}
 fetch('/HOKSH/shorts/shorts-manifest.json').then(function(r){return r.json()}).then(function(d){
- var items=d.items||[];document.getElementById('count').textContent=items.length+' فيديو';
+ var items=(d.items||[]).filter(function(it){return it.cls==='religious'});document.getElementById('count').textContent=items.length+' فيديو';
  items.forEach(function(it,i){
   var s=document.createElement('section');s.className='slide';
   s.innerHTML='<video playsinline loop muted preload="none"></video>'+
