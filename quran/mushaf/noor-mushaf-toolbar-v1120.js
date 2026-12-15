@@ -10,7 +10,7 @@
     if ($('noorTbCss')) return;
     var s = document.createElement('style'); s.id = 'noorTbCss';
     s.textContent = [
-      '#noorTb{position:fixed;left:0;right:0;bottom:0;z-index:80;background:linear-gradient(to top,rgba(247,242,228,.99),rgba(247,242,228,.94));border-top:1px solid #d9c48a;padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:7px;box-shadow:0 -8px 24px rgba(60,45,10,.14)}',
+      '#noorTb{position:fixed;left:0;right:0;bottom:0;z-index:80;background:linear-gradient(to top,color-mix(in srgb,var(--page) 88%,transparent),color-mix(in srgb,var(--page) 72%,transparent));backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2);border-top:1px solid #d9c48a;padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:7px;box-shadow:0 -8px 24px rgba(60,45,10,.14)}',
       '#noorTb .row{display:flex;align-items:center;gap:8px;justify-content:space-between;max-width:720px;margin:0 auto;width:100%}',
       '#noorTb #prev,#noorTb #next{display:inline-flex!important;width:46px;height:42px;flex:0 0 46px;align-items:center;justify-content:center;font-size:22px;border-radius:12px}',
       '#noorTb .mid{flex:1;text-align:center;font-weight:800;color:#3b2f12;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
