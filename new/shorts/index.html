@@ -3,12 +3,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>فيديوهات شورتس | نور الإسلام</title>
 <meta name="description" content="293 فيديو قصير بملء الشاشة — اسحب لفوق للفيديو التالي.">
-<meta name="theme-color" content="#000000"><link rel="icon" href="/HOKSH/icon.svg">
+<meta name="theme-color" content="#000000"><link rel="icon" href="/HOKSH/icon.svg"><link rel="canonical" href="https://mo444444444444444-coder.github.io/HOKSH/new/shorts/"><meta property="og:title" content="فيديوهات شورتس | نور الإسلام"><meta property="og:description" content="293 فيديو قصير بملء الشاشة — اسحب لفوق للفيديو التالي."><meta property="og:image" content="https://mo444444444444444-coder.github.io/HOKSH/brand-logo.jpg">
 <style>
 *{box-sizing:border-box}html,body{margin:0;height:100%;background:#000;color:#fff;font-family:system-ui,"Segoe UI",Tahoma,sans-serif;overflow:hidden}
 #feed{height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none}
 #feed::-webkit-scrollbar{display:none}
-.slide{position:relative;height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;display:grid;place-items:center;background:#000}
+.slide{content-visibility:auto;contain-intrinsic-size:100dvh;position:relative;height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;display:grid;place-items:center;background:#000}
 .slide video{width:100%;height:100%;object-fit:cover;background:#000}
 @media(min-width:700px){.slide video{width:min(460px,100vw)}}
 .top{position:fixed;top:0;inset-inline:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:calc(12px + env(safe-area-inset-top)) 16px 10px;background:linear-gradient(rgba(0,0,0,.55),transparent)}
@@ -61,7 +61,7 @@ fetch('/HOKSH/shorts/shorts-manifest.json').then(function(r){return r.json()}).t
  var io=new IntersectionObserver(function(es){es.forEach(function(e){
    var v=e.target.querySelector('video');
    if(e.isIntersecting&&e.intersectionRatio>.65){if(!v.src)v.src=v.dataset.src;v.muted=muted;v.play().catch(function(){})}
-   else{v.pause()}
+   else{v.pause();if(Math.abs(e.boundingClientRect.top)>innerHeight*2&&v.src){v.removeAttribute('src');v.load()}}
  })},{root:feed,threshold:[0,.65,1]});
  document.querySelectorAll('.slide').forEach(function(s){io.observe(s)});
 }).catch(function(){msg.textContent='تعذر تحميل الشورتس، حدّث الصفحة.'});

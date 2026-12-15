@@ -24,6 +24,14 @@ button{min-height:56px;min-width:96px;border:0;border-radius:14px;background:#0b
 .chips{display:flex;gap:8px;flex-wrap:wrap}.chips a{padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--paper);color:var(--muted);font-size:13px}
 .chips a:hover{border-color:var(--gold);color:var(--green)}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.filters button{min-height:40px;padding:6px 14px;border-radius:999px;background:var(--paper);color:var(--muted);border:1px solid var(--line);font-size:13px}
+.filters button.on{background:#0b3a2c;color:#fff}
+#results{list-style:none;padding:0;margin:18px 0}
+#results li{border:1px solid var(--line);background:var(--paper);border-radius:14px;padding:12px 16px;margin:8px 0}
+#results small{color:var(--gold);font-weight:700}
+#status{color:var(--muted);font-size:14px}
 </style>
 </head>
 <body>
@@ -38,13 +46,65 @@ button{min-height:56px;min-width:96px;border:0;border-radius:14px;background:#0b
 <div class="chips" aria-label="عمليات بحث شائعة">
 <a href="?q=الصلاة">الصلاة</a><a href="?q=الصبر">الصبر</a><a href="?q=الوضوء">الوضوء</a><a href="?q=بر الوالدين">بر الوالدين</a><a href="?q=الصدقة">الصدقة</a><a href="?q=رمضان">رمضان</a>
 </div>
+<div class="filters" id="filters" aria-label="تصفية النتائج"></div>
+<p id="status" aria-live="polite"></p>
+<ul id="results"></ul>
+<p><a href="/HOKSH/old/#search">بحث نصي كامل داخل كل المحتوى في النسخة الكاملة ←</a></p>
 </main>
 <script>
 (function(){
-  var q=new URLSearchParams(location.search).get('q');
-  function go(v){ if(v&&v.trim()) location.replace('/HOKSH/old/?q='+encodeURIComponent(v.trim())+'#search'); }
-  if(q) go(q);
-  document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();go(document.getElementById('q').value);});
+'use strict';
+var input=document.getElementById('q'),form=document.getElementById('f'),
+    list=document.getElementById('results'),status=document.getElementById('status'),
+    filters=document.getElementById('filters'),data=null,activeType='الكل';
+function norm(s){return (s||'').toLowerCase()
+  .replace(/[\u064B-\u0652\u0670\u0640]/g,'')
+  .replace(/[إأآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه')
+  .replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/[^\u0621-\u064Aa-z0-9 ]/g,' ')
+  .replace(/\s+/g,' ').trim()}
+function render(){
+  if(!data)return;
+  var q=norm(input.value),words=q?q.split(' '):[];
+  var out=data.filter(function(e){
+    if(activeType!=='الكل'&&e[2]!==activeType)return false;
+    if(!words.length)return false;
+    var t=norm(e[0]);return words.every(function(w){return t.indexOf(w)>-1});
+  }).slice(0,60);
+  list.innerHTML='';
+  out.forEach(function(e){
+    var li=document.createElement('li'),a=document.createElement('a'),sm=document.createElement('small');
+    a.href=e[1];a.textContent=e[0];sm.textContent=' — '+e[2];
+    li.appendChild(a);li.appendChild(sm);list.appendChild(li);
+  });
+  status.textContent=q?('وجدنا '+out.length+' نتيجة'+(out.length===60?' (أول ٦٠)':'')):'اكتب كلمة للبحث في المواضيع والأقسام والأعلام.';
+}
+function buildFilters(){
+  var types=['الكل'];data.forEach(function(e){if(types.indexOf(e[2])<0)types.push(e[2])});
+  types.forEach(function(t){
+    var b=document.createElement('button');b.type='button';b.textContent=t;
+    if(t===activeType)b.className='on';
+    b.addEventListener('click',function(){activeType=t;
+      filters.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x.textContent===t)});render()});
+    filters.appendChild(b);
+  });
+}
+fetch('search-index.json').then(function(r){return r.json()}).then(function(d){
+  data=d;buildFilters();
+  var q=new URLSearchParams(location.search).get('q');if(q)input.value=q;
+  render();
+}).catch(function(){status.textContent='تعذر تحميل فهرس البحث، جرّب البحث النصي الكامل بالأسفل.'});
+var timer;input.addEventListener('input',function(){clearTimeout(timer);timer=setTimeout(render,120)});
+form.addEventListener('submit',function(e){e.preventDefault();render()});
+var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(SR){
+  var vb=document.createElement('button');vb.type='button';vb.textContent='🎙 صوتي';vb.setAttribute('aria-label','بحث صوتي');
+  form.appendChild(vb);
+  vb.addEventListener('click',function(){
+    var rec=new SR();rec.lang='ar-EG';
+    rec.onresult=function(ev){input.value=ev.results[0][0].transcript;render()};
+    rec.start();
+  });
+}
 })();
 </script>
 </body>
