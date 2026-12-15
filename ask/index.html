@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>اسأل الشيخ والمساعد الذكي | نور الإسلام</title>
+<meta name="description" content="اسأل الشيخ في نور الإسلام، واطّلع على الأسئلة والإجابات المنشورة، واستخدم المساعد الذكي داخل نفس نسخة الموقع.">
+<meta name="theme-color" content="#0b3a2c">
+<link rel="icon" href="/HOKSH/icon.svg">
+<base href="/HOKSH/">
+<style>
+:root{--bg:#f7f4ec;--paper:#fffdf8;--ink:#12261f;--muted:#5f7268;--line:#e3ded0;--green:#0b3a2c;--green2:#14684f;--gold:#b8892f;--goldsoft:#f3e6c4}
+html[data-theme="dark"]{--bg:#0c1512;--paper:#111d19;--ink:#eaf1ec;--muted:#9db0a6;--line:#22322c;--green:#d9e8df;--gold:#d8b061;--goldsoft:#2a2418}
+*{box-sizing:border-box}html,body{overflow-x:clip}
+body{margin:0;background:radial-gradient(900px 420px at 85% -80px,rgba(20,104,79,.16),transparent 60%),radial-gradient(700px 360px at 8% 240px,rgba(184,137,47,.14),transparent 60%),var(--bg);color:var(--ink);font-family:system-ui,"Segoe UI",Tahoma,"Noto Naskh Arabic",sans-serif;line-height:1.8}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px 60px}
+header{position:sticky;top:0;z-index:9;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;max-width:980px;margin:0 auto;padding:6px 16px;flex-wrap:wrap}
+.brand{font-weight:800;color:var(--green);font-size:17px}
+nav{display:flex;gap:4px;flex-wrap:wrap;font-size:13px;font-weight:700}
+nav a{padding:7px 11px;border-radius:10px;color:var(--muted)}nav a:hover{background:var(--goldsoft);color:var(--green)}
+.hero{margin-top:22px;padding:clamp(36px,7vw,64px) clamp(18px,5vw,48px);border-radius:38px;color:#fff;text-align:center;background:linear-gradient(180deg,rgba(3,22,17,.55),rgba(3,22,17,.9)),url('/HOKSH/assets/photos/kaaba-s.webp') center 38%/cover;box-shadow:0 30px 70px rgba(4,26,20,.4),inset 0 0 0 1px rgba(232,207,143,.55)}
+.hero h1{margin:0 0 8px;font-size:clamp(30px,6.5vw,50px);line-height:1.45}
+.hero p{margin:0 auto;max-width:560px;color:#f0e6cd}
+section.blk{margin-top:26px;background:var(--paper);border:1px solid var(--line);border-radius:26px;padding:clamp(18px,4vw,32px);box-shadow:0 14px 34px rgba(11,58,44,.1)}
+h2{margin:0 0 6px;color:var(--green);font-size:clamp(21px,4vw,28px)}
+.sub{color:var(--muted);margin:0 0 16px;font-size:14px}
+label{display:block;font-weight:700;font-size:14px;margin:12px 0 5px}
+input[type=text],input[type=email],input[type=password],textarea{width:100%;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:14px;padding:13px 15px;font-size:15px;font-family:inherit}
+textarea{min-height:120px;resize:vertical}
+input:focus,textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px color-mix(in srgb,var(--gold) 25%,transparent)}
+.btn{border:0;border-radius:999px;padding:13px 30px;background:linear-gradient(135deg,#14684f,#0b3a2c);color:#fff;font-weight:800;font-size:15px;font-family:inherit;cursor:pointer;margin-top:16px;box-shadow:0 12px 26px rgba(11,58,44,.3)}
+.btn.gold{background:linear-gradient(135deg,#e8cf8f,#c9a24b);color:#071a2e}
+.btn.ghost{background:transparent;color:var(--green);border:1px solid var(--line);box-shadow:none}
+.chk{display:flex;gap:9px;align-items:center;font-weight:600}
+.chk input{width:19px;height:19px;accent-color:#14684f}
+.status{min-height:26px;color:var(--gold);font-weight:700;font-size:14px}
+.hidden{display:none!important}
+.content-card,.question-card{border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin:12px 0;background:linear-gradient(135deg,var(--paper),var(--goldsoft))}
+.question-meta{color:var(--gold);font-weight:700}
+.empty-state{color:var(--muted)}
+#aiMessages{display:flex;flex-direction:column;gap:10px;margin:14px 0;max-height:460px;overflow-y:auto;padding:4px}
+#aiMessages>*{max-width:88%;padding:12px 16px;border-radius:18px;background:var(--goldsoft);align-self:flex-start;white-space:pre-wrap}
+#aiMessages .ai-bubble-user{background:linear-gradient(135deg,#14684f,#0b3a2c);color:#fff;align-self:flex-end}
+#aiMessages .ai-bubble-error{background:#fbe9e7;color:#7a1f2b}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.modal{position:fixed;inset:0;z-index:80;background:rgba(3,22,17,.62);display:grid;place-items:center;padding:16px}
+.modal .box{background:var(--paper);border-radius:26px;padding:26px;width:min(480px,100%);max-height:90vh;overflow-y:auto;box-shadow:0 30px 70px rgba(0,0,0,.4)}
+footer{margin-top:36px;text-align:center;color:var(--muted);font-size:13px}
+footer a{color:var(--green);font-weight:800}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="bar">
+<a class="brand" href="/HOKSH/">✦ نُورُ الإِسْلَام</a>
+<nav><a href="/HOKSH/">الرئيسية</a><a href="/HOKSH/quran/mushaf/">المصحف</a><a href="/HOKSH/new/hadith/">الحديث</a><a href="/HOKSH/new/shorts/">الشورتس</a><a href="/HOKSH/search/">بحث</a><a href="#ai-assistant">المساعد الذكي</a></nav>
+</div></header>
+<main class="wrap">
+<section class="hero">
+<h1>اسأل الشيخ</h1>
+<p>اكتب سؤالك وسيصل إلى الشيخ والإدارة، وتابع الأسئلة والإجابات المنشورة — كل ذلك داخل نفس نسخة نور الإسلام، بلا انتقال لأي نسخة أخرى.</p>
+<button class="btn gold" type="button" id="askFab">✍ اكتب سؤالك الآن</button>
+</section>
+
+<section class="blk hidden" id="askPanel" aria-label="إرسال سؤال إلى الشيخ">
+<h2>سؤال جديد للشيخ</h2>
+<p class="sub">يمكنك الإرسال بحسابك أو دون حساب، وباسمك أو دون إظهاره.</p>
+<form id="questionForm">
+<label for="questionName">الاسم (اختياري)</label>
+<input type="text" id="questionName" maxlength="80" autocomplete="name" placeholder="اسمك">
+<label for="questionTitle">عنوان السؤال</label>
+<input type="text" id="questionTitle" maxlength="160" required placeholder="مثال: حكم الجمع بين الصلاتين في السفر">
+<label for="questionBody">نص السؤال</label>
+<textarea id="questionBody" maxlength="5000" required placeholder="اكتب سؤالك بالتفصيل…"></textarea>
+<label class="chk"><input type="checkbox" id="questionAnonymous"> إرسال دون إظهار اسمي</label>
+<div class="row"><button class="btn" type="submit">إرسال السؤال</button>
+<button class="btn ghost" type="button" id="askClose">إغلاق</button></div>
+<p class="status" id="questionStatus" role="status" aria-live="polite"></p>
+</form>
+</section>
+
+<section class="blk" id="community" aria-label="الأسئلة والإجابات المنشورة وحساب الزائر">
+<h2>أسئلة وإجابات منشورة</h2>
+<p class="sub">إجابات الشيخ المنشورة على أسئلة الزوار.</p>
+<div id="publishedAnswers"><p class="empty-state">جارٍ تحميل الإجابات المنشورة…</p></div>
+<hr style="border:0;border-top:1px solid var(--line);margin:24px 0">
+<div id="visitorAuth">
+<h2 style="font-size:20px">حساب الزائر</h2>
+<p class="sub" id="visitorIdentity">سجّل دخولك لربط أسئلتك بحسابك.</p>
+<div class="row">
+<button class="btn" type="button" id="googleLogin">الدخول بحساب Google</button>
+<button class="btn ghost hidden" type="button" id="visitorLogout">تسجيل الخروج</button>
+</div>
+<div id="noorEmailAuth"></div>
+<p class="status" id="authStatus" role="status" aria-live="polite"></p>
+</div>
+<div id="visitorAccount" class="hidden">
+<h2 style="font-size:20px">تعيين كلمة مرور للحساب</h2>
+<form id="setPasswordForm">
+<label for="accountPassword">كلمة المرور الجديدة</label>
+<input type="password" id="accountPassword" minlength="8" autocomplete="new-password">
+<label for="accountPasswordConfirm">تأكيد كلمة المرور</label>
+<input type="password" id="accountPasswordConfirm" minlength="8" autocomplete="new-password">
+<button class="btn" type="submit">حفظ كلمة المرور</button>
+<p class="status" id="passwordStatus" role="status" aria-live="polite"></p>
+</form>
+</div>
+</section>
+
+<section class="blk" id="ai-assistant" aria-label="المساعد الذكي">
+<h2>✦ المساعد الذكي</h2>
+<p class="sub">مساعد يجيب من محتوى الموقع الموثّق مع الإحالة للمصدر، ولا يُفتي من عند نفسه؛ الفتوى للشيخ عبر «اسأل الشيخ» أعلاه.</p>
+<div id="aiMessages" aria-live="polite"></div>
+<form id="aiChatForm">
+<label for="aiPrompt">سؤالك للمساعد</label>
+<textarea id="aiPrompt" placeholder="مثال: ما فضل صلاة الفجر في جماعة؟" style="min-height:76px"></textarea>
+<div class="row">
+<button class="btn" type="submit" id="aiSend">اسأل المساعد</button>
+<button class="btn ghost" type="button" id="aiNewChat">محادثة جديدة</button>
+</div>
+<p class="status" id="aiStatus" role="status" aria-live="polite"></p>
+</form>
+</section>
+
+<section class="blk" aria-label="دخول الشيخ والإدارة" style="text-align:center">
+<h2 style="font-size:20px">دخول الشيخ والإدارة</h2>
+<p class="sub">منطقة خاصة بالشيخ والإدارة بكلمة مرور، لمراجعة الأسئلة والرد عليها ونشر الإجابات.</p>
+<button class="btn gold" type="button" id="staffGateButton">دخول الشيخ والإدارة</button>
+</section>
+
+<footer>
+<p>نور الإسلام — معرفةٌ تنير الطريق.</p>
+<p>إعداد وتطوير <a href="/HOKSH/developer/">محمد شعبان محارب</a> · <a href="/HOKSH/">العودة للرئيسية</a></p>
+</footer>
+</main>
+
+<div class="modal hidden" id="staffGateModal" role="dialog" aria-modal="true" aria-label="دخول الشيخ والإدارة">
+<div class="box">
+<h2>دخول الشيخ والإدارة</h2>
+<form id="staffGateForm">
+<label for="staffAccessCode">كلمة المرور</label>
+<input type="password" id="staffAccessCode" autocomplete="current-password" required>
+<div class="row">
+<button class="btn" type="submit">دخول</button>
+<button class="btn ghost" type="button" id="staffGateClose">إغلاق</button>
+</div>
+<p class="status" id="staffStatus" role="status" aria-live="polite"></p>
+</form>
+<div id="staffDashboard" class="hidden">
+<div class="row">
+<button class="btn" type="button" id="refreshQuestions">تحديث الأسئلة</button>
+<button class="btn ghost" type="button" id="staffLogout">إنهاء الجلسة</button>
+</div>
+<div id="staffQuestions"></div>
+</div>
+</div>
+</div>
+
+<script src="supabase-config.js"></script>
+<script src="noor-supabase-lazy-v642.js"></script>
+<script src="noor-community.js"></script>
+<script src="noor-auth-email-v500.js"></script>
+<script src="ai-chat.js"></script>
+<script src="noor-ai-fallback-v108.js"></script>
+<script src="/HOKSH/new/assets/theme.js?v=clean1" defer></script>
+<script src="/HOKSH/new/assets/num-ar.js?v=clean1" defer></script>
+</body>
+</html>
