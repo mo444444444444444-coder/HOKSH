@@ -78,8 +78,13 @@ var META={total:0,sections:[]}, nextChunk=1, loading=false, stopped=false;
 var list=document.getElementById('list'), more=document.getElementById('more'),
     hint=document.getElementById('hint'), countEl=document.getElementById('count'), chips=document.getElementById('chips');
 function esc(s){return String(s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function thumb(u){
+  var m=/\/([^\/]+)\.jpg$/.exec(u||'');
+  return m? ('thumbs/'+m[1]+'.webp') : '';
+}
 function card(v){
-  var img=v.img?'<img loading="lazy" src="'+esc(v.img)+'" alt="">':'<img alt="">';
+  var t=v.img?thumb(v.img):'';
+  var img=v.img?('<img loading="lazy" src="'+esc(t||v.img)+'" data-full="'+esc(v.img)+'" alt="">'):'<img alt="">';
   return '<article class="v">'+img+'<div class="b"><h3>'+esc(v.t)+'</h3>'+
     (v.d?'<p>'+esc(v.d)+'</p>':'')+
     '<div class="m"><span>'+esc(v.sn||'')+'</span>'+(v.n?'<span>· '+ar(v.n)+'</span>':'')+
@@ -173,6 +178,10 @@ loadChunk(0).then(function(d){
     ALL=d||[]; META={total:ALL.length,sections:[]}; stopped=true; chipsBuild(); apply();
   }).catch(function(){ countEl.textContent='تعذّر تحميل الفهرس — حدّث الصفحة.'; });
 });
+document.addEventListener('error',function(e){
+  var im=e.target;
+  if(im && im.tagName==='IMG' && im.dataset && im.dataset.full && im.src!==im.dataset.full){ im.src=im.dataset.full; }
+},true);
 document.getElementById('q').addEventListener('input',function(){
   q=this.value; apply();
   if(q) loadAll();
