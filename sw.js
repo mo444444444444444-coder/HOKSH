@@ -1,12 +1,12 @@
 /* نور الإسلام — Service Worker نظيف واحد.
    تخزين مسبق للغلاف الحالي فقط، HTML بشبكة ذات مهلة ثم كاش حتى لا تعلّق الصفحة،
    كود stale-while-revalidate، صور كاش أولًا، والأساسيات تعمل دون اتصال. */
-const BUILD='clean-2026-12-16-a';
+const BUILD='clean-2026-12-17-a';
 const CACHE='noor-islam-'+BUILD;
 const API_CACHE='noor-islam-api-v171';
 const CORE=['./','./index.html','./offline.html','./manifest.webmanifest','./icon.svg',
  './new/assets/theme.js','./new/assets/num-ar.js','./search/','./developer/','./new/shorts/','./ask/',
- './journey/','./achievements/','./library/','./reciters/','./adhan/','./new/quran/','./new/adhkar/','./new/hadith/','./new/tafsir/','./new/seerah/','./new/fiqh/','./new/history/','./new/prayer/','./new/favorites/','./khutba/','./khutba/weekly.json'];
+ './journey/','./achievements/','./library/','./reciters/','./adhan/','./new/quran/','./new/adhkar/','./new/hadith/','./new/tafsir/','./new/seerah/','./new/fiqh/','./new/history/','./new/prayer/','./new/favorites/','./khutba/','./khutba/weekly.json','./tools/','./methodology/','./ruqya/','./aqeedah/','./tazkiyah/','./family/','./fatwa/','./quran/mushaf/','./new/adhkar/'];
 self.addEventListener('install',e=>{
   e.waitUntil(caches.open(CACHE)
     .then(c=>Promise.all(CORE.map(u=>c.add(u).catch(()=>null))))
@@ -27,7 +27,7 @@ self.addEventListener('fetch',e=>{
   const u=new URL(e.request.url);
   if(e.request.method!=='GET')return;
   if(u.origin!==location.origin){
-    if(['api.alquran.cloud','cdn.islamic.network','everyayah.com','cdn.jsdelivr.net'].includes(u.hostname)){
+    if(['api.alquran.cloud','cdn.islamic.network','everyayah.com','server7.mp3quran.net','server8.mp3quran.net','server10.mp3quran.net','server11.mp3quran.net','server12.mp3quran.net','server13.mp3quran.net','cdn.jsdelivr.net'].includes(u.hostname)){
       e.respondWith(caches.open(API_CACHE).then(async c=>{
         const hit=await c.match(e.request); if(hit)return hit;
         const r=await fetch(e.request); if(r.ok)c.put(e.request,r.clone()); return r;

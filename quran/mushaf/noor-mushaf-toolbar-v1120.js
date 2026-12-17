@@ -150,7 +150,66 @@
     }, 60);
   });
   function syncSheet(){var sh=$('sheet');if(sh)document.body.classList.toggle('sheet-open',!sh.hidden);}
-  function boot() { buildBar(); enhanceSheet(); syncSheet(); var sh=$('sheet'); if(sh&&!sh.__noorObs){sh.__noorObs=1;new MutationObserver(syncSheet).observe(sh,{attributes:true,attributeFilter:['hidden']});} }
+  function boot() { buildBar(); 
+  /* إضافات 17 ديسمبر: وضع سيبيا + تكبير خط الصفحة + حفظ موضع القراءة تلقائيًا */
+  function enhanceReading() {
+    try {
+      var themes = document.querySelector('.themes');
+      if (themes && !themes.querySelector('[data-t="sepia"]')) {
+        var b = document.createElement('button');
+        b.dataset.t = 'sepia'; b.textContent = 'سيبيا'; b.setAttribute('aria-label', 'سيبيا');
+        b.addEventListener('click', function () {
+          document.documentElement.dataset.theme = 'sepia';
+          themes.querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x === b); });
+          try { localStorage.setItem('noor.mushaf.theme', 'sepia'); } catch (e) {}
+        });
+        themes.appendChild(b);
+        var st = document.createElement('style');
+        st.textContent = 'html[data-theme="sepia"]{--page:#f3e5c3}html[data-theme="sepia"] body{background:#e9d9b4}html[data-theme="sepia"] .frame{background:#f3e5c3}';
+        document.head.appendChild(st);
+        if (localStorage.getItem('noor.mushaf.theme') === 'sepia') b.click();
+      }
+      var frame = $('frame');
+      if (frame && !$('zoomRow')) {
+        var row = document.createElement('div'); row.id = 'zoomRow';
+        row.style.cssText = 'display:flex;gap:8px;justify-content:center;margin:8px 0';
+        var scale = parseFloat(localStorage.getItem('noor.mushaf.zoom') || '1') || 1;
+        function apply() { var pg = $('page'); if (pg) pg.style.transform = 'scale(' + scale + ')'; pg && (pg.style.transformOrigin = 'top center'); }
+        [['أ+', 0.1], ['أ−', -0.1]].forEach(function (pair) {
+          var zb = document.createElement('button'); zb.type = 'button'; zb.textContent = pair[0];
+          zb.setAttribute('aria-label', pair[1] > 0 ? 'تكبير الخط' : 'تصغير الخط');
+          zb.style.cssText = 'min-width:52px;min-height:42px;border-radius:12px;border:1px solid #d9c48a;background:#fffdf6;font-weight:800;cursor:pointer';
+          zb.addEventListener('click', function () {
+            scale = Math.min(1.6, Math.max(0.8, Math.round((scale + pair[1]) * 10) / 10));
+            try { localStorage.setItem('noor.mushaf.zoom', String(scale)); } catch (e) {}
+            apply();
+          });
+          row.appendChild(zb);
+        });
+        frame.parentNode.insertBefore(row, frame);
+        apply();
+      }
+      /* حفظ موضع القراءة تلقائيًا + تنبيه العودة */
+      var pgEl = $('pgNum');
+      if (pgEl) {
+        var last = localStorage.getItem('noor.mushaf.lastPage');
+        var cur = (location.search.match(/[?&]p=(\d+)/) || [])[1];
+        if (last && !cur && +last > 1 && !$('resumeNote')) {
+          var note = document.createElement('div'); note.id = 'resumeNote';
+          note.style.cssText = 'margin:10px auto;max-width:640px;padding:12px 16px;border:1px solid #d9c48a;border-radius:14px;background:#fff6dd;color:#4a3808;font-weight:700;text-align:center';
+          note.innerHTML = 'توقفت آخر مرة عند صفحة ' + (+last).toLocaleString('ar-EG') + ' — <a href="?p=' + last + '" style="color:#0b3a2c">تابع من حيث توقفت ←</a>';
+          var main = document.querySelector('main'); if (main) main.insertBefore(note, main.firstChild);
+        }
+        new MutationObserver(function () {
+          var m = (pgEl.textContent || '').match(/(\d+)/);
+          if (m) try { localStorage.setItem('noor.mushaf.lastPage', m[1]); } catch (e) {}
+        }).observe(pgEl, { childList: true, characterData: true, subtree: true });
+      }
+    } catch (e) {}
+  }
+
+  enhanceReading();
+  enhanceSheet(); syncSheet(); var sh=$('sheet'); if(sh&&!sh.__noorObs){sh.__noorObs=1;new MutationObserver(syncSheet).observe(sh,{attributes:true,attributeFilter:['hidden']});} }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
   var tries = 0;

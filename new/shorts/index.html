@@ -43,7 +43,7 @@ fetch('/HOKSH/shorts/shorts-manifest.json').then(function(r){return r.json()}).t
   var s=document.createElement('section');s.className='slide';s.dataset.vid=(it.src||'').split('/').pop().replace(/\.mp4$/,'');s.dataset.title=it.title||'';
   s.innerHTML='<video playsinline loop muted preload="none"></video>'+
   '<div class="meta"><div class="brand">نُورُ الإِسْلَام</div><h2></h2><span>'+(it.dur||'')+' · '+(i+1)+' / '+items.length+'</span><br><a class="readmore" href="/HOKSH/search/?q='+encodeURIComponent((it.title||'').split(/[—:\-؟?]/)[0].trim().split(/\s+/).slice(0,3).join(' '))+'">اقرأ عن الموضوع ←</a></div>'+
-  '<div class="actions"><button class="like" aria-label="إعجاب">♥</button><small>إعجاب</small><button class="save" aria-label="حفظ">🔖</button><small>حفظ</small><button class="share" aria-label="مشاركة">↗</button><small>مشاركة</small><button class="mute" aria-label="الصوت">🔇</button><small>الصوت</small></div>'+
+  '<div class="actions"><button class="like" aria-label="إعجاب">♥</button><small>إعجاب</small><button class="save" aria-label="حفظ">🔖</button><small>حفظ</small><button class="share" aria-label="مشاركة">↗</button><small>مشاركة</small><button class="mute" aria-label="الصوت">🔇</button><small>الصوت</small><button class="dl" aria-label="تنزيل">⬇</button><small>تنزيل</small></div>'+
   '<div class="prog"><i></i></div>';
   s.querySelector('h2').textContent=it.title||'';
   var v=s.querySelector('video');v.dataset.src=it.src;if(it.poster)v.poster=it.poster;
@@ -52,7 +52,8 @@ fetch('/HOKSH/shorts/shorts-manifest.json').then(function(r){return r.json()}).t
   if(saved.indexOf(it.src)>-1)save.classList.add('on');
   like.onclick=function(){toggle(liked,it.src,like,'noor-shorts-liked')};
   save.onclick=function(){toggle(saved,it.src,save,'noor-shorts-saved')};
-  s.querySelector('.share').onclick=function(){var u=location.origin+location.pathname+'?v='+encodeURIComponent(s.dataset.vid);if(navigator.share)navigator.share({title:it.title,text:it.title+' — نور الإسلام',url:u});else if(navigator.clipboard)navigator.clipboard.writeText(u)};
+  s.querySelector('.dl').onclick=function(){var a=document.createElement('a');a.href=it.src||s.dataset.src||'';a.download='';a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()};
+   s.querySelector('.share').onclick=function(){var u=location.origin+location.pathname+'?v='+encodeURIComponent(s.dataset.vid);if(navigator.share)navigator.share({title:it.title,text:it.title+' — نور الإسلام',url:u});else if(navigator.clipboard)navigator.clipboard.writeText(u)};
   function toggleMute(){muted=!muted;document.querySelectorAll('video').forEach(function(x){x.muted=muted});document.querySelectorAll('.mute').forEach(function(b){b.textContent=muted?'🔇':'🔊'})}
   s.querySelector('.mute').onclick=toggleMute;v.onclick=toggleMute;
   v.ontimeupdate=function(){if(v.duration)s.querySelector('.prog i').style.width=(v.currentTime/v.duration*100)+'%'};
