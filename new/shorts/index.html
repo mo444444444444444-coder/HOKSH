@@ -70,4 +70,9 @@ fetch('/HOKSH/shorts/shorts-manifest.json').then(function(r){return r.json()}).t
  if(want){var tgt=document.querySelector('.slide[data-vid="'+CSS.escape(want)+'"]');if(tgt)setTimeout(function(){tgt.scrollIntoView()},60);}
 }).catch(function(){msg.textContent='تعذر تحميل الشورتس، حدّث الصفحة.'});
 })();
-</script></body></html>
+</script><div id="sNav" style="position:fixed;inset-inline-end:14px;bottom:calc(120px + env(safe-area-inset-bottom));z-index:6;display:flex;flex-direction:column;gap:8px">
+<button type="button" id="sPrev" aria-label="الفيديو السابق" style="width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:#fff;font-size:20px;cursor:pointer">↑</button>
+<button type="button" id="sNext" aria-label="الفيديو التالي" style="width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:#fff;font-size:20px;cursor:pointer">↓</button></div>
+<script>(function(){var feed=document.getElementById('feed');function step(d){if(feed)feed.scrollBy({top:d*feed.clientHeight,behavior:'smooth'})}
+document.getElementById('sPrev').onclick=function(){step(-1)};document.getElementById('sNext').onclick=function(){step(1)};
+document.addEventListener('keydown',function(e){if(e.key==='ArrowDown'||e.key==='PageDown')step(1);if(e.key==='ArrowUp'||e.key==='PageUp')step(-1)});})();</script></body></html>
