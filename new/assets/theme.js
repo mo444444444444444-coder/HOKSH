@@ -67,3 +67,14 @@
     });
   }
 })();
+
+/* push15: تحميل المشغل الصوتي الثابت وتحسينات نور (breadcrumb/عدّاد/روابط آمنة) */
+(function () {
+  if (window.__noorSharedLoader) return;
+  window.__noorSharedLoader = 1;
+  ['/HOKSH/assets/noor-enhance.js?v=push15', '/HOKSH/assets/noor-player.js?v=push15'].forEach(function (src) {
+    var s = document.createElement('script');
+    s.src = src; s.defer = true;
+    document.head.appendChild(s);
+  });
+})();

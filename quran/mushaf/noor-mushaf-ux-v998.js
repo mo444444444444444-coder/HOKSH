@@ -97,8 +97,8 @@
       '#noorRecWrap{display:flex;align-items:center;justify-content:center;gap:6px;',
       'padding:4px 8px 6px;direction:rtl}',
       '#noorRecSel{font-family:inherit;font-size:13px;padding:4px 8px;border-radius:10px;',
-      'border:1px solid #c9a94a;background:#fffdf6;color:#3b2f12;max-width:78vw}',
-      '#noorRecWrap label{font-size:12px;color:#7a6520}'
+      'border:1px solid var(--gold-line);background:var(--page);color:var(--ink);max-width:78vw}',
+      '#noorRecWrap label{font-size:12px;color:var(--muted)}'
     ].join('');
     document.head.appendChild(s);
   }
@@ -185,7 +185,7 @@
       wrap.style.right = '0';
       wrap.style.bottom = Math.round(window.innerHeight - r.top + 4) + 'px';
       wrap.style.zIndex = '41';
-      wrap.style.background = 'linear-gradient(to top,rgba(247,242,228,.98),rgba(247,242,228,.86))';
+      wrap.style.background = 'linear-gradient(to top,var(--bg),transparent)';
     }
     bar.parentNode.insertBefore(wrap, bar.nextSibling);
     return true;

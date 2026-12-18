@@ -11,7 +11,7 @@
   var style = document.createElement('style');
   style.textContent = [
     '#page .tk.sel{background:color-mix(in srgb,var(--gold,#c89c55) 30%,transparent);border-radius:6px;box-shadow:0 0 0 1px color-mix(in srgb,var(--gold,#c89c55) 55%,transparent)}',
-    '#ayahJumpChip{position:fixed;inset-inline:auto;top:60px;right:10px;z-index:60;display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;background:color-mix(in srgb,var(--paper,#fff) 92%,#000 8%);border:1px solid var(--gold,#c89c55);color:var(--ink,#123);font-size:.82rem;box-shadow:0 8px 22px rgba(0,0,0,.14)}',
+    '#ayahJumpChip{position:fixed;inset-inline:auto;top:60px;right:10px;z-index:60;display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;background:color-mix(in srgb,var(--page,#fff) 94%,transparent);border:1px solid var(--gold,#c89c55);color:var(--ink,#123);font-size:.82rem;box-shadow:0 8px 22px rgba(0,0,0,.14)}',
     '#ayahJumpChip button{border:0;background:transparent;color:inherit;font-size:1rem;cursor:pointer;line-height:1;padding:0 2px;opacity:.7}'
   ].join('\n');
   document.head.appendChild(style);

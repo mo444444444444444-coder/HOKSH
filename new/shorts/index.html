@@ -75,4 +75,6 @@ fetch('/HOKSH/shorts/shorts-manifest.json').then(function(r){return r.json()}).t
 <button type="button" id="sNext" aria-label="الفيديو التالي" style="width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:#fff;font-size:20px;cursor:pointer">↓</button></div>
 <script>(function(){var feed=document.getElementById('feed');function step(d){if(feed)feed.scrollBy({top:d*feed.clientHeight,behavior:'smooth'})}
 document.getElementById('sPrev').onclick=function(){step(-1)};document.getElementById('sNext').onclick=function(){step(1)};
-document.addEventListener('keydown',function(e){if(e.key==='ArrowDown'||e.key==='PageDown')step(1);if(e.key==='ArrowUp'||e.key==='PageUp')step(-1)});})();</script></body></html>
+document.addEventListener('keydown',function(e){if(e.key==='ArrowDown'||e.key==='PageDown')step(1);if(e.key==='ArrowUp'||e.key==='PageUp')step(-1)});})();</script><script src="/HOKSH/assets/noor-enhance.js?v=push15" defer></script>
+<script src="/HOKSH/assets/noor-player.js?v=push15" defer></script>
+</body></html>
