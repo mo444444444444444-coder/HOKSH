@@ -8,7 +8,7 @@ const cfg=window.NOOR_SUPABASE_CONFIG||{},$=id=>document.getElementById(id);
 const form=$('aiChatForm');if(!form)return;
 const messages=$('aiMessages'),prompt=$('aiPrompt'),status=$('aiStatus'),send=$('aiSend'),newChat=$('aiNewChat');
 const section=$('ai-assistant');
-let history=[],busy=false,lastSent=0,indexPromise=null,knowledgePromise=null,entries=null,knowledge=null;
+let history=[],busy=false,lastSent=0,indexPromise=null,knowledgePromise=null,entries=null,knowledge=null,voiceReply=false;
 window.NOOR_AI_V2=true;
 
 /* ---------- أدوات نص عربي ---------- */
@@ -142,6 +142,17 @@ function greeting(q){const n=norm(q);
     return 'أنا مساعد نور الإسلام: أبحث في محتوى الموقع الموثّق وأعرض لك النص ومصدره ورابطه داخل الموقع، ولا أفتي من عندي؛ الفتوى للشيخ عبر «اسأل الشيخ» في أعلى هذه الصفحة.';
   return null}
 
+
+/* ---------- نطاق المساعد: أسئلة إسلامية فقط ---------- */
+const ISLAMIC_TERMS=new Set(('الله قران ايه سوره حديث سنه نبي رسول محمد اسلام مسلم صلاه صوم رمضان زكاه حج عمره وضوء اذكار دعاء فقه تفسير سيره صحابه جنه نار اخره قبر ملائكه شيطان جن حلال حرام فتوي مسجد اذان جمعه عيد كعبه مكه مدينه تزكيه صدقه استغفار توبه ذنب ثواب اجر عقيده توحيد شرك ايمان كفر ميراث طلاق زواج نكاح ربا حجاب توكل اخلاق والدين هدي دماء كفاره نذر خلع مواريث ركعه سجود ركوع تشهد فجر ظهر عصر مغرب عشاء تراويح قيام تهجد اعتكاف ليله القدر عرفه مني مزدلفه طواف سعي احرام تلبيه اضحيه عقيقه ختان جنازه ميت غسل تيمم مسح خفين حيض نفاس استحاضه بول غائط نجاسه طهاره طاهر نجس مسكر خمر ميسر غيبه نميمه كذب سرقه قتل زنا قذف حد قصاص ديه تعزير جهاد شهيد غزوه فتح هجره معراج اسراء وحي جبريل ميكائيل اسرافيل عزرائيل رضوان مالك منكر نكير بعث حساب ميزان صراط شفاعه حوض كوثر فردوس سعير جهنم برزخ روح نفس قلب ايمان احسان تقوي ورع زهد خشوع اخلاص رياء عجب كبر حسد حقد غضب صبر شكر رضا قناعه تواضع رحمه عدل ظلم امانه صدق وفاء بر عقوق قطيعه رحم جار ضيف سلام تحيه عطاس تشميت نوم يقظه سفر مسافر قصر جمع مطر كسوف خسوف استسقاء خوف وتر ضحي رواتب سنن نوافل فرض واجب مستحب مكروه مباح مندوب بدعه ضلال هدايه دعوه امر معروف نهي منكر ولاء براء حاكميه خل خلافه امامه بيعه شوري قضاء شهاده بينه يمين قسم نذر كفاره عتق رق مكاتب مدبر ام ولد وقف وصيه هبه صدقه جاريه علم عالم شيخ مفتي دار افتاء ازهر مذهب حنفي مالكي شافعي حنبلي سلفي صوفي اشعري ماتريدي معتزلي خوارج شيعه سنه جماعه اهل حديث قراني انجيل توراه زبور صحف ابراهيم موسي عيسي نوح ادم ادريس هود صالح لوط اسماعيل اسحاق يعقوب يوسف ايوب شعيب هارون داود سليمان الياس اليسع ذو الكفل زكريا يحيي يونس ايوب محمد احمد مصطفي خديجه عائشه فاطمه علي عمر ابو بكر عثمان حمزه بلال خالد سعد طلحة زبير عبد الرحمن معاذ ابو هريره انس جابر ابن عباس ابن عمر ابن مسعود حذيفه عمار سلمان ابو ذر مقداد مصعب اسيد سعد بن معاذ زيد اسامه حسن حسين زينب رقيه ام كلثوم حفصه ميمونه صفيه جويريه ماريا قبطيه').split(' ').map(norm));
+function isIslamicQuestion(q,qtoks){
+  const n=norm(q);
+  if(/(السلام عليكم|جزاك الله|بارك الله|بسم الله|الحمد لله|سبحان الله|الله اكبر|لا اله الا الله|صلي الله عليه|عليه السلام|رضي الله عنه)/.test(n))return true;
+  for(const w of qtoks){if(ISLAMIC_TERMS.has(w))return true;
+    for(const v of variants(w))if(ISLAMIC_TERMS.has(v))return true}
+  return false}
+const OUT_OF_SCOPE='أهلًا بك في نور الإسلام. أنا مساعد متخصص في الأسئلة الإسلامية فقط، فلا أجيب عن هذا السؤال حتى لا أخرج عن تخصصي أو أقول ما لا أعلم. اسألني مثلًا: ما فضل صلاة الفجر في جماعة؟ أو ما معنى التوكل على الله؟ أو احكِ لي قصة سيدنا يوسف عليه السلام، وسأرد عليك فورًا من محتوى الموقع الموثّق مع الدليل والمصدر.';
+
 /* ---------- استخراج نص الصفحة نفسها (حرفيًا من الموقع) ---------- */
 function cleanText(s){return String(s||'').replace(/\s+/g,' ').trim()}
 function truncate(s,max){s=cleanText(s);if(s.length<=max)return s;
@@ -182,6 +193,16 @@ function el(tag,cls,text){const n=document.createElement(tag);if(cls)n.className
 function sourceLink(url,title,type){const a=el('a','ai-src-link');a.href=url;
   a.append(el('span','ai-src-orn','✦'),el('span','ai-src-title',title));
   if(type)a.append(el('small','ai-src-type',type));return a}
+
+/* ---------- الرد الصوتي: زر استماع لكل إجابة، ورد صوتي تلقائي لو السؤال جه ريكورد ---------- */
+function speakAnswer(txt,btn,force){
+  if(!('speechSynthesis' in window)){if(btn)btn.textContent='الاستماع غير مدعوم في متصفحك';return}
+  if(speechSynthesis.speaking){speechSynthesis.cancel();if(btn)btn.textContent='🔊 استمع للإجابة';if(!force)return}
+  const u=new SpeechSynthesisUtterance(txt);u.lang='ar-EG';u.rate=.95;
+  const v=speechSynthesis.getVoices().find(v=>/^ar/i.test(v.lang));if(v)u.voice=v;
+  u.onend=u.onerror=()=>{if(btn)btn.textContent='🔊 استمع للإجابة'};
+  if(btn)btn.textContent='⏹ إيقاف الاستماع';
+  speechSynthesis.speak(u)}
 function renderAnswer(opts){const card=el('div','ai-bubble ai-bubble-assistant ai-answer');
   const head=el('div','ai-answer-head');
   head.append(el('span','ai-answer-badge','من محتوى نور الإسلام'));
@@ -208,20 +229,17 @@ function renderAnswer(opts){const card=el('div','ai-bubble ai-bubble-assistant a
     setTimeout(()=>copyBtn.textContent='نسخ الإجابة',2200)});
   actions.append(copyBtn);
   const listenBtn=el('button','ai-act','🔊 استمع للإجابة');listenBtn.type='button';
-  listenBtn.addEventListener('click',()=>{const txt=[opts.lead,...(opts.sections||[]).map(s=>(s.head?s.head+'. ':'')+s.text),opts.refs?('الدليل والمرجع: '+opts.refs):''].filter(Boolean).join('. ');
-    if(!('speechSynthesis' in window)){listenBtn.textContent='الاستماع غير مدعوم في متصفحك';return}
-    if(speechSynthesis.speaking){speechSynthesis.cancel();listenBtn.textContent='🔊 استمع للإجابة';return}
-    const u=new SpeechSynthesisUtterance(txt);u.lang='ar-EG';u.rate=.95;
-    const v=speechSynthesis.getVoices().find(v=>/^ar/i.test(v.lang));if(v)u.voice=v;
-    u.onend=u.onerror=()=>{listenBtn.textContent='🔊 استمع للإجابة'};
-    listenBtn.textContent='⏹ إيقاف الاستماع';speechSynthesis.speak(u)});
+  const speakTxt=[opts.lead,...(opts.sections||[]).map(s=>(s.head?s.head+'. ':'')+s.text),opts.refs?('الدليل والمرجع: '+opts.refs):''].filter(Boolean).join('. ');
+  listenBtn.addEventListener('click',()=>speakAnswer(speakTxt,listenBtn));
   actions.append(listenBtn);
   if(opts.explainText&&cfg.url&&cfg.anonKey){const exBtn=el('button','ai-act ai-act-gold','✦ اشرحها لي ببساطة من نفس المصادر');
     exBtn.type='button';exBtn.addEventListener('click',()=>explain(opts.question,opts.explainText,exBtn));actions.append(exBtn)}
   if(opts.fatwa){const ask=el('a','ai-act','اسأل الشيخ');ask.href=rootUrl('ask/#askPanel');actions.append(ask)}
   card.append(actions);
   card.append(el('p','ai-answer-foot','إجابة استرشادية من محتوى الموقع الموثّق، وليست فتوى شرعية رسمية.'));
-  messages.appendChild(card);scrollEnd();return card}
+  messages.appendChild(card);scrollEnd();
+  if(opts.speak)speakAnswer(speakTxt,listenBtn,true);
+  return card}
 
 /* ---------- شرح مبسط اختياري: من نفس المصادر فقط، بمهلة، بلا إعادة محاولات ---------- */
 async function explain(question,context,btn){if(btn.disabled)return;btn.disabled=true;
@@ -242,7 +260,7 @@ async function explain(question,context,btn){if(btn.disabled)return;btn.disabled
   finally{if(timer)clearTimeout(timer);btn.disabled=false}}
 
 /* ---------- سير السؤال: حالة كتابة فورية ثم إجابة محلية موثقة ---------- */
-async function answer(question){const t0=performance.now();
+async function answer(question,speak){const t0=performance.now();
   const typing=typingBubble('يبحث في محتوى نور الإسلام…');
   const qtoks=tokens(question),qnorm=norm(question),fatwa=isFatwa(question);
   try{
@@ -250,9 +268,17 @@ async function answer(question){const t0=performance.now();
     const ranked=rank(idx,qtoks,qnorm);
     const kRanked=rank(know.map(k=>({...k,type:'معرفة موثقة'})),qtoks,qnorm);
     const best=ranked[0],kBest=kRanked[0];
+    const strongMatch=(best&&best.exact>=qtoks.length&&best.sc>=25)||(kBest&&kBest.exact>=qtoks.length&&kBest.sc>=25);
+    if(!isIslamicQuestion(question,qtoks)&&!strongMatch){typing.remove();
+      renderAnswer({ms:performance.now()-t0,question,speak,lead:OUT_OF_SCOPE,
+        links:[{url:rootUrl('ask/#ai-assistant'),title:'ما فضل صلاة الفجر في جماعة؟',type:'سؤال إسلامي مقترح'},
+               {url:rootUrl('learn/'),title:'قصص الأنبياء',type:'تعلّم'},
+               {url:rootUrl('ask/'),title:'اسأل الشيخ',type:'سؤال للشيخ'}]});
+      history.push({role:'assistant',content:OUT_OF_SCOPE});
+      return}
     if(!best&&!kBest){typing.remove();
       const near=rank(idx,qtoks.slice(0,2),qnorm).slice(0,3);
-      renderAnswer({ms:performance.now()-t0,fatwa,question,
+      renderAnswer({ms:performance.now()-t0,fatwa,question,speak,
         lead:'لم أجد في محتوى نور الإسلام موضوعًا مطابقًا لسؤالك، ولا أريد أن أخمّن أو أفتي من عندي. جرّب كلمات أقصر، أو ابحث في البحث الشامل، أو اسأل الشيخ.',
         links:[{url:rootUrl('search/?q='+encodeURIComponent(question)),title:'ابحث عن: '+question,type:'البحث الشامل'},
                {url:rootUrl('ask/'),title:'اسأل الشيخ',type:'سؤال للشيخ'},
@@ -277,26 +303,28 @@ async function answer(question){const t0=performance.now();
         +(sources?'\nالمصادر: '+sources:'')+(refs?'\nالدليل والمرجع: '+refs:'');
     }
     typing.remove();
-    renderAnswer({ms:performance.now()-t0,fatwa,question,lead,sections,refs,sources,links,explainText});
+    renderAnswer({ms:performance.now()-t0,fatwa,question,speak,lead,sections,refs,sources,links,explainText});
     history.push({role:'assistant',content:explainText.slice(0,2000)});
   }catch(err){typing.remove();
-    renderAnswer({ms:performance.now()-t0,fatwa,question,
+    renderAnswer({ms:performance.now()-t0,fatwa,question,speak,
       lead:'تعذّر تحميل فهرس محتوى الموقع الآن، فلا أجيب من عندي. تحقق من الاتصال وجرّب مرة أخرى، أو ابحث في البحث الشامل، أو اسأل الشيخ.',
       links:[{url:rootUrl('search/?q='+encodeURIComponent(question)),title:'ابحث عن: '+question,type:'البحث الشامل'},
              {url:rootUrl('ask/'),title:'اسأل الشيخ',type:'سؤال للشيخ'}]})}}
 
 function start(){history=[];messages.replaceChildren();
-  bubble('أهلًا بك في مساعد نور الإسلام ✦\nاسأل في القرآن والتفسير والحديث والفقه والسيرة، وسأرد عليك فورًا من محتوى الموقع الموثّق، مع الدليل والمصدر ورابط الموضوع كاملًا داخل الموقع. ولا أفتي من عندي؛ الفتوى للشيخ.');
+  bubble('أهلًا بك في مساعد نور الإسلام ✦\nأنا متخصص في الأسئلة الإسلامية فقط: اسأل في القرآن والتفسير والحديث والفقه والسيرة كتابةً أو ريكورد بالميكروفون، وسأرد عليك فورًا من محتوى الموقع الموثّق مع الدليل والمصدر، وبصوت كمان لو سألت بصوتك. ولا أفتي من عندي؛ الفتوى للشيخ.');
   status.textContent='جاهز — إجابة فورية من محتوى الموقع بمصادرها، والفتوى للشيخ'}
 form.addEventListener('submit',e=>{e.preventDefault();const text=prompt.value.trim();
   if(!text||busy)return;
   if(Date.now()-lastSent<600){status.textContent='انتظر لحظة ثم أرسل سؤالك';return}
   lastSent=Date.now();warm();
   bubble(text,'user');history.push({role:'user',content:text});prompt.value='';
+  const speak=voiceReply;voiceReply=false;
   const greet=greeting(text);
-  if(greet){bubble(greet);history.push({role:'assistant',content:greet});prompt.focus();return}
+  if(greet){bubble(greet);history.push({role:'assistant',content:greet});
+    if(speak)speakAnswer(greet,null,true);prompt.focus();return}
   setBusy(true);
-  answer(text).finally(()=>{setBusy(false);prompt.focus()})});
+  answer(text,speak).finally(()=>{setBusy(false);prompt.focus()})});
 newChat?.addEventListener('click',()=>{start();prompt.focus()});
 prompt.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();form.requestSubmit()}});
 const mic=$('aiMic');
@@ -307,12 +335,12 @@ if(mic){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
       rec=new SR();rec.lang='ar-EG';rec.interimResults=true;rec.maxAlternatives=1;
       rec.onstart=()=>{listening=true;mic.classList.add('rec');status.textContent='🎙️ بسمعك… اتكلم دلوقتي'};
       rec.onresult=e=>{let t='';for(const r of e.results)t+=r[0].transcript;prompt.value=t;
-        if(e.results[e.results.length-1].isFinal&&t.trim()){rec.stop();form.requestSubmit()}};
+        if(e.results[e.results.length-1].isFinal&&t.trim()){voiceReply=true;rec.stop();form.requestSubmit()}};
       rec.onerror=e=>{status.textContent=e.error==='not-allowed'?'محتاج إذن الميكروفون عشان تسأل بصوتك، أو اكتب سؤالك هنا':'تعذّر سماع الصوت، جرّب تاني أو اكتب سؤالك'};
       rec.onend=()=>{listening=false;mic.classList.remove('rec')};
       try{rec.start()}catch(_){status.textContent='تعذّر تشغيل الميكروفون، اكتب سؤالك هنا'}})}}
 document.querySelectorAll('[data-ai-q]').forEach(chip=>chip.addEventListener('click',()=>{
   prompt.value=chip.getAttribute('data-ai-q')||chip.textContent.trim();form.requestSubmit()}));
 start();
-if(typeof module!=='undefined'&&module.exports)module.exports={norm,tokens,variants,buildDf,scoreEntry,rank,isFatwa,greeting,truncate,flattenKnowledge};
+if(typeof module!=='undefined'&&module.exports)module.exports={norm,tokens,variants,buildDf,scoreEntry,rank,isFatwa,greeting,truncate,flattenKnowledge,isIslamicQuestion,OUT_OF_SCOPE};
 })();
