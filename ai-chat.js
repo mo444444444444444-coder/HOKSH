@@ -105,7 +105,8 @@ function warm(){loadHandFont();loadIndex().catch(()=>{});loadKnowledge().catch((
 if(section&&'IntersectionObserver' in window){
   const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){warm();io.disconnect()}},
     {rootMargin:'700px 0px'});io.observe(section)}
-if(location.hash==='#ai-assistant')warm();
+if(location.hash==='#ai-assistant'){document.body.classList.add('ai-chat-open');warm()}
+window.addEventListener('hashchange',()=>{document.body.classList.toggle('ai-chat-open',location.hash==='#ai-assistant');if(location.hash==='#ai-assistant')warm()});
 prompt.addEventListener('focus',warm,{once:true});
 form.addEventListener('pointerdown',warm,{once:true});
 
@@ -206,6 +207,15 @@ function renderAnswer(opts){const card=el('div','ai-bubble ai-bubble-assistant a
       ta.select();try{document.execCommand('copy');copyBtn.textContent='تم النسخ ✓'}catch(_){copyBtn.textContent='تعذّر النسخ'}ta.remove()}
     setTimeout(()=>copyBtn.textContent='نسخ الإجابة',2200)});
   actions.append(copyBtn);
+  const listenBtn=el('button','ai-act','🔊 استمع للإجابة');listenBtn.type='button';
+  listenBtn.addEventListener('click',()=>{const txt=[opts.lead,...(opts.sections||[]).map(s=>(s.head?s.head+'. ':'')+s.text),opts.refs?('الدليل والمرجع: '+opts.refs):''].filter(Boolean).join('. ');
+    if(!('speechSynthesis' in window)){listenBtn.textContent='الاستماع غير مدعوم في متصفحك';return}
+    if(speechSynthesis.speaking){speechSynthesis.cancel();listenBtn.textContent='🔊 استمع للإجابة';return}
+    const u=new SpeechSynthesisUtterance(txt);u.lang='ar-EG';u.rate=.95;
+    const v=speechSynthesis.getVoices().find(v=>/^ar/i.test(v.lang));if(v)u.voice=v;
+    u.onend=u.onerror=()=>{listenBtn.textContent='🔊 استمع للإجابة'};
+    listenBtn.textContent='⏹ إيقاف الاستماع';speechSynthesis.speak(u)});
+  actions.append(listenBtn);
   if(opts.explainText&&cfg.url&&cfg.anonKey){const exBtn=el('button','ai-act ai-act-gold','✦ اشرحها لي ببساطة من نفس المصادر');
     exBtn.type='button';exBtn.addEventListener('click',()=>explain(opts.question,opts.explainText,exBtn));actions.append(exBtn)}
   if(opts.fatwa){const ask=el('a','ai-act','اسأل الشيخ');ask.href=rootUrl('ask/#askPanel');actions.append(ask)}
@@ -289,6 +299,18 @@ form.addEventListener('submit',e=>{e.preventDefault();const text=prompt.value.tr
   answer(text).finally(()=>{setBusy(false);prompt.focus()})});
 newChat?.addEventListener('click',()=>{start();prompt.focus()});
 prompt.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();form.requestSubmit()}});
+const mic=$('aiMic');
+if(mic){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){mic.addEventListener('click',()=>{status.textContent='السؤال بالصوت غير مدعوم في متصفحك — اكتب سؤالك هنا وسيرد عليك فورًا'})}
+  else{let rec=null,listening=false;
+    mic.addEventListener('click',()=>{if(listening&&rec){rec.stop();return}
+      rec=new SR();rec.lang='ar-EG';rec.interimResults=true;rec.maxAlternatives=1;
+      rec.onstart=()=>{listening=true;mic.classList.add('rec');status.textContent='🎙️ بسمعك… اتكلم دلوقتي'};
+      rec.onresult=e=>{let t='';for(const r of e.results)t+=r[0].transcript;prompt.value=t;
+        if(e.results[e.results.length-1].isFinal&&t.trim()){rec.stop();form.requestSubmit()}};
+      rec.onerror=e=>{status.textContent=e.error==='not-allowed'?'محتاج إذن الميكروفون عشان تسأل بصوتك، أو اكتب سؤالك هنا':'تعذّر سماع الصوت، جرّب تاني أو اكتب سؤالك'};
+      rec.onend=()=>{listening=false;mic.classList.remove('rec')};
+      try{rec.start()}catch(_){status.textContent='تعذّر تشغيل الميكروفون، اكتب سؤالك هنا'}})}}
 document.querySelectorAll('[data-ai-q]').forEach(chip=>chip.addEventListener('click',()=>{
   prompt.value=chip.getAttribute('data-ai-q')||chip.textContent.trim();form.requestSubmit()}));
 start();
