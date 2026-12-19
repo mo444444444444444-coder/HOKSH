@@ -68,11 +68,15 @@
   }
 })();
 
-/* push15: تحميل المشغل الصوتي الثابت وتحسينات نور (breadcrumb/عدّاد/روابط آمنة) */
+/* تحسينات نور (breadcrumb/عدّاد/روابط آمنة) على كل الصفحات،
+   والمشغل الصوتي جوه قسم القرآن بس — ما يظهرش على الصفحة الرئيسية ولا بره. */
 (function () {
   if (window.__noorSharedLoader) return;
   window.__noorSharedLoader = 1;
-  ['/HOKSH/assets/noor-enhance.js?v=push15', '/HOKSH/assets/noor-player.js?v=push15'].forEach(function (src) {
+  var inQuran = /\/HOKSH\/(new\/quran|quran)(\/|$)/.test(location.pathname);
+  var srcs = ['/HOKSH/assets/noor-enhance.js?v=push15'];
+  if (inQuran) srcs.push('/HOKSH/assets/noor-player.js?v=push16');
+  srcs.forEach(function (src) {
     var s = document.createElement('script');
     s.src = src; s.defer = true;
     document.head.appendChild(s);

@@ -72,20 +72,70 @@
     return (rs && rs.value) || 'Minshawy_Murattal_128kbps';
   }
   function pad(n) { return ('00' + n).slice(-3); }
-  var surahAudio = null, surahStop = false;
+  /* السورة كاملة: تسجيل واحد متصل على بعضه (ملف سورة كاملة من MP3Quran،
+     نفس مصدر بيانات القراء الموجود في الموقع noor-reciters-data.js)،
+     لا ملفات آية-بآية حتى لا يحدث سكوت بين الآيات.
+     تشغيل الآية الواحدة لوحدها يفضل كما هو من everyayah. */
+  var FULL_SURAH = {
+    'Minshawy_Murattal_128kbps': 'https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/',
+    'Minshawy_Mujawwad_192kbps': 'https://cdn.mp3quran.net/audio/muhammad-minshawi/r2/',
+    'Husary_128kbps': 'https://cdn.mp3quran.net/audio/mahmoud-husary/r1/',
+    'Abdul_Basit_Murattal_192kbps': 'https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/',
+    'Abdul_Basit_Mujawwad_128kbps': 'https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r1/',
+    'Mohammad_al_Tablaway_128kbps': 'https://cdn.mp3quran.net/audio/muhammad-tablawi/r1/',
+    'Muhammad_AbdulKareem_128kbps': 'https://cdn.mp3quran.net/audio/muhammad-abdulkareem/r1/',
+    'Muhammad_Ayyoub_128kbps': 'https://cdn.mp3quran.net/audio/muhammad-ayyub/r1/',
+    'Mustafa_Ismail_48kbps': 'https://cdn.mp3quran.net/audio/mustafa-ismail/r1/',
+    'Abdurrahmaan_As-Sudais_192kbps': 'https://cdn.mp3quran.net/audio/abdulrahman-sudais/r1/',
+    'Saood_ash-Shuraym_128kbps': 'https://cdn.mp3quran.net/audio/saud-shuraim/r1/',
+    'MaherAlMuaiqly128kbps': 'https://cdn.mp3quran.net/audio/maher-muaiqly/r1/',
+    'Maher_AlMuaiqly_64kbps': 'https://cdn.mp3quran.net/audio/maher-muaiqly/r1/',
+    'Ghamadi_40kbps': 'https://cdn.mp3quran.net/audio/saad-ghamdi/r1/',
+    'ahmed_ibn_ali_al_ajamy_128kbps': 'https://cdn.mp3quran.net/audio/ahmad-ajmi/r1/',
+    'Muhammad_Jibreel_128kbps': 'https://cdn.mp3quran.net/audio/muhammad-jibreel/r1/',
+    'Ahmed_Neana_128kbps': 'https://cdn.mp3quran.net/audio/ahmad-naina/r1/',
+    'Ali_Hajjaj_AlSuesy_128kbps': 'https://cdn.mp3quran.net/audio/ali-souissi/r1/',
+    'Nasser_Alqatami_128kbps': 'https://cdn.mp3quran.net/audio/nasser-qatami/r1/',
+    'Hudhaify_128kbps': 'https://cdn.mp3quran.net/audio/ali-hudhaifi/r1/',
+    'Yasser_Ad-Dussary_128kbps': 'https://cdn.mp3quran.net/audio/yasser-dosari/r1/',
+    'Fares_Abbad_64kbps': 'https://cdn.mp3quran.net/audio/fares-abbad/r1/',
+    'Alafasy_128kbps': 'https://cdn.mp3quran.net/audio/mishary-alafasy/r1/'
+  };
+  var surahAudio = null, surahStop = false, surahKey = '';
   function playSurah(btn) {
     var k = curKey(); if (!k) return;
-    var s = +k.split(':')[0], total = COUNTS[s - 1] || 0, a = 1;
+    var s = +k.split(':')[0], rec = reciter();
+    var base = FULL_SURAH[rec] || FULL_SURAH['Minshawy_Murattal_128kbps'];
+    var url = base + pad(s) + '.mp3';
     if (surahAudio && !surahAudio.paused) { surahStop = true; surahAudio.pause(); btn.textContent = '▶ استمع للسورة'; return; }
     surahStop = false;
-    btn.textContent = '⏸ إيقاف السورة';
-    (function next() {
-      if (surahStop || a > total) { btn.textContent = '▶ استمع للسورة'; return; }
-      surahAudio = new Audio('https://everyayah.com/data/' + reciter() + '/' + pad(s) + pad(a) + '.mp3');
-      surahAudio.addEventListener('ended', function () { a++; next(); });
-      surahAudio.addEventListener('error', function () { a++; next(); });
+    /* نفس السورة والقارئ ووقّفها قبل كده: كمّل من مكانك في نفس التسجيل المتصل */
+    if (surahAudio && surahKey === url && !surahAudio.ended) {
+      btn.textContent = '⏸ إيقاف السورة';
       surahAudio.play().catch(function () { btn.textContent = 'تعذّر التشغيل'; });
-    })();
+      return;
+    }
+    surahKey = url;
+    btn.textContent = '⏸ إيقاف السورة';
+    surahAudio = new Audio(url);
+    surahAudio.preload = 'auto';
+    surahAudio.addEventListener('ended', function () { btn.textContent = '▶ استمع للسورة'; });
+    surahAudio.addEventListener('error', function () {
+      /* لو مصدر السورة الكاملة تعذّر، ارجع لتشغيل الآيات متتالية مع تحميل مسبق
+         للآية التالية حتى لا تقف الميزة، بدل ما تتعطل خالص. */
+      if (surahStop) return;
+      var total = COUNTS[s - 1] || 0, a = 1, pre = null;
+      (function next() {
+        if (surahStop || a > total) { btn.textContent = '▶ استمع للسورة'; return; }
+        surahAudio = pre || new Audio('https://everyayah.com/data/' + rec + '/' + pad(s) + pad(a) + '.mp3');
+        pre = (a < total) ? new Audio('https://everyayah.com/data/' + rec + '/' + pad(s) + pad(a + 1) + '.mp3') : null;
+        if (pre) pre.preload = 'auto';
+        surahAudio.addEventListener('ended', function () { a++; next(); });
+        surahAudio.addEventListener('error', function () { a++; next(); });
+        surahAudio.play().catch(function () { btn.textContent = 'تعذّر التشغيل'; });
+      })();
+    });
+    surahAudio.play().catch(function () { btn.textContent = 'تعذّر التشغيل'; });
   }
   function enhanceSheet() {
     var acts = document.querySelector('#sheet .sh-acts');

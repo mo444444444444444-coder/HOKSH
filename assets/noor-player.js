@@ -7,6 +7,8 @@
 (function () {
   'use strict';
   if (window.__noorPlayer) return;
+  /* المشغل جوه قسم القرآن بس: ما يظهرش على الصفحة الرئيسية ولا أي قسم تاني */
+  if (!/\/HOKSH\/(new\/quran|quran)(\/|$)/.test(location.pathname)) return;
   window.__noorPlayer = 1;
 
   var RECITERS = [
