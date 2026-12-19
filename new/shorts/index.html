@@ -5,76 +5,137 @@
 <meta name="description" content="215 فيديو ديني قصير بملء الشاشة — اسحب لفوق للفيديو التالي.">
 <meta name="theme-color" content="#000000"><link rel="icon" href="/HOKSH/icon.svg"><link rel="canonical" href="https://mo444444444444444-coder.github.io/HOKSH/new/shorts/"><meta property="og:title" content="فيديوهات شورتس | نور الإسلام"><meta property="og:description" content="215 فيديو ديني قصير بملء الشاشة — اسحب لفوق للفيديو التالي."><meta property="og:image" content="https://mo444444444444444-coder.github.io/HOKSH/brand-logo.jpg"><meta property="og:type" content="website"><meta property="og:site_name" content="نور الإسلام"><meta property="og:locale" content="ar_EG"><meta property="og:url" content="https://mo444444444444444-coder.github.io/HOKSH/new/shorts/"><meta property="og:image:alt" content="شعار نور الإسلام"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="فيديوهات شورتس | نور الإسلام"><meta name="twitter:description" content="215 فيديو ديني قصير بملء الشاشة — اسحب لفوق للفيديو التالي."><meta name="twitter:image" content="https://mo444444444444444-coder.github.io/HOKSH/brand-logo.jpg">
 <style>
-*{box-sizing:border-box}html,body{margin:0;height:100%;background:#000;color:#fff;font-family:system-ui,"Segoe UI",Tahoma,sans-serif;overflow:hidden}
-#feed{height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none}
+@font-face{font-family:'Cairo';src:url('/HOKSH/assets/fonts/cairo-400-ar.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Cairo';src:url('/HOKSH/assets/fonts/cairo-700-ar.woff2') format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'Amiri';src:url('/HOKSH/assets/fonts/amiri-700-ar.woff2') format('woff2');font-weight:700;font-display:swap}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#000;color:#fff;font-family:'Cairo',system-ui,"Segoe UI",Tahoma,"Noto Naskh Arabic",sans-serif;overflow:hidden}
+/* التمرير بالصباع لفوق/لتحت زي تيك توك: سحب لمسي أصلي + scroll-snap، من غير أي أسهم تمرير */
+#feed{height:100vh;height:100dvh;overflow-y:auto;overflow-x:hidden;scroll-snap-type:y mandatory;scrollbar-width:none;touch-action:pan-y;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 #feed::-webkit-scrollbar{display:none}
-.slide{content-visibility:auto;contain-intrinsic-size:100dvh;position:relative;height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;display:grid;place-items:center;background:#000}
-.slide video{width:100%;height:100%;object-fit:cover;background:#000}
-@media(min-width:700px){.slide video{width:min(460px,100vw)}}
-.top{position:fixed;top:0;inset-inline:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:calc(12px + env(safe-area-inset-top)) 16px 10px;background:linear-gradient(rgba(0,0,0,.55),transparent)}
-.top a{color:#fff;text-decoration:none;font-weight:800;background:rgba(255,255,255,.16);padding:8px 14px;border-radius:999px}
-.top b{font-size:19px;text-shadow:0 2px 10px #000}
-.meta{position:absolute;bottom:calc(28px + env(safe-area-inset-bottom));inset-inline-start:16px;inset-inline-end:86px;z-index:4;text-shadow:0 2px 12px #000}
-.meta .brand{font-weight:800;color:#e8cf8f}.meta h2{margin:4px 0;font-size:24px;line-height:1.45}.meta span{opacity:.9;font-size:13px}
-.actions{position:absolute;bottom:calc(96px + env(safe-area-inset-bottom));inset-inline-end:12px;z-index:4;display:flex;flex-direction:column;gap:16px;align-items:center}
-.actions button{width:54px;height:54px;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:#fff;font-size:24px;cursor:pointer}
-.actions button.on{background:#c9a24b;color:#071a2e}
-.actions small{font-size:11px;margin-top:-10px;text-shadow:0 1px 6px #000}
+.slide{--col:min(460px,100vw);content-visibility:auto;contain-intrinsic-size:100dvh;position:relative;height:100vh;height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;display:grid;place-items:center;background:#000;overflow:hidden}
+.slide video{width:var(--col);height:100%;object-fit:cover;background:#000;display:block;touch-action:pan-y}
+/* تدرّج سفلي يفصل النصوص والأزرار عن الفيديو من غير ما يغطي أي كلام */
+.scrim{position:absolute;bottom:0;inset-inline:0;height:46%;z-index:2;pointer-events:none;background:linear-gradient(to top,rgba(0,0,0,.82) 0%,rgba(0,0,0,.45) 45%,transparent 100%)}
+.top{position:fixed;top:0;inset-inline:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:calc(12px + env(safe-area-inset-top)) 16px 22px;background:linear-gradient(rgba(0,0,0,.6),transparent);pointer-events:none}
+.top a{pointer-events:auto;color:#fff;text-decoration:none;font-weight:700;background:rgba(255,255,255,.16);padding:7px 14px;border-radius:999px;white-space:nowrap;line-height:1.5}
+.top b{font-size:18px;line-height:1.5;text-shadow:0 2px 10px #000;white-space:nowrap}
+.top #count{font-size:14px;white-space:nowrap;text-shadow:0 2px 10px #000;min-width:64px;text-align:end}
+/* التلميح فوق تحت الشريط العلوي، بعيد تمامًا عن النصوص السفلية، وبيختفي بعد أول سحبة */
+.hint{position:fixed;top:calc(64px + env(safe-area-inset-top));inset-inline:0;z-index:5;display:flex;justify-content:center;pointer-events:none;transition:opacity .5s}
+.hint span{background:rgba(7,26,46,.72);border:1px solid rgba(201,162,75,.55);color:#f4e7c3;font-size:13px;line-height:1.6;padding:5px 14px;border-radius:999px;text-align:center}
+.hint.off{opacity:0}
+/* النصوص السفلية: عمود واحد مرتّب، ومساحتها محجوزة بعيد عن عمود الأزرار فمفيش تداخل ولا قصّ */
+.meta{position:absolute;bottom:calc(26px + env(safe-area-inset-bottom));inset-inline-start:calc((100vw - var(--col))/2 + 16px);inset-inline-end:calc((100vw - var(--col))/2 + 84px);z-index:4;text-shadow:0 2px 12px #000}
+.meta .brand{font-family:'Amiri',serif;font-weight:700;font-size:17px;line-height:1.6;color:#e8cf8f;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.meta .badge{font-family:'Cairo',sans-serif;font-size:11px;font-weight:700;line-height:1.6;color:#071a2e;background:#c9a24b;border-radius:999px;padding:1px 9px;text-shadow:none}
+.meta h2{margin:2px 0 4px;font-size:clamp(20px,5.6vw,24px);font-weight:700;line-height:1.55;overflow-wrap:break-word}
+.meta .sub{display:block;font-size:13px;line-height:1.7;opacity:.92}
+.meta .readmore{display:inline-block;margin-top:9px;padding:7px 16px;border-radius:999px;background:rgba(201,162,75,.95);color:#071a2e;font-weight:700;font-size:14px;line-height:1.6;text-decoration:none;text-shadow:none}
+/* الأزرار الجانبية: عمود واحد منظّم، كل زرار وكلمته في وحدة واحدة بمسافات ثابتة */
+.actions{position:absolute;bottom:calc(26px + env(safe-area-inset-bottom));inset-inline-end:calc((100vw - var(--col))/2 + 10px);z-index:4;display:flex;flex-direction:column;gap:14px;align-items:center;width:58px}
+.act{display:flex;flex-direction:column;align-items:center;gap:3px;width:58px}
+.actions button{width:48px;height:48px;flex:0 0 48px;border-radius:50%;border:1px solid rgba(255,255,255,.28);background:rgba(7,26,46,.42);color:#fff;cursor:pointer;display:grid;place-items:center;padding:0;-webkit-tap-highlight-color:transparent}
+.actions button svg{width:23px;height:23px;display:block}
+.actions button.on{background:#c9a24b;color:#071a2e;border-color:#c9a24b}
+.actions small{font-size:11px;line-height:1.5;text-shadow:0 1px 6px #000;white-space:nowrap}
 .prog{position:absolute;bottom:0;inset-inline:0;height:4px;background:rgba(255,255,255,.25);z-index:6}
 .prog i{display:block;height:100%;width:0;background:#c9a24b}
-.meta .readmore{display:inline-block;margin-top:8px;padding:7px 14px;border-radius:999px;background:rgba(201,162,75,.92);color:#071a2e;font-weight:800;font-size:13px;text-decoration:none;text-shadow:none}
-.hint{position:fixed;bottom:calc(10px + env(safe-area-inset-bottom));inset-inline:0;text-align:center;z-index:5;font-size:12px;opacity:.85;pointer-events:none}
 #msg{position:fixed;inset:0;display:grid;place-items:center;z-index:9;background:#000;font-size:18px}
+@media(max-height:640px){.actions{gap:9px}.actions button{width:44px;height:44px;flex-basis:44px}.meta h2{font-size:19px}}
 </style></head><body>
 <div class="top"><a href="/HOKSH/">‹ الرئيسية</a><b>شورتس نور الإسلام</b><span id="count"></span></div>
 <main id="feed" aria-label="فيديوهات شورتس"></main>
-<div class="hint">اسحب لفوق للفيديو التالي ↑ · اضغط على الفيديو للصوت</div>
+<div class="hint" id="hint"><span>اسحب لفوق أو لتحت للتنقّل بين الفيديوهات · اضغط على الفيديو للصوت</span></div>
 <div id="msg">جارٍ تحميل الشورتس…</div>
 <script>
 (function(){
-var feed=document.getElementById('feed'),msg=document.getElementById('msg'),muted=true;
+var feed=document.getElementById('feed'),msg=document.getElementById('msg'),hint=document.getElementById('hint'),muted=true,active=-1,slides=[];
+var ICON={
+ like:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>',
+ save:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg>',
+ share:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.6l6.8-4.2M8.6 13.4l6.8 4.2"/></svg>',
+ muteOff:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="M15.5 9.5l5 5M20.5 9.5l-5 5"/></svg>',
+ muteOn:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path d="M15 9a4.5 4.5 0 010 6M17.8 6.5a8 8 0 010 11"/></svg>',
+ dl:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6.5 10L12 15.5L17.5 10M4 20h16"/></svg>'};
 function store(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 function read(k){try{return JSON.parse(localStorage.getItem(k)||'[]')}catch(e){return[]}}
 var liked=read('noor-shorts-liked'),saved=read('noor-shorts-saved');
-function toggle(arr,id,btn,key){var i=arr.indexOf(id);if(i>-1){arr.splice(i,1);btn.classList.remove('on')}else{arr.push(id);btn.classList.add('on')}store(key,arr)}
+function toggle(arr,id,btn,key){var i=arr.indexOf(id);if(i>-1){arr.splice(i,1);btn.classList.remove('on');btn.setAttribute('aria-pressed','false')}else{arr.push(id);btn.classList.add('on');btn.setAttribute('aria-pressed','true')}store(key,arr)}
+function hideHint(){if(hint)hint.classList.add('off')}
+setTimeout(hideHint,6000);
+function setMuteUI(){document.querySelectorAll('.mute').forEach(function(b){b.innerHTML=muted?ICON.muteOff:ICON.muteOn;b.setAttribute('aria-pressed',muted?'false':'true')})}
+function toggleMute(){muted=!muted;slides.forEach(function(s){s.querySelector('video').muted=muted});setMuteUI()}
+/* تحميل كسول صارم: الفيديو الحالي شغّال، واللي بعده بس بيتحمّل جاهز،
+   وأي فيديو بره الشاشة بيقف ويتفرّغ مصدره عشان مفيش تهنيج ولا تعليق */
+function setActive(i){
+ if(i===active||i<0||i>=slides.length)return;
+ var first=active===-1;active=i;if(!first)hideHint();
+ slides.forEach(function(s,j){
+  var v=s.querySelector('video');
+  if(j===i){
+   if(v.dataset.poster&&!v.poster)v.poster=v.dataset.poster;
+   if(!v.src){v.preload='auto';v.src=v.dataset.src}
+   v.muted=muted;var p=v.play();if(p&&p.catch)p.catch(function(){});
+  }else if(j===i+1){
+   v.pause();
+   if(v.dataset.poster&&!v.poster)v.poster=v.dataset.poster;
+   if(!v.src){v.preload='auto';v.src=v.dataset.src}
+  }else{
+   v.pause();
+   if(j===i-1&&v.dataset.poster&&!v.poster)v.poster=v.dataset.poster;
+   if(v.src){v.removeAttribute('src');v.preload='none';v.load()}
+  }
+ });
+ try{history.replaceState(null,'',location.pathname+'?v='+encodeURIComponent(slides[i].dataset.vid||''))}catch(_){}
+}
 fetch('/HOKSH/shorts/shorts-manifest.json').then(function(r){return r.json()}).then(function(d){
  var items=(d.items||[]).filter(function(it){return it.cls==='religious'});document.getElementById('count').textContent=items.length+' فيديو';
  items.forEach(function(it,i){
   var s=document.createElement('section');s.className='slide';s.dataset.vid=(it.src||'').split('/').pop().replace(/\.mp4$/,'');s.dataset.title=it.title||'';
-  s.innerHTML='<video playsinline loop muted preload="none"></video>'+
-  '<div class="meta"><div class="brand">نُورُ الإِسْلَام</div><h2></h2><span>'+(it.dur||'')+' · '+(i+1)+' / '+items.length+'</span><br><a class="readmore" href="/HOKSH/search/?q='+encodeURIComponent((it.title||'').split(/[—:\-؟?]/)[0].trim().split(/\s+/).slice(0,3).join(' '))+'">اقرأ عن الموضوع ←</a></div>'+
-  '<div class="actions"><button class="like" aria-label="إعجاب">♥</button><small>إعجاب</small><button class="save" aria-label="حفظ">🔖</button><small>حفظ</small><button class="share" aria-label="مشاركة">↗</button><small>مشاركة</small><button class="mute" aria-label="الصوت">🔇</button><small>الصوت</small><button class="dl" aria-label="تنزيل">⬇</button><small>تنزيل</small></div>'+
-  '<div class="prog"><i></i></div>';
+  s.innerHTML='<video playsinline loop muted preload="none"></video><div class="scrim"></div>'+
+  '<div class="meta"><div class="brand">نُورُ الإِسْلَام'+(it.badge?'<span class="badge"></span>':'')+'</div><h2></h2><span class="sub">'+(it.dur||'')+' · '+(i+1)+' / '+items.length+'</span><a class="readmore" href="/HOKSH/search/?q='+encodeURIComponent((it.title||'').split(/[—:\-؟?]/)[0].trim().split(/\s+/).slice(0,3).join(' '))+'">اقرأ عن الموضوع</a></div>'+
+  '<div class="actions">'+
+  '<div class="act"><button type="button" class="like" aria-label="إعجاب" aria-pressed="false">'+ICON.like+'</button><small>إعجاب</small></div>'+
+  '<div class="act"><button type="button" class="save" aria-label="حفظ" aria-pressed="false">'+ICON.save+'</button><small>حفظ</small></div>'+
+  '<div class="act"><button type="button" class="share" aria-label="مشاركة">'+ICON.share+'</button><small>مشاركة</small></div>'+
+  '<div class="act"><button type="button" class="mute" aria-label="الصوت" aria-pressed="false">'+ICON.muteOff+'</button><small>الصوت</small></div>'+
+  '<div class="act"><button type="button" class="dl" aria-label="تنزيل">'+ICON.dl+'</button><small>تنزيل</small></div>'+
+  '</div><div class="prog"><i></i></div>';
   s.querySelector('h2').textContent=it.title||'';
-  var v=s.querySelector('video');v.dataset.src=it.src;if(it.poster)v.poster=it.poster;
+  if(it.badge)s.querySelector('.badge').textContent=it.badge;
+  var v=s.querySelector('video');v.dataset.src=it.src;if(it.poster)v.dataset.poster=it.poster;
   var like=s.querySelector('.like'),save=s.querySelector('.save');
-  if(liked.indexOf(it.src)>-1)like.classList.add('on');
-  if(saved.indexOf(it.src)>-1)save.classList.add('on');
+  if(liked.indexOf(it.src)>-1){like.classList.add('on');like.setAttribute('aria-pressed','true')}
+  if(saved.indexOf(it.src)>-1){save.classList.add('on');save.setAttribute('aria-pressed','true')}
   like.onclick=function(){toggle(liked,it.src,like,'noor-shorts-liked')};
   save.onclick=function(){toggle(saved,it.src,save,'noor-shorts-saved')};
-  s.querySelector('.dl').onclick=function(){var a=document.createElement('a');a.href=it.src||s.dataset.src||'';a.download='';a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()};
-   s.querySelector('.share').onclick=function(){var u=location.origin+location.pathname+'?v='+encodeURIComponent(s.dataset.vid);if(navigator.share)navigator.share({title:it.title,text:it.title+' — نور الإسلام',url:u});else if(navigator.clipboard)navigator.clipboard.writeText(u)};
-  function toggleMute(){muted=!muted;document.querySelectorAll('video').forEach(function(x){x.muted=muted});document.querySelectorAll('.mute').forEach(function(b){b.textContent=muted?'🔇':'🔊'})}
+  s.querySelector('.dl').onclick=function(){var a=document.createElement('a');a.href=it.src||'';a.download='';a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()};
+  s.querySelector('.share').onclick=function(){var u=location.origin+location.pathname+'?v='+encodeURIComponent(s.dataset.vid);if(navigator.share)navigator.share({title:it.title,text:it.title+' — نور الإسلام',url:u});else if(navigator.clipboard)navigator.clipboard.writeText(u)};
   s.querySelector('.mute').onclick=toggleMute;v.onclick=toggleMute;
   v.ontimeupdate=function(){if(v.duration)s.querySelector('.prog i').style.width=(v.currentTime/v.duration*100)+'%'};
-  feed.appendChild(s);
+  feed.appendChild(s);slides.push(s);
  });
  msg.remove();
  var io=new IntersectionObserver(function(es){es.forEach(function(e){
-   var v=e.target.querySelector('video');
-   if(e.isIntersecting&&e.intersectionRatio>.65){if(!v.src)v.src=v.dataset.src;v.muted=muted;v.play().catch(function(){});try{history.replaceState(null,'',location.pathname+'?v='+encodeURIComponent(e.target.dataset.vid||''))}catch(_){}}
-   else{v.pause();if(Math.abs(e.boundingClientRect.top)>innerHeight*2&&v.src){v.removeAttribute('src');v.load()}}
- })},{root:feed,threshold:[0,.65,1]});
- document.querySelectorAll('.slide').forEach(function(s){io.observe(s)});
- var want=new URLSearchParams(location.search).get('v');
- if(want){var tgt=document.querySelector('.slide[data-vid="'+CSS.escape(want)+'"]');if(tgt)setTimeout(function(){tgt.scrollIntoView()},60);}
+   if(e.isIntersecting&&e.intersectionRatio>=.6)setActive(slides.indexOf(e.target));
+ })},{root:feed,threshold:[0,.6,1]});
+ slides.forEach(function(s){io.observe(s)});
+ /* تنقّل بلوحة المفاتيح بس — مفيش أي أزرار أسهم على الشاشة، التنقّل بالسحب */
+ document.addEventListener('keydown',function(e){
+   if(e.key==='ArrowDown'||e.key==='PageDown'){e.preventDefault();feed.scrollBy({top:feed.clientHeight,behavior:'smooth'})}
+   if(e.key==='ArrowUp'||e.key==='PageUp'){e.preventDefault();feed.scrollBy({top:-feed.clientHeight,behavior:'smooth'})}
+ });
+ document.addEventListener('visibilitychange',function(){
+   if(active<0)return;var v=slides[active].querySelector('video');
+   if(document.hidden)v.pause();else{v.muted=muted;var p=v.play();if(p&&p.catch)p.catch(function(){})}
+ });
+ var want=new URLSearchParams(location.search).get('v'),start=0;
+ if(want){for(var k=0;k<slides.length;k++){if(slides[k].dataset.vid===want){start=k;break}}}
+ if(start>0)feed.scrollTop=start*feed.clientHeight;
+ setActive(start);
 }).catch(function(){msg.textContent='تعذر تحميل الشورتس، حدّث الصفحة.'});
 })();
-</script><div id="sNav" style="position:fixed;inset-inline-end:14px;bottom:calc(120px + env(safe-area-inset-bottom));z-index:6;display:flex;flex-direction:column;gap:8px">
-<button type="button" id="sPrev" aria-label="الفيديو السابق" style="width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:#fff;font-size:20px;cursor:pointer">↑</button>
-<button type="button" id="sNext" aria-label="الفيديو التالي" style="width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:#fff;font-size:20px;cursor:pointer">↓</button></div>
-<script>(function(){var feed=document.getElementById('feed');function step(d){if(feed)feed.scrollBy({top:d*feed.clientHeight,behavior:'smooth'})}
-document.getElementById('sPrev').onclick=function(){step(-1)};document.getElementById('sNext').onclick=function(){step(1)};
-document.addEventListener('keydown',function(e){if(e.key==='ArrowDown'||e.key==='PageDown')step(1);if(e.key==='ArrowUp'||e.key==='PageUp')step(-1)});})();</script><script src="/HOKSH/assets/noor-enhance.js?v=push15" defer></script>
-<script src="/HOKSH/assets/noor-player.js?v=push15" defer></script>
+</script><script src="/HOKSH/assets/noor-enhance.js?v=push17" defer></script>
+<script src="/HOKSH/assets/noor-player.js?v=push17" defer></script>
 </body></html>

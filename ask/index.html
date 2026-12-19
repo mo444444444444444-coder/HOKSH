@@ -65,6 +65,50 @@ input:focus,textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 
 footer{margin-top:36px;text-align:center;color:var(--muted);font-size:13px}
 footer a{color:var(--green);font-weight:800}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+/* المساعد الذكي: هوية موحدة زمردي/ذهبي، خط إيد مريح (Marhey) للعناوين فقط، ونص قراءة واضح على الموبايل */
+#ai-assistant{position:relative;overflow:hidden}
+#ai-assistant::before{content:"";position:absolute;inset:0 0 auto;height:6px;background:linear-gradient(90deg,#0b3a2c,#14684f 45%,#c9a24b 55%,#0b3a2c)}
+#ai-assistant h2{font-family:"Marhey",system-ui,"Segoe UI",Tahoma,sans-serif;font-weight:600;font-size:clamp(26px,6vw,34px);line-height:1.5;letter-spacing:0}
+#ai-assistant .sub{font-size:15px}
+.ai-chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}
+.ai-chip{min-height:48px;padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:var(--goldsoft);color:var(--green);font-family:"Marhey",system-ui,Tahoma,sans-serif;font-size:16px;font-weight:500;cursor:pointer}
+.ai-chip:hover,.ai-chip:focus-visible{border-color:var(--gold);outline:3px solid color-mix(in srgb,var(--gold) 35%,transparent);outline-offset:2px}
+#aiMessages{max-height:560px;scroll-behavior:smooth}
+#aiMessages>*{font-size:17px;line-height:1.95}
+#aiMessages .ai-bubble-assistant{background:linear-gradient(160deg,var(--paper),var(--goldsoft));border:1px solid var(--line);color:var(--ink)}
+#aiMessages .ai-answer{max-width:100%;align-self:stretch;white-space:normal}
+.ai-answer-head{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:8px}
+.ai-answer-badge{font-family:"Marhey",system-ui,Tahoma,sans-serif;font-weight:600;font-size:17px;color:var(--green)}
+.ai-answer-time{font-size:13px;font-weight:700;color:color-mix(in srgb,var(--gold) 68%,var(--ink));border:1px solid var(--line);border-radius:999px;padding:2px 10px;background:var(--paper)}
+.ai-answer-lead{margin:6px 0;font-size:17px}
+.ai-answer-h{font-family:"Marhey",system-ui,Tahoma,sans-serif;font-weight:600;font-size:20px;line-height:1.6;color:var(--green);margin:14px 0 2px}
+.ai-answer-p{margin:2px 0}
+.ai-aya,.ai-hadith{display:block;font-family:"Amiri","Noto Naskh Arabic",serif;font-size:19px;line-height:2.05;color:var(--green);margin:8px 0}
+.ai-ref{display:block;font-size:14px;font-weight:700;color:color-mix(in srgb,var(--gold) 68%,var(--ink));margin:10px 0 0}
+.ai-sharia-note{border:1px solid var(--gold);background:var(--goldsoft);color:var(--ink);border-radius:14px;padding:10px 14px;font-size:15px;font-weight:700;margin:8px 0}
+.ai-src-box{margin-top:14px;border-top:1px dashed var(--line);padding-top:10px}
+.ai-src-label{font-family:"Marhey",system-ui,Tahoma,sans-serif;font-weight:600;color:var(--green);margin:0 0 8px}
+.ai-src-link{display:flex;gap:8px;align-items:center;min-height:48px;padding:9px 14px;margin:7px 0;border:1px solid var(--line);border-radius:14px;background:var(--paper);font-weight:700}
+.ai-src-link:hover,.ai-src-link:focus-visible{border-color:var(--gold);outline:3px solid color-mix(in srgb,var(--gold) 35%,transparent);outline-offset:2px}
+.ai-src-orn{color:var(--gold)}
+.ai-src-title{flex:1}
+.ai-src-type{color:var(--muted);font-weight:700;white-space:nowrap}
+.ai-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.ai-act{display:inline-flex;align-items:center;min-height:48px;padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--green);font-family:"Marhey",system-ui,Tahoma,sans-serif;font-size:16px;font-weight:500;cursor:pointer}
+.ai-act-gold{background:linear-gradient(135deg,#e8cf8f,#c9a24b);color:#071a2e;border-color:transparent}
+.ai-act:disabled{opacity:.55;cursor:wait}
+.ai-answer-foot{font-size:13px;color:var(--muted);margin:12px 0 0}
+.ai-typing{display:flex;gap:10px;align-items:center}
+.ai-typing-label{font-family:"Marhey",system-ui,Tahoma,sans-serif;font-weight:500;color:var(--green)}
+.ai-dots{display:inline-flex;gap:5px}
+.ai-dots i{width:8px;height:8px;border-radius:50%;background:var(--gold);animation:aiDot 1s infinite ease-in-out}
+.ai-dots i:nth-child(2){animation-delay:.15s}.ai-dots i:nth-child(3){animation-delay:.3s}
+@keyframes aiDot{0%,100%{transform:translateY(0);opacity:.45}50%{transform:translateY(-5px);opacity:1}}
+#aiPrompt{font-size:17px;min-height:76px}
+#ai-assistant .btn{min-height:52px}
+@media(max-width:560px){#aiMessages>*{max-width:96%}#aiMessages .ai-answer{max-width:100%}.ai-src-type{display:none}}
+@media(prefers-reduced-motion:reduce){.ai-dots i{animation:none}#aiMessages{scroll-behavior:auto}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -128,8 +172,16 @@ footer a{color:var(--green);font-weight:800}
 
 <section class="blk" id="ai-assistant" aria-label="المساعد الذكي">
 <h2>✦ المساعد الذكي</h2>
-<p class="sub">مساعد يجيب من محتوى الموقع الموثّق مع الإحالة للمصدر، ولا يُفتي من عند نفسه؛ الفتوى للشيخ عبر «اسأل الشيخ» أعلاه.</p>
-<div id="aiMessages" aria-live="polite"></div>
+<p class="sub">يرد عليك فورًا من محتوى نور الإسلام الموثّق نفسه: النص كما هو في الموقع، مع الدليل والمصدر ورابط الموضوع كاملًا داخل الموقع. ولا يُفتي من عند نفسه؛ الفتوى للشيخ عبر «اسأل الشيخ» أعلاه.</p>
+<div class="ai-chips" aria-label="أسئلة سريعة">
+<button class="ai-chip" type="button" data-ai-q="ما فضل صلاة الفجر في جماعة؟">فضل صلاة الفجر في جماعة</button>
+<button class="ai-chip" type="button" data-ai-q="ما معنى التوكل على الله؟">معنى التوكل على الله</button>
+<button class="ai-chip" type="button" data-ai-q="كيف أتوضأ وضوءًا صحيحًا؟">صفة الوضوء الصحيحة</button>
+<button class="ai-chip" type="button" data-ai-q="ما فضل بر الوالدين؟">فضل بر الوالدين</button>
+<button class="ai-chip" type="button" data-ai-q="ما هي أذكار الصباح؟">أذكار الصباح</button>
+<button class="ai-chip" type="button" data-ai-q="احكِ لي قصة سيدنا يوسف عليه السلام">قصة سيدنا يوسف عليه السلام</button>
+</div>
+<div id="aiMessages" role="log" aria-live="polite" aria-label="محادثة المساعد الذكي"></div>
 <form id="aiChatForm">
 <label for="aiPrompt">سؤالك للمساعد</label>
 <textarea id="aiPrompt" placeholder="مثال: ما فضل صلاة الفجر في جماعة؟" style="min-height:76px"></textarea>
@@ -175,12 +227,11 @@ footer a{color:var(--green);font-weight:800}
 </div>
 </div>
 
-<script src="supabase-config.js"></script>
-<script src="noor-supabase-lazy-v642.js"></script>
-<script src="noor-community.js"></script>
-<script src="noor-auth-email-v500.js"></script>
-<script src="ai-chat.js"></script>
-<script src="noor-ai-fallback-v108.js"></script>
+<script src="supabase-config.js" defer></script>
+<script src="noor-supabase-lazy-v642.js" defer></script>
+<script src="noor-community.js" defer></script>
+<script src="noor-auth-email-v500.js" defer></script>
+<script src="ai-chat.js?v=push17ai" defer></script>
 <script src="/HOKSH/new/assets/theme.js?v=clean1" defer></script>
 <script src="/HOKSH/new/assets/num-ar.js?v=clean1" defer></script>
 </body>
