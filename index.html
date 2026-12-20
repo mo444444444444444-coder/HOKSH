@@ -645,11 +645,11 @@ arr.slice(rot).concat(arr.slice(0,rot)).forEach(function(c){g.appendChild(c)});}
 try{if(location.hash&&location.hash.length>1){var el=document.querySelector(location.hash);
 if(el)setTimeout(function(){el.scrollIntoView({behavior:'smooth'})},350);}}catch(e){}
 })();
-</script><script src="./noor-adhan-global-v1.js" defer></script><script>
+</script><script src="./noor-adhan-global-v2.js" defer></script><script>
 (function(){
 /* لوحة يومك: حساب مواقيت على الجهاز بنفس طريقة صفحة الأذان وإعداداتها المحفوظة */
 var S={lat:31.1316,lon:33.7984,name:"العريش",tz:"Africa/Cairo",method:5,school:0};
-try{var saved=JSON.parse(localStorage.getItem("adhan.s")||"null");if(saved&&saved.lat){S.lat=saved.lat;S.lon=saved.lon;S.name=saved.name||S.name;S.tz=saved.tz||S.tz;S.method=saved.method||5;S.school=saved.school||0}}catch(e){}
+try{var saved=JSON.parse(localStorage.getItem("adhan.s")||"null");if(saved&&isFinite(+saved.lat)&&isFinite(+saved.lon)&&Math.abs(+saved.lat)<=90&&Math.abs(+saved.lon)<=180){S.lat=+saved.lat;S.lon=+saved.lon;S.name=saved.name||S.name;S.tz=saved.tz||S.tz;S.method=+saved.method||5;S.school=+saved.school||0}}catch(e){}
 var D2R=Math.PI/180,R2D=180/Math.PI;
 function dsin(d){return Math.sin(d*D2R)}function dcos(d){return Math.cos(d*D2R)}function dtan(d){return Math.tan(d*D2R)}
 function darccos(x){return R2D*Math.acos(x)}function darctan2(y,x){return R2D*Math.atan2(y,x)}function darccot(x){return R2D*Math.atan(1/x)}
@@ -680,10 +680,11 @@ function computeTimes(y,mo,d){
   t.maghrib=ang(0.833,p.maghrib,1);t.isha=(ii>0?(t.maghrib+ii/60):ang(ia,p.isha,1))}
  var out={};
  for(var k in t){var h=fixH(t[k]+tzH-lng/15),mn=Math.round(h*60);if(mn>=1440)mn-=1440;if(mn<0)mn+=1440;out[k]=mn*60}
+ for(var k2 in out){if(!isFinite(out[k2])){if(!computeTimes._fb){computeTimes._fb=1;var keep={lat:S.lat,lon:S.lon,tz:S.tz};S.lat=30.0444;S.lon=31.2357;S.tz="Africa/Cairo";var r=computeTimes(y,mo,d);S.lat=keep.lat;S.lon=keep.lon;S.tz=keep.tz;computeTimes._fb=0;return r}break}}
  return out;
 }
 function nowIn(z){try{var p={};new Intl.DateTimeFormat("en-GB",{timeZone:z,hour12:false,year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit"}).formatToParts(new Date()).forEach(function(x){p[x.type]=x.value});
- return {y:+p.year,mo:+p.month,d:+p.d,s:(+p.hour%24)*3600+ +p.minute*60+ +p.second,wd:new Date(Date.UTC(+p.year,+p.month-1,+p.day)).getUTCDay()}}
+ return {y:+p.year,mo:+p.month,d:+p.day,s:(+p.hour%24)*3600+ +p.minute*60+ +p.second,wd:new Date(Date.UTC(+p.year,+p.month-1,+p.day)).getUTCDay()}}
  catch(e){var n=new Date();return {y:n.getFullYear(),mo:n.getMonth()+1,d:n.getDate(),s:n.getHours()*3600+n.getMinutes()*60+n.getSeconds(),wd:n.getDay()}}}
 var NAMES=[["fajr","الفجر"],["sunrise","الشروق"],["dhuhr","الظهر"],["asr","العصر"],["maghrib","المغرب"],["isha","العشاء"]];
 function fmt12(sec){var h=Math.floor(sec/3600)%24,m=Math.floor(sec%3600/60),ap=h>=12?"م":"ص";h=h%12||12;return h+":"+(m<10?"0":"")+m+" "+ap}

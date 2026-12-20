@@ -51,6 +51,12 @@ button.b.alt{background:transparent;color:var(--gold2);border:1px solid var(--go
 .note{font-size:12.5px;color:var(--mut);line-height:1.7;margin:8px 0 0}
 .stat{font-size:12.5px;text-align:center;color:var(--mut);margin:6px 0 14px;min-height:18px}
 .stat.off{color:var(--gold2)}
+.act-steps{margin:0 0 4px;padding-inline-start:22px;color:var(--ink);font-size:14.5px;line-height:2}
+.act-check{list-style:none;margin:10px 0 0;padding:0;font-size:13.5px;line-height:1.9;color:var(--mut)}
+.act-check li::before{content:"○ ";color:var(--gold2)}
+.act-check li.ok{color:var(--ink)}
+.act-check li.ok::before{content:"✓ ";color:var(--gold2);font-weight:800}
+#activateAll{font-size:18px;padding:16px 14px;border-radius:14px}
 
 /* ==== شاشة الأذان الكاملة + مفاتيح الصلوات (v107) ==== */
 .pgrid{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}
@@ -145,6 +151,22 @@ html,body{max-width:100%;overflow-x:hidden}
  <div class="stat" id="stat"></div>
  <section class="list" id="list" aria-label="مواقيت اليوم"></section>
 
+ <section class="panel" id="activatePanel">
+  <h2>فعّل الأذان في ٣ خطوات</h2>
+  <ol class="act-steps">
+   <li>اختر مدينتك أو «استخدم موقعي الحالي» تحت</li>
+   <li>اضغط الزر الذهبي واختر «سماح» للإشعارات</li>
+   <li>اسمع صوت المؤذن وتأكد إن صوت الموبايل مش صامت</li>
+  </ol>
+  <button class="b" id="activateAll" type="button">🔔 فعّل الأذان دلوقتي</button>
+  <p class="note" id="activateStat">زر واحد يفعّل الأذان بصوته والتنبيه قبل الصلاة والإشعارات، ويشغّل لك صوت المؤذن للتجربة.</p>
+  <ul class="act-check">
+   <li id="chkSound">الصوت: لسه ما اتجهزش</li>
+   <li id="chkNotif">الإشعارات: لسه ما اتسمحش بيها</li>
+   <li id="chkPush">إشعار والمتصفح مقفول: لسه مش مفعّل</li>
+  </ul>
+ </section>
+
  <section class="panel">
   <h2>المكان</h2>
   <button class="b" id="geo">استخدم موقعي الحالي</button>
@@ -163,11 +185,14 @@ html,body{max-width:100%;overflow-x:hidden}
   <div class="sw"><span>تشغيل الأذان والتنبيه</span><input type="checkbox" id="notif"></div>
   <p class="note" id="adhanStatus">الأذان غير مفعّل.</p>
   <label for="lead">قبل الأذان بـ</label>
-  <select id="lead"><option value="0">وقت الأذان</option><option value="5">٥ دقائق</option><option value="10" selected>١٠ دقائق</option><option value="15">١٥ دقيقة</option><option value="30">٣٠ دقيقة</option></select>
-   <label for="sound">نوع الأذان</label>
+  <select id="lead"><option value="0">وقت الأذان بس</option><option value="1">دقيقة</option><option value="3">٣ دقائق</option><option value="5">٥ دقائق</option><option value="10" selected>١٠ دقائق</option><option value="15">١٥ دقيقة</option><option value="30">٣٠ دقيقة</option></select>
+   <label for="sound">المؤذن</label>
    <select id="sound">
-    <option value="full">أذان كامل (٣ دقائق)</option>
-    <option value="short">أذان قصير (٤٥ ثانية)</option>
+    <option value="full">أحمد العمادي — أذان كامل (٣ دقائق)</option>
+    <option value="alafasy">مشاري راشد العفاسي — أذان كامل</option>
+    <option value="nafees">أحمد النفيس — أذان كامل</option>
+    <option value="zahrani">منصور الزهراني — أذان كامل</option>
+    <option value="short">أحمد العمادي — أذان قصير (٤٥ ثانية)</option>
     <option value="tone">نغمة هادئة فقط</option>
    </select>
   <button class="b alt" id="tryAdhan2" type="button">جرّب صوت الأذان دلوقتي</button>
@@ -175,7 +200,7 @@ html,body{max-width:100%;overflow-x:hidden}
  </section>
  <section class="panel">
   <h2>إشعارات الأذان على الموبايل</h2>
-  <p class="note" style="margin-top:0">اضغط الزر تحت، وهيظهر لك طلب إذن من المتصفح: اختر «سماح». بكده يوصلك إشعار وقت الأذان حتى لو الصفحة في الخلفية أو المتصفح مقفول (بصوت إشعارات موبايلك، واضغط الإشعار فيفتح شاشة الأذان بصوته الكامل).</p>
+  <p class="note" id="pushNote" style="margin-top:0">اضغط الزر تحت، وهيظهر لك طلب إذن من المتصفح: اختر «سماح». الإشعار يوصلك والصفحة في الخلفية، واضغطه فيفتح شاشة الأذان بصوته الكامل. أما والمتصفح مقفول تمامًا فالإشعار محتاج خادم إشعارات من إدارة الموقع ولسه بيجهز؛ المضمون دلوقتي الأذان الكامل والصفحة أو التطبيق المثبّت مفتوح أو في الخلفية.</p>
   <button class="b" id="pushBtn" type="button">فعّل إشعارات الأذان</button>
   <p class="note" id="pushStat">الإشعارات غير مفعّلة.</p>
   <p class="push-why" id="pushWhy" hidden></p>
@@ -188,7 +213,7 @@ html,body{max-width:100%;overflow-x:hidden}
   <button class="b alt" id="tryAdhan" type="button">جرّب دلوقتي</button>
   <div class="play-bar" id="playBar" hidden><span class="eq"><i></i><i></i><i></i><i></i></span><b id="playTxt">الأذان بيشتغل الآن</b><button id="playStop" type="button">■ إيقاف</button></div>
  </section>
- <p class="note" style="text-align:center">تسجيل الأذان: أحمد العمادي — ملكية عامة (Public Domain Mark 1.0) من archive.org/details/adhan.notifications، مضغوط 112 كيلوبت/ثانية.</p>
+ <p class="note" style="text-align:center">تسجيل الأذان: أحمد العمادي — ملكية عامة (Public Domain Mark 1.0) من archive.org/details/adhan.notifications، مضغوط 112 كيلوبت/ثانية. أصوات العفاسي والنفيس والزهراني من مشغّل AlAdhan (aladhan.com/download-adhans)، ولو النت قطع بيشتغل تسجيل العمادي المحفوظ على الموقع تلقائيًا.</p>
  <p class="note" style="text-align:center">المواقيت تتحدد على جهازك بدون إنترنت وفق الهيئة المصرية العامة للمساحة افتراضيًا (حساب فلكي مطابق للجداول المنشورة بالدقيقة).</p>
 </main>
 <div class="afull" id="afull" role="dialog" aria-modal="true" aria-label="الأذان">
@@ -349,7 +374,7 @@ function gatePush(){
   pb.textContent="فعّل إشعارات الأذان";pushStat("جارٍ التحقق من الاشتراك…","");
   rootReg().then(function(reg){return reg?reg.pushManager.getSubscription():null}).then(function(sub){
    if(sub&&S.pushServerOk){pb.innerHTML="الإشعارات مفعّلة <i class=ni-check></i>";
-    pushStat("مفعّلة على الجهاز ده — هيوصلك إشعار وقت الأذان حتى لو المتصفح مقفول.","")}
+    pushStat(pushLoopOn()?"مفعّلة على الجهاز ده — هيوصلك إشعار وقت الأذان حتى لو المتصفح مقفول.":"اشتراكك اتسجل ✓ إرسال الإشعار والمتصفح مقفول لسه بيجهز من إدارة الموقع؛ الأذان شغال بصوته الكامل والصفحة أو التطبيق مفتوح أو في الخلفية.","")}
    else if(sub){pb.textContent="أكمل تفعيل إشعارات الأذان";
     pushStat("الإذن موجود والاشتراك على الجهاز موجود، لكن تأكيد الخادم ناقص. اضغط الزر لإكمال التفعيل.","",true)}
    else{pb.textContent="فعّل إشعارات الأذان";
@@ -420,7 +445,7 @@ function enablePush(){
     pushStat("الإشعارات مفعّلة على الجهاز ده: توصلك والصفحة مفتوحة أو في الخلفية. لما التطبيق يكون مقفول تمامًا محتاج تطبيق الموبايل (APK).","");return}
    if(r&&r.ok){S.pushOn=true;S.enabled=true;S.notif=true;S.pushServerOk=true;save();
     var nb=$("notif");if(nb)nb.checked=true;
-    pushStat("تم تفعيل إشعارات الأذان على الجهاز ده — هيوصلك إشعار وقت الأذان حتى لو المتصفح مقفول.","");
+    pushStat(pushLoopOn()?"تم تفعيل إشعارات الأذان على الجهاز ده — هيوصلك إشعار وقت الأذان حتى لو المتصفح مقفول.":"اتسجل اشتراك الإشعارات ✓ إرسال الإشعار والمتصفح مقفول لسه بيجهز من إدارة الموقع؛ الأذان شغال بصوته الكامل والصفحة أو التطبيق مفتوح أو في الخلفية.","");
     if(btn)btn.innerHTML="الإشعارات مفعّلة <i class=ni-check></i>";adhanStatus();armTimer()}
    else{S.pushServerOk=false;save();
     pushStat("الإذن اتسمح بيه، لكن تسجيل الإشعارات على الخادم ما كملش، فإشعار المتصفح المقفول لسه مش شغال. الأذان هيشتغل والصفحة أو التطبيق مفتوح أو في الخلفية. جرّب الزر تاني بعد شوية.",true);
@@ -469,19 +494,34 @@ function afStopMedia(){
   navigator.mediaSession.setActionHandler("pause",null);navigator.mediaSession.setActionHandler("stop",null)}}catch(e){}
 }
 var afAdhan=null,afUnlocked=false;
-function afSound(){return (S.sound==="short"||S.sound==="full")?S.sound:"tone"}
+var MUEZZIN={full:"adhan-full.mp3",short:"adhan-short.mp3",alafasy:"https://cdn.aladhan.com/audio/adhans/a9.mp3",nafees:"https://cdn.aladhan.com/audio/adhans/a1.mp3",zahrani:"https://cdn.aladhan.com/audio/adhans/a11-mansour-al-zahrani.mp3"};
+function afSrc(){return MUEZZIN[S.sound]||MUEZZIN.full}
+function afSound(){return MUEZZIN[S.sound]?S.sound:"tone"}
+function pushLoopOn(){return window.NOOR_PUSH_LOOP===true}
 function afUnlock(){
  if(afUnlocked)return;afUnlocked=true;
  afCtx=afCtx||afCtxMake();try{if(afCtx&&afCtx.state==="suspended")afCtx.resume()}catch(e){}
  if(afSound()!=="tone"){try{
   if(!afAdhan){afAdhan=new Audio();afAdhan.addEventListener("ended",function(){afWatchStop()})}
-  var src=afSound()==="short"?"adhan-short.mp3":"adhan-full.mp3";
+  var src=afSrc();
   if(afAdhan.getAttribute("data-src")!==src){afAdhan.src=src;afAdhan.setAttribute("data-src",src)}
   afAdhan.preload="auto";afAdhan.load();
  }catch(e){}}
  adhanStatus();
 }
 ["pointerdown","touchend","keydown"].forEach(function(ev){document.addEventListener(ev,afUnlock,{once:true,passive:true})});
+function actRefresh(){
+ var a=$("chkSound"),b=$("chkNotif"),c=$("chkPush");if(!a||!b||!c)return;
+ a.textContent=afUnlocked?"الصوت جاهز على الجهاز ده":"الصوت: اضغط «فعّل الأذان دلوقتي» أو المس الشاشة مرة";
+ a.className=afUnlocked?"ok":"";
+ var perm=("Notification" in window)?Notification.permission:"none";
+ b.textContent=perm==="granted"?"الإشعارات مسموحة":perm==="denied"?"الإشعارات مقفولة من إعدادات المتصفح — فعّلها من إعدادات الموقع":"الإشعارات: لسه ما اتسمحش بيها";
+ b.className=perm==="granted"?"ok":"";
+ c.textContent=S.pushServerOk?(pushLoopOn()?"إشعار والمتصفح مقفول مفعّل":"اشتراك الإشعارات متسجل، وإرسال الخادم والمتصفح مقفول بيجهز من إدارة الموقع"):"إشعار والمتصفح مقفول: لسه مش مفعّل";
+ c.className=(S.pushServerOk&&pushLoopOn())?"ok":"";
+ var pn=$("pushNote");
+ if(pn&&pushLoopOn())pn.textContent="اضغط الزر تحت، وهيظهر لك طلب إذن من المتصفح: اختر «سماح». بكده يوصلك إشعار وقت الأذان حتى لو الصفحة في الخلفية أو المتصفح مقفول (بصوت إشعارات موبايلك، واضغط الإشعار فيفتح شاشة الأذان بصوته الكامل).";
+}
 function adhanStatus(){
  var el=$("adhanStatus");if(!el)return;
  if(!S.enabled){el.textContent="الأذان غير مفعّل. شغّل المفتاح اللي فوق.";return}
@@ -489,17 +529,24 @@ function adhanStatus(){
  el.textContent="الأذان مفعّل"+(S.name?(" — "+S.name):"")+
   (perm==="granted"?" · الإشعارات مسموحة":" · الإشعارات لسه مش مسموحة (فعّلها من تحت)")+
   (afUnlocked?" · الصوت جاهز":" · المس الشاشة مرة عشان الصوت يبقى جاهز")+
-  (S.pushServerOk?" · إشعار المتصفح المقفول مفعّل":"");
+  (S.pushServerOk?(pushLoopOn()?" · إشعار المتصفح المقفول مفعّل":" · اشتراك الإشعارات متسجل وإرسال الخادم بيجهز"):"");
+ actRefresh();
 }
 function afPlayAdhan(){
  afCtx=afCtx||afCtxMake();try{if(afCtx&&afCtx.state==="suspended")afCtx.resume()}catch(e){}
  if(afSound()==="tone"){afPlayTone();return}
  if(!afAdhan){afAdhan=new Audio();afAdhan.preload="none";afAdhan.addEventListener("ended",function(){afWatchStop()})}
- var src=afSound()==="short"?"adhan-short.mp3":"adhan-full.mp3";
+ var src=afSrc();
  if(afAdhan.getAttribute("data-src")!==src){afAdhan.src=src;afAdhan.setAttribute("data-src",src)}
  try{afAdhan.currentTime=0}catch(e){}
  var pr=afAdhan.play();
  if(pr&&pr.catch)pr.catch(function(){
+  if(afAdhan.getAttribute("data-src")!=="adhan-full.mp3"){
+   afAdhan.src="adhan-full.mp3";afAdhan.setAttribute("data-src","adhan-full.mp3");
+   var pr2=afAdhan.play();
+   if(pr2&&pr2.catch)pr2.catch(function(){var b=afEl("afullPlay");if(b)b.hidden=false;if(afCtx&&afCtx.state==="running")afPlayTone()});
+   return;
+  }
   var b=afEl("afullPlay");if(b)b.hidden=false;
   if(afCtx&&afCtx.state==="running")afPlayTone();
  });
@@ -546,7 +593,7 @@ function stopPreview(){try{if(afAdhan){afAdhan.pause()}}catch(e){}playBar(false)
 if(afTry)afTry.addEventListener("click",function(){
  if(afAdhan&&!afAdhan.paused){stopPreview();return}
  afCtx=afCtx||afCtxMake();try{if(afCtx&&afCtx.state==="suspended")afCtx.resume()}catch(e){}
- var src=(S.sound==="short")?"adhan-short.mp3":"adhan-full.mp3";
+ var src=afSrc();
  if(!afAdhan){afAdhan=new Audio();afAdhan.addEventListener("playing",function(){playBar(true,"الأذان بيشتغل الآن")});afAdhan.addEventListener("ended",function(){playBar(false)});afAdhan.addEventListener("error",function(){playBar(false);afPlayTone()})}
  if(afAdhan.getAttribute("data-src")!==src){afAdhan.src=src;afAdhan.setAttribute("data-src",src);afAdhan.load()}
  try{afAdhan.currentTime=0}catch(e){}
@@ -709,6 +756,27 @@ if("serviceWorker" in navigator){try{navigator.serviceWorker.register("./sw.js")
 }catch(e){}})();
 load();
 envApply();
+(function(){
+ var btn=$("activateAll");if(!btn)return;
+ btn.addEventListener("click",function(){
+  afUnlock();
+  S.enabled=true;S.notif=true;save();
+  var nb=$("notif");if(nb)nb.checked=true;
+  armTimer();adhanStatus();
+  var st=$("activateStat");
+  if(ENV.webview){if(st)st.textContent="الأذان اتفعّل بصوته هنا. للإشعارات افتح الصفحة في المتصفح الأول (الخطوات فوق).";}
+  else if(ENV.isIOS&&!ENV.standalone){if(st)st.textContent="الأذان اتفعّل بصوته هنا. للإشعارات أضف الموقع للشاشة الرئيسية الأول (الخطوات فوق).";}
+  else if(("Notification" in window)&&Notification.permission==="denied"){
+   if(st)st.textContent="الأذان اتفعّل بصوته والصفحة مفتوحة، لكن الإشعارات مقفولة من إعدادات المتصفح. فعّلها من إعدادات الموقع ثم اضغط الزر تاني.";
+  }else{
+   if(st)st.textContent="اتفعّل الأذان ✓ هيظهر طلب إذن إشعارات: اختر «سماح». وده صوت المؤذن اللي اخترته للتجربة — أوقفه من شريط التشغيل تحت.";
+   enablePush();
+  }
+  if(afTry2)afTry2.click();
+  setTimeout(actRefresh,1200);
+ });
+ actRefresh();
+})();
 (function(){try{
  var q=new URLSearchParams(location.search);
  if(q.get("adhan")){var pk=q.get("p")||"";var nm=PLBL[pk]||"الأذان";afWatchStart();

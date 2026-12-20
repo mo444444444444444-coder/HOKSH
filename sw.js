@@ -1,11 +1,11 @@
 /* نور الإسلام — Service Worker نظيف واحد.
    تخزين مسبق للغلاف الحالي فقط، HTML بشبكة ذات مهلة ثم كاش حتى لا تعلّق الصفحة،
    كود stale-while-revalidate، صور كاش أولًا، والأساسيات تعمل دون اتصال. */
-const BUILD='clean-2026-12-20-a';
+const BUILD='clean-2026-12-20-b';
 const CACHE='noor-islam-'+BUILD;
 const API_CACHE='noor-islam-api-v171';
 const CORE=['./','./index.html','./offline.html','./manifest.webmanifest','./icon.svg',
- './new/assets/theme.js','./new/assets/num-ar.js','./assets/noor-player.js','./assets/noor-enhance.js','./noor-yt-embed.js','./noor-yt-embed.css','./noor-adhan-global-v1.js','./ur/new-muslim.html','./search/','./developer/','./new/shorts/','./ask/',
+ './new/assets/theme.js','./new/assets/num-ar.js','./assets/noor-player.js','./assets/noor-enhance.js','./noor-yt-embed.js','./noor-yt-embed.css','./noor-adhan-global-v2.js','./ur/new-muslim.html','./search/','./developer/','./new/shorts/','./ask/',
  './journey/','./learn/','./achievements/','./library/','./reciters/','./adhan/','./new/quran/','./new/adhkar/','./new/hadith/','./new/tafsir/','./new/seerah/','./new/fiqh/','./new/history/','./new/prayer/','./new/favorites/','./khutba/','./khutba/weekly.json','./tools/','./methodology/','./ruqya/','./aqeedah/','./tazkiyah/','./family/','./fatwa/','./quran/mushaf/','./new/adhkar/'];
 self.addEventListener('install',e=>{
   e.waitUntil(caches.open(CACHE)
@@ -27,7 +27,7 @@ self.addEventListener('fetch',e=>{
   const u=new URL(e.request.url);
   if(e.request.method!=='GET')return;
   if(u.origin!==location.origin){
-    if(['api.alquran.cloud','cdn.islamic.network','cdn.mp3quran.net','verses.quran.com','api.quran.com','everyayah.com','server7.mp3quran.net','server8.mp3quran.net','server10.mp3quran.net','server11.mp3quran.net','server12.mp3quran.net','server13.mp3quran.net','server15.mp3quran.net','cdn.jsdelivr.net'].includes(u.hostname)){
+    if(['api.alquran.cloud','cdn.islamic.network','cdn.mp3quran.net','verses.quran.com','api.quran.com','everyayah.com','server7.mp3quran.net','server8.mp3quran.net','server10.mp3quran.net','server11.mp3quran.net','server12.mp3quran.net','server13.mp3quran.net','server15.mp3quran.net','cdn.jsdelivr.net','cdn.aladhan.com'].includes(u.hostname)){
       e.respondWith(caches.open(API_CACHE).then(async c=>{
         const hit=await c.match(e.request); if(hit)return hit;
         const r=await fetch(e.request); if(r.ok)c.put(e.request,r.clone()); return r;
