@@ -71,7 +71,8 @@ a{color:var(--green)}
 </main>
 <script>
 (function(){
-  var BUILD="v1126", BUILT="2026-12-14";
+  var BUILD="جارٍ التحقق…", BUILT="جارٍ التحقق…";
+  fetch("../version.json",{cache:"no-store"}).then(function(r){return r.json()}).then(function(v){ if(v.build)$("ver").textContent=v.build; if(v.time)$("built").textContent=new Date(v.time).toLocaleString("ar-EG",{dateStyle:"full",timeStyle:"short"}); }).catch(function(){});
   var $=function(i){return document.getElementById(i)};
   $('ver').textContent=BUILD;
   $('built').textContent=BUILT;
@@ -85,7 +86,7 @@ a{color:var(--green)}
   }).catch(function(){});
   // إصدار الكاش الفعلي من sw.js
   fetch('../sw.js',{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
-    var m=t.match(/SW_BUILD\s*=\s*'([^']+)'/)||t.match(/noor-islam-(v\d+)/);
+    var m=t.match(/const BUILD='([^']+)'/)||t.match(/SW_BUILD\s*=\s*'([^']+)'/)||t.match(/noor-islam-(v\d+)/);
     if(m)$('swver').textContent=m[1];
   }).catch(function(){ $('swver').textContent='غير متاح'; });
   var st=$('st');

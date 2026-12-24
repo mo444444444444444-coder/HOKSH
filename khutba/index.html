@@ -41,7 +41,7 @@ footer{text-align:center;color:var(--muted);padding:20px;font-size:14px}
 </style></head>
 <body><header><h1>🕌 خطبة الجمعة</h1><p>خطبة الأسبوع من وزارة الأوقاف ومكتبة خطب كاملة بالاستشهادات</p></header>
 <div class="wrap"><a class="back" href="/HOKSH/">← الصفحة الرئيسية</a>
-<section class="weekly" id="weeklyCard"><span class="badge">خطبة هذا الأسبوع</span>
+<section class="weekly" id="weeklyCard"><span class="badge" id="wBadge">خطبة هذا الأسبوع</span>
 <h2 id="wTitle">نجدة المكروبين.. مواساة للنفوس وجبر للخواطر</h2>
 <p class="meta" id="wMeta">الجمعة 18 ديسمبر 2026 الموافق 9 رجب 1448هـ · وزارة الأوقاف المصرية — زاد الأئمة والخطباء، الإصدار 85 · الخطبة الثانية: حماية الأبناء مسئولية وأمانة</p>
 <p id="wSummary">نجدة المكروبين وجبر خواطرهم من أعظم القربات، وجزاؤها تفريج كرب يوم القيامة.</p>
@@ -65,6 +65,10 @@ b.classList.add('on');cur=b.dataset.f;filt();});});
 document.getElementById('q').addEventListener('input',filt);
 fetch('/HOKSH/khutba/weekly.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(w){
 document.getElementById('wTitle').textContent=w.title;
+ var _t=new Date(),_tk=_t.getFullYear()+'-'+String(_t.getMonth()+1).padStart(2,'0')+'-'+String(_t.getDate()).padStart(2,'0'),_b=document.getElementById('wBadge');
+ if(_b&&w.date_iso)_b.textContent=(w.date_iso===_tk?'خطبة جمعة اليوم':(w.date_iso>_tk?'خطبة الجمعة القادمة':'خطبة الجمعة الماضية — والجديدة تتحدث مساء الخميس'));
+ var _t=new Date(),_tk=_t.getFullYear()+'-'+String(_t.getMonth()+1).padStart(2,'0')+'-'+String(_t.getDate()).padStart(2,'0'),_b=document.getElementById('wBadge');
+ if(_b&&w.date_iso)_b.textContent=(w.date_iso===_tk?'خطبة جمعة اليوم':(w.date_iso>_tk?'خطبة الجمعة القادمة':'خطبة الجمعة الماضية — والجديدة تتحدث مساء الخميس'));
 document.getElementById('wMeta').textContent=w.date_gregorian+' الموافق '+w.date_hijri+' · '+w.source+' · الخطبة الثانية: '+w.second_title;
 document.getElementById('wSummary').textContent=w.summary;
 document.getElementById('wLink').href='/HOKSH/khutba/'+w.slug+'/';

@@ -118,7 +118,7 @@ function render(){
  document.getElementById('hijri').textContent=ST.name+' · '+ar(new Intl.DateTimeFormat('ar-EG-u-ca-islamic-umalqura-nu-arab',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(d));
  tick();
 }
-function tick(){
+var _lastDay=new Date().toDateString();function tick(){if(new Date().toDateString()!==_lastDay){_lastDay=new Date().toDateString();render();return}
  var P2=window.NOOR_PRAYER; if(!P2) return;
  var d=new Date(), tz=offsetFor(ST.zone,d), t=P2.compute(d,ST.lat,ST.lng,tz,ST.method,false);
  var now=d.getHours()+d.getMinutes()/60+d.getSeconds()/3600;

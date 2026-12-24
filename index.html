@@ -422,6 +422,18 @@ html[data-theme="dark"] .guide-doors .gd-main span{color:#e8cf8f}
 .today{margin:18px 0 6px;background:linear-gradient(160deg,#0b3a2c,#07271e 70%);border:1px solid rgba(232,207,143,.45);border-radius:26px;padding:18px 16px 16px;color:#fdf6e3;box-shadow:0 18px 40px rgba(4,32,24,.35)}
 .today h2{margin:0 0 4px;font-size:21px;color:var(--noor-gold-soft,#f3dfae);text-align:center}
 .today .t-date{text-align:center;color:#cfe3d4;font-size:13.5px;margin:0 0 14px}
+.adhan-strip{margin-top:12px;background:rgba(255,255,255,.06);border:1px solid rgba(232,207,143,.35);border-radius:16px;padding:12px 14px}
+.adhan-strip p{margin:0 0 10px;font-size:14.5px;color:#fdf6e3;line-height:1.8}
+.adhan-strip .as-btns{display:flex;flex-wrap:wrap;gap:8px}
+.adhan-strip button,.adhan-strip a{font:inherit;font-size:14.5px;font-weight:700;border-radius:999px;padding:9px 16px;cursor:pointer;text-decoration:none}
+.adhan-strip .as-main{background:linear-gradient(160deg,#e8cf8f,#c9a44e);color:#231a05;border:0}
+.adhan-strip .as-alt{background:transparent;color:#f3dfae;border:1px solid rgba(232,207,143,.55)}
+.night-line{margin:10px 2px 0;font-size:14px;color:#cfe3d4;text-align:center;line-height:1.9}
+.night-line b{color:#f3dfae}
+.name-day{margin-top:12px;background:rgba(255,255,255,.06);border:1px solid rgba(232,207,143,.35);border-radius:16px;padding:12px 14px;text-align:center}
+.name-day .nd-l{font-size:13px;color:#cfe3d4;margin:0}
+.name-day .nd-n{font-family:Amiri,serif;font-size:30px;color:#f3dfae;margin:2px 0}
+.name-day a{color:#fdf6e3;font-size:14px;font-weight:700}
 .prayer-card{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.06);border:1px solid rgba(232,207,143,.35);border-radius:20px;padding:14px}
 .prayer-card .pc-ic{flex:0 0 54px;width:54px;height:54px;border-radius:16px;background:linear-gradient(145deg,#14684f,#0b3a2c);border:1px solid rgba(232,207,143,.5);display:grid;place-items:center;color:#f3dfae}
 .prayer-card .pc-main{flex:1;min-width:0}
@@ -474,7 +486,7 @@ html[data-theme="dark"] .guide-doors .gd-main span{color:#e8cf8f}
 <aside id="siteDrawer" aria-label="فهرس كل أقسام الموقع" hidden>
  <div class="dr-head"><span>✦ فهرس نور الإسلام</span><button type="button" id="drawerClose" aria-label="إغلاق القائمة">✕</button></div>
  <p class="dr-intro">كل أقسام الموسوعة في مكان واحد، مرتبة في أربع مجموعات. اختر قسمًا وسيفتح داخل نفس النسخة.</p>
- <div class="dr-group" id="dr-worship"><h3>العبادة والقرآن</h3><div class="dr-grid"><a href="/HOKSH/new/quran/">القرآن الكريم</a><a href="/HOKSH/quran/mushaf/">المصحف ٦٠٤ صفحات</a><a href="/HOKSH/new/adhkar/">الأذكار والدعاء</a><a href="/HOKSH/manasik/">المناسك</a><a href="/HOKSH/reciters/">الصوتيات والقرّاء</a><a href="/HOKSH/minshawi/">تلاوة المنشاوي</a><a href="/HOKSH/adhan/">المواقيت والقبلة</a><a href="/HOKSH/new/prayer/">مواقيت الصلاة</a><a href="/HOKSH/khutba/">خطبة الجمعة <small>32 خطبة</small></a></div></div><div class="dr-group" id="dr-knowledge"><h3>العلم والمعرفة</h3><div class="dr-grid"><a href="/HOKSH/new/hadith/">الحديث الشريف</a><a href="/HOKSH/new/tafsir/">التفسير</a><a href="/HOKSH/new/seerah/">السيرة النبوية</a><a class="dr-star" href="/HOKSH/learn/#prophets">قصص الأنبياء <small>٢٥ نبيًا</small></a><a href="/HOKSH/new/fiqh/">الفقه والأحكام</a><a href="/HOKSH/new/history/">التاريخ الإسلامي</a><a href="/HOKSH/journey/">رحلة الإسلام</a><a href="/HOKSH/topic/">كل المواضيع <small data-topic-count>١٬٨٢٧</small></a><a href="/HOKSH/aalam/">أعلام الإسلام <small>١٬٠٤٥</small></a><a href="/HOKSH/learn/">تعلّم <small>٥٤ درسًا</small></a><a href="/HOKSH/bab/">أبواب <small>١٢ بابًا</small></a><a href="/HOKSH/mustalah/">مصطلح الحديث</a><a href="/HOKSH/library/">المكتبة</a><a href="/HOKSH/aqeedah/">العقيدة والتوحيد</a><a href="/HOKSH/tazkiyah/">التزكية والأخلاق</a><a href="/HOKSH/family/">ركن الأسرة والطفل</a><a href="/HOKSH/fatwa/">الفتاوى الشائعة</a><a href="/HOKSH/ruqya/">الرقية والطب النبوي</a></div></div><div class="dr-group" id="dr-services"><h3>خدمات وأدوات</h3><div class="dr-grid"><a href="/HOKSH/new/shorts/">فيديوهات شورتس دينية <small>٢١٥</small></a><a href="/HOKSH/ask/">اسأل الشيخ</a><a href="/HOKSH/ask/#ai-assistant">المساعد الذكي</a><a href="/HOKSH/search/">البحث الشامل</a><a href="/HOKSH/new/favorites/">المفضلة</a><a href="/HOKSH/tools/">أدوات المسلم</a><a href="/HOKSH/achievements/">إنجازات وأرقام</a></div></div><div class="dr-group" id="dr-about"><h3>لغات وعن الموقع</h3><div class="dr-grid"><a href="/HOKSH/en/new-muslim.html">New Muslim (English)</a><a href="/HOKSH/fr/new-muslim.html">Nouveau musulman (Français)</a><a href="/HOKSH/ur/new-muslim.html">نیا مسلمان (اردو)</a><a href="/HOKSH/methodology/">منهجية الموقع ومصادره</a><a href="/HOKSH/sitemap/">خريطة الموقع</a><a href="/HOKSH/developer/">المطور محمد شعبان محارب</a><a href="/HOKSH/version/">عن الإصدار</a><a href="/HOKSH/privacy.html">الخصوصية</a></div></div>
+ <div class="dr-group" id="dr-worship"><h3>العبادة والقرآن</h3><div class="dr-grid"><a href="/HOKSH/new/quran/">القرآن الكريم</a><a href="/HOKSH/quran/mushaf/">المصحف ٦٠٤ صفحات</a><a href="/HOKSH/new/adhkar/">الأذكار والدعاء</a><a href="/HOKSH/manasik/">المناسك</a><a href="/HOKSH/reciters/">الصوتيات والقرّاء</a><a href="/HOKSH/minshawi/">تلاوة المنشاوي</a><a href="/HOKSH/adhan/">المواقيت والقبلة</a><a href="/HOKSH/new/prayer/">مواقيت الصلاة</a><a href="/HOKSH/khutba/">خطبة الجمعة <small>32 خطبة</small></a></div></div><div class="dr-group" id="dr-knowledge"><h3>العلم والمعرفة</h3><div class="dr-grid"><a href="/HOKSH/new/hadith/">الحديث الشريف</a><a href="/HOKSH/new/tafsir/">التفسير</a><a href="/HOKSH/new/seerah/">السيرة النبوية</a><a class="dr-star" href="/HOKSH/learn/#prophets">قصص الأنبياء <small>٢٥ نبيًا</small></a><a href="/HOKSH/new/fiqh/">الفقه والأحكام</a><a href="/HOKSH/new/history/">التاريخ الإسلامي</a><a href="/HOKSH/journey/">رحلة الإسلام</a><a href="/HOKSH/topic/">كل المواضيع <small data-topic-count>١٬٨٢٧</small></a><a href="/HOKSH/aalam/">أعلام الإسلام <small>١٬٠٤٥</small></a><a href="/HOKSH/learn/">تعلّم <small>٥٤ درسًا</small></a><a href="/HOKSH/bab/">أبواب <small>١٢ بابًا</small></a><a href="/HOKSH/mustalah/">مصطلح الحديث</a><a href="/HOKSH/library/">المكتبة</a><a href="/HOKSH/aqeedah/">العقيدة والتوحيد</a><a href="/HOKSH/tazkiyah/">التزكية والأخلاق</a><a href="/HOKSH/family/">ركن الأسرة والطفل</a><a href="/HOKSH/fatwa/">الفتاوى الشائعة</a><a href="/HOKSH/ruqya/">الرقية والطب النبوي</a></div></div><div class="dr-group" id="dr-services"><h3>خدمات وأدوات</h3><div class="dr-grid"><a href="/HOKSH/new/shorts/">فيديوهات شورتس دينية <small>٢١٥</small></a><a href="/HOKSH/ask/">اسأل الشيخ</a><a href="/HOKSH/ask/#ai-assistant">المساعد الذكي</a><a href="/HOKSH/search/">البحث الشامل</a><a href="/HOKSH/new/favorites/">المفضلة</a><a href="/HOKSH/tools/">أدوات المسلم</a><a href="/HOKSH/asmaa/">أسماء الله الحسنى</a><a href="/HOKSH/achievements/">إنجازات وأرقام</a></div></div><div class="dr-group" id="dr-about"><h3>لغات وعن الموقع</h3><div class="dr-grid"><a href="/HOKSH/en/new-muslim.html">New Muslim (English)</a><a href="/HOKSH/fr/new-muslim.html">Nouveau musulman (Français)</a><a href="/HOKSH/ur/new-muslim.html">نیا مسلمان (اردو)</a><a href="/HOKSH/methodology/">منهجية الموقع ومصادره</a><a href="/HOKSH/sitemap/">خريطة الموقع</a><a href="/HOKSH/developer/">المطور محمد شعبان محارب</a><a href="/HOKSH/version/">عن الإصدار</a><a href="/HOKSH/privacy.html">الخصوصية</a></div></div>
 </aside>
 <script>(function(){var b=document.getElementById('menuBtn'),d=document.getElementById('siteDrawer'),sh=document.getElementById('drawerShade'),c=document.getElementById('drawerClose');
 function open(groupId){d.hidden=false;sh.hidden=false;requestAnimationFrame(function(){d.classList.add('open');sh.classList.add('open');
@@ -503,6 +515,14 @@ window.noorOpenDrawer=open;})();</script>
 </div>
 <div class="prayer-bar" aria-hidden="true"><i id="prayerBarFill"></i></div>
 <div class="prayer-times" id="prayerTimes" aria-label="مواقيت صلاة اليوم"></div>
+<p class="night-line" id="nightLine" aria-live="polite"></p>
+<div class="adhan-strip" id="adhanStrip">
+<p id="adhanStripText">🔔 الأذان: بنتحقق من حالة الإذن على جهازك…</p>
+<div class="as-btns">
+<button type="button" class="as-main" id="adhanStripBtn">فعّل الأذان واسمح بالإشعارات</button>
+<button type="button" class="as-alt" id="adhanTestBtn">جرّب صوت الأذان</button>
+<a class="as-alt" href="/HOKSH/adhan/">إعدادات الأذان والمؤذن</a>
+</div></div>
 <nav class="quick" aria-label="وصول سريع">
 <a href="/HOKSH/quran/mushaf/"><svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.2C10 4.6 7.2 4 4.5 4.6v13.2c2.7-.6 5.5 0 7.5 1.6 2-1.6 4.8-2.2 7.5-1.6V4.6C16.8 4 14 4.6 12 6.2z"/><path d="M12 6.2v13.2"/></svg>المصحف</a>
 <a href="/HOKSH/new/adhkar/" id="quickAdhkar"><svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="13" r="7.5"/><circle cx="12" cy="5.5" r="1.6"/><path d="M12 20.5v1.8M10.8 22.3h2.4"/></svg><span id="quickAdhkarLabel">الأذكار</span></a>
@@ -517,7 +537,8 @@ window.noorOpenDrawer=open;})();</script>
 <label><input type="checkbox" data-goal="dhikr"> قلت أذكار الصباح والمساء</label>
 <p class="g-done" id="goalsDone"></p></div>
 </div>
-<div class="friday-card" id="fridayCard"><a href="/HOKSH/khutba/">🕌 خطبة الجمعة — خطبة هذا الأسبوع جاهزة</a><p>عنوان وزارة الأوقاف مكتوب خطبة كاملة بالاستشهادات والمصادر.</p></div>
+<div class="name-day"><p class="nd-l">✦ اسم الله اليوم — من أسماء الله الحسنى ✦</p><p class="nd-n" id="nameOfDay">…</p><a href="/HOKSH/asmaa/">كل الأسماء الحسنى ومعانيها ←</a></div>
+<div class="friday-card" id="fridayCard"><a href="/HOKSH/khutba/" id="fridayCardLink">🕌 خطبة الجمعة — خطبة هذا الأسبوع جاهزة</a><p id="fridayCardNote">عنوان وزارة الأوقاف مكتوب خطبة كاملة بالاستشهادات والمصادر.</p></div>
 </section>
  </section>
 
@@ -575,8 +596,22 @@ var items=[
 ["﴿وَقُل رَّبِّ زِدْنِي عِلْمًا﴾","سورة طه — الآية ١١٤"],
 ["«خيرُكم من تعلَّم القرآنَ وعلَّمَه»","رواه البخاري"],
 ["«إنما الأعمالُ بالنيات»","متفق عليه"],
-["﴿إِنَّ اللَّهَ مَعَ الصَّابِرِينَ﴾","سورة البقرة — الآية ١٥٣"]];
-var i=new Date().getDate()%items.length,q=document.getElementById('dailyQuote'),src=document.getElementById('dailySrc');
+["﴿إِنَّ اللَّهَ مَعَ الصَّابِرِينَ﴾","سورة البقرة — الآية ١٥٣"],
+["﴿فَاذْكُرُونِي أَذْكُرْكُمْ وَاشْكُرُوا لِي وَلَا تَكْفُرُونِ﴾","سورة البقرة — الآية ١٥٢"],
+["﴿وَقُل رَّبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا﴾","سورة الإسراء — الآية ٢٤"],
+["﴿إِنَّ اللَّهَ وَمَلَائِكَتَهُ يُصَلُّونَ عَلَى النَّبِيِّ﴾","سورة الأحزاب — الآية ٥٦"],
+["﴿وَمَن يَتَّقِ اللَّهَ يَجْعَل لَّهُ مَخْرَجًا﴾","سورة الطلاق — الآية ٢"],
+["﴿رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً﴾","سورة البقرة — الآية ٢٠١"],
+["«الدِّينُ النَّصِيحَةُ»","رواه مسلم"],
+["«مَنْ غَدَا إِلَى الْمَسْجِدِ أَوْ رَاحَ أَعَدَّ اللَّهُ لَهُ فِي الْجَنَّةِ نُزُلًا»","متفق عليه"],
+["«أَحَبُّ الأَعْمَالِ إِلَى اللَّهِ أَدْوَمُهَا وَإِنْ قَلَّ»","متفق عليه"],
+["«الطُّهُورُ شَطْرُ الإِيمَانِ»","رواه مسلم"],
+["﴿وَقُل لِّعِبَادِي يَقُولُوا الَّتِي هِيَ أَحْسَنُ﴾","سورة الإسراء — الآية ٥٣"],
+["﴿إِنَّمَا الْمُؤْمِنُونَ إِخْوَةٌ﴾","سورة الحجرات — الآية ١٠"],
+["«خَيْرُكُمْ مَنْ تَعَلَّمَ الْقُرْآنَ وَعَلَّمَهُ»","رواه البخاري"],
+["﴿وَهُوَ مَعَكُمْ أَيْنَ مَا كُنتُمْ﴾","سورة الحديد — الآية ٤"],
+["«مَنْ صَلَّى الْبَرْدَيْنِ دَخَلَ الْجَنَّةَ»","متفق عليه"]];
+var i=Math.floor((Date.now()-new Date().getTimezoneOffset()*60000)/864e5)%items.length,q=document.getElementById('dailyQuote'),src=document.getElementById('dailySrc');
 var share=document.getElementById('dailyShare'),more=document.getElementById('dailyMore');
 function show(){q.textContent=items[i][0];src.textContent=items[i][1];
 var txt=items[i][0]+'\n'+items[i][1]+'\n— نور الإسلام\nhttps://mo444444444444444-coder.github.io/HOKSH/';
@@ -588,7 +623,7 @@ greg=new Intl.DateTimeFormat('ar-EG',{weekday:'long',day:'numeric',month:'long',
 document.getElementById('dailyDate').textContent=hijri+' · '+greg;}catch(e){}
 document.getElementById('dailyCopy').addEventListener('click',function(){var t=items[i][0]+' '+items[i][1]+' — نور الإسلام';if(navigator.clipboard)navigator.clipboard.writeText(t);this.textContent='اتنسخ ✓';var b=this;setTimeout(function(){b.textContent='انسخ'},1800);});
 document.getElementById('dailyNext').addEventListener('click',function(){i=(i+1)%items.length;show();});
-var n=0,c=document.getElementById('dhikrCount'),dkey='noor-dhikr-'+new Date().toISOString().slice(0,10);try{n=parseInt(localStorage.getItem(dkey)||'0',10)||0;if(n)c.textContent='ذكرتَ الله '+n.toLocaleString('ar-EG')+' مرة اليوم — تقبّل الله';}catch(e){}
+var n=0,c=document.getElementById('dhikrCount'),dkey='noor-dhikr-'+(function(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')})();try{n=parseInt(localStorage.getItem(dkey)||'0',10)||0;if(n)c.textContent='ذكرتَ الله '+n.toLocaleString('ar-EG')+' مرة اليوم — تقبّل الله';}catch(e){}
 document.getElementById('dhikrBtn').addEventListener('click',function(){n++;try{localStorage.setItem(dkey,String(n))}catch(e){}c.textContent='ذكرتَ الله '+n.toLocaleString('ar-EG')+' مرة — تقبّل الله';});
 })();
 </script>
@@ -640,8 +675,9 @@ try{fetch('/HOKSH/sitemap.xml').then(function(r){return r.text()}).then(function
 var n=(t.match(/<loc>[^<]*\/topic\/(?!<\/loc>|letter-)[^<]*<\/loc>/g)||[]).length;if(n>0){var v=n.toLocaleString('ar-EG');
 document.querySelectorAll('[data-topic-count]').forEach(function(e){e.textContent=v});}}).catch(function(){});}catch(e){}
 try{var g=document.querySelector('.tgrid');if(g&&g.children.length>3){
-var day=Math.floor(Date.now()/864e5),arr=[].slice.call(g.children),rot=day%arr.length;
-arr.slice(rot).concat(arr.slice(0,rot)).forEach(function(c){g.appendChild(c)});}}catch(e){}
+var day=Math.floor((Date.now()-new Date().getTimezoneOffset()*60000)/864e5),arr=[].slice.call(g.children),rot=day%arr.length;
+arr.slice(rot).concat(arr.slice(0,rot)).forEach(function(c){g.appendChild(c)});
+var sr=document.querySelector('.shorts-row');if(sr&&sr.children.length>3){var sa=[].slice.call(sr.children),srot=(day*5)%sa.length;sa.slice(srot).concat(sa.slice(0,srot)).forEach(function(c){sr.appendChild(c)});}}}catch(e){}
 try{if(location.hash&&location.hash.length>1){var el=document.querySelector(location.hash);
 if(el)setTimeout(function(){el.scrollIntoView({behavior:'smooth'})},350);}}catch(e){}
 })();
@@ -706,6 +742,8 @@ function tick(){
  countEl.textContent=pad(Math.floor(remain/3600))+":"+pad(Math.floor(remain%3600/60))+":"+pad(remain%60);
  if(prev){var span=next.sec-prev.sec,done=n.s-prev.sec;barEl.style.width=Math.max(0,Math.min(100,done/span*100))+"%"}
  timesEl.innerHTML=list.map(function(x){return '<div'+(x.k===next.k&&!tomorrow?' class="next"':"")+">"+x.name+"<b>"+fmt12(x.sec)+"</b></div>"}).join("");
+ var nl=document.getElementById("nightLine");
+ if(nl){var duha=today.sunrise+20*60;var t2=new Date(Date.UTC(n.y,n.mo-1,n.d+1)),tm2=computeTimes(t2.getUTCFullYear(),t2.getUTCMonth()+1,t2.getUTCDate());var nightLen=(tm2.fajr+86400)-today.maghrib,third=today.maghrib+Math.round(nightLen*2/3);var nlTxt="☀️ صلاة الضحى من <b>"+fmt12(duha)+"</b> · 🌙 الثلث الأخير من الليل يبدأ <b>"+fmt12(third%86400)+"</b>";if(nl._t!==nlTxt){nl._t=nlTxt;nl.innerHTML=nlTxt}}
  var qa=document.getElementById("quickAdhkarLabel");
  if(qa)qa.textContent=(n.s<today.dhuhr?"أذكار الصباح":"أذكار المساء");
  var fc=document.getElementById("fridayCard");
@@ -717,21 +755,104 @@ try{
  document.getElementById("todayDate").textContent=hijri+" · "+greg;
 }catch(e){}
 tick();setInterval(tick,1000);
+var _dayKey=new Date().toDateString();setInterval(function(){if(new Date().toDateString()!==_dayKey)location.reload()},20000);
+document.addEventListener("visibilitychange",function(){if(!document.hidden){tick();if(new Date().toDateString()!==_dayKey)location.reload()}});
+try{fetch('/HOKSH/khutba/weekly.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(w){
+ var link=document.getElementById('fridayCardLink'),note=document.getElementById('fridayCardNote');if(!link||!w||!w.title)return;
+ var iso=w.date_iso||'',today=new Date(),tk=today.getFullYear()+'-'+String(today.getMonth()+1).padStart(2,'0')+'-'+String(today.getDate()).padStart(2,'0');
+ if(iso&&iso>=tk){link.textContent='🕌 خطبة الجمعة القادمة: '+w.title;note.textContent=(w.date_gregorian||'')+' — عنوان وزارة الأوقاف مكتوب خطبة كاملة بالاستشهادات والمصادر.'}
+ else{link.textContent='🕌 خطبة الجمعة الماضية: '+w.title;note.textContent='خطبة الجمعة الجديدة تتحدث هنا مساء الخميس بعنوان وزارة الأوقاف مكتوبة كاملة.'}
+}).catch(function(){})}catch(e){}
+var _dayKey=new Date().toDateString();setInterval(function(){if(new Date().toDateString()!==_dayKey)location.reload()},20000);
+document.addEventListener("visibilitychange",function(){if(!document.hidden){tick();if(new Date().toDateString()!==_dayKey)location.reload()}});
+try{fetch('/HOKSH/khutba/weekly.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(w){
+ var link=document.getElementById('fridayCardLink'),note=document.getElementById('fridayCardNote');if(!link||!w||!w.title)return;
+ var iso=w.date_iso||'',today=new Date(),tk=today.getFullYear()+'-'+String(today.getMonth()+1).padStart(2,'0')+'-'+String(today.getDate()).padStart(2,'0');
+ if(iso&&iso>=tk){link.textContent='🕌 خطبة الجمعة القادمة: '+w.title;note.textContent=(w.date_gregorian||'')+' — عنوان وزارة الأوقاف مكتوب خطبة كاملة بالاستشهادات والمصادر.'}
+ else{link.textContent='🕌 خطبة الجمعة الماضية: '+w.title;note.textContent='خطبة الجمعة الجديدة تتحدث هنا مساء الخميس بعنوان وزارة الأوقاف مكتوبة كاملة.'}
+}).catch(function(){})}catch(e){}
 /* أكمل قراءتك من آخر صفحة مصحف محفوظة */
 try{var lp=parseInt(localStorage.getItem("noor.mushaf.lastPage")||"0",10);
  if(lp>0){document.getElementById("continueText").textContent="وقفت عند صفحة "+lp.toLocaleString("ar-EG")+" من المصحف. كمّل وردك من نفس المكان.";
   var cl=document.getElementById("continueLink");cl.href="/HOKSH/quran/mushaf/#p"+lp;cl.textContent="أكمل من صفحة "+lp.toLocaleString("ar-EG")+" ←"}}catch(e){}
 /* أهداف اليوم محفوظة على الجهاز */
 try{
- var gkey="noor-goals-"+new Date().toISOString().slice(0,10),gstate=JSON.parse(localStorage.getItem(gkey)||"{}");
+ var _gd=new Date(),gkey="noor-goals-"+_gd.getFullYear()+"-"+String(_gd.getMonth()+1).padStart(2,"0")+"-"+String(_gd.getDate()).padStart(2,"0"),gstate=JSON.parse(localStorage.getItem(gkey)||"{}");
  var boxes=document.querySelectorAll("[data-goal]"),doneEl=document.getElementById("goalsDone");
+ function gdayKey(dt){return "noor-goals-"+dt.getFullYear()+"-"+String(dt.getMonth()+1).padStart(2,"0")+"-"+String(dt.getDate()).padStart(2,"0")}
+ function gfull(dt){try{var s=JSON.parse(localStorage.getItem(gdayKey(dt))||"{}");return !!(s.prayer&&s.quran&&s.dhikr)}catch(e){return false}}
+ function gstreak(){var c=0,dt=new Date();if(!gfull(dt))dt.setDate(dt.getDate()-1);while(gfull(dt)){c++;dt.setDate(dt.getDate()-1);if(c>3650)break}return c}
  function gshow(){var done=0;boxes.forEach(function(b){if(b.checked)done++});
-  doneEl.textContent=done===3?"ما شاء الله، خلصت أهداف النهاردة كلها ✦":("أنجزت "+done.toLocaleString("ar-EG")+" من ٣ أهداف النهاردة")}
+  var st=gstreak();
+  doneEl.textContent=(done===3?"ما شاء الله، خلصت أهداف النهاردة كلها ✦":("أنجزت "+done.toLocaleString("ar-EG")+" من ٣ أهداف النهاردة"))+(st>1?(" · سلسلة التزامك "+st.toLocaleString("ar-EG")+" أيام ورا بعض 🔥"):"")}
  boxes.forEach(function(b){b.checked=!!gstate[b.getAttribute("data-goal")];
   b.addEventListener("change",function(){gstate[b.getAttribute("data-goal")]=b.checked;
    try{localStorage.setItem(gkey,JSON.stringify(gstate))}catch(e){}gshow()})});
  gshow();
 }catch(e){}
+})();
+</script>
+
+<script>
+/* شريط تفعيل الأذان في الرئيسية + اسم الله اليوم (push26) — حالة إذن صادقة:
+   طلب الإذن من لمسة الزر فقط، ولا يُعرض «مفعّل» إلا والإذن ممنوح فعلًا. */
+(function(){
+ var NAMES="الرحمن|الرحيم|الملك|القدوس|السلام|المؤمن|المهيمن|العزيز|الجبار|المتكبر|الخالق|البارئ|المصور|الغفار|القهار|الوهاب|الرزاق|الفتاح|العليم|القابض|الباسط|الخافض|الرافع|المعز|المذل|السميع|البصير|الحكم|العدل|اللطيف|الخبير|الحليم|العظيم|الغفور|الشكور|العلي|الكبير|الحفيظ|المقيت|الحسيب|الجليل|الكريم|الرقيب|المجيب|الواسع|الحكيم|الودود|المجيد|الباعث|الشهيد|الحق|الوكيل|القوي|المتين|الولي|الحميد|المحصي|المبدئ|المعيد|المحيي|المميت|الحي|القيوم|الواجد|الماجد|الواحد|الأحد|الصمد|القادر|المقتدر|المقدم|المؤخر|الأول|الآخر|الظاهر|الباطن|الوالي|المتعالي|البر|التواب|المنتقم|العفو|الرؤوف|مالكُ الملك|ذو الجلال والإكرام|المقسط|الجامع|الغني|المغني|المانع|الضار|النافع|النور|الهادي|البديع|الباقي|الوارث|الرشيد|الصبور".split("|");
+ var nd=document.getElementById("nameOfDay");
+ if(nd){var now=new Date(),start=new Date(now.getFullYear(),0,0);
+  var doy=Math.floor((now-start)/864e5);
+  nd.textContent="﴿ "+NAMES[doy%99]+" ﴾";}
+ var txt=document.getElementById("adhanStripText"),
+     btn=document.getElementById("adhanStripBtn"),
+     test=document.getElementById("adhanTestBtn");
+ if(!txt||!btn)return;
+ function loadS(){try{return JSON.parse(localStorage.getItem("adhan.s")||"null")||{}}catch(e){return{}}}
+ function perm(){try{return ("Notification" in window)?Notification.permission:"none"}catch(e){return "none"}}
+ function render(){
+  var S=loadS(),p=perm(),on=!!(S.enabled||S.notif);
+  if(p==="granted"&&on){txt.textContent="🔔 الأذان والإشعارات مفعّلة على الجهاز ده ✓ هيوصلك تنبيه قبل الصلاة وصوت الأذان وقتها والصفحة أو التطبيق مفتوح أو في الخلفية.";
+   btn.textContent="الأذان مفعّل ✓";btn.disabled=true}
+  else if(p==="granted"){txt.textContent="🔔 إذن الإشعارات مسموح، بس الأذان لسه مش مفعّل. اضغط الزر عشان يشتغل.";
+   btn.textContent="فعّل الأذان دلوقتي";btn.disabled=false}
+  else if(p==="denied"){txt.textContent="🔕 الإشعارات مقفولة من إعدادات المتصفح، فالموقع مش قادر يطلب الإذن تاني. عشان تسمح: اضغط علامة القفل 🔒 جنب رابط الموقع فوق، ثم «الأذونات» ثم «الإشعارات» واختر «سماح»، وارجع هنا. وتقدر تفعّل صوت الأذان بس بالزر ده.";
+   btn.textContent="فعّل صوت الأذان بس";btn.disabled=false}
+  else if(p==="none"){txt.textContent="🔔 المتصفح ده مش بيدعم الإشعارات، لكن صوت الأذان يشتغل والصفحة مفتوحة بعد ما تفعّله من الزر ده.";
+   btn.textContent="فعّل صوت الأذان";btn.disabled=false}
+  else{txt.textContent="🔔 الأذان لسه مش مفعّل على الجهاز ده. اضغط الزر، وهيظهر لك طلب إذن الإشعارات: اختر «سماح» عشان يوصلك الأذان والتنبيه قبل الصلاة.";
+   btn.textContent="فعّل الأذان واسمح بالإشعارات";btn.disabled=false}
+ }
+ var audio=null;
+ function playTest(){
+  if(!audio){audio=new Audio("adhan/adhan-short.mp3");audio.preload="auto";
+   audio.addEventListener("ended",function(){if(test)test.textContent="جرّب صوت الأذان"})}
+  if(!audio.paused){audio.pause();audio.currentTime=0;test.textContent="جرّب صوت الأذان";return}
+  var pr=audio.play();
+  if(pr&&pr.then)pr.then(function(){test.textContent="■ أوقف التجربة"}).catch(function(){
+   txt.textContent="المتصفح منع تشغيل الصوت. المس الشاشة مرة ثم جرّب تاني، وتأكد إن صوت الموبايل مش صامت."});
+ }
+ if(test)test.addEventListener("click",playTest);
+ btn.addEventListener("click",function(){
+  var S=loadS();
+  var DEF={lat:31.1316,lon:33.7984,name:"العريش",tz:"Africa/Cairo",method:5,school:0,lead:10,sound:"full",v:2};
+  for(var k in DEF)if(typeof S[k]==="undefined")S[k]=DEF[k];
+  S.enabled=true;S.notif=true;
+  try{localStorage.setItem("adhan.s",JSON.stringify(S))}catch(e){}
+  if(perm()==="default"){
+   txt.textContent="هيظهر طلب إذن الإشعارات دلوقتي: اختر «سماح».";
+   Notification.requestPermission().then(function(p){
+    render();
+    if(p==="granted")playTest();
+    else if(p==="denied")txt.textContent="اخترت حظر الإشعارات، فمش هيوصلك تنبيه في الخلفية. صوت الأذان مفعّل والصفحة مفتوحة. عشان تسمح بعد كده: علامة القفل 🔒 جنب الرابط ثم «الأذونات» ثم «الإشعارات» ثم «سماح».";
+    else txt.textContent="ما اخترتش «سماح» لسه، فالإشعارات مش مفعّلة. صوت الأذان مفعّل والصفحة مفتوحة، واضغط الزر تاني وقت ما تحب تسمح.";
+   }).catch(function(){render()});
+  }else{
+   render();
+   if(perm()==="granted")playTest();
+  }
+ });
+ render();
+ document.addEventListener("visibilitychange",function(){if(!document.hidden)render()});
+ window.addEventListener("focus",render);
 })();
 </script>
 </body>

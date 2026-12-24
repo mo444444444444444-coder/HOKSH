@@ -1,12 +1,12 @@
 /* نور الإسلام — Service Worker نظيف واحد.
    تخزين مسبق للغلاف الحالي فقط، HTML بشبكة ذات مهلة ثم كاش حتى لا تعلّق الصفحة،
    كود stale-while-revalidate، صور كاش أولًا، والأساسيات تعمل دون اتصال. */
-const BUILD='clean-2026-12-20-b';
+const BUILD='clean-2026-12-24-a';
 const CACHE='noor-islam-'+BUILD;
 const API_CACHE='noor-islam-api-v171';
 const CORE=['./','./index.html','./offline.html','./manifest.webmanifest','./icon.svg',
  './new/assets/theme.js','./new/assets/num-ar.js','./assets/noor-player.js','./assets/noor-enhance.js','./noor-yt-embed.js','./noor-yt-embed.css','./noor-adhan-global-v2.js','./ur/new-muslim.html','./search/','./developer/','./new/shorts/','./ask/',
- './journey/','./learn/','./achievements/','./library/','./reciters/','./adhan/','./new/quran/','./new/adhkar/','./new/hadith/','./new/tafsir/','./new/seerah/','./new/fiqh/','./new/history/','./new/prayer/','./new/favorites/','./khutba/','./khutba/weekly.json','./tools/','./methodology/','./ruqya/','./aqeedah/','./tazkiyah/','./family/','./fatwa/','./quran/mushaf/','./new/adhkar/'];
+ './journey/','./learn/','./achievements/','./library/','./reciters/','./adhan/','./new/quran/','./new/adhkar/','./new/hadith/','./new/tafsir/','./new/seerah/','./new/fiqh/','./new/history/','./new/prayer/','./new/favorites/','./khutba/','./khutba/weekly.json','./tools/','./asmaa/','./methodology/','./ruqya/','./aqeedah/','./tazkiyah/','./family/','./fatwa/','./quran/mushaf/','./new/adhkar/'];
 self.addEventListener('install',e=>{
   e.waitUntil(caches.open(CACHE)
     .then(c=>Promise.all(CORE.map(u=>c.add(u).catch(()=>null))))
@@ -50,6 +50,11 @@ self.addEventListener('fetch',e=>{
       }catch(_){}
       return (await fromCache())||(await caches.match('./offline.html',{ignoreSearch:true}))||
         new Response('',{status:504,statusText:'offline'});
+    }
+    if(u.pathname.endsWith('/khutba/weekly.json')||u.pathname.endsWith('/version.json')){
+      try{const r=await withTimeout(fetch(e.request,{cache:'no-store'}),3500);
+        if(r&&r.ok){cache.put(e.request,r.clone()).catch(()=>{});return r}}catch(_){}
+      return (await fromCache())||new Response('',{status:504,statusText:'offline'});
     }
     const isCode=/\.(?:js|mjs|css|json|webmanifest)$/i.test(u.pathname);
     if(isCode){

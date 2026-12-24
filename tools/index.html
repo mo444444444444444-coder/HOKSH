@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>أدوات المسلم — سبحة وزكاة وتقويم ومسابقة | نور الإسلام</title><meta name="description" content="سبحة إلكترونية تحفظ العد، وحاسبة زكاة، وتقويم هجري بالمناسبات والأيام البيض، ومسابقة دينية بالنقاط.">
+<title>أدوات المسلم — سبحة وزكاة وتقويم وخطة ختمة وأسماء الله الحسنى ومسابقة | نور الإسلام</title><meta name="description" content="سبحة إلكترونية تحفظ العد، وحاسبة زكاة، وتقويم هجري بالمناسبات والأيام البيض، ومسابقة دينية بالنقاط.">
 <meta name="theme-color" content="#0b3a2c"><link rel="icon" href="/HOKSH/icon.svg">
 <link rel="canonical" href="https://mo444444444444444-coder.github.io/HOKSH/tools/"><link rel="manifest" href="/HOKSH/manifest.webmanifest">
 <meta property="og:type" content="article"><meta property="og:site_name" content="نور الإسلام"><meta property="og:locale" content="ar_EG">
@@ -46,6 +46,16 @@ details{margin:10px 0}summary{cursor:pointer;font-weight:800;color:#0b3a2c}ul{pa
 <p id="calToday" style="font-weight:800"></p><ul id="calList"></ul>
 <p class="muted">الأيام البيض: ١٣ و١٤ و١٥ من كل شهر هجري. ويُستحب صيام الاثنين والخميس.</p></div>
 
+<section class="card" id="khatmah"><h2>📖 خطة ختمة القرآن</h2>
+<p class="muted">اختر هتختم في كام يوم، وهنحسب لك تقرأ كام صفحة كل يوم من المصحف (٦٠٤ صفحات)، وتاريخ ما تخلص. خطتك بتتحفظ على جهازك.</p>
+<label>أختم في <select id="khDays"><option value="30">٣٠ يوم</option><option value="60">٦٠ يوم</option><option value="90">٩٠ يوم</option><option value="180">١٨٠ يوم</option><option value="365">سنة</option></select></label>
+<label>أبدأ من صفحة <input id="khFrom" type="number" min="1" max="604" value="1" inputmode="numeric"></label>
+<button type="button" id="khBtn">احسب خطتي</button>
+<p id="khOut" aria-live="polite"></p>
+<p><a href="/HOKSH/quran/mushaf/">افتح المصحف وابدأ وردك ←</a></p></section>
+<section class="card" id="asmaaCard"><h2>✦ أسماء الله الحسنى</h2>
+<p class="muted">التسعة والتسعون اسمًا بمعانيها المختصرة، واسم يتجدد كل يوم، وبحث فوري ونسخ ومشاركة.</p>
+<p><a href="/HOKSH/asmaa/">افتح أسماء الله الحسنى ←</a></p></section>
 <div class="card" id="quiz"><h2>🏆 مسابقة اختبر معلوماتك</h2>
 <p class="muted">١٠ أسئلة في القرآن والسيرة، ونقاطك محفوظة.</p>
 <div id="quizBox"></div><p id="quizScore" aria-live="polite" style="font-weight:800"></p></div>
@@ -64,7 +74,7 @@ if(!g('zGoldP')){out.textContent='أدخل سعر جرام الذهب اليوم
 out.textContent=total>=nisab?('بلغ مالك النصاب ('+ar(Math.round(nisab))+' ج). زكاتك التقديرية: '+ar(Math.round(total*0.025))+' ج (٢.٥٪ من '+ar(Math.round(total))+' ج).')
 :('مالك ('+ar(Math.round(total))+' ج) دون النصاب ('+ar(Math.round(nisab))+' ج)، فلا زكاة واجبة فيه حاليًا، والصدقة بابها واسع.');};
 // calendar
-try{var now=new Date();
+try{var _dk=new Date().toDateString();setInterval(function(){if(new Date().toDateString()!==_dk)location.reload()},30000);var now=new Date();
 document.getElementById('calToday').textContent='اليوم: '+new Intl.DateTimeFormat('ar-EG-u-ca-islamic',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(now)+' · '+new Intl.DateTimeFormat('ar-EG',{day:'numeric',month:'long',year:'numeric'}).format(now);
 var occ=[[1,1,'رأس السنة الهجرية'],[1,10,'عاشوراء'],[3,12,'المولد النبوي (عند من يحتفل به)'],[7,27,'الإسراء والمعراج (المشهور)'],[9,1,'أول رمضان'],[9,27,'ليلة القدر (تُتحرى في العشر الأواخر)'],[10,1,'عيد الفطر'],[12,9,'يوم عرفة'],[12,10,'عيد الأضحى']];
 var fmt=new Intl.DateTimeFormat('en-u-ca-islamic',{day:'numeric',month:'numeric'});
@@ -94,4 +104,26 @@ document.getElementById('quizScore').textContent=msg+' (أفضل نتيجة مح
 </main><script>if('serviceWorker' in navigator)navigator.serviceWorker.register('/HOKSH/sw.js').catch(function(){});</script>
 <script src="/HOKSH/assets/noor-enhance.js?v=push15" defer></script>
 <script src="/HOKSH/assets/noor-player.js?v=push15" defer></script>
+
+<script>
+/* خطة ختمة القرآن (push26): صفحات/يوم من ٦٠٤، محفوظة على الجهاز */
+(function(){
+ var d=document.getElementById("khDays"),f=document.getElementById("khFrom"),
+     b=document.getElementById("khBtn"),o=document.getElementById("khOut");
+ if(!d||!f||!b||!o)return;
+ try{var s=JSON.parse(localStorage.getItem("noor-khatmah")||"null");
+  if(s){d.value=String(s.days);f.value=s.from}}catch(e){}
+ function ar(n){return Number(n).toLocaleString("ar-EG")}
+ function calc(){
+  var days=Math.max(1,+d.value||30),from=Math.min(604,Math.max(1,+f.value||1));
+  var left=604-from+1,per=Math.ceil(left/days);
+  var end=new Date();end.setDate(end.getDate()+Math.ceil(left/per)-1);
+  var endTxt=end.toLocaleDateString("ar-EG",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+  o.textContent="وردك اليومي: "+ar(per)+" صفحة في اليوم (من صفحة "+ar(from)+" لصفحة "+ar(Math.min(604,from+per-1))+" النهاردة)، وبكده تختم يوم "+endTxt+" بإذن الله. تقبّل الله منك ✦";
+  try{localStorage.setItem("noor-khatmah",JSON.stringify({days:days,from:from}))}catch(e){}
+ }
+ b.addEventListener("click",calc);d.addEventListener("change",calc);f.addEventListener("change",calc);
+ calc();
+})();
+</script>
 </body></html>

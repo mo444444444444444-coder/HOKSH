@@ -368,7 +368,7 @@ function gatePush(){
  else if(!("serviceWorker" in navigator)||!("PushManager" in window))blocked="المتصفح ده مش بيدعم إشعارات الويب. جرّب Safari أو Chrome.";
  if(blocked){pb.disabled=true;pb.textContent="فعّل إشعارات الأذان";if(why){why.hidden=false;why.textContent=blocked}pushStat("الإشعارات مش متاحة هنا.","",true);return}
  pb.disabled=false;
- if(perm==="denied"){if(why){why.hidden=false;why.innerHTML="الإشعارات مقفولة من إعدادات الجهاز: الإعدادات <i class=ni-left></i> الإشعارات <i class=ni-left></i> نور الإسلام <i class=ni-left></i> اسمح بالإشعارات."}pushStat("الإشعارات مقفولة من إعدادات الجهاز.","",true);return}
+ if(perm==="denied"){if(why){why.hidden=false;why.innerHTML="الإشعارات مقفولة من المتصفح: علامة القفل 🔒 جنب رابط الموقع فوق <i class=ni-left></i> الأذونات <i class=ni-left></i> الإشعارات <i class=ni-left></i> سماح. ولو الموقع مثبّت كتطبيق: إعدادات الجهاز <i class=ni-left></i> الإشعارات <i class=ni-left></i> نور الإسلام <i class=ni-left></i> اسمح بالإشعارات."}pushStat("الإشعارات مقفولة من إعدادات الجهاز.","",true);return}
  if(why)why.hidden=true;
  if(perm==="granted"){
   pb.textContent="فعّل إشعارات الأذان";pushStat("جارٍ التحقق من الاشتراك…","");
@@ -418,16 +418,18 @@ function syncSub(){
   }).catch(function(){return false});
  });
 }
-function enablePush(){
+function enablePush(done){
  var btn=document.getElementById("pushBtn");
- if(ENV.webview){pushStat("افتح الصفحة في المتصفح الأول.","",true);return}
- if(ENV.isIOS&&!ENV.standalone){pushStat("أضف الموقع للشاشة الرئيسية الأول — الخطوات فوق.","",true);return}
- if(permState()==="denied"){gatePush();return}
- if(!("serviceWorker" in navigator)||!("PushManager" in window)){pushStat("المتصفح ده مش بيدعم إشعارات الويب. على iPhone استخدم Safari بعد إضافة الموقع للشاشة الرئيسية.",true);return}
+ function fin(ok,msg){if(done)done(ok,msg)}
+ if(ENV.webview){pushStat("افتح الصفحة في المتصفح الأول.","",true);fin(false,"webview");return}
+ if(ENV.isIOS&&!ENV.standalone){pushStat("أضف الموقع للشاشة الرئيسية الأول — الخطوات فوق.","",true);fin(false,"ios");return}
+ if(permState()==="denied"){gatePush();fin(false,"denied");return}
+ if(!("Notification" in window)){pushStat("المتصفح ده مش بيدعم الإشعارات. صوت الأذان شغال والصفحة مفتوحة.",true);fin(false,"none");return}
+ if(!("serviceWorker" in navigator)||!("PushManager" in window)){pushStat("المتصفح ده مش بيدعم إشعارات الويب. على iPhone استخدم Safari بعد إضافة الموقع للشاشة الرئيسية.",true);fin(false,"unsupported");return}
  pushStat("جارٍ التفعيل… هيظهر طلب إذن: اختر «سماح».");
  afUnlock();
  Notification.requestPermission().then(function(perm){
-  if(perm!=="granted"){pushStat("لازم تسمح بالإشعارات: اضغط الزر تاني واختر «سماح»، أو فعّلها من إعدادات المتصفح.",true);return}
+  if(perm!=="granted"){pushStat(perm==="denied"?"الإشعارات اتقفلت من المتصفح. عشان تسمح: علامة القفل 🔒 جنب رابط الموقع فوق، ثم «الأذونات» ثم «الإشعارات» واختر «سماح»، وارجع اضغط الزر تاني.":"ما اخترتش «سماح» لسه، فالإشعارات مش مفعّلة. اضغط الزر تاني واختر «سماح».",true);fin(false,perm);return}
   return navigator.serviceWorker.register("../sw.js",{scope:"../"}).then(function(reg){
    return waitActive(reg).then(function(){return reg.pushManager.getSubscription()}).then(function(existing){
     if(existing)return existing;
@@ -440,18 +442,18 @@ function enablePush(){
    var body={p:{endpoint:j.endpoint,p256dh:j.keys.p256dh,auth:j.keys.auth,lat:S.lat,lon:S.lon,city:S.name,method:S.method,school:S.school,prayers:pickedPrayers(),lead:S.lead||0,tz:myTz()}};
    return fetch(c.url+"/rest/v1/rpc/adhan_subscribe",{method:"POST",headers:{apikey:c.anonKey,Authorization:"Bearer "+c.anonKey,"Content-Type":"application/json"},body:JSON.stringify(body)});
   }).then(function(r){
-   if(r&&r.noKey){pushStat("تعذّر تفعيل الإشعارات: إعدادات الخادم مش محمّلة. حدّث الصفحة وجرّب تاني.",true);return}
+   if(r&&r.noKey){pushStat("الإذن اتسمح بيه ✓ لكن تسجيل الإشعارات على الخادم ما كملش عشان إعداداته مش محمّلة. الأذان شغال بصوته والصفحة مفتوحة أو في الخلفية. حدّث الصفحة وجرّب تاني.",true);fin(true,"granted-nokey");return}
    if(r&&r.local){S.notif=true;S.pushOn=true;save();if(btn)btn.innerHTML="الإشعارات مفعّلة <i class=ni-check></i>";
     pushStat("الإشعارات مفعّلة على الجهاز ده: توصلك والصفحة مفتوحة أو في الخلفية. لما التطبيق يكون مقفول تمامًا محتاج تطبيق الموبايل (APK).","");return}
    if(r&&r.ok){S.pushOn=true;S.enabled=true;S.notif=true;S.pushServerOk=true;save();
     var nb=$("notif");if(nb)nb.checked=true;
     pushStat(pushLoopOn()?"تم تفعيل إشعارات الأذان على الجهاز ده — هيوصلك إشعار وقت الأذان حتى لو المتصفح مقفول.":"اتسجل اشتراك الإشعارات ✓ إرسال الإشعار والمتصفح مقفول لسه بيجهز من إدارة الموقع؛ الأذان شغال بصوته الكامل والصفحة أو التطبيق مفتوح أو في الخلفية.","");
-    if(btn)btn.innerHTML="الإشعارات مفعّلة <i class=ni-check></i>";adhanStatus();armTimer()}
+    if(btn)btn.innerHTML="الإشعارات مفعّلة <i class=ni-check></i>";adhanStatus();armTimer();fin(true,"granted")}
    else{S.pushServerOk=false;save();
-    pushStat("الإذن اتسمح بيه، لكن تسجيل الإشعارات على الخادم ما كملش، فإشعار المتصفح المقفول لسه مش شغال. الأذان هيشتغل والصفحة أو التطبيق مفتوح أو في الخلفية. جرّب الزر تاني بعد شوية.",true);
-    adhanStatus()}
+    pushStat("الإذن اتسمح بيه ✓ لكن تسجيل الإشعارات على الخادم ما كملش، فإشعار المتصفح المقفول لسه مش شغال. الأذان هيشتغل والصفحة أو التطبيق مفتوح أو في الخلفية. جرّب الزر تاني بعد شوية.",true);
+    adhanStatus();fin(true,"granted-noreg")}
   });
- }).catch(function(e){pushStat("مش قادر أفعّل الإشعارات: "+(e&&e.message?e.message:"خطأ"),true)});
+ }).catch(function(e){pushStat("مش قادر أكمل تفعيل الإشعارات: "+(e&&e.message?e.message:"خطأ")+" — صوت الأذان شغال والصفحة مفتوحة.",true);fin(permState()==="granted",permState())});
 }
 
 /* ===== شاشة الأذان الكاملة (v107) ===== */
@@ -767,15 +769,26 @@ envApply();
   if(ENV.webview){if(st)st.textContent="الأذان اتفعّل بصوته هنا. للإشعارات افتح الصفحة في المتصفح الأول (الخطوات فوق).";}
   else if(ENV.isIOS&&!ENV.standalone){if(st)st.textContent="الأذان اتفعّل بصوته هنا. للإشعارات أضف الموقع للشاشة الرئيسية الأول (الخطوات فوق).";}
   else if(("Notification" in window)&&Notification.permission==="denied"){
-   if(st)st.textContent="الأذان اتفعّل بصوته والصفحة مفتوحة، لكن الإشعارات مقفولة من إعدادات المتصفح. فعّلها من إعدادات الموقع ثم اضغط الزر تاني.";
-  }else{
-   if(st)st.textContent="اتفعّل الأذان ✓ هيظهر طلب إذن إشعارات: اختر «سماح». وده صوت المؤذن اللي اخترته للتجربة — أوقفه من شريط التشغيل تحت.";
+   if(st)st.textContent="صوت الأذان مفعّل والصفحة مفتوحة، لكن الإشعارات مقفولة من إعدادات المتصفح والموقع مش قادر يطلب الإذن تاني. عشان تسمح: علامة القفل 🔒 جنب رابط الموقع فوق، ثم «الأذونات» ثم «الإشعارات» واختر «سماح»، واضغط الزر تاني.";
+  }else if((("Notification" in window)&&Notification.permission==="granted")){
+   if(st)st.textContent="الأذان والإشعارات مفعّلة ✓ وده صوت المؤذن اللي اخترته للتجربة — أوقفه من شريط التشغيل تحت.";
    enablePush();
+  }else{
+   if(st)st.textContent="هيظهر طلب إذن إشعارات دلوقتي: اختر «سماح» عشان يوصلك الأذان والتنبيه. وده صوت المؤذن للتجربة — أوقفه من شريط التشغيل تحت.";
+   enablePush(function(ok,why){
+    if(!st)return;
+    if(ok)st.textContent="اتفعّل الأذان والإشعارات ✓ هيوصلك تنبيه قبل الصلاة وصوت الأذان وقتها والصفحة أو التطبيق مفتوح أو في الخلفية.";
+    else if(why==="denied")st.textContent="صوت الأذان مفعّل والصفحة مفتوحة، لكن الإشعارات مقفولة من المتصفح فمش هيوصلك تنبيه في الخلفية. عشان تسمح: علامة القفل 🔒 جنب رابط الموقع فوق، ثم «الأذونات» ثم «الإشعارات» واختر «سماح»، واضغط الزر تاني.";
+    else if(why==="default")st.textContent="صوت الأذان مفعّل والصفحة مفتوحة، بس ما اخترتش «سماح» لسه فالإشعارات مش مفعّلة. اضغط الزر تاني واختر «سماح».";
+    actRefresh();adhanStatus();
+   });
   }
   if(afTry2)afTry2.click();
   setTimeout(actRefresh,1200);
  });
  actRefresh();
+ document.addEventListener("visibilitychange",function(){if(!document.hidden){actRefresh();gatePush();adhanStatus()}});
+ window.addEventListener("focus",function(){actRefresh()});
 })();
 (function(){try{
  var q=new URLSearchParams(location.search);
