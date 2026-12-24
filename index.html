@@ -519,8 +519,8 @@ footer.wrap{padding-bottom:calc(28px + env(safe-area-inset-bottom))}
 #splash:before,#splash .sp-arch,#splash .sp-rays{display:none!important}
 #splash .in{position:absolute;inset:0;width:100%;max-width:none;padding:0;display:grid;place-items:center}
 #splash .in>*:not(.sp30-stage){display:none!important}
-.sp30-stage{position:relative;width:min(100vw,calc(100dvh * 780 / 1688));aspect-ratio:780/1688;max-height:100dvh}
-#splash .sp30-img{display:block;width:100%!important;height:100%!important;max-width:none;object-fit:contain;border-radius:0;box-shadow:none;animation:none!important;user-select:none;-webkit-user-drag:none}
+#splash .sp30-stage{position:relative!important;display:block!important;height:100dvh!important;width:min(100vw,calc(100dvh * 780 / 1688))!important;min-width:min(100vw,calc(100dvh * 780 / 1688))!important;aspect-ratio:780/1688;margin:0 auto}
+#splash .sp30-img{position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;max-width:none;object-fit:contain;border-radius:0;box-shadow:none;animation:none!important;user-select:none;-webkit-user-drag:none}
 #splashStart{position:absolute;left:18%;top:82%;width:64%;height:6.2%;margin:0;padding:0;background:transparent;border:0;border-radius:999px;box-shadow:none;color:transparent;font-size:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #splashStart:after{display:none}
 #splashStart:focus-visible{outline:3px solid #ffe9a8;outline-offset:3px}
