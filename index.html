@@ -444,6 +444,56 @@ footer.wrap{padding-bottom:calc(28px + env(safe-area-inset-bottom))}
 .hero-badge{color:#fff6dd!important;text-shadow:0 1px 8px rgba(0,0,0,.5)}
 @media(max-width:560px){body{padding-bottom:calc(118px + env(safe-area-inset-bottom))}.hero{padding-inline:16px}.stats{flex-wrap:wrap;justify-content:center}}
 </style>
+<style>
+/* تنظيم نور الإسلام: مساحات موحدة وموبايل مرتب، بلا حذف أي محتوى */
+main.wrap,footer.wrap{box-sizing:border-box}
+main.wrap>*{scroll-margin-top:84px}
+.hero{margin-top:14px}
+.today,.daily-sec,.shorts-sec{box-sizing:border-box}
+.today{margin-top:16px}
+.daily-sec{margin-top:24px}
+.sec-head{margin:32px 0 14px}
+.sec-head .sh,.shorts-head h2{line-height:1.6}
+.grid{align-items:stretch}
+.card{height:100%}
+.shorts-row{cursor:grab;scroll-padding-inline:2px}
+.shorts-row.dragging{cursor:grabbing;scroll-snap-type:none}
+.shorts-row.dragging a{pointer-events:none}
+.side-dock{max-width:60px;gap:5px;padding:5px}
+.side-dock a,.side-dock button{width:42px;height:42px;min-height:42px}
+.side-dock a.sheikh-dock{width:48px;border-radius:15px;padding:3px 2px 4px}
+.side-dock a.sheikh-dock img{width:36px;height:36px}
+@media(max-width:640px){
+ main.wrap,footer.wrap{padding-inline:12px}
+ .hero{margin-top:10px;border-radius:24px;padding:30px 14px 24px}
+ .hero h1{font-size:31px;line-height:1.55}
+ .hero p{font-size:15px;line-height:1.9}
+ .hero .stats{gap:8px}
+ .hero .stats>div{padding:10px 4px}
+ .guide-doors{gap:8px}
+ .today{border-radius:22px;padding:16px 12px 14px}
+ .today .quick{grid-template-columns:repeat(4,1fr);gap:7px}
+ .today .quick a{padding:10px 2px 8px;font-size:12px;border-radius:15px}
+ .today-row{grid-template-columns:1fr;gap:10px}
+ .daily-sec{border-radius:22px;padding:22px 16px}
+ .sec-head{margin:28px 0 12px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .card{border-radius:20px}
+ .card-img{height:92px}
+ .card .ic{width:40px;height:40px;padding:9px;margin:-20px 10px 0;border-radius:13px}
+ .card .ct{font-size:15px;padding:25px 12px 0;line-height:1.55}
+ .card .cd{font-size:12px;padding:2px 12px 14px;line-height:1.75}
+ .shorts-sec{margin-top:30px;border-radius:24px;padding:18px 12px 8px}
+ .shorts-head{align-items:flex-start}
+ .shorts-head h2{font-size:21px}
+ .short-card{flex-basis:126px;border-radius:18px;padding:11px}
+ .short-title{font-size:13px}
+ .journey-banner{border-radius:24px;margin-top:28px}
+ .tcard{min-height:54px;padding:13px 14px}
+ footer.wrap{padding-bottom:calc(132px + env(safe-area-inset-bottom))}
+ .side-dock{inset-inline-end:7px;bottom:calc(10px + env(safe-area-inset-bottom))}
+}
+</style>
 </head>
 <body>
 <style>
@@ -842,5 +892,6 @@ try{
 <script>/* push28: عدّاد الأبواب من البطاقات المعروضة نفسها */
 (function(){var n=document.querySelectorAll('#all-sections + .grid > a.card').length;var el=document.querySelector('[data-door-count]');if(el&&n)el.textContent=String(n).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]});})();
 </script>
+<script>(function(){var r=document.querySelector('.shorts-row');if(!r)return;var down=false,startX=0,startScroll=0,moved=false;r.addEventListener('pointerdown',function(e){if(e.pointerType==='touch')return;down=true;moved=false;startX=e.clientX;startScroll=r.scrollLeft;r.classList.add('dragging')});window.addEventListener('pointermove',function(e){if(!down)return;var dx=e.clientX-startX;if(Math.abs(dx)>4)moved=true;r.scrollLeft=startScroll-dx},{passive:true});window.addEventListener('pointerup',function(){down=false;r.classList.remove('dragging')});r.addEventListener('click',function(e){if(moved){e.preventDefault();moved=false}},true)})();</script>
 </body>
 </html>
