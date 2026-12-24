@@ -152,6 +152,9 @@ fetch('/HOKSH/shorts/shorts-manifest.json').then(function(r){return r.json()}).t
  ['pointerup','pointercancel'].forEach(function(ev){feed.addEventListener(ev,function(e){if(dragY!==null){var d=dragY-e.clientY;if(Math.abs(d)>50)feed.scrollBy({top:(d>0?1:-1)*feed.clientHeight,behavior:'smooth'})}dragY=null})});
  var wheelLock=false;
  feed.addEventListener('wheel',function(e){e.preventDefault();if(wheelLock||Math.abs(e.deltaY)<24)return;wheelLock=true;feed.scrollBy({top:(e.deltaY>0?1:-1)*feed.clientHeight,behavior:'smooth'});setTimeout(function(){wheelLock=false},650)},{passive:false});
+ var mY=null;
+ document.addEventListener('pointerdown',function(e){if(e.pointerType==='mouse')mY=e.clientY},true);
+ document.addEventListener('pointerup',function(e){if(mY!==null&&e.pointerType==='mouse'){var d=mY-e.clientY;if(Math.abs(d)>50)feed.scrollBy({top:(d>0?1:-1)*feed.clientHeight,behavior:'smooth'})}mY=null},true);
  document.addEventListener('visibilitychange',function(){
    if(active<0)return;var v=slides[active].querySelector('video');
    if(document.hidden)v.pause();else{v.muted=muted;var p=v.play();if(p&&p.catch)p.catch(function(){})}
